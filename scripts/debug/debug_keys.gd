@@ -1,0 +1,33 @@
+# debug_keys.gd
+# TEMPORARY testing keys. They only work in debug runs (when you press Play
+# in the editor), never in the exported game, because of OS.is_debug_build().
+#
+#   N = go to the next chapter (pretend we finished one)
+#   R = pretend we found a Memory Relic
+#   K = save the game
+#   L = load the game
+#   P = print the current progress
+extends Node
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+	# Only react to a key being pressed down (not held or released).
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+
+	match event.physical_keycode:
+		KEY_N:
+			GameState.completed_chapters.append(GameState.current_chapter)
+			GameState.current_chapter += 1
+			print("Debug: now on chapter ", GameState.current_chapter)
+		KEY_R:
+			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
+			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)
+		KEY_K:
+			SaveSystem.save_game()
+		KEY_L:
+			SaveSystem.load_game()
+		KEY_P:
+			print("Debug: progress ", GameState.to_dict())

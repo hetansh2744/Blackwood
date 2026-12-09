@@ -3,8 +3,8 @@
 # alive in every scene. Any script can reach it by name: GameState.
 #
 # GameState remembers the player's progress through the whole game.
-# Later steps will save these values to disk (step 7) and use them for
-# chapters, relics and the completion timer.
+# SaveSystem (save_system.gd) writes these values to disk using
+# to_dict() and from_dict() below.
 extends Node
 
 # Which chapter the player is on (1 to 5, from the design doc).
@@ -31,3 +31,32 @@ func _process(delta: float) -> void:
 	# We add it up to get total play time. (It stops when the game is paused,
 	# because autoloads pause with the rest of the game by default.)
 	play_time_seconds += delta
+
+
+# Pack the progress into a Dictionary (a list of "key: value" pairs)
+# so SaveSystem can write it to a file.
+func to_dict() -> Dictionary:
+	return {
+		"current_chapter": current_chapter,
+		"completed_chapters": completed_chapters,
+		"relics_found": relics_found,
+		"play_time_seconds": play_time_seconds,
+	}
+
+
+# Unpack a Dictionary read from the save file back into our variables.
+# .get(key, default) uses the default if the key is missing (e.g. old saves).
+func from_dict(data: Dictionary) -> void:
+	current_chapter = int(data.get("current_chapter", 1))
+	completed_chapters.clear()
+	for chapter in data.get("completed_chapters", []):
+		completed_chapters.append(int(chapter))  # JSON stores numbers as floats
+	relics_found.clear()
+	for relic in data.get("relics_found", []):
+		relics_found.append(str(relic))
+	play_time_seconds = float(data.get("play_time_seconds", 0.0))
+
+
+# Start a brand-new game.
+func reset() -> void:
+	from_dict({})

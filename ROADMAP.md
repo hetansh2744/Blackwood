@@ -77,7 +77,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 ## 6. Milestones
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **In progress**: steps 0–6 done (Hetansh to test step 6); next is step 7 |
+| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **In progress**: steps 0–7 done (Hetansh to test step 7); next is step 8 |
 | 2 | First-person controller + flashlight with battery | |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
