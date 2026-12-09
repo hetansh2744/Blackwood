@@ -1,10 +1,11 @@
 # ROADMAP — Blackwood Estate
 
-> **Status: plan approved by Hetansh (8 Dec 2026). Working on Milestone 1.**
+> **Status: Milestone 1 complete (9 Dec 2026). Next: Milestone 2, first-person controller + flashlight.**
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
 **0 min of 180 min target.** (Updated after every milestone, honestly.)
+Milestone 1 is the technical foundation (menus, settings, saving, exports): no playable content yet, so still 0 min.
 
 ---
 
@@ -77,8 +78,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 ## 6. Milestones
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **In progress**: steps 0–8 done (Hetansh to test step 8); next is step 9 |
-| 2 | First-person controller + flashlight with battery | |
+| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `milestone-1`): tested in editor, Windows .exe and browser |
+| 2 | First-person controller + flashlight with battery | **Next** |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
@@ -97,3 +98,11 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 7. **Save/load of progress** to `user://save.json` (works in the browser too). *(Test: a debug key saves, restart, it loads.)*
 8. **Export presets** for Web and Windows; first test web build in your browser. *(Test: the greybox room runs from a local web server.)*
 9. Commit, tag `milestone-1`, update this roadmap.
+
+**Milestone 1 result:** all 9 steps done and tested by Hetansh on an Intel Iris Xe laptop.
+
+## Backlog (noted for later milestones)
+- Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
+- Own game icon and boot splash (replace Godot's defaults).
+- Main menu with Continue / New Game (uses `SaveSystem.has_save()`).
+- Decide: catacomb reference images, real rooms or just the Flooded Hall's look?
