@@ -1,6 +1,6 @@
 # ROADMAP — Blackwood Estate
 
-> **Status: PLAN PROPOSED, waiting for Hetansh's approval.** No game code yet.
+> **Status: plan approved by Hetansh (8 Dec 2026). Working on Milestone 1.**
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
@@ -77,7 +77,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 ## 6. Milestones
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Next (after approval)** |
+| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **In progress** (steps 0–1 ready to test) |
 | 2 | First-person controller + flashlight with battery | |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |

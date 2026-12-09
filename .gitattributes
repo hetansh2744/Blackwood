@@ -1,0 +1,2 @@
+# Keep line endings the same on Windows and Linux so Git doesn't show fake changes.
+* text=auto eol=lf
