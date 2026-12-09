@@ -8,3 +8,9 @@ builds/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Reference images: for looking at only, not licensed for release
+references/*.pdf
+references/*.png
+references/*.jpg
+references/*.webp
