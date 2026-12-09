@@ -1,0 +1,99 @@
+# ROADMAP — Blackwood Estate
+
+> **Status: PLAN PROPOSED, waiting for Hetansh's approval.** No game code yet.
+> Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
+
+## Playtime built so far
+**0 min of 180 min target.** (Updated after every milestone, honestly.)
+
+---
+
+## 1. How we work
+1. Claude writes code in this GitHub repo (`hetansh2744/blackwood`) and pushes it.
+2. Hetansh **pulls** it to the laptop (GitHub Desktop → "Fetch origin" → "Pull"), opens the project in Godot, runs it and confirms.
+3. If Hetansh edits something in Godot, Hetansh commits + pushes, and Claude pulls before the next step. Nothing is overwritten silently.
+4. One small step at a time. A commit after every working step, a tag after every milestone.
+
+## 2. Folder structure (inside the Godot project)
+```
+blackwood/
+├── project.godot            # Godot project settings (input map, autoloads, renderer)
+├── export_presets.cfg       # Web + Windows export settings
+├── CLAUDE.md  ROADMAP.md  ASSETS.md  blackwood-estate-design.md
+├── scenes/
+│   ├── main/                # main.tscn (boots the game), main_menu.tscn
+│   ├── ui/                  # pause menu, settings, HUD, pocket-watch timer, journal
+│   ├── player/              # player.tscn (first-person controller + flashlight)
+│   ├── ghost/               # ghost.tscn
+│   ├── interactables/       # door, key, note, hiding spot, puzzle props
+│   └── levels/              # one scene per zone: grounds, ground_floor, second_floor, basement, attic
+├── scripts/
+│   ├── autoload/            # always-loaded managers: game_state, settings, save_system, audio_manager
+│   ├── player/  ghost/  ui/  interactables/  puzzles/
+├── assets/
+│   ├── models/  textures/  materials/
+│   ├── audio/ (ambience, sfx, music, voice)
+│   └── fonts/
+├── data/                    # chapters, objectives, notes and relics as simple .tres/.json files
+└── references/              # Hetansh's image pack (git-ignored, never shipped)
+```
+
+## 3. Rendering plan (good looks + playable everywhere)
+- **Windows:** Forward+ renderer: SDFGI, volumetric fog, SSAO, glow, real-time flashlight shadows, baked lightmaps for static rooms.
+- **Web (itch.io):** Godot's web export uses the **Compatibility** renderer, which has **no SDFGI, no volumetric fog, no SSAO**. Web fallback: baked lightmaps, depth fog, glow, vignette/film-grain shader, fewer shadow-casting lights. A "Quality" setting picks the path automatically.
+- **60 fps target:** occlusion culling, one zone loaded at a time where possible, low-poly props with shared materials, limited real-time shadows.
+- **itch.io limits:** keep the web build small (aim < 150 MB total, compressed textures/audio). Check size at every milestone.
+- **Web-safe code rule:** no OS-specific code, no file paths outside `user://` and `res://`, no threads in web builds.
+
+## 4. Chapter outline — how we reach 3+ hours
+Your spec gives each chapter its zone, its main timed puzzle and its hiding spots. A single puzzle per chapter is about 10–15 minutes, so to reach 3 hours each chapter needs a **chain of 4–6 objectives** inside the same rooms. The objective chains below are **my proposal** (all inside the spec's rooms, no new rooms). Change anything you like.
+
+| Ch | Zone | Proposed objective chain (★ = your spec's main timed puzzle) | Target |
+|---|---|---|---|
+| 1 | Gatehouse & Grounds | Climb past the South Iron Gate → find a lantern/flashlight at the gatehouse → search the Conservatory for the shed key → collect 3 fuses around the grounds → ★ **Fuse Box** in the shed (90–120 s) powers the porch → unlock the Front Porch | 30–35 min |
+| 2 | Grand Foyer & East Wing | Explore the Foyer, see the 3-crest seal → find crest 1 (Dining Room, set table) → find the clock key (Kitchen/Pantry) → ★ **Grandfather Clock** in the Servants' Parlour → crest 2 from the clock → crest 3 from the Servants' Quarters → break the seal, open the Central Staircase | 35–40 min |
+| 3 | West Wing & Library | Reach the Balcony → Library ladder puzzle for the Gallery key → find portrait clues in the Master Bedroom (fireplace lever) and Study → ★ **Portrait Alignment** in the Gallery → hidden Study bookcase opens to the basement | 40–45 min |
+| 4 | Flooded Basement | Descend to the Wine Cellar → find the valve handles (Wine Cellar + corridor) → ★ **Boiler Pressure Valves** drain the Flooded Hall → cross to the Old Chapel → find the ritual item → unlock the dumbwaiter shortcut to the Kitchen | 40–45 min |
+| 5 | Attic & Reckoning | Lower the attic stair from the West Wing → search the Nursery for the altar pieces → ★ **Altar Seal** in the Ritual Room (ghost patrols) → **Finale sprint** to the Front Gate | 30–35 min |
+
+**Total:** about 3 h 00 – 3 h 20 first playthrough (deaths restart the chapter, which adds time for most players). **12 Memory Relics** hidden across all zones add 20–40 min for completionists. A completion timer runs all game and shows on the end screen.
+
+**Ghost escalation:** Ch1 stalking only (seen far away) → Ch2 first patrols and first hunt on timer fail → Ch3 patrols the long Gallery → Ch4 hunts in tight corridors and water (splashing is loud) → Ch5 aggressive patrols, then a full chase.
+
+**Not in the spec yet (needs your decision later, before Milestone 7):** the ghost's name and backstory, the player character, what the notes say, exactly where the 12 relics are, and what the ritual vs. banishment endings show. I'll propose these when we get there.
+
+## 5. Asset sources (free only; every asset logged in ASSETS.md)
+| Need | Source | Licence |
+|---|---|---|
+| Textures (stone, oak, wallpaper, brick, marble) | ambientCG.com, polyhaven.com | CC0 |
+| HDRI sky (night/fog) | polyhaven.com | CC0 |
+| Furniture & props | polyhaven.com models, Kenney.nl (furniture, tools) | CC0 |
+| Ghost model | built from a free CC0/CC-BY base (e.g. Quaternius or Poly Pizza CC0) + our own dress/veil shader; to be confirmed in Milestone 4 | CC0 / CC-BY |
+| Sound effects | freesound.org (CC0 preferred; CC-BY credited), Kenney audio packs | CC0 / CC-BY |
+| Music / drones | freesound.org CC0 drones, or made in free tools | CC0 |
+| Fonts | Google Fonts (e.g. IM Fell for 1920s notes) | OFL |
+No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
+
+## 6. Milestones
+| # | Milestone | Status |
+|---|---|---|
+| 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Next (after approval)** |
+| 2 | First-person controller + flashlight with battery | |
+| 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
+| 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
+| 5 | Chapter/objective system, pocket-watch timer, journal | |
+| 6 | Audio: drones, tension layers, stingers, spatial whispers | |
+| 7 | Story, notes, scripted scares, relics, both endings | |
+| 8+ | Build the 5 zones chapter by chapter, then polish & release on itch.io | |
+
+## 7. Milestone 1 — steps (each one is tested before the next)
+0. **Setup on your laptop:** install Git + GitHub Desktop, clone this repo to e.g. `C:\Users\<you>\blackwood`, and open it in Godot 4.7.2 later. *(Test: you can see CLAUDE.md in the folder.)*
+1. **Create the Godot project** with Forward+, the folder structure above, and `.gitattributes`. *(Test: the project opens in Godot with no errors.)*
+2. **Input map:** move (WASD), look (mouse), sprint (Shift), crouch (Ctrl/C), interact (E), flashlight (F), journal (J/Tab), pause (Esc), plus controller buttons. *(Test: Project Settings → Input Map shows them.)*
+3. **Main scene + greybox test room:** floor, walls, one light, a placeholder camera. *(Test: press F5 and see the room.)*
+4. **Autoloads** (scripts Godot keeps running in every scene): `GameState` and `Settings`. *(Test: a print message appears in the Output panel.)*
+5. **Pause menu:** Esc pauses the game and shows Resume / Settings / Quit. *(Test: Esc freezes and unfreezes.)*
+6. **Settings menu:** master/music/SFX volume, mouse sensitivity, quality (Low/Medium/High), saved to `user://settings.cfg`. *(Test: change settings, quit, reopen: they stick.)*
+7. **Save/load of progress** to `user://save.json` (works in the browser too). *(Test: a debug key saves, restart, it loads.)*
+8. **Export presets** for Web and Windows; first test web build in your browser. *(Test: the greybox room runs from a local web server.)*
+9. Commit, tag `milestone-1`, update this roadmap.
