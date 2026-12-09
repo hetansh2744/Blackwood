@@ -11,6 +11,8 @@ extends CanvasLayer
 @onready var resume_button: Button = $Center/Panel/VBox/ResumeButton
 @onready var settings_button: Button = $Center/Panel/VBox/SettingsButton
 @onready var quit_button: Button = $Center/Panel/VBox/QuitButton
+@onready var main_panel: Control = $Center
+@onready var settings_menu: Control = $SettingsMenu
 
 
 func _ready() -> void:
@@ -23,8 +25,8 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
-	# The Settings menu is built in step 6, so the button is greyed out for now.
-	settings_button.disabled = true
+	# When the settings screen closes, show the pause buttons again.
+	settings_menu.closed.connect(_on_settings_closed)
 
 	# A browser tab can't be "quit", so hide that button in the web build.
 	if OS.has_feature("web"):
@@ -34,7 +36,9 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# This runs whenever the player presses a key/button that no UI used.
 	if event.is_action_pressed("pause"):
-		if get_tree().paused:
+		if settings_menu.visible:
+			settings_menu.close()  # Esc in Settings goes back to the pause menu
+		elif get_tree().paused:
 			resume_game()
 		else:
 			pause_game()
@@ -53,6 +57,8 @@ func pause_game() -> void:
 func resume_game() -> void:
 	get_tree().paused = false
 	visible = false
+	settings_menu.visible = false
+	main_panel.visible = true
 	# Milestone 2 will capture (hide) the mouse again for first-person look.
 
 
@@ -61,7 +67,13 @@ func _on_resume_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	pass  # Step 6: open the settings menu here.
+	main_panel.visible = false  # hide the pause buttons
+	settings_menu.open()
+
+
+func _on_settings_closed() -> void:
+	main_panel.visible = true
+	settings_button.grab_focus()
 
 
 func _on_quit_pressed() -> void:

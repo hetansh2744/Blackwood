@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -41,3 +42,6 @@ text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Center/Panel/VBox"]
 text = "Quit to Desktop"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
+visible = false
