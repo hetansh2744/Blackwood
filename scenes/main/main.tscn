@@ -1,4 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1_pause_menu"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -69,3 +71,5 @@ omni_range = 8.0
 [node name="PlaceholderCamera" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
 current = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("1_pause_menu")]
