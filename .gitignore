@@ -1,0 +1,10 @@
+# Godot 4 generated folders (rebuilt automatically, never commit)
+.godot/
+.import/
+# Export output (builds go to itch.io, not Git)
+export/
+builds/
+*.tmp
+# OS clutter
+.DS_Store
+Thumbs.db
