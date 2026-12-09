@@ -19,6 +19,11 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 ; The web build will use the lighter Compatibility renderer (set up in Milestone 1, step 8).
 renderer/rendering_method="forward_plus"
 
+[autoload]
+
+GameState="*res://scripts/autoload/game_state.gd"
+Settings="*res://scripts/autoload/settings.gd"
+
 [input]
 
 move_forward={
