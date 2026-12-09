@@ -50,20 +50,25 @@ func _set_bus_volume(bus_name: String, value: float) -> void:
 	AudioServer.set_bus_mute(bus, value <= 0.0)
 
 
-# For now quality changes the 3D render resolution and anti-aliasing.
-# Later milestones will also switch fog, SDFGI, SSAO and shadows here.
+# For now quality changes the 3D render resolution, anti-aliasing and
+# shadows. Later milestones will also switch fog, SDFGI and SSAO here.
+# Easy way to see it: on Low the crate's shadow disappears and edges get blurry.
 func _apply_quality() -> void:
 	var viewport := get_viewport()
 	match quality:
-		0:  # Low: render 3D at 70% size, no anti-aliasing
-			viewport.scaling_3d_scale = 0.7
+		0:  # Low: render 3D at 60% size, no anti-aliasing, no lamp shadows
+			viewport.scaling_3d_scale = 0.6
 			viewport.msaa_3d = Viewport.MSAA_DISABLED
-		1:  # Medium
+			viewport.positional_shadow_atlas_size = 0  # 0 = shadows off
+		1:  # Medium: 85% size, smaller (softer, cheaper) shadows
 			viewport.scaling_3d_scale = 0.85
 			viewport.msaa_3d = Viewport.MSAA_DISABLED
-		2:  # High: full resolution, 2x anti-aliasing (smoother edges)
+			viewport.positional_shadow_atlas_size = 2048
+		2:  # High: full resolution, 2x anti-aliasing (smoother edges), sharp shadows
 			viewport.scaling_3d_scale = 1.0
 			viewport.msaa_3d = Viewport.MSAA_2X
+			viewport.positional_shadow_atlas_size = 4096
+	print("Graphics quality set to ", ["Low", "Medium", "High"][quality])
 
 
 # ConfigFile reads/writes simple "key = value" text files with [sections].
