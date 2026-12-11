@@ -6,7 +6,7 @@
 # when you turn, like a torch held in your hand.
 #
 # Battery: drains while the light is on and flickers when low (under 20%).
-# At 0% it doesn't go fully dark: it keeps a weak, dim glow so the player
+# At 0% it doesn't go fully dark: it keeps a weak, dim glow (20%) so the player
 # is in danger but never completely stuck. A spare battery or the start of
 # a new chapter brings it back to full.
 extends Node3D
@@ -20,7 +20,7 @@ signal battery_changed(value: float, max_value: float)
 @export var max_battery: float = 100.0
 @export var battery_life_seconds: float = 600.0  # a full battery lasts 10 minutes
 @export var low_battery_level: float = 20.0      # flickers below this
-@export var dead_glow: float = 0.15              # light strength left when empty (15%)
+@export var dead_glow: float = 0.20              # light strength left when empty (20%)
 @export_group("")
 
 @export var follow_speed: float = 14.0   # higher = follows the camera more tightly
