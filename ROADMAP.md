@@ -79,7 +79,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
-| 2 | First-person controller + flashlight with battery | **In progress**: steps 1–2 done (Hetansh to test step 2) |
+| 2 | First-person controller + flashlight with battery | **In progress**: steps 1–3 done (Hetansh to test step 3) |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
@@ -110,6 +110,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 6. Commit, tag, update this roadmap.
 
 ## Backlog (noted for later milestones)
+- HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
 - Own game icon and boot splash (replace Godot's defaults).
 - Main menu with Continue / New Game (uses `SaveSystem.has_save()`).

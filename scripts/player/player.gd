@@ -1,6 +1,6 @@
 # player.gd
-# The first-person player: walking, mouse-look, sprint with stamina and
-# crouch. Head-bob and the flashlight are added in the next steps.
+# The first-person player: walking, mouse/controller look, sprint with
+# stamina, crouch and a subtle head-bob. The flashlight comes next.
 #
 # New concept: CharacterBody3D is a physics body that YOU move with code
 # (unlike a RigidBody3D, which physics pushes around). move_and_slide()
@@ -29,11 +29,17 @@ extends CharacterBody3D
 @export var crouch_eye_height: float = 0.85   # camera height when crouched
 @export var crouch_transition_speed: float = 8.0  # how fast the camera moves down/up
 
+@export_group("Head-bob & Controller")
+@export var bob_frequency: float = 1.8        # steps per second while walking
+@export var bob_amount: float = 0.03          # metres up/down (keep it subtle!)
+@export var controller_look_speed: float = 2.5  # radians per second at full stick
+
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
 signal stamina_changed(value: float, max_value: float)
 
 # The Head turns up/down; the whole body turns left/right.
 @onready var head: Node3D = $Head
+@onready var camera: Camera3D = $Head/Camera3D
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
 # A RayCast3D is an invisible line that reports if it touches something.
 # This one points up from the head to check if there's room to stand up.
@@ -44,6 +50,7 @@ var is_exhausted: bool = false   # true after stamina hits 0, until it recovers
 var rest_timer: float = 0.0      # counts how long since we last sprinted
 var is_crouching: bool = false
 var is_sprinting: bool = false
+var bob_time: float = 0.0        # keeps track of where we are in the bob "wave"
 
 # Gravity strength from Project Settings (9.8 by default).
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -62,16 +69,23 @@ func capture_mouse() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse movement turns the camera (only while the mouse is captured).
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# Settings.mouse_sensitivity is read every time, so changes in the
+		# Settings menu apply instantly.
 		var sensitivity: float = Settings.mouse_sensitivity
-		rotate_y(-event.relative.x * sensitivity)       # left/right: turn the body
-		head.rotate_x(-event.relative.y * sensitivity)  # up/down: tilt the head
-		var limit := deg_to_rad(max_look_up_down)
-		head.rotation.x = clamp(head.rotation.x, -limit, limit)
+		look(-event.relative.x * sensitivity, -event.relative.y * sensitivity)
 
 	# Clicking the game window grabs the mouse again (needed in browsers,
 	# which only allow it after a click).
 	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		capture_mouse()
+
+
+# Turn the view: yaw = left/right (whole body), pitch = up/down (head only).
+func look(yaw: float, pitch: float) -> void:
+	rotate_y(yaw)
+	head.rotate_x(pitch)
+	var limit := deg_to_rad(max_look_up_down)
+	head.rotation.x = clamp(head.rotation.x, -limit, limit)
 
 
 func _physics_process(delta: float) -> void:
@@ -103,6 +117,36 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 
 	move_and_slide()
+
+	update_controller_look(delta)
+	update_head_bob(delta)
+
+
+# The right stick turns the view. The sensitivity setting scales it too
+# (0.002 is the default, so default sensitivity = normal speed).
+func update_controller_look(delta: float) -> void:
+	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if stick.length() < 0.01:
+		return
+	var turn_amount := controller_look_speed * (Settings.mouse_sensitivity / 0.002) * delta
+	look(-stick.x * turn_amount, -stick.y * turn_amount)
+
+
+# A gentle up/down bob while moving on the ground, like footsteps.
+# It uses a sine wave: sin() smoothly goes up and down between -1 and 1.
+func update_head_bob(delta: float) -> void:
+	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	if is_on_floor() and ground_speed > 0.2:
+		# Faster movement = faster steps.
+		bob_time += delta * bob_frequency * (ground_speed / walk_speed) * TAU
+		var amount := bob_amount
+		if is_crouching:
+			amount *= 0.5  # smaller, quieter steps when crouched
+		camera.position.y = sin(bob_time) * amount
+		camera.position.x = cos(bob_time * 0.5) * amount * 0.5  # tiny side sway
+	else:
+		# Ease back to the centre when standing still.
+		camera.position = camera.position.lerp(Vector3.ZERO, 10.0 * delta)
 
 
 # Sprint uses stamina. Running out makes you wait until you've caught
