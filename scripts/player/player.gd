@@ -50,6 +50,7 @@ var is_exhausted: bool = false   # true after stamina hits 0, until it recovers
 var rest_timer: float = 0.0      # counts how long since we last sprinted
 var is_crouching: bool = false
 var is_sprinting: bool = false
+var sprint_toggled: bool = false  # controller: click L3 once to keep sprinting
 var bob_time: float = 0.0        # keeps track of where we are in the bob "wave"
 
 # Gravity strength from Project Settings (9.8 by default).
@@ -152,8 +153,19 @@ func update_head_bob(delta: float) -> void:
 # Sprint uses stamina. Running out makes you wait until you've caught
 # your breath (recover_threshold) before you can sprint again.
 func update_sprint(delta: float, is_moving: bool) -> void:
-	var wants_sprint := Input.is_action_pressed("sprint") and is_moving and not is_crouching
+	# Keyboard: hold Shift (or hold LB on a controller).
+	# Controller: click the left stick (L3) once; it keeps sprinting until you
+	# stop moving, crouch, or run out of breath.
+	if Input.is_action_just_pressed("sprint_toggle"):
+		sprint_toggled = not sprint_toggled
+	if not is_moving or is_crouching or is_exhausted:
+		sprint_toggled = false
+
+	var wants_sprint := (Input.is_action_pressed("sprint") or sprint_toggled) and is_moving and not is_crouching
+	var was_sprinting := is_sprinting
 	is_sprinting = wants_sprint and not is_exhausted
+	if is_sprinting and not was_sprinting:
+		print("Sprinting... stamina: ", int(stamina))
 
 	if is_sprinting:
 		stamina -= stamina_drain * delta
