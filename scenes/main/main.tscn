@@ -63,6 +63,12 @@ use_collision = true
 size = Vector3(1, 1, 1)
 material = SubResource("Mat_crate")
 
+[node name="LowBeam" type="CSGBox3D" parent="TestRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.4, 0)
+use_collision = true
+size = Vector3(2, 0.4, 3)
+material = SubResource("Mat_crate")
+
 [node name="CeilingLight" type="OmniLight3D" parent="TestRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.75, 0.45, 1)

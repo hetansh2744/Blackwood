@@ -1,6 +1,6 @@
 # player.gd
-# The first-person player: walking and mouse-look (Milestone 2, step 1).
-# Sprint, crouch, head-bob and the flashlight are added in the next steps.
+# The first-person player: walking, mouse-look, sprint with stamina and
+# crouch. Head-bob and the flashlight are added in the next steps.
 #
 # New concept: CharacterBody3D is a physics body that YOU move with code
 # (unlike a RigidBody3D, which physics pushes around). move_and_slide()
@@ -13,8 +13,37 @@ extends CharacterBody3D
 @export var acceleration: float = 10.0   # how quickly we reach full speed
 @export var max_look_up_down: float = 80.0  # degrees, so you can't flip upside down
 
+@export_group("Sprint & Stamina")
+@export var sprint_speed: float = 4.5
+@export var max_stamina: float = 100.0
+@export var stamina_drain: float = 20.0       # per second while sprinting (5 s of sprint)
+@export var stamina_regen: float = 15.0       # per second while not sprinting
+@export var regen_delay: float = 1.0          # seconds of rest before stamina comes back
+@export var recover_threshold: float = 30.0   # after running out, wait until this much is back
+
+@export_group("Crouch")
+@export var crouch_speed: float = 1.3
+@export var stand_height: float = 1.8         # body (capsule) height when standing
+@export var crouch_height: float = 1.0        # body height when crouched
+@export var stand_eye_height: float = 1.6     # camera height when standing
+@export var crouch_eye_height: float = 0.85   # camera height when crouched
+@export var crouch_transition_speed: float = 8.0  # how fast the camera moves down/up
+
+# Sent whenever stamina changes, so a HUD bar can show it later (step 5).
+signal stamina_changed(value: float, max_value: float)
+
 # The Head turns up/down; the whole body turns left/right.
 @onready var head: Node3D = $Head
+@onready var body_shape: CollisionShape3D = $CollisionShape3D
+# A RayCast3D is an invisible line that reports if it touches something.
+# This one points up from the head to check if there's room to stand up.
+@onready var ceiling_check: RayCast3D = $CeilingCheck
+
+var stamina: float = 100.0
+var is_exhausted: bool = false   # true after stamina hits 0, until it recovers
+var rest_timer: float = 0.0      # counts how long since we last sprinted
+var is_crouching: bool = false
+var is_sprinting: bool = false
 
 # Gravity strength from Project Settings (9.8 by default).
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -23,6 +52,7 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 func _ready() -> void:
 	# Hide the mouse and lock it to the window so it can turn the camera.
 	capture_mouse()
+	stamina = max_stamina
 
 
 func capture_mouse() -> void:
@@ -57,9 +87,64 @@ func _physics_process(delta: float) -> void:
 	# Turn it into a 3D direction relative to where the player is facing.
 	var direction := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 
+	update_crouch(delta)
+	update_sprint(delta, input.length() > 0.1)
+
+	# Pick the speed for what we're doing right now.
+	var speed := walk_speed
+	if is_crouching:
+		speed = crouch_speed
+	elif is_sprinting:
+		speed = sprint_speed
+
 	# Smoothly speed up / slow down instead of starting and stopping instantly.
-	var target := direction * walk_speed
+	var target := direction * speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 
 	move_and_slide()
+
+
+# Sprint uses stamina. Running out makes you wait until you've caught
+# your breath (recover_threshold) before you can sprint again.
+func update_sprint(delta: float, is_moving: bool) -> void:
+	var wants_sprint := Input.is_action_pressed("sprint") and is_moving and not is_crouching
+	is_sprinting = wants_sprint and not is_exhausted
+
+	if is_sprinting:
+		stamina -= stamina_drain * delta
+		rest_timer = 0.0
+		if stamina <= 0.0:
+			stamina = 0.0
+			is_exhausted = true
+			print("Out of breath!")
+	else:
+		rest_timer += delta
+		if rest_timer >= regen_delay:
+			stamina = min(stamina + stamina_regen * delta, max_stamina)
+		if is_exhausted and stamina >= recover_threshold:
+			is_exhausted = false
+			print("Caught your breath.")
+
+	stamina_changed.emit(stamina, max_stamina)
+
+
+# Crouch while the crouch button is held. If something is above your head,
+# you stay crouched until there's room to stand.
+func update_crouch(delta: float) -> void:
+	var wants_crouch := Input.is_action_pressed("crouch")
+	if wants_crouch:
+		is_crouching = true
+	elif is_crouching and not ceiling_check.is_colliding():
+		is_crouching = false
+
+	# Make the body shorter/taller. The capsule's centre must be half its
+	# height above the feet, so the bottom stays on the floor.
+	var height := crouch_height if is_crouching else stand_height
+	var capsule := body_shape.shape as CapsuleShape3D
+	capsule.height = height
+	body_shape.position.y = height / 2.0
+
+	# Move the camera smoothly towards the right eye height.
+	var eye := crouch_eye_height if is_crouching else stand_eye_height
+	head.position.y = lerp(head.position.y, eye, crouch_transition_speed * delta)
