@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1_pause_menu"]
 [ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="2_debug"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -69,9 +70,8 @@ light_energy = 1.5
 shadow_enabled = true
 omni_range = 8.0
 
-[node name="PlaceholderCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
-current = true
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 
 [node name="PauseMenu" parent="." instance=ExtResource("1_pause_menu")]
 

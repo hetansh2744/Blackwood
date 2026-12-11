@@ -59,7 +59,8 @@ func resume_game() -> void:
 	visible = false
 	settings_menu.visible = false
 	main_panel.visible = true
-	# Milestone 2 will capture (hide) the mouse again for first-person look.
+	# Hide and lock the mouse again so it turns the camera.
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _on_resume_pressed() -> void:

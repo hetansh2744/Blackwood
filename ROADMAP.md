@@ -1,6 +1,6 @@
 # ROADMAP — Blackwood Estate
 
-> **Status: Milestone 1 complete (9 Dec 2026). Next: Milestone 2, first-person controller + flashlight.**
+> **Status: Milestone 1 complete (9 Dec 2026). Working on Milestone 2: first-person controller + flashlight.**
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
@@ -79,7 +79,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
-| 2 | First-person controller + flashlight with battery | **Next** |
+| 2 | First-person controller + flashlight with battery | **In progress**: step 1 done (Hetansh to test) |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
@@ -100,6 +100,14 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 9. Commit, tag `milestone-1`, update this roadmap.
 
 **Milestone 1 result:** all 9 steps done and tested by Hetansh on an Intel Iris Xe laptop.
+
+## Milestone 2 — steps
+1. **Player scene: walk (WASD / left stick) + mouse-look**, gravity, collisions; replaces the placeholder camera. *(Test: walk around the room, can't pass through walls.)*
+2. **Sprint with stamina + crouch** (Ctrl/C; can't stand up under something low). *(Test: sprint slows when stamina runs out; crouch lowers the view.)*
+3. **Subtle head-bob, controller look, sensitivity** working live from Settings. *(Test: gentle bob when walking; change sensitivity in Settings.)*
+4. **Flashlight** (F / Y): cool-white spotlight with shadows, slight sway. *(Test: toggles on/off, lights the room.)*
+5. **Battery**: drains while on, flickers when low, dies at 0; test battery pickup; small HUD battery bar. *(Test: watch it drain, pick up a battery.)*
+6. Commit, tag, update this roadmap.
 
 ## Backlog (noted for later milestones)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
