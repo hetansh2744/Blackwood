@@ -20,7 +20,7 @@ signal battery_changed(value: float, max_value: float)
 @export var max_battery: float = 100.0
 @export var battery_life_seconds: float = 600.0  # a full battery lasts 10 minutes
 @export var low_battery_level: float = 20.0      # flickers below this
-@export var dead_glow: float = 0.20              # light strength left when empty (20%)
+@export var dead_glow: float = 0.25              # light strength left when empty (25%)
 @export_group("")
 
 @export var follow_speed: float = 14.0   # higher = follows the camera more tightly
