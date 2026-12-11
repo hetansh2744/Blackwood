@@ -61,6 +61,9 @@ func _ready() -> void:
 	# Hide the mouse and lock it to the window so it can turn the camera.
 	capture_mouse()
 	stamina = max_stamina
+	# Groups are tags. Other scripts can find the player with
+	# get_tree().get_first_node_in_group("player").
+	add_to_group("player")
 
 
 func capture_mouse() -> void:

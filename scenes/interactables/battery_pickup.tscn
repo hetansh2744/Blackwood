@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/battery_pickup.gd" id="1_battery"]
+
+[sub_resource type="SphereShape3D" id="Shape_pickup"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_battery"]
+albedo_color = Color(0.75, 0.6, 0.2, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="Mesh_battery"]
+material = SubResource("Mat_battery")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.16
+
+[node name="BatteryPickup" type="Area3D"]
+script = ExtResource("1_battery")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_pickup")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("Mesh_battery")
