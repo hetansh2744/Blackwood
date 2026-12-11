@@ -6,7 +6,7 @@
 # when you turn, like a torch held in your hand.
 #
 # Battery: drains while the light is on and flickers when low (under 20%).
-# At 0% it doesn't go fully dark: it keeps a weak, dim glow (20%) so the player
+# At 0% it doesn't go fully dark: it keeps a weak, dim glow (25%) so the player
 # is in danger but never completely stuck. A spare battery or the start of
 # a new chapter brings it back to full.
 extends Node3D
