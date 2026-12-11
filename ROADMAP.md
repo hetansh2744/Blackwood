@@ -112,6 +112,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 **Milestone 2 result:** all steps done and tested by Hetansh. Changes from his playtests: darkness outside the beam ~3%; controller sprint = click L3 (toggle) or hold LB; battery lasts 10 min, spares are hidden per area (1 per level, more in long ones) with a found/total counter.
 
 ## Backlog (noted for later milestones)
+- Difficulty setting: Easy = unlimited flashlight battery.
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Add a Brightness/gamma slider + calibration screen in Settings so very dark/bright monitors can adjust.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.

@@ -7,6 +7,10 @@
 # to_dict() and from_dict() below.
 extends Node
 
+# Sent when a chapter starts (or restarts after dying), so other systems can
+# reset: e.g. the flashlight refills its battery.
+signal chapter_started(chapter: int)
+
 # Which chapter the player is on (1 to 5, from the design doc).
 var current_chapter: int = 1
 
@@ -55,6 +59,12 @@ func from_dict(data: Dictionary) -> void:
 	for relic in data.get("relics_found", []):
 		relics_found.append(str(relic))
 	play_time_seconds = float(data.get("play_time_seconds", 0.0))
+
+
+# Called by the chapter system (Milestone 5) when a chapter begins or restarts.
+func start_chapter(chapter: int) -> void:
+	current_chapter = chapter
+	chapter_started.emit(chapter)
 
 
 # Start a brand-new game.

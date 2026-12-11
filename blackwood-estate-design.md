@@ -84,4 +84,7 @@ Visual reference pack: `blackwood-reference-images.pdf` (23 images, grouped zone
 - A full flashlight battery lasts **10 minutes** of light.
 - Each level/chapter area hides **1 spare battery**; longer chapters can hide more than one.
 - A spare battery refills the flashlight completely.
+- **Every chapter starts with a full battery** (including a restart after dying).
+- **An empty battery leaves a weak, dim glow (~15%)** instead of total darkness, so the player is in danger but never stuck.
+- Planned: an Easy difficulty with unlimited battery.
 - The player always knows how many spare batteries are hidden in the current area and how many they've found (HUD: "SPARE BATTERIES found / total").

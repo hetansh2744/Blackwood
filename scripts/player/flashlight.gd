@@ -5,8 +5,10 @@
 # The light follows the camera with a tiny delay, so it sways a little
 # when you turn, like a torch held in your hand.
 #
-# Battery: drains while the light is on, flickers when low (under 20%),
-# and the light dies at 0% until you pick up a new battery.
+# Battery: drains while the light is on and flickers when low (under 20%).
+# At 0% it doesn't go fully dark: it keeps a weak, dim glow so the player
+# is in danger but never completely stuck. A spare battery or the start of
+# a new chapter brings it back to full.
 extends Node3D
 
 # Sent when the light is switched on or off (for sounds/HUD later).
@@ -18,6 +20,7 @@ signal battery_changed(value: float, max_value: float)
 @export var max_battery: float = 100.0
 @export var battery_life_seconds: float = 600.0  # a full battery lasts 10 minutes
 @export var low_battery_level: float = 20.0      # flickers below this
+@export var dead_glow: float = 0.15              # light strength left when empty (15%)
 @export_group("")
 
 @export var follow_speed: float = 14.0   # higher = follows the camera more tightly
@@ -31,6 +34,8 @@ signal battery_changed(value: float, max_value: float)
 var is_on: bool = true
 var battery: float = 100.0
 var flicker_timer: float = 0.0
+var full_energy: float = 1.0     # the light's normal brightness (read from the scene)
+var full_range: float = 1.0
 
 
 func _ready() -> void:
@@ -38,7 +43,11 @@ func _ready() -> void:
 	# can move it ourselves with a slight lag (the "sway").
 	top_level = true
 	battery = max_battery
+	full_energy = light.light_energy
+	full_range = light.spot_range
 	light.visible = is_on
+	# Every new chapter starts with a full battery.
+	GameState.chapter_started.connect(func(_chapter): refill())
 	if follow_target:
 		global_transform = follow_target.global_transform
 
@@ -49,10 +58,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func set_on(value: bool) -> void:
-	# A dead battery can't be switched on (it just clicks).
-	if value and battery <= 0.0:
-		print("Flashlight battery is dead. Find a battery!")
-		return
 	is_on = value
 	light.visible = is_on
 	toggled.emit(is_on)
@@ -64,23 +69,38 @@ func add_battery(amount: float) -> bool:
 	if battery >= max_battery:
 		return false
 	battery = min(battery + amount, max_battery)
+	_set_brightness(1.0)
 	battery_changed.emit(battery, max_battery)
 	return true
 
 
+# Back to 100% (called at the start of every chapter).
+func refill() -> void:
+	battery = max_battery
+	_set_brightness(1.0)
+	battery_changed.emit(battery, max_battery)
+
+
+# 1.0 = normal beam, 0.15 = the weak "dead battery" glow.
+func _set_brightness(amount: float) -> void:
+	light.light_energy = full_energy * amount
+	light.spot_range = full_range * max(amount, 0.4)
+
+
 func update_battery(delta: float) -> void:
-	if not is_on:
+	if not is_on or battery <= 0.0:
 		return
 	battery -= (max_battery / battery_life_seconds) * delta
 	if battery <= 0.0:
 		battery = 0.0
-		set_on(false)
-		print("Flashlight died.")
+		light.visible = true
+		_set_brightness(dead_glow)
+		print("Flashlight battery is empty: only a weak glow left. Find a spare!")
 	battery_changed.emit(battery, max_battery)
 
 	# Low battery: flicker at random moments. The lower the battery,
 	# the more often it flickers.
-	if battery < low_battery_level and is_on:
+	if battery > 0.0 and battery < low_battery_level:
 		flicker_timer -= delta
 		if flicker_timer <= 0.0:
 			light.visible = randf() > 0.3   # 30% chance to go dark for a moment
