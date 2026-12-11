@@ -1,11 +1,11 @@
 # ROADMAP — Blackwood Estate
 
-> **Status: Milestone 1 complete (9 Dec 2026). Working on Milestone 2: first-person controller + flashlight.**
+> **Status: Milestone 2 complete (10 Dec 2026). Next: Milestone 3, interaction system.**
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
 **0 min of 180 min target.** (Updated after every milestone, honestly.)
-Milestone 1 is the technical foundation (menus, settings, saving, exports): no playable content yet, so still 0 min.
+Milestones 1–2 are the foundation (menus, saving, exports, player, flashlight): no chapter content yet, so still 0 min.
 
 ---
 
@@ -79,8 +79,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
-| 2 | First-person controller + flashlight with battery | **In progress**: steps 1–5 done (Hetansh to test step 5) |
-| 3 | Interaction: examine, pick up, notes, doors, hiding spots | |
+| 2 | First-person controller + flashlight with battery | **Done**: walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
+| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **Next** |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
 | 6 | Audio: drones, tension layers, stingers, spatial whispers | |
@@ -108,6 +108,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 4. **Flashlight** (F / Y): cool-white spotlight with shadows, slight sway. *(Test: toggles on/off, lights the room.)*
 5. **Battery**: drains while on, flickers when low, dies at 0; test battery pickup; small HUD battery bar. *(Test: watch it drain, pick up a battery.)*
 6. Commit, tag, update this roadmap.
+
+**Milestone 2 result:** all steps done and tested by Hetansh. Changes from his playtests: darkness outside the beam ~3%; controller sprint = click L3 (toggle) or hold LB; battery lasts 10 min, spares are hidden per area (1 per level, more in long ones) with a found/total counter.
 
 ## Backlog (noted for later milestones)
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Add a Brightness/gamma slider + calibration screen in Settings so very dark/bright monitors can adjust.

@@ -16,7 +16,7 @@ signal battery_changed(value: float, max_value: float)
 
 @export_group("Battery")
 @export var max_battery: float = 100.0
-@export var battery_life_seconds: float = 180.0  # a full battery lasts 3 minutes
+@export var battery_life_seconds: float = 600.0  # a full battery lasts 10 minutes
 @export var low_battery_level: float = 20.0      # flickers below this
 @export_group("")
 

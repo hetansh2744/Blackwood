@@ -77,3 +77,11 @@ One connected 3D map stacked across vertical layers, with locked shortcuts that 
 
 ## 6. Reference Images
 Visual reference pack: `blackwood-reference-images.pdf` (23 images, grouped zone by zone, including the ghost), gathered 7 Dec 2026. Kept on Hetansh's laptop under `references/`. **Reference only:** these images are not free assets and must never be shipped in the game or committed to a public repo.
+
+## 7. Design decisions added by Hetansh
+
+### Flashlight batteries (10 Dec 2026)
+- A full flashlight battery lasts **10 minutes** of light.
+- Each level/chapter area hides **1 spare battery**; longer chapters can hide more than one.
+- A spare battery refills the flashlight completely.
+- The player always knows how many spare batteries are hidden in the current area and how many they've found (HUD: "SPARE BATTERIES found / total").
