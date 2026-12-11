@@ -111,6 +111,15 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 
 **Milestone 2 result:** all steps done and tested by Hetansh. Changes from his playtests: darkness outside the beam ~3%; controller sprint = click L3 (toggle) or hold LB; battery lasts 10 min, spares are hidden per area (1 per level, more in long ones) with a found/total counter.
 
+## Milestone 3 — steps (planned, starts 11 Dec)
+1. **Look-at + prompt**: a small dot in the screen centre; looking at something usable shows "E — Pick up battery" etc. A shared `Interactable` script every usable object builds on.
+2. **Pick up items + inventory**: keys and key items go into a small inventory; spare batteries switch to press-E.
+3. **Examine**: hold an item up close and turn it with the mouse to spot clues (e.g. a number scratched on the back).
+4. **Notes**: read letters/diaries on an old-paper overlay; every note is kept for the journal (Milestone 5).
+5. **Doors**: swing open/closed; locked doors need the right key ("It's locked." / "Used the Shed Key").
+6. **Hiding spots** from the spec: wardrobe/locker (step in, view through the gap, step out) and under furniture (crouch under bed/table).
+7. Save picked-up items and read notes with the game; commit, tag, update this roadmap.
+
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Add a Brightness/gamma slider + calibration screen in Settings so very dark/bright monitors can adjust.
