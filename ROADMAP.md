@@ -110,6 +110,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 6. Commit, tag, update this roadmap.
 
 ## Backlog (noted for later milestones)
+- Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Add a Brightness/gamma slider + calibration screen in Settings so very dark/bright monitors can adjust.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
 - Own game icon and boot splash (replace Godot's defaults).
