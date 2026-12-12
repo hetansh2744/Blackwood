@@ -34,6 +34,9 @@ extends CharacterBody3D
 @export var bob_amount: float = 0.03          # metres up/down (keep it subtle!)
 @export var controller_look_speed: float = 2.5  # radians per second at full stick
 
+# Sent when what we're looking at changes: the prompt text, or "" for nothing.
+signal interaction_prompt_changed(text: String)
+
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
 signal stamina_changed(value: float, max_value: float)
 
@@ -44,6 +47,12 @@ signal stamina_changed(value: float, max_value: float)
 # A RayCast3D is an invisible line that reports if it touches something.
 # This one points up from the head to check if there's room to stand up.
 @onready var ceiling_check: RayCast3D = $CeilingCheck
+# A ray pointing straight out of the camera: whatever it hits is what
+# the player is looking at (within arm's reach).
+@onready var interact_ray: RayCast3D = $Head/Camera3D/InteractRay
+
+var look_target: Interactable = null   # the usable thing we're looking at
+var last_prompt: String = ""
 
 var stamina: float = 100.0
 var is_exhausted: bool = false   # true after stamina hits 0, until it recovers
@@ -64,6 +73,8 @@ func _ready() -> void:
 	# Groups are tags. Other scripts can find the player with
 	# get_tree().get_first_node_in_group("player").
 	add_to_group("player")
+	# Don't let the look-ray hit our own body.
+	interact_ray.add_exception(self)
 
 
 func capture_mouse() -> void:
@@ -77,6 +88,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Settings menu apply instantly.
 		var sensitivity: float = Settings.mouse_sensitivity
 		look(-event.relative.x * sensitivity, -event.relative.y * sensitivity)
+
+	# Press E (or A) to use whatever we're looking at.
+	if event.is_action_pressed("interact") and look_target != null:
+		look_target.interact(self)
 
 	# Clicking the game window grabs the mouse again (needed in browsers,
 	# which only allow it after a click).
@@ -124,6 +139,21 @@ func _physics_process(delta: float) -> void:
 
 	update_controller_look(delta)
 	update_head_bob(delta)
+	update_look_target()
+
+
+# Check what the look-ray hits. If it's an enabled Interactable, remember it
+# and tell the HUD which prompt to show.
+func update_look_target() -> void:
+	look_target = null
+	var hit = interact_ray.get_collider()
+	if hit is Interactable and hit.enabled:
+		look_target = hit
+
+	var prompt: String = look_target.get_prompt() if look_target else ""
+	if prompt != last_prompt:
+		last_prompt = prompt
+		interaction_prompt_changed.emit(prompt)
 
 
 # The right stick turns the view. The sensitivity setting scales it too

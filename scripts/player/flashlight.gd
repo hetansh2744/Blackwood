@@ -63,10 +63,12 @@ func set_on(value: bool) -> void:
 	toggled.emit(is_on)
 
 
-# Called by a battery pickup. Returns false if the battery is already full,
-# so the pickup stays on the floor for later.
+# Called by a battery pickup. Returns false if the battery is still nearly
+# full, so the pickup stays where it is for later.
 func add_battery(amount: float) -> bool:
-	if battery >= max_battery:
+	# Don't waste a spare while the battery is still nearly full (90%+):
+	# the player can come back for it later.
+	if battery >= max_battery * 0.9:
 		return false
 	battery = min(battery + amount, max_battery)
 	_set_brightness(1.0)

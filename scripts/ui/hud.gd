@@ -11,18 +11,28 @@ extends CanvasLayer
 @onready var stamina_row: Control = $Bars/StaminaRow
 @onready var battery_bar: ProgressBar = $Bars/BatteryRow/Bar
 @onready var spares_label: Label = $Bars/SparesLabel
+@onready var crosshair: Control = $Crosshair
+@onready var prompt_label: Label = $Prompt
+@onready var message_label: Label = $Message
+
+var message_timer: float = 0.0
 
 var spares_total: int = 0
 var spares_found: int = 0
 
 
 func _ready() -> void:
+	# Other scripts reach the HUD with get_tree().call_group("hud", ...).
+	add_to_group("hud")
+	prompt_label.text = ""
+	message_label.text = ""
 	# Wait one frame so the player has finished setting itself up.
 	await get_tree().process_frame
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
 	player.stamina_changed.connect(_on_stamina_changed)
+	player.interaction_prompt_changed.connect(_on_prompt_changed)
 
 	# Count the spare batteries hidden in this area (level/chapter).
 	var pickups := get_tree().get_nodes_in_group("battery_pickup")
@@ -60,3 +70,25 @@ func _on_spare_found() -> void:
 func _update_spares_label() -> void:
 	spares_label.text = "SPARE BATTERIES  %d / %d" % [spares_found, spares_total]
 	spares_label.visible = spares_total > 0
+
+
+# Show "E — Pick up spare battery" under the dot, and make the dot brighter,
+# while looking at something usable.
+func _on_prompt_changed(text: String) -> void:
+	prompt_label.text = ("E — " + text) if text != "" else ""
+	crosshair.modulate.a = 1.0 if text != "" else 0.35
+
+
+# A short message in the middle-bottom of the screen that fades after a
+# few seconds, e.g. "It's locked."
+func show_message(text: String, seconds: float = 2.5) -> void:
+	message_label.text = text
+	message_label.modulate.a = 1.0
+	message_timer = seconds
+
+
+func _process(delta: float) -> void:
+	if message_timer > 0.0:
+		message_timer -= delta
+		if message_timer <= 0.5:
+			message_label.modulate.a = max(message_timer / 0.5, 0.0)  # fade out
