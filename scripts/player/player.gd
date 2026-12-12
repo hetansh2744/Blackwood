@@ -40,6 +40,9 @@ signal interaction_prompt_changed(text: String)
 # Sent when examining an object starts/ends, so the HUD can show its text.
 signal examine_started(item_name: String, description: String)
 signal examine_ended
+# Sent when a note is opened/closed, so the HUD can show the paper.
+signal note_opened(title: String, body: String)
+signal note_closed
 
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
 signal stamina_changed(value: float, max_value: float)
@@ -58,6 +61,7 @@ signal stamina_changed(value: float, max_value: float)
 var look_target: Interactable = null   # the usable thing we're looking at
 # While examining, the object being looked at closely (null otherwise).
 var examining: Node3D = null
+var reading: bool = false   # true while a note is open
 @onready var examine_holder: Node3D = $Head/Camera3D/ExamineHolder
 var last_prompt: String = ""
 
@@ -91,6 +95,13 @@ func capture_mouse() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# While examining, the mouse turns the object instead of the camera,
 	# and E puts it back.
+	# While reading, only E (close) does anything.
+	if reading:
+		if event.is_action_pressed("interact"):
+			reading = false
+			note_closed.emit()
+		return
+
 	if examining != null:
 		if event is InputEventMouseMotion:
 			turn_examined(event.relative * 0.01)
@@ -124,6 +135,13 @@ func look(yaw: float, pitch: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Stand still while reading a note.
+	if reading:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
+
 	# Stand still while examining something (right stick turns the object).
 	if examining != null:
 		velocity.x = 0.0
@@ -302,3 +320,13 @@ func end_examine() -> void:
 func turn_examined(amount: Vector2) -> void:
 	examine_holder.rotate(Vector3.UP, amount.x)
 	examine_holder.rotate(Vector3.RIGHT, amount.y)
+
+
+# --- Reading notes ---
+
+func start_reading(title: String, body: String) -> void:
+	reading = true
+	look_target = null
+	last_prompt = ""
+	interaction_prompt_changed.emit("")
+	note_opened.emit(title, body)

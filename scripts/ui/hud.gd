@@ -18,6 +18,9 @@ extends CanvasLayer
 @onready var examine_panel: Control = $ExaminePanel
 @onready var examine_title: Label = $ExaminePanel/VBox/Title
 @onready var examine_text: Label = $ExaminePanel/VBox/Text
+@onready var note_paper: Control = $NotePaper
+@onready var note_title: Label = $NotePaper/Margin/VBox/Title
+@onready var note_body: Label = $NotePaper/Margin/VBox/Body
 
 var message_timer: float = 0.0
 
@@ -31,6 +34,7 @@ func _ready() -> void:
 	prompt_label.text = ""
 	message_label.text = ""
 	examine_panel.visible = false
+	note_paper.visible = false
 	GameState.inventory_changed.connect(_update_inventory)
 	_update_inventory()
 	# Wait one frame so the player has finished setting itself up.
@@ -42,6 +46,8 @@ func _ready() -> void:
 	player.interaction_prompt_changed.connect(_on_prompt_changed)
 	player.examine_started.connect(_on_examine_started)
 	player.examine_ended.connect(_on_examine_ended)
+	player.note_opened.connect(_on_note_opened)
+	player.note_closed.connect(_on_note_closed)
 
 	# Count the spare batteries hidden in this area (level/chapter).
 	var pickups := get_tree().get_nodes_in_group("battery_pickup")
@@ -120,4 +126,16 @@ func _on_examine_started(item_name: String, description: String) -> void:
 
 func _on_examine_ended() -> void:
 	examine_panel.visible = false
+	crosshair.visible = true
+
+
+func _on_note_opened(title: String, body: String) -> void:
+	note_title.text = title
+	note_body.text = body
+	note_paper.visible = true
+	crosshair.visible = false
+
+
+func _on_note_closed() -> void:
+	note_paper.visible = false
 	crosshair.visible = true

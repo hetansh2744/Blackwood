@@ -29,6 +29,10 @@ const TOTAL_RELICS: int = 12
 # what the player sees.
 var inventory: Array[Dictionary] = []
 
+# Notes the player has read, in the order they found them, for the journal.
+# Each entry is {"id": ..., "title": ..., "body": ...}.
+var notes_read: Array[Dictionary] = []
+
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
 
@@ -54,6 +58,7 @@ func to_dict() -> Dictionary:
 		"relics_found": relics_found,
 		"play_time_seconds": play_time_seconds,
 		"inventory": inventory,
+		"notes_read": notes_read,
 	}
 
 
@@ -72,6 +77,9 @@ func from_dict(data: Dictionary) -> void:
 	for item in data.get("inventory", []):
 		inventory.append({"id": str(item.get("id", "")), "name": str(item.get("name", ""))})
 	inventory_changed.emit()
+	notes_read.clear()
+	for note in data.get("notes_read", []):
+		notes_read.append({"id": str(note.get("id", "")), "title": str(note.get("title", "")), "body": str(note.get("body", ""))})
 
 
 # --- Inventory ---
@@ -96,6 +104,15 @@ func remove_item(id: String) -> void:
 			inventory.remove_at(i)
 			inventory_changed.emit()
 			return
+
+
+# --- Notes ---
+
+func read_note(id: String, title: String, body: String) -> void:
+	for note in notes_read:
+		if note["id"] == id:
+			return  # already in the journal
+	notes_read.append({"id": id, "title": title, "body": body})
 
 
 # Called by the chapter system (Milestone 5) when a chapter begins or restarts.

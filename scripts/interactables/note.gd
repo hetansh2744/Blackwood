@@ -1,0 +1,18 @@
+# note.gd
+# A letter, diary page or note you can read. Press E to open it on an
+# old-paper screen; E again to put it down. Every note you read is kept in
+# GameState so the journal (Milestone 5) can show it again later.
+extends Interactable
+
+@export var note_id: String = "test_note"   # unique id, used to remember it was read
+@export var title: String = "A Torn Page"
+@export_multiline var body: String = "Write the note's text here."
+
+
+func get_prompt() -> String:
+	return "Read " + title
+
+
+func interact(player: Node) -> void:
+	GameState.read_note(note_id, title, body)
+	player.start_reading(title, body)

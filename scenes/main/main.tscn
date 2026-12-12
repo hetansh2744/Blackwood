@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1_pause_menu"]
 [ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="2_debug"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="5_battery"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="6_item"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/test_photograph.tscn" id="7_photo"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="8_note"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -103,3 +104,13 @@ item_name = "Old Brass Key"
 
 [node name="TestPhotograph" parent="TestRoom" instance=ExtResource("7_photo")]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.01, 1.5)
+
+[node name="TestNote" parent="TestRoom" instance=ExtResource("8_note")]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -1.2, 0.01, 2.2)
+note_id = "test_note"
+title = "Test Note"
+body = "If you can read this, the note system works.
+
+This is where a page from a diary or a letter will go: written in the 1920s, a little too calm, and slightly wrong.
+
+— H."
