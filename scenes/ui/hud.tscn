@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="Shader" path="res://assets/shaders/old_paper.gdshader" id="2_paper"]
+[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="3_hand"]
 
 [sub_resource type="StyleBoxFlat" id="Style_bg"]
 bg_color = Color(0, 0, 0, 0.45)
@@ -226,14 +227,17 @@ theme_override_constants/separation = 16
 [node name="Title" type="Label" parent="NotePaper/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.13, 0.08, 0.05, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
 [node name="Body" type="Label" parent="NotePaper/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.15, 0.1, 0.06, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = -12
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 22
 autowrap_mode = 3
 
 [node name="Hint" type="Label" parent="NotePaper/Margin/VBox"]
