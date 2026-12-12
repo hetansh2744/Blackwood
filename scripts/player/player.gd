@@ -1,6 +1,6 @@
 # player.gd
 # The first-person player: walking, mouse/controller look, sprint with
-# stamina, crouch and a subtle head-bob. The flashlight comes next.
+# stamina, crouch, head-bob, using things (E), examining, reading and hiding.
 #
 # New concept: CharacterBody3D is a physics body that YOU move with code
 # (unlike a RigidBody3D, which physics pushes around). move_and_slide()
@@ -43,6 +43,8 @@ signal examine_ended
 # Sent when a note is opened/closed, so the HUD can show the paper.
 signal note_opened(title: String, body: String)
 signal note_closed
+# Sent when you get into / out of a hiding spot (HUD hint, and the ghost later).
+signal hiding_changed(is_hidden: bool)
 
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
 signal stamina_changed(value: float, max_value: float)
@@ -62,6 +64,11 @@ var look_target: Interactable = null   # the usable thing we're looking at
 # While examining, the object being looked at closely (null otherwise).
 var examining: Node3D = null
 var reading: bool = false   # true while a note is open
+# The hiding spot we're in, or null. is_hidden is what the ghost will check.
+var hiding_spot: Node3D = null
+var is_hidden: bool = false
+var hide_yaw: float = 0.0   # the direction we face inside the hiding spot
+@onready var flashlight: Node3D = $Flashlight
 @onready var examine_holder: Node3D = $Head/Camera3D/ExamineHolder
 var last_prompt: String = ""
 
@@ -95,6 +102,16 @@ func capture_mouse() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# While examining, the mouse turns the object instead of the camera,
 	# and E puts it back.
+	# While hiding: E gets out; the mouse can only look around a little.
+	if hiding_spot != null:
+		if event.is_action_pressed("interact"):
+			exit_hiding()
+		elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			var sensitivity: float = Settings.mouse_sensitivity
+			look(-event.relative.x * sensitivity, -event.relative.y * sensitivity)
+			clamp_hidden_look()
+		return
+
 	# While reading, only E (close) does anything.
 	if reading:
 		if event.is_action_pressed("interact"):
@@ -135,6 +152,14 @@ func look(yaw: float, pitch: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# While hiding we don't move at all (no gravity either: our body's
+	# collision is switched off so we fit inside the furniture).
+	if hiding_spot != null:
+		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		look(-stick.x * controller_look_speed * delta, -stick.y * controller_look_speed * delta)
+		clamp_hidden_look()
+		return
+
 	# Stand still while reading a note.
 	if reading:
 		velocity.x = 0.0
@@ -330,3 +355,48 @@ func start_reading(title: String, body: String) -> void:
 	last_prompt = ""
 	interaction_prompt_changed.emit("")
 	note_opened.emit(title, body)
+
+
+# --- Hiding ---
+
+func enter_hiding(spot: Node3D) -> void:
+	hiding_spot = spot
+	is_hidden = true
+	velocity = Vector3.ZERO
+	is_crouching = false
+	# Switch off our body's collision so we can fit inside the furniture.
+	body_shape.disabled = true
+	# The ghost would see a light, so the flashlight goes off.
+	flashlight.set_on(false)
+	# Put our eyes exactly at the hide point, facing the same way.
+	var point: Marker3D = spot.hide_point
+	head.position.y = stand_eye_height
+	camera.position = Vector3.ZERO
+	global_position = point.global_position - Vector3(0, stand_eye_height, 0)
+	rotation.y = point.global_rotation.y
+	hide_yaw = rotation.y
+	head.rotation.x = 0.0
+	look_target = null
+	last_prompt = ""
+	interaction_prompt_changed.emit("")
+	hiding_changed.emit(true)
+
+
+func exit_hiding() -> void:
+	var point: Marker3D = hiding_spot.exit_point
+	global_position = point.global_position
+	rotation.y = point.global_rotation.y
+	head.rotation.x = 0.0
+	body_shape.disabled = false
+	hiding_spot = null
+	is_hidden = false
+	hiding_changed.emit(false)
+
+
+# Keep the view inside the limits set on the hiding spot.
+func clamp_hidden_look() -> void:
+	var yaw_limit := deg_to_rad(hiding_spot.look_yaw_limit)
+	var offset := wrapf(rotation.y - hide_yaw, -PI, PI)
+	rotation.y = hide_yaw + clamp(offset, -yaw_limit, yaw_limit)
+	var pitch_limit := deg_to_rad(hiding_spot.look_pitch_limit)
+	head.rotation.x = clamp(head.rotation.x, -pitch_limit, pitch_limit)

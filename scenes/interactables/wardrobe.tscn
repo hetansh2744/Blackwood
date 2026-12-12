@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+
+[sub_resource type="BoxShape3D" id="Shape_wardrobe"]
+size = Vector3(1.2, 2.1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark_oak"]
+albedo_color = Color(0.2, 0.12, 0.07, 1)
+roughness = 0.7
+
+[node name="Wardrobe" type="StaticBody3D"]
+script = ExtResource("1_hide")
+hide_prompt = "Hide in wardrobe"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Shape_wardrobe")
+
+[node name="Model" type="CSGCombiner3D" parent="."]
+
+[node name="Shell" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+size = Vector3(1.2, 2.1, 0.7)
+material = SubResource("Mat_dark_oak")
+
+[node name="Inside" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+operation = 2
+size = Vector3(1.1, 2.0, 0.66)
+material = SubResource("Mat_dark_oak")
+
+[node name="DoorGap" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.34)
+operation = 2
+size = Vector3(0.035, 1.7, 0.1)
+material = SubResource("Mat_dark_oak")
+
+[node name="Cornice" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.14, 0)
+size = Vector3(1.3, 0.08, 0.78)
+material = SubResource("Mat_dark_oak")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.6, 0.05)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.95)

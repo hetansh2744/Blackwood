@@ -246,3 +246,18 @@ theme_override_colors/font_color = Color(0.3, 0.22, 0.14, 1)
 theme_override_font_sizes/font_size = 12
 text = "E to put it down"
 horizontal_alignment = 1
+
+[node name="HidingLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.7, 0.7)
+theme_override_font_sizes/font_size = 13
+text = "Hiding  •  stay still and quiet  •  E to come out"
+horizontal_alignment = 1

@@ -21,6 +21,7 @@ extends CanvasLayer
 @onready var note_paper: Control = $NotePaper
 @onready var note_title: Label = $NotePaper/Margin/VBox/Title
 @onready var note_body: Label = $NotePaper/Margin/VBox/Body
+@onready var hiding_label: Label = $HidingLabel
 
 var message_timer: float = 0.0
 
@@ -35,6 +36,7 @@ func _ready() -> void:
 	message_label.text = ""
 	examine_panel.visible = false
 	note_paper.visible = false
+	hiding_label.visible = false
 	GameState.inventory_changed.connect(_update_inventory)
 	_update_inventory()
 	# Wait one frame so the player has finished setting itself up.
@@ -48,6 +50,7 @@ func _ready() -> void:
 	player.examine_ended.connect(_on_examine_ended)
 	player.note_opened.connect(_on_note_opened)
 	player.note_closed.connect(_on_note_closed)
+	player.hiding_changed.connect(_on_hiding_changed)
 
 	# Count the spare batteries hidden in this area (level/chapter).
 	var pickups := get_tree().get_nodes_in_group("battery_pickup")
@@ -139,3 +142,8 @@ func _on_note_opened(title: String, body: String) -> void:
 func _on_note_closed() -> void:
 	note_paper.visible = false
 	crosshair.visible = true
+
+
+func _on_hiding_changed(is_hidden: bool) -> void:
+	hiding_label.visible = is_hidden
+	crosshair.visible = not is_hidden

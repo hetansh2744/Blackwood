@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1_pause_menu"]
 [ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="2_debug"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/test_photograph.tscn" id="7_photo"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="8_note"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/wardrobe.tscn" id="10_wardrobe"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/bed.tscn" id="11_bed"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -151,3 +153,9 @@ material = SubResource("Mat_wall")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1.52)
 locked = true
 key_id = "test_key"
+
+[node name="Wardrobe" parent="TestRoom" instance=ExtResource("10_wardrobe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.45, 0, 3)
+
+[node name="Bed" parent="TestRoom" instance=ExtResource("11_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.3)
