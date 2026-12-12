@@ -22,6 +22,9 @@ var tween: Tween
 
 func _ready() -> void:
 	closed_rotation = rotation.y
+	# Unlocked in this save already? Then it stays unlocked.
+	if GameState.is_done(save_id()):
+		locked = false
 
 
 func get_prompt() -> String:
@@ -54,6 +57,7 @@ func interact(player: Node) -> void:
 func try_unlock() -> void:
 	if key_id != "" and GameState.has_item(key_id):
 		locked = false
+		GameState.mark_done(save_id())
 		var key_name := key_id
 		for item in GameState.inventory:
 			if item["id"] == key_id:

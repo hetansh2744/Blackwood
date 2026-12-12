@@ -56,7 +56,10 @@ func _ready() -> void:
 	var pickups := get_tree().get_nodes_in_group("battery_pickup")
 	spares_total = pickups.size()
 	for pickup in pickups:
-		pickup.picked_up.connect(_on_spare_found)
+		if GameState.is_done(pickup.save_id()):
+			spares_found += 1   # picked up before the save was loaded
+		else:
+			pickup.picked_up.connect(_on_spare_found)
 	_update_spares_label()
 	var flashlight = player.get_node_or_null("Flashlight")
 	if flashlight:

@@ -26,6 +26,14 @@ func get_prompt() -> String:
 	return prompt_text
 
 
+# A name that is unique for this object, used to remember it in the save
+# file, e.g. "/root/Main/TestRoom/ClosetDoor". It is the node's PATH: where it
+# sits in the scene tree. So don't rename a pickup or door after players
+# have save files, or the game will forget it was used.
+func save_id() -> String:
+	return str(get_path())
+
+
 # The player calls this when E is pressed while looking at the object.
 # Each usable object replaces this with its own behaviour.
 func interact(_player: Node) -> void:

@@ -33,6 +33,11 @@ var inventory: Array[Dictionary] = []
 # Each entry is {"id": ..., "title": ..., "body": ...}.
 var notes_read: Array[Dictionary] = []
 
+# Things in the world that are "used up" and must stay that way after
+# loading a save: keys and batteries picked up, doors unlocked...
+# Each entry is the object's save_id() (see interactable.gd).
+var world_done: Array[String] = []
+
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
 
@@ -59,6 +64,7 @@ func to_dict() -> Dictionary:
 		"play_time_seconds": play_time_seconds,
 		"inventory": inventory,
 		"notes_read": notes_read,
+		"world_done": world_done,
 	}
 
 
@@ -80,6 +86,22 @@ func from_dict(data: Dictionary) -> void:
 	notes_read.clear()
 	for note in data.get("notes_read", []):
 		notes_read.append({"id": str(note.get("id", "")), "title": str(note.get("title", "")), "body": str(note.get("body", ""))})
+
+
+	world_done.clear()
+	for id in data.get("world_done", []):
+		world_done.append(str(id))
+
+
+# --- World objects (picked up / unlocked) ---
+
+func mark_done(id: String) -> void:
+	if not is_done(id):
+		world_done.append(id)
+
+
+func is_done(id: String) -> bool:
+	return id in world_done
 
 
 # --- Inventory ---

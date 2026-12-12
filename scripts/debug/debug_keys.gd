@@ -5,7 +5,7 @@
 #   N = go to the next chapter (pretend we finished one)
 #   R = pretend we found a Memory Relic
 #   K = save the game
-#   L = load the game
+#   L = load the game (and reload the level, so picked-up things vanish)
 #   P = print the current progress
 extends Node
 
@@ -28,6 +28,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_K:
 			SaveSystem.save_game()
 		KEY_L:
-			SaveSystem.load_game()
+			if SaveSystem.load_game():
+				# Rebuild the level from scratch so it matches the save:
+				# keys you had picked up are gone, unlocked doors stay unlocked.
+				get_tree().reload_current_scene()
 		KEY_P:
 			print("Debug: progress ", GameState.to_dict())

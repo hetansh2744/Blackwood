@@ -13,6 +13,13 @@ func _ready() -> void:
 	prompt_text = "Pick up spare battery"
 	# The HUD counts everything in this group to show "Spare batteries 0/1".
 	add_to_group("battery_pickup")
+	# Already picked up in this save? Then hide it and switch it off.
+	# (We keep the node, so the HUD can still count it as "found".)
+	if GameState.is_done(save_id()):
+		visible = false
+		enabled = false
+		collision_layer = 0        # the look-ray can't see it any more
+		set_process(false)         # stop spinning
 
 
 func _process(delta: float) -> void:
@@ -28,6 +35,7 @@ func interact(player: Node) -> void:
 		# call_group() calls a function on every node in a group. The HUD is
 		# in the "hud" group, so this shows a short message on screen.
 		get_tree().call_group("hud", "show_message", "Picked up a spare battery.")
+		GameState.mark_done(save_id())
 		picked_up.emit()
 		queue_free()  # remove the battery from the world
 	else:
