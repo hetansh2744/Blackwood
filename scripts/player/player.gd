@@ -68,8 +68,14 @@ var reading: bool = false   # true while a note is open
 var hiding_spot: Node3D = null
 var is_hidden: bool = false
 var hide_yaw: float = 0.0   # the direction we face inside the hiding spot
+# "Eyes getting used to the dark": while hidden, the room's ambient light is
+# slowly turned up a little, then put back when we come out.
+var normal_ambient: float = 0.0
+var eye_tween: Tween = null
 @onready var flashlight: Node3D = $Flashlight
 @onready var examine_holder: Node3D = $Head/Camera3D/ExamineHolder
+# Small light that shows up the object you're examining. Only on while examining.
+@onready var examine_light: OmniLight3D = $Head/Camera3D/ExamineHolder/ExamineLight
 var last_prompt: String = ""
 
 var stamina: float = 100.0
@@ -323,6 +329,7 @@ func start_examine(object: Node3D) -> void:
 	copy.transform = Transform3D.IDENTITY
 	copy.scale = Vector3.ONE * object.examine_scale
 	examine_holder.rotation = Vector3.ZERO
+	examine_light.visible = true
 	object.visible = false
 	look_target = null
 	last_prompt = ""
@@ -332,7 +339,9 @@ func start_examine(object: Node3D) -> void:
 
 func end_examine() -> void:
 	for child in examine_holder.get_children():
-		child.queue_free()
+		if child != examine_light:   # keep the light, remove the copy
+			child.queue_free()
+	examine_light.visible = false
 	var object := examining
 	examining = null
 	object.visible = true
@@ -380,6 +389,13 @@ func enter_hiding(spot: Node3D) -> void:
 	last_prompt = ""
 	interaction_prompt_changed.emit("")
 	hiding_changed.emit(true)
+	# Remember how bright the room is now, then fade up to the spot's level.
+	var env := get_room_environment()
+	if env != null:
+		# (If a fade is still running we're mid-change, so keep the old value.)
+		if eye_tween == null or not eye_tween.is_running():
+			normal_ambient = env.ambient_light_energy
+		fade_ambient(env, maxf(normal_ambient, spot.hidden_brightness), 1.5)
 
 
 func exit_hiding() -> void:
@@ -391,6 +407,28 @@ func exit_hiding() -> void:
 	hiding_spot = null
 	is_hidden = false
 	hiding_changed.emit(false)
+	# Back to the normal darkness (quickly, like stepping out into the room).
+	var env := get_room_environment()
+	if env != null:
+		fade_ambient(env, normal_ambient, 0.4)
+
+
+# The Environment holds the room's lighting settings (ambient light, fog...).
+# The WorldEnvironment node in the level hands it to the 3D world, so we ask
+# the world for it. Returns null if the level has none.
+func get_room_environment() -> Environment:
+	var world := get_world_3d()
+	if world == null:
+		return null
+	return world.environment
+
+
+# Smoothly change the ambient light to "target" over "seconds".
+func fade_ambient(env: Environment, target: float, seconds: float) -> void:
+	if eye_tween != null:
+		eye_tween.kill()   # stop a fade that is still running
+	eye_tween = create_tween()
+	eye_tween.tween_property(env, "ambient_light_energy", target, seconds)
 
 
 # Keep the view inside the limits set on the hiding spot.

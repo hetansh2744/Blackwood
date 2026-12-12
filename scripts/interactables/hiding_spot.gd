@@ -13,6 +13,9 @@ extends Interactable
 # How far you can turn your head while hidden (degrees left/right, up/down).
 @export var look_yaw_limit: float = 35.0
 @export var look_pitch_limit: float = 20.0
+# How bright the room gets while you're hidden here (your eyes "adjust").
+# The normal room is 0.03 (3%). Change this if it's too hard to see out.
+@export var hidden_brightness: float = 0.3
 
 @onready var hide_point: Marker3D = $HidePoint
 @onready var exit_point: Marker3D = $ExitPoint
