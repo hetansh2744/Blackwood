@@ -19,6 +19,9 @@ Instructions for every Claude session working in this project. Read this first.
 - Be economical: keep responses and file reads focused on the current step. Don't re-read the whole project every message.
 - Maintain `ROADMAP.md`: milestones, what's done, what's next, and an honest estimate of total gameplay length built so far against the 3-hour target.
 
+## Characters
+- Before building ANY character (the ghost or anyone else), tell Hetansh first and wait for his reference images.
+
 ## Non-negotiables
 1. **The code is Hetansh's.** Everything lives in this repo (GitHub: `hetansh2744`) and the local project folder. Every file must be readable and editable in Godot. No hidden code, no paid APIs, no lock-in. Commit after every working milestone with a clear message.
 2. **Anyone in the world can play it.** Keep Godot export presets for **Web (HTML5, itch.io)** and **Windows desktop**. Keep the web build within itch.io size limits. Flag anything that would break the web export (no OS-specific code).
