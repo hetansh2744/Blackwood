@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door.gd" id="1_door"]
+
+[sub_resource type="BoxShape3D" id="Shape_door"]
+size = Vector3(0.06, 2.05, 0.96)
+
+[sub_resource type="StandardMaterial3D" id="Mat_oak"]
+albedo_color = Color(0.26, 0.16, 0.09, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_door"]
+material = SubResource("Mat_oak")
+size = Vector3(0.06, 2.05, 0.96)
+
+[sub_resource type="StandardMaterial3D" id="Mat_knob"]
+albedo_color = Color(0.7, 0.55, 0.3, 1)
+metallic = 0.8
+roughness = 0.3
+
+[node name="Door" type="AnimatableBody3D"]
+script = ExtResource("1_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.48)
+shape = SubResource("Shape_door")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.48)
+mesh = SubResource("Mesh_door")
+
+[node name="KnobA" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.0, 0.85)
+radius = 0.035
+material = SubResource("Mat_knob")
+
+[node name="KnobB" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.0, 0.85)
+radius = 0.035
+material = SubResource("Mat_knob")
