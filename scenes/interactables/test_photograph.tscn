@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/examinable.gd" id="1_exam"]
+
+[sub_resource type="BoxShape3D" id="Shape_photo"]
+size = Vector3(0.2, 0.15, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_paper"]
+albedo_color = Color(0.82, 0.74, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_card"]
+material = SubResource("Mat_paper")
+size = Vector3(0.15, 0.1, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="Mat_image"]
+albedo_color = Color(0.25, 0.18, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_image"]
+material = SubResource("Mat_image")
+size = Vector3(0.13, 0.08, 0.001)
+
+[node name="TestPhotograph" type="StaticBody3D"]
+script = ExtResource("1_exam")
+item_name = "Old Photograph"
+description = "A faded photograph of a family in front of the manor. Their faces have been scratched out."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_photo")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Card" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("Mesh_card")
+
+[node name="Image" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0026)
+mesh = SubResource("Mesh_image")
+
+[node name="BackWriting" type="Label3D" parent="Model"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.0026)
+pixel_size = 0.0008
+shaded = true
+modulate = Color(0.15, 0.1, 0.08, 1)
+text = "Blackwood, 1924"
+font_size = 28
+outline_size = 0

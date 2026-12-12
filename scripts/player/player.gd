@@ -37,6 +37,10 @@ extends CharacterBody3D
 # Sent when what we're looking at changes: the prompt text, or "" for nothing.
 signal interaction_prompt_changed(text: String)
 
+# Sent when examining an object starts/ends, so the HUD can show its text.
+signal examine_started(item_name: String, description: String)
+signal examine_ended
+
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
 signal stamina_changed(value: float, max_value: float)
 
@@ -52,6 +56,9 @@ signal stamina_changed(value: float, max_value: float)
 @onready var interact_ray: RayCast3D = $Head/Camera3D/InteractRay
 
 var look_target: Interactable = null   # the usable thing we're looking at
+# While examining, the object being looked at closely (null otherwise).
+var examining: Node3D = null
+@onready var examine_holder: Node3D = $Head/Camera3D/ExamineHolder
 var last_prompt: String = ""
 
 var stamina: float = 100.0
@@ -82,6 +89,15 @@ func capture_mouse() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# While examining, the mouse turns the object instead of the camera,
+	# and E puts it back.
+	if examining != null:
+		if event is InputEventMouseMotion:
+			turn_examined(event.relative * 0.01)
+		if event.is_action_pressed("interact"):
+			end_examine()
+		return
+
 	# Mouse movement turns the camera (only while the mouse is captured).
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		# Settings.mouse_sensitivity is read every time, so changes in the
@@ -108,6 +124,17 @@ func look(yaw: float, pitch: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Stand still while examining something (right stick turns the object).
+	if examining != null:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+		move_and_slide()
+		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		turn_examined(stick * 3.0 * delta)
+		return
+
 	# _physics_process runs at a fixed rate (60 times a second), which keeps
 	# movement smooth and the same speed on every computer.
 
@@ -237,3 +264,41 @@ func update_crouch(delta: float) -> void:
 	# Move the camera smoothly towards the right eye height.
 	var eye := crouch_eye_height if is_crouching else stand_eye_height
 	head.position.y = lerp(head.position.y, eye, crouch_transition_speed * delta)
+
+
+# --- Examining ---
+
+# Make a copy of the object's Model and hold it in front of the camera.
+# The real object is hidden meanwhile, so it looks like we picked it up.
+func start_examine(object: Node3D) -> void:
+	var model := object.get_node_or_null("Model")
+	if model == null:
+		return
+	examining = object
+	var copy: Node3D = model.duplicate()
+	examine_holder.add_child(copy)
+	copy.transform = Transform3D.IDENTITY
+	copy.scale = Vector3.ONE * object.examine_scale
+	examine_holder.rotation = Vector3.ZERO
+	object.visible = false
+	look_target = null
+	last_prompt = ""
+	interaction_prompt_changed.emit("")
+	examine_started.emit(object.item_name, object.description)
+
+
+func end_examine() -> void:
+	for child in examine_holder.get_children():
+		child.queue_free()
+	var object := examining
+	examining = null
+	object.visible = true
+	examine_ended.emit()
+	object.on_examine_closed(self)
+
+
+# Spin the held object: sideways movement turns it left/right,
+# up/down movement tips it forwards/backwards.
+func turn_examined(amount: Vector2) -> void:
+	examine_holder.rotate(Vector3.UP, amount.x)
+	examine_holder.rotate(Vector3.RIGHT, amount.y)
