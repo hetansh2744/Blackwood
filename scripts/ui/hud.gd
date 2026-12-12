@@ -14,6 +14,7 @@ extends CanvasLayer
 @onready var crosshair: Control = $Crosshair
 @onready var prompt_label: Label = $Prompt
 @onready var message_label: Label = $Message
+@onready var inventory_label: Label = $Inventory
 
 var message_timer: float = 0.0
 
@@ -26,6 +27,8 @@ func _ready() -> void:
 	add_to_group("hud")
 	prompt_label.text = ""
 	message_label.text = ""
+	GameState.inventory_changed.connect(_update_inventory)
+	_update_inventory()
 	# Wait one frame so the player has finished setting itself up.
 	await get_tree().process_frame
 	var player := get_tree().get_first_node_in_group("player")
@@ -92,3 +95,11 @@ func _process(delta: float) -> void:
 		message_timer -= delta
 		if message_timer <= 0.5:
 			message_label.modulate.a = max(message_timer / 0.5, 0.0)  # fade out
+
+
+# A small list of carried items in the bottom-right corner.
+func _update_inventory() -> void:
+	var names: Array[String] = []
+	for item in GameState.inventory:
+		names.append(item["name"])
+	inventory_label.text = "\n".join(names)

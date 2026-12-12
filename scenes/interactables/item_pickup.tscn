@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/item_pickup.gd" id="1_item"]
+
+[sub_resource type="SphereShape3D" id="Shape_item"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color(0.72, 0.55, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="Mesh_bow"]
+material = SubResource("Mat_brass")
+inner_radius = 0.02
+outer_radius = 0.035
+
+[sub_resource type="BoxMesh" id="Mesh_shaft"]
+material = SubResource("Mat_brass")
+size = Vector3(0.1, 0.01, 0.012)
+
+[node name="ItemPickup" type="Area3D"]
+script = ExtResource("1_item")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_item")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.006, 0)
+mesh = SubResource("Mesh_bow")
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.006, 0)
+mesh = SubResource("Mesh_shaft")
+
+[node name="Tooth" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 2.5, 0.065, 0.006, 0.02)
+mesh = SubResource("Mesh_shaft")

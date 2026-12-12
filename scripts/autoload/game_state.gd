@@ -10,6 +10,8 @@ extends Node
 # Sent when a chapter starts (or restarts after dying), so other systems can
 # reset: e.g. the flashlight refills its battery.
 signal chapter_started(chapter: int)
+# Sent when an item is added or removed, so the HUD list can update.
+signal inventory_changed
 
 # Which chapter the player is on (1 to 5, from the design doc).
 var current_chapter: int = 1
@@ -20,6 +22,12 @@ var completed_chapters: Array[int] = []
 # IDs of the Memory Relics the player has found (12 in total).
 var relics_found: Array[String] = []
 const TOTAL_RELICS: int = 12
+
+# Items the player is carrying: keys and key items.
+# Each entry is a Dictionary like {"id": "shed_key", "name": "Shed Key"}.
+# The id is what code checks (e.g. a door needs "shed_key"); the name is
+# what the player sees.
+var inventory: Array[Dictionary] = []
 
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
@@ -45,6 +53,7 @@ func to_dict() -> Dictionary:
 		"completed_chapters": completed_chapters,
 		"relics_found": relics_found,
 		"play_time_seconds": play_time_seconds,
+		"inventory": inventory,
 	}
 
 
@@ -59,6 +68,34 @@ func from_dict(data: Dictionary) -> void:
 	for relic in data.get("relics_found", []):
 		relics_found.append(str(relic))
 	play_time_seconds = float(data.get("play_time_seconds", 0.0))
+	inventory.clear()
+	for item in data.get("inventory", []):
+		inventory.append({"id": str(item.get("id", "")), "name": str(item.get("name", ""))})
+	inventory_changed.emit()
+
+
+# --- Inventory ---
+
+func add_item(id: String, item_name: String) -> void:
+	if has_item(id):
+		return
+	inventory.append({"id": id, "name": item_name})
+	inventory_changed.emit()
+
+
+func has_item(id: String) -> bool:
+	for item in inventory:
+		if item["id"] == id:
+			return true
+	return false
+
+
+func remove_item(id: String) -> void:
+	for i in inventory.size():
+		if inventory[i]["id"] == id:
+			inventory.remove_at(i)
+			inventory_changed.emit()
+			return
 
 
 # Called by the chapter system (Milestone 5) when a chapter begins or restarts.
