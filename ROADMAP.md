@@ -80,7 +80,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
 | 2 | First-person controller + flashlight with battery | **Done** (tag `Milestone2-complete`): walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
-| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **In progress**: **Done** (Hetansh to tag `Milestone3-complete`) |
+| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **Done** (tag `Milestone-3-complete`) |
 | 3b | **Greybox Chapter 1** (Gatehouse & Grounds from the spec, simple grey shapes, real size/layout, hiding spots) so the ghost is built in a real space | **In progress**: step 1 done (Hetansh to test) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
