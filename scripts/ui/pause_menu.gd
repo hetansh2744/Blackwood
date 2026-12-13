@@ -10,6 +10,8 @@ extends CanvasLayer
 # The $ sign is a shortcut for get_node() with a path inside this scene.
 @onready var resume_button: Button = $Center/Panel/VBox/ResumeButton
 @onready var settings_button: Button = $Center/Panel/VBox/SettingsButton
+@onready var save_button: Button = $Center/Panel/VBox/SaveButton
+@onready var main_menu_button: Button = $Center/Panel/VBox/MainMenuButton
 @onready var quit_button: Button = $Center/Panel/VBox/QuitButton
 @onready var main_panel: Control = $Center
 @onready var settings_menu: Control = $SettingsMenu
@@ -23,6 +25,8 @@ func _ready() -> void:
 	# A SIGNAL is a message a node sends when something happens (like a click).
 	resume_button.pressed.connect(_on_resume_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
+	save_button.pressed.connect(_on_save_pressed)
+	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	# When the settings screen closes, show the pause buttons again.
@@ -75,6 +79,24 @@ func _on_settings_pressed() -> void:
 func _on_settings_closed() -> void:
 	main_panel.visible = true
 	settings_button.grab_focus()
+
+
+# Save your progress (items, notes, unlocked doors...). Until chapters exist,
+# loading puts you back at the start of the level with that progress.
+func _on_save_pressed() -> void:
+	if SaveSystem.save_game():
+		save_button.text = "Saved!"
+	else:
+		save_button.text = "Could not save"
+	# Put the normal text back after 1.5 seconds. The "true" makes the timer
+	# keep running while the game is paused.
+	await get_tree().create_timer(1.5, true).timeout
+	save_button.text = "Save Game"
+
+
+func _on_main_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 
 func _on_quit_pressed() -> void:

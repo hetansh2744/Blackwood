@@ -80,7 +80,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
 | 2 | First-person controller + flashlight with battery | **Done** (tag `Milestone2-complete`): walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
-| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **In progress**: steps 1–7 done (Hetansh to test step 7, then tag `Milestone3-complete`) |
+| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **In progress**: steps 1–8 done (Hetansh to test step 8, then tag `Milestone3-complete`) |
 | 3b | **Greybox Chapter 1** (Gatehouse & Grounds from the spec, simple grey shapes, real size/layout, hiding spots) so the ghost is built in a real space | Planned (Hetansh approved 10 Dec) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
@@ -120,6 +120,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 5. **Doors**: swing open/closed; locked doors need the right key ("It's locked." / "Used the Shed Key").
 6. **Hiding spots** from the spec: wardrobe/locker (step in, view through the gap, step out) and under furniture (crouch under bed/table).
 7. Save picked-up items and read notes with the game; commit, tag, update this roadmap.
+8. **Title screen** (Hetansh's request): New Game / Load Game / Settings / Quit; pause menu gets Save Game and Quit to Main Menu.
 
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.
@@ -127,5 +128,4 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
 - Own game icon and boot splash (replace Godot's defaults).
-- Main menu with Continue / New Game (uses `SaveSystem.has_save()`).
 - Decide: catacomb reference images, real rooms or just the Flooded Hall's look?
