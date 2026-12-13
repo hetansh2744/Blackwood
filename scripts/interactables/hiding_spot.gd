@@ -15,7 +15,7 @@ extends Interactable
 @export var look_pitch_limit: float = 20.0
 # How bright the room gets while you're hidden here (your eyes "adjust").
 # The normal room is 0.03 (3%). Change this if it's too hard to see out.
-@export var hidden_brightness: float = 0.15
+@export var hidden_brightness: float = 0.10
 
 @onready var hide_point: Marker3D = $HidePoint
 @onready var exit_point: Marker3D = $ExitPoint
