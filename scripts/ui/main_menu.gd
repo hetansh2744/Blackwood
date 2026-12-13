@@ -10,9 +10,10 @@
 # menu) and loads another one (the level) in its place.
 extends Control
 
-# The level to load. For now that's the test room; once the chapters exist
+# The level to load. For now always Chapter 1; once the chapter system exists
 # (Milestone 5) this will pick the level for GameState.current_chapter.
-const LEVEL_SCENE := "res://scenes/main/main.tscn"
+# (The old test room is still in scenes/main/main.tscn: open it and press F6.)
+const LEVEL_SCENE := "res://scenes/levels/chapter1_grounds.tscn"
 
 @onready var buttons: Control = $Center/VBox
 @onready var new_game_button: Button = $Center/VBox/NewGameButton

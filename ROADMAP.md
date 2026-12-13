@@ -80,8 +80,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 |---|---|---|
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
 | 2 | First-person controller + flashlight with battery | **Done** (tag `Milestone2-complete`): walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
-| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **In progress**: steps 1–8 done (Hetansh to test step 8, then tag `Milestone3-complete`) |
-| 3b | **Greybox Chapter 1** (Gatehouse & Grounds from the spec, simple grey shapes, real size/layout, hiding spots) so the ghost is built in a real space | Planned (Hetansh approved 10 Dec) |
+| 3 | Interaction: examine, pick up, notes, doors, hiding spots | **In progress**: **Done** (Hetansh to tag `Milestone3-complete`) |
+| 3b | **Greybox Chapter 1** (Gatehouse & Grounds from the spec, simple grey shapes, real size/layout, hiding spots) so the ghost is built in a real space | **In progress**: step 1 done (Hetansh to test) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
 | 6 | Audio: drones, tension layers, stingers, spatial whispers | |
@@ -121,6 +121,13 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 6. **Hiding spots** from the spec: wardrobe/locker (step in, view through the gap, step out) and under furniture (crouch under bed/table).
 7. Save picked-up items and read notes with the game; commit, tag, update this roadmap.
 8. **Title screen** (Hetansh's request): New Game / Load Game / Settings / Quit; pause menu gets Save Game and Quit to Main Menu.
+
+### Milestone 3b — Greybox Chapter 1: Gatehouse & Grounds (80 × 110 m, Hetansh chose 13 Dec)
+1. **Layout**: ground, iron fence, locked South Iron Gate (start), winding gravel driveway, courtyard + dry fountain, mansion front with porch and locked front door, placeholder blocks + signs for the side buildings. New Game now starts here.
+2. **Side buildings**: Conservatory (west, glass roof frame, dead vines) and Caretaker's Shed (east, enterable).
+3. **Hiding spots**: Tall Tool Locker in the shed; bushes/alcove by the Conservatory.
+4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback).
+5. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
 
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.

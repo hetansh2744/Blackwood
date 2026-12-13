@@ -1,0 +1,318 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="2_debug"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="5_door"]
+
+[sub_resource type="Environment" id="Environment_ch1"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.28, 0.4, 1)
+ambient_light_energy = 0.03
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_color = Color(0.16, 0.18, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gravel"]
+albedo_color = Color(0.42, 0.4, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.38, 0.38, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.28, 0.2, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+albedo_color = Color(0.3, 0.36, 0.38, 1)
+
+[node name="Chapter1" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ch1")
+
+[node name="Grounds" type="Node3D" parent="."]
+
+[node name="Ground" type="CSGBox3D" parent="Grounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(160, 0.5, 190)
+material = SubResource("Mat_grass")
+
+[node name="Driveway" type="Node3D" parent="Grounds"]
+
+[node name="Gravel1" type="CSGBox3D" parent="Grounds/Driveway"]
+transform = Transform3D(-0.95448, 0, 0.298275, 0, 1, 0, -0.298275, 0, -0.95448, 2.5, 0.02, 48)
+size = Vector3(4, 0.04, 19.7631)
+material = SubResource("Mat_gravel")
+
+[node name="Gravel2" type="CSGBox3D" parent="Grounds/Driveway"]
+transform = Transform3D(-0.992278, 0, 0.124035, 0, 1, 0, -0.124035, 0, -0.992278, 6, 0.02, 32)
+size = Vector3(4, 0.04, 19.1245)
+material = SubResource("Mat_gravel")
+
+[node name="Gravel3" type="CSGBox3D" parent="Grounds/Driveway"]
+transform = Transform3D(-0.824042, 0, -0.566529, 0, 1, 0, 0.566529, 0, -0.824042, 1.5, 0.02, 16)
+size = Vector3(4, 0.04, 22.4165)
+material = SubResource("Mat_gravel")
+
+[node name="Gravel4" type="CSGBox3D" parent="Grounds/Driveway"]
+transform = Transform3D(-0.989949, 0, -0.141421, 0, 1, 0, 0.141421, 0, -0.989949, -5, 0.02, 1)
+size = Vector3(4, 0.04, 17.1421)
+material = SubResource("Mat_gravel")
+
+[node name="Gravel5" type="CSGBox3D" parent="Grounds/Driveway"]
+transform = Transform3D(-0.894427, 0, 0.447214, 0, 1, 0, -0.447214, 0, -0.894427, -3, 0.02, -12)
+size = Vector3(4, 0.04, 16.4164)
+material = SubResource("Mat_gravel")
+
+[node name="Courtyard" type="Node3D" parent="Grounds"]
+
+[node name="Paving" type="CSGCylinder3D" parent="Grounds/Courtyard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -27)
+radius = 11.0
+height = 0.04
+sides = 32
+material = SubResource("Mat_stone")
+
+[node name="Fountain" type="CSGCombiner3D" parent="Grounds/Courtyard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27)
+use_collision = true
+
+[node name="Basin" type="CSGCylinder3D" parent="Grounds/Courtyard/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+radius = 3.0
+height = 0.7
+sides = 24
+material = SubResource("Mat_stone")
+
+[node name="BasinHollow" type="CSGCylinder3D" parent="Grounds/Courtyard/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+operation = 2
+radius = 2.7
+height = 0.6
+sides = 24
+material = SubResource("Mat_stone")
+
+[node name="Pillar" type="CSGCylinder3D" parent="Grounds/Courtyard/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+radius = 0.3
+height = 2.0
+sides = 12
+material = SubResource("Mat_stone")
+
+[node name="TopBowl" type="CSGCylinder3D" parent="Grounds/Courtyard/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+radius = 1.0
+height = 0.25
+sides = 16
+material = SubResource("Mat_stone")
+
+[node name="Fence" type="Node3D" parent="Grounds"]
+
+[node name="FenceWest" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.2, 4)
+use_collision = true
+size = Vector3(0.15, 2.4, 102)
+material = SubResource("Mat_iron")
+
+[node name="FenceEast" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.2, 4)
+use_collision = true
+size = Vector3(0.15, 2.4, 102)
+material = SubResource("Mat_iron")
+
+[node name="FenceSouthW" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.25, 1.2, 55)
+use_collision = true
+size = Vector3(37.5, 2.4, 0.15)
+material = SubResource("Mat_iron")
+
+[node name="FenceSouthE" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.25, 1.2, 55)
+use_collision = true
+size = Vector3(37.5, 2.4, 0.15)
+material = SubResource("Mat_iron")
+
+[node name="FenceNorthW" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1.2, -47)
+use_collision = true
+size = Vector3(10, 2.4, 0.15)
+material = SubResource("Mat_iron")
+
+[node name="FenceNorthE" type="CSGBox3D" parent="Grounds/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.2, -47)
+use_collision = true
+size = Vector3(10, 2.4, 0.15)
+material = SubResource("Mat_iron")
+
+[node name="SouthGate" type="Node3D" parent="Grounds"]
+
+[node name="PillarW" type="CSGBox3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1.6, 55)
+use_collision = true
+size = Vector3(0.7, 3.2, 0.7)
+material = SubResource("Mat_stone")
+
+[node name="PillarE" type="CSGBox3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.6, 55)
+use_collision = true
+size = Vector3(0.7, 3.2, 0.7)
+material = SubResource("Mat_stone")
+
+[node name="LeafW" type="CSGBox3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.4, 55)
+use_collision = true
+size = Vector3(2.5, 2.8, 0.08)
+material = SubResource("Mat_iron")
+
+[node name="LeafE" type="CSGBox3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.27, 1.4, 55)
+use_collision = true
+size = Vector3(2.5, 2.8, 0.08)
+material = SubResource("Mat_iron")
+
+[node name="Mansion" type="Node3D" parent="Grounds"]
+
+[node name="House" type="CSGCombiner3D" parent="Grounds/Mansion"]
+use_collision = true
+
+[node name="Body" type="CSGBox3D" parent="Grounds/Mansion/House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -49)
+size = Vector3(60, 14, 14)
+material = SubResource("Mat_stone")
+
+[node name="TowerW" type="CSGBox3D" parent="Grounds/Mansion/House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 10, -41.5)
+size = Vector3(6, 20, 5)
+material = SubResource("Mat_stone")
+
+[node name="DoorHole" type="CSGBox3D" parent="Grounds/Mansion/House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -42)
+operation = 2
+size = Vector3(1.2, 2.7, 1)
+material = SubResource("Mat_stone")
+
+[node name="Porch" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -40)
+use_collision = true
+size = Vector3(12, 0.6, 4)
+material = SubResource("Mat_wood")
+
+[node name="PorchRamp" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 0.988936, -0.14834, 0, 0.14834, 0.988936, 0, 0.2, -36)
+use_collision = true
+size = Vector3(5, 0.2, 4.06)
+material = SubResource("Mat_wood")
+
+[node name="PorchRoof" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -40)
+use_collision = true
+size = Vector3(12, 0.2, 4)
+material = SubResource("Mat_wood")
+
+[node name="Column1" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 2.1, -38.3)
+use_collision = true
+size = Vector3(0.3, 3, 0.3)
+material = SubResource("Mat_wood")
+
+[node name="Column2" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.1, -38.3)
+use_collision = true
+size = Vector3(0.3, 3, 0.3)
+material = SubResource("Mat_wood")
+
+[node name="Column3" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.1, -38.3)
+use_collision = true
+size = Vector3(0.3, 3, 0.3)
+material = SubResource("Mat_wood")
+
+[node name="Column4" type="CSGBox3D" parent="Grounds/Mansion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.1, -38.3)
+use_collision = true
+size = Vector3(0.3, 3, 0.3)
+material = SubResource("Mat_wood")
+
+[node name="Conservatory" type="Node3D" parent="Grounds"]
+
+[node name="Placeholder" type="CSGBox3D" parent="Grounds/Conservatory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 2.5, -11)
+use_collision = true
+size = Vector3(14, 5, 18)
+material = SubResource("Mat_glass")
+
+[node name="CaretakersShed" type="Node3D" parent="Grounds"]
+
+[node name="Placeholder" type="CSGBox3D" parent="Grounds/CaretakersShed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, 12)
+use_collision = true
+size = Vector3(6, 3, 8)
+material = SubResource("Mat_wood")
+
+[node name="Signs" type="Node3D" parent="."]
+
+[node name="GateSign" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 53)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.6, 0.85)
+font_size = 64
+pixel_size = 0.02
+outline_size = 8
+text = "South Iron Gate"
+
+[node name="PorchSign" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -37)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.6, 0.85)
+font_size = 64
+pixel_size = 0.02
+outline_size = 8
+text = "Mansion Front Porch"
+
+[node name="FountainSign" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -27)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.6, 0.85)
+font_size = 64
+pixel_size = 0.02
+outline_size = 8
+text = "Courtyard Fountain"
+
+[node name="ConservatorySign" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 6.5, -11)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.6, 0.85)
+font_size = 64
+pixel_size = 0.02
+outline_size = 8
+text = "Conservatory"
+
+[node name="ShedSign" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.5, 12)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.6, 0.85)
+font_size = 64
+pixel_size = 0.02
+outline_size = 8
+text = "Caretaker's Shed"
+
+[node name="FrontDoor" parent="Grounds/Mansion" instance=ExtResource("5_door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.48, 0, -42.1)
+locked = true
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 51)
+
+[node name="PauseMenu" parent="." instance=ExtResource("1_pause_menu")]
+
+[node name="DebugKeys" type="Node" parent="."]
+script = ExtResource("2_debug")
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
