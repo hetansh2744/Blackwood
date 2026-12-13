@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="2_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
+[ext_resource type="Texture2D" path="res://assets/textures/menu_background.jpg" id="4_bg"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -20,12 +21,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.03, 0.03, 0.04, 1)
+color = Color(0, 0, 0, 1)
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
-anchor_right = 1.0
+anchor_right = 0.45
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -49,18 +61,26 @@ layout_mode = 2
 
 [node name="NewGameButton" type="Button" parent="Center/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+flat = true
 text = "New Game"
 
 [node name="LoadGameButton" type="Button" parent="Center/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+flat = true
 text = "Load Game"
 
 [node name="SettingsButton" type="Button" parent="Center/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+flat = true
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Center/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+flat = true
 text = "Quit"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]

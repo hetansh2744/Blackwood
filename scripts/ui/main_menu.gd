@@ -1,5 +1,6 @@
 # main_menu.gd
 # The title screen: the first thing you see when the game starts.
+# The background picture is assets/textures/menu_background.jpg.
 #   New Game  - start fresh (your old save stays until you save over it)
 #   Load Game - carry on from your last save (greyed out if there's none)
 #   Settings  - the same settings screen as the pause menu
