@@ -128,6 +128,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 3. **Hiding spots**: Tall Tool Locker in the shed (DONE 15 Dec); bushes/alcove by the Conservatory (next).
 4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback).
 5. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
+   - 15 Dec (Hetansh: "can't find a key or battery"): Front Door Key on the small table at the back of the Conservatory (moves behind the Fuse Box puzzle in Milestone 5); spare battery under the shed workbench. Fallen logs, stumps and rocks are now solid.
 
 ### Chapter 1 look pass (Hetansh, 14 Dec: "make it look like real buildings, more detailed, darker")
 - Done: CC0 Poly Haven textures and models, procedural dead trees (bark-wrapped, snapped/leaning variants), wrought-iron fence, detailed mansion facade, ground shader (forest floor + leaf patches + gravel path from a mask), dry grass, branches/logs/ferns/weeds/wood pile, darker night lighting, Medium/High desktop effects.

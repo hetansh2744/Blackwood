@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3]
+[gd_scene load_steps=83 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -32,11 +32,13 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/conservatory.tscn" id="30_conservatory"]
 [ext_resource type="PackedScene" path="res://scenes/environment/caretakers_shed.tscn" id="31_caretakers_s"]
 [ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="32_grass_scatte"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="33_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="34_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="35_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="36_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="37_night_ambien"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="33_item_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="34_battery_pick"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="35_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="36_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="37_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="38_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="39_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("16_kloppenheim_")
@@ -86,6 +88,102 @@ size = Vector3(0.4, 4, 12)
 
 [sub_resource type="BoxShape3D" id="Shape_bound_Back"]
 size = Vector3(9.6, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_0"]
+size = Vector3(1.10, 0.70, 1.65)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_1"]
+size = Vector3(1.30, 0.60, 1.60)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_2"]
+size = Vector3(1.05, 0.55, 1.00)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_3"]
+size = Vector3(1.05, 0.80, 0.95)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_4"]
+size = Vector3(0.90, 0.55, 1.50)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks1_5"]
+size = Vector3(1.05, 0.60, 1.35)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_0"]
+size = Vector3(1.10, 0.70, 1.65)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_1"]
+size = Vector3(1.30, 0.60, 1.60)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_2"]
+size = Vector3(1.05, 0.55, 1.00)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_3"]
+size = Vector3(1.05, 0.80, 0.95)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_4"]
+size = Vector3(0.90, 0.55, 1.50)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks2_5"]
+size = Vector3(1.05, 0.60, 1.35)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_0"]
+size = Vector3(1.10, 0.70, 1.65)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_1"]
+size = Vector3(1.30, 0.60, 1.60)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_2"]
+size = Vector3(1.05, 0.55, 1.00)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_3"]
+size = Vector3(1.05, 0.80, 0.95)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_4"]
+size = Vector3(0.90, 0.55, 1.50)
+
+[sub_resource type="BoxShape3D" id="Shape_Rocks3_5"]
+size = Vector3(1.05, 0.60, 1.35)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump1_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump2_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump3_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump4_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump5_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump6_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_Stump7_0"]
+size = Vector3(1.20, 0.60, 1.30)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog1_0"]
+size = Vector3(3.83, 0.72, 0.86)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog2_0"]
+size = Vector3(4.50, 0.84, 1.01)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog3_0"]
+size = Vector3(4.26, 0.80, 0.96)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog4_0"]
+size = Vector3(3.98, 0.75, 0.90)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog5_0"]
+size = Vector3(4.33, 0.81, 0.97)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog6_0"]
+size = Vector3(3.39, 0.64, 0.76)
+
+[sub_resource type="BoxShape3D" id="Shape_FallenLog7_0"]
+size = Vector3(3.67, 0.69, 0.83)
 
 [sub_resource type="BoxShape3D" id="Shape_GateSlam"]
 size = Vector3(16, 3, 2)
@@ -965,56 +1063,235 @@ transform = Transform3D(-0.159364, 0, -0.526406, 0, 0.55, 0, 0.526406, 0, -0.159
 [node name="PorchShrub2" parent="Grounds/Props" instance=ExtResource("21_shrub_02")]
 transform = Transform3D(0.512522, 0, -0.199554, 0, 0.55, 0, 0.199554, 0, 0.512522, 8, 0, -37)
 
-[node name="Rocks1" parent="Grounds/Props" instance=ExtResource("20_rock_moss_se")]
-transform = Transform3D(0.493528, 0, 0.0801867, 0, 0.5, 0, -0.0801867, 0, 0.493528, -18.9559, 0, 43.8019)
+[node name="Rocks1" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.987056, 0, 0.160373, 0, 1, 0, -0.160373, 0, 0.987056, -18.9559, 0, 43.8019)
 
-[node name="Rocks2" parent="Grounds/Props" instance=ExtResource("20_rock_moss_se")]
-transform = Transform3D(-0.264665, 0, 0.424208, 0, 0.5, 0, -0.424208, 0, -0.264665, -13.2694, 0, 49.6114)
+[node name="Model" parent="Grounds/Props/Rocks1" instance=ExtResource("20_rock_moss_se")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
-[node name="Rocks3" parent="Grounds/Props" instance=ExtResource("20_rock_moss_se")]
-transform = Transform3D(-0.427469, 0, -0.259366, 0, 0.5, 0, 0.259366, 0, -0.427469, -30.2161, 0, 10.5306)
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3975, 0.04, -1.0675)
+shape = SubResource("Shape_Rocks1_0")
 
-[node name="Stump1" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Shape2" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.08, -1.065)
+shape = SubResource("Shape_Rocks1_1")
+
+[node name="Shape3" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.515, 0.07, -1.05)
+shape = SubResource("Shape_Rocks1_2")
+
+[node name="Shape4" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 0.11, 0.835)
+shape = SubResource("Shape_Rocks1_3")
+
+[node name="Shape5" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.015, 0.815)
+shape = SubResource("Shape_Rocks1_4")
+
+[node name="Shape6" type="CollisionShape3D" parent="Grounds/Props/Rocks1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 0.05, 0.74)
+shape = SubResource("Shape_Rocks1_5")
+
+[node name="Rocks2" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(-0.529331, 0, 0.848416, 0, 1, 0, -0.848416, 0, -0.529331, -13.2694, 0, 49.6114)
+
+[node name="Model" parent="Grounds/Props/Rocks2" instance=ExtResource("20_rock_moss_se")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3975, 0.04, -1.0675)
+shape = SubResource("Shape_Rocks2_0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.08, -1.065)
+shape = SubResource("Shape_Rocks2_1")
+
+[node name="Shape3" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.515, 0.07, -1.05)
+shape = SubResource("Shape_Rocks2_2")
+
+[node name="Shape4" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 0.11, 0.835)
+shape = SubResource("Shape_Rocks2_3")
+
+[node name="Shape5" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.015, 0.815)
+shape = SubResource("Shape_Rocks2_4")
+
+[node name="Shape6" type="CollisionShape3D" parent="Grounds/Props/Rocks2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 0.05, 0.74)
+shape = SubResource("Shape_Rocks2_5")
+
+[node name="Rocks3" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(-0.854937, 0, -0.518731, 0, 1, 0, 0.518731, 0, -0.854937, -30.2161, 0, 10.5306)
+
+[node name="Model" parent="Grounds/Props/Rocks3" instance=ExtResource("20_rock_moss_se")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3975, 0.04, -1.0675)
+shape = SubResource("Shape_Rocks3_0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.08, -1.065)
+shape = SubResource("Shape_Rocks3_1")
+
+[node name="Shape3" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.515, 0.07, -1.05)
+shape = SubResource("Shape_Rocks3_2")
+
+[node name="Shape4" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 0.11, 0.835)
+shape = SubResource("Shape_Rocks3_3")
+
+[node name="Shape5" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.015, 0.815)
+shape = SubResource("Shape_Rocks3_4")
+
+[node name="Shape6" type="CollisionShape3D" parent="Grounds/Props/Rocks3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 0.05, 0.74)
+shape = SubResource("Shape_Rocks3_5")
+
+[node name="Stump1" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(0.258572, 0, 0.965992, 0, 1, 0, -0.965992, 0, 0.258572, 0.9652, 0, -7.22624)
 
-[node name="Stump2" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump1" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump1_0")
+
+[node name="Stump2" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(0.998468, 0, -0.0553274, 0, 1, 0, 0.0553274, 0, 0.998468, -18.9051, 0, 36.07)
 
-[node name="Stump3" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump2" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump2_0")
+
+[node name="Stump3" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(0.937177, 0, 0.348853, 0, 1, 0, -0.348853, 0, 0.937177, -13.3246, 0, -25.8021)
 
-[node name="Stump4" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump3" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump3_0")
+
+[node name="Stump4" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(-0.367651, 0, -0.929964, 0, 1, 0, 0.929964, 0, -0.367651, 8.89887, 0, 42.547)
 
-[node name="Stump5" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump4" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump4_0")
+
+[node name="Stump5" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(-0.850881, 0, 0.525359, 0, 1, 0, -0.525359, 0, -0.850881, 13.145, 0, 37.34)
 
-[node name="Stump6" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump5" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump5_0")
+
+[node name="Stump6" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(-0.988968, 0, -0.148131, 0, 1, 0, 0.148131, 0, -0.988968, 25.1672, 0, 22.1206)
 
-[node name="Stump7" parent="Grounds/Props" instance=ExtResource("23_tree_stump_0")]
+[node name="Model" parent="Grounds/Props/Stump6" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump6_0")
+
+[node name="Stump7" type="StaticBody3D" parent="Grounds/Props"]
 transform = Transform3D(0.052357, 0, 0.998628, 0, 1, 0, -0.998628, 0, 0.052357, -2.45987, 0, 24.2877)
 
-[node name="FallenLog1" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(-0.913684, 0, 0.289485, 0, 0.958447, 0, -0.289485, 0, -0.913684, 12.4473, 0.1, 18.2933)
+[node name="Model" parent="Grounds/Props/Stump7" instance=ExtResource("23_tree_stump_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="FallenLog2" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.175276, 0, -1.11189, 0, 1.12562, 0, 1.11189, 0, 0.175276, -28.2903, 0.1, 39.8334)
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/Stump7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.1, 0.03)
+shape = SubResource("Shape_Stump7_0")
 
-[node name="FallenLog3" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.474361, 0, 0.954804, 0, 1.06615, 0, -0.954804, 0, 0.474361, 19.2332, 0.1, -11.7005)
+[node name="FallenLog1" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(-0.953297, 0, 0.302036, 0, 1, 0, -0.302036, 0, -0.953297, 12.4473, 0.1, 18.2933)
 
-[node name="FallenLog4" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.694599, 0, -0.714067, 0, 0.996172, 0, 0.714067, 0, 0.694599, -2.46697, 0.1, 18.3869)
+[node name="Model" parent="Grounds/Props/FallenLog1" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(0.958447, 0, 0, 0, 0.958447, 0, 0, 0, 0.958447, 0, 0, 0)
 
-[node name="FallenLog5" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.800537, 0, -0.729513, 0, 1.08307, 0, 0.729513, 0, 0.800537, -9.60116, 0.1, 23.429)
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0958447, 0.191689, 0.0287534)
+shape = SubResource("Shape_FallenLog1_0")
 
-[node name="FallenLog6" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.835688, 0, -0.141027, 0, 0.847504, 0, 0.141027, 0, 0.835688, 31.9555, 0.1, -35.9582)
+[node name="FallenLog2" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.155714, 0, -0.987802, 0, 1, 0, 0.987802, 0, 0.155714, -28.2903, 0.1, 39.8334)
 
-[node name="FallenLog7" parent="Grounds/Props" instance=ExtResource("22_dead_tree_tr")]
-transform = Transform3D(0.908398, 0, -0.123708, 0, 0.916783, 0, 0.123708, 0, 0.908398, 3.91886, 0.1, 4.99501)
+[node name="Model" parent="Grounds/Props/FallenLog2" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(1.12562, 0, 0, 0, 1.12562, 0, 0, 0, 1.12562, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112562, 0.225125, 0.0337687)
+shape = SubResource("Shape_FallenLog2_0")
+
+[node name="FallenLog3" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.44493, 0, 0.895565, 0, 1, 0, -0.895565, 0, 0.44493, 19.2332, 0.1, -11.7005)
+
+[node name="Model" parent="Grounds/Props/FallenLog3" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(1.06615, 0, 0, 0, 1.06615, 0, 0, 0, 1.06615, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106615, 0.213229, 0.0319844)
+shape = SubResource("Shape_FallenLog3_0")
+
+[node name="FallenLog4" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.697267, 0, -0.716811, 0, 1, 0, 0.716811, 0, 0.697267, -2.46697, 0.1, 18.3869)
+
+[node name="Model" parent="Grounds/Props/FallenLog4" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(0.996172, 0, 0, 0, 0.996172, 0, 0, 0, 0.996172, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0996172, 0.199234, 0.0298852)
+shape = SubResource("Shape_FallenLog4_0")
+
+[node name="FallenLog5" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.739134, 0, -0.673558, 0, 1, 0, 0.673558, 0, 0.739134, -9.60116, 0.1, 23.429)
+
+[node name="Model" parent="Grounds/Props/FallenLog5" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(1.08307, 0, 0, 0, 1.08307, 0, 0, 0, 1.08307, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108307, 0.216615, 0.0324922)
+shape = SubResource("Shape_FallenLog5_0")
+
+[node name="FallenLog6" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.986058, 0, -0.166403, 0, 1, 0, 0.166403, 0, 0.986058, 31.9555, 0.1, -35.9582)
+
+[node name="Model" parent="Grounds/Props/FallenLog6" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(0.847504, 0, 0, 0, 0.847504, 0, 0, 0, 0.847504, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0847504, 0.169501, 0.0254251)
+shape = SubResource("Shape_FallenLog6_0")
+
+[node name="FallenLog7" type="StaticBody3D" parent="Grounds/Props"]
+transform = Transform3D(0.990854, 0, -0.134937, 0, 1, 0, 0.134937, 0, 0.990854, 3.91886, 0.1, 4.99501)
+
+[node name="Model" parent="Grounds/Props/FallenLog7" instance=ExtResource("22_dead_tree_tr")]
+transform = Transform3D(0.916783, 0, 0, 0, 0.916783, 0, 0, 0, 0.916783, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="Grounds/Props/FallenLog7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0916783, 0.183357, 0.0275035)
+shape = SubResource("Shape_FallenLog7_0")
 
 [node name="Branches1" parent="Grounds/Props" instance=ExtResource("24_dry_branches")]
 transform = Transform3D(-0.984123, -0.265777, 0.0696111, 0, 0.258881, 0.988414, -0.274742, 0.952011, -0.249347, -35.5477, 0.05, 49.9589)
@@ -1294,11 +1571,21 @@ count = 14000
 keep_clear = Array[Rect2]([Rect2(-11, -42, 22, 22), Rect2(-37, -26, 16, 21), Rect2(24, 3, 8, 10), Rect2(-24, -52, 48, 12)])
 path_points = PackedVector2Array(0, 56, 5, 36, 7, 20, -4, 4, -6, -10, 0, -22)
 
+[node name="Items" type="Node3D" parent="."]
+
+[node name="FrontDoorKey" parent="Items" instance=ExtResource("33_item_pickup")]
+transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -28, 0.6, -17.4)
+item_id = "front_door_key"
+item_name = "Front Door Key"
+
+[node name="SpareBattery" parent="Items" instance=ExtResource("34_battery_pick")]
+transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 30, 0.4, 13.5)
+
 [node name="Scares" type="Node3D" parent="."]
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("33_gate_slam_sc")
+script = ExtResource("35_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -1308,14 +1595,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("34_footsteps_sc")
+script = ExtResource("36_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("35_crow_scare")
+script = ExtResource("37_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -1332,14 +1619,14 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("36_window_scare")
+script = ExtResource("38_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("37_night_ambien")
+script = ExtResource("39_night_ambien")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
@@ -1399,6 +1686,7 @@ text = "Caretaker's Shed"
 [node name="FrontDoor" parent="Grounds" instance=ExtResource("13_door")]
 transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.72, 0.6, -40.5)
 locked = true
+key_id = "front_door_key"
 
 [node name="Player" parent="." instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 62)
