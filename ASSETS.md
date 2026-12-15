@@ -6,5 +6,25 @@ Rule: free assets only (Kenney, ambientCG, Poly Haven, freesound.org and similar
 |---|---|---|---|---|---|
 | La Belle Aurore (handwriting font for notes) | `assets/fonts/LaBelleAurore.ttf` (+ `LaBelleAurore-OFL.txt`) | https://fonts.google.com/specimen/La+Belle+Aurore | Kimberly Geswein | SIL Open Font License 1.1 (free for commercial use; licence file included) | Note title and text |
 | Title screen background (manor at night) | `assets/textures/menu_background.jpg` | Supplied by Hetansh (13 Dec 2026); regraded darker, red door glow, fog, vignette | **To confirm** | **To confirm before release** | Must be Hetansh's own image or one with a licence that allows commercial use worldwide |
+| Leaves Forest Ground (texture) | `assets/textures/leaves_forest_ground/` | https://polyhaven.com/a/leaves_forest_ground | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Forest Ground 04 (texture) | `assets/textures/forest_ground_04/` | https://polyhaven.com/a/forest_ground_04 | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Cobblestone Floor 04 (texture) | `assets/textures/cobblestone_floor_04/` | https://polyhaven.com/a/cobblestone_floor_04 | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Castle Wall Varriation (texture) | `assets/textures/castle_wall_varriation/` | https://polyhaven.com/a/castle_wall_varriation | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Mossy Stone Wall (texture) | `assets/textures/mossy_stone_wall/` | https://polyhaven.com/a/mossy_stone_wall | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Worn Mossy Plasterwall (texture) | `assets/textures/worn_mossy_plasterwall/` | https://polyhaven.com/a/worn_mossy_plasterwall | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Damaged Plaster (texture) | `assets/textures/damaged_plaster/` | https://polyhaven.com/a/damaged_plaster | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Grey Roof Tiles (texture) | `assets/textures/grey_roof_tiles/` | https://polyhaven.com/a/grey_roof_tiles | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Brown Planks 09 (texture) | `assets/textures/brown_planks_09/` | https://polyhaven.com/a/brown_planks_09 | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Rusty Metal 02 (texture) | `assets/textures/rusty_metal_02/` | https://polyhaven.com/a/rusty_metal_02 | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Bark Willow 02 (texture) | `assets/textures/bark_willow_02/` | https://polyhaven.com/a/bark_willow_02 | Poly Haven | CC0 | Ground/buildings, Chapter 1 |
+| Large Iron Gate (3D model) | `assets/models/large_iron_gate/` | https://polyhaven.com/a/large_iron_gate | Poly Haven | CC0 | Chapter 1 grounds |
+| Gothic Statue (3D model) | `assets/models/gothic_statue/` | https://polyhaven.com/a/gothic_statue | Poly Haven | CC0 | Chapter 1 grounds |
+| Rock Moss Set 01 (3D model) | `assets/models/rock_moss_set_01/` | https://polyhaven.com/a/rock_moss_set_01 | Poly Haven | CC0 | Chapter 1 grounds |
+| Shrub 02 (3D model) | `assets/models/shrub_02/` | https://polyhaven.com/a/shrub_02 | Poly Haven | CC0 | Chapter 1 grounds |
+| Dead Tree Trunk 02 (3D model) | `assets/models/dead_tree_trunk_02/` | https://polyhaven.com/a/dead_tree_trunk_02 | Poly Haven | CC0 | Chapter 1 grounds |
+| Tree Stump 01 (3D model) | `assets/models/tree_stump_01/` | https://polyhaven.com/a/tree_stump_01 | Poly Haven | CC0 | Chapter 1 grounds |
+| Large Castle Door (3D model) | `assets/models/large_castle_door/` | https://polyhaven.com/a/large_castle_door | Poly Haven | CC0 | Chapter 1 grounds |
+| Street Lamp 02 (3D model) | `assets/models/street_lamp_02/` | https://polyhaven.com/a/street_lamp_02 | Poly Haven | CC0 | Chapter 1 grounds |
+| Kloppenheim 07 Pure Sky (night HDRI) | `assets/sky/kloppenheim_07_puresky_2k.hdr` | https://polyhaven.com/a/kloppenheim_07_puresky | Poly Haven | CC0 | Night sky, Chapter 1 |
 
 The images in `references/` are for visual reference only. They are not used in the game and are not committed.
