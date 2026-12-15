@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -30,6 +30,11 @@
 [ext_resource type="Material" path="res://assets/materials/world/ground_chapter1.tres" id="28_ground_chapt"]
 [ext_resource type="PackedScene" path="res://scenes/environment/mansion_exterior.tscn" id="29_mansion_exte"]
 [ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="30_grass_scatte"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="31_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="32_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="33_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="34_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="35_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("16_kloppenheim_")
@@ -70,6 +75,27 @@ glow_hdr_threshold = 0.8
 
 [sub_resource type="BoxShape3D" id="Shape_gate"]
 size = Vector3(5.9, 2.9, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_bound_Left"]
+size = Vector3(0.4, 4, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_bound_Right"]
+size = Vector3(0.4, 4, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_bound_Back"]
+size = Vector3(9.6, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_GateSlam"]
+size = Vector3(16, 3, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_FootstepsBehind"]
+size = Vector3(22, 3, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_CrowBurst"]
+size = Vector3(20, 3, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_WatcherWindow"]
+size = Vector3(26, 3, 2)
 
 [node name="Chapter1" type="Node3D"]
 
@@ -183,11 +209,31 @@ use_collision = true
 size = Vector3(0.85, 0.1, 0.85)
 material = ExtResource("2_castle_stone")
 
-[node name="GateW" parent="Grounds/SouthGate" instance=ExtResource("18_large_iron_g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, 55)
+[node name="HingeW" type="Node3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 0, 55)
 
-[node name="GateE" parent="Grounds/SouthGate" instance=ExtResource("18_large_iron_g")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.48, 0, 55)
+[node name="GateW" parent="Grounds/SouthGate/HingeW" instance=ExtResource("18_large_iron_g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0, 0)
+
+[node name="HingeE" type="Node3D" parent="Grounds/SouthGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.96, 0, 55)
+
+[node name="GateE" parent="Grounds/SouthGate/HingeE" instance=ExtResource("18_large_iron_g")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.48, 0, 0)
+
+[node name="OutsideBounds" type="StaticBody3D" parent="Grounds"]
+
+[node name="Left" type="CollisionShape3D" parent="Grounds/OutsideBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2, 61)
+shape = SubResource("Shape_bound_Left")
+
+[node name="Right" type="CollisionShape3D" parent="Grounds/OutsideBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2, 61)
+shape = SubResource("Shape_bound_Right")
+
+[node name="Back" type="CollisionShape3D" parent="Grounds/OutsideBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 66.5)
+shape = SubResource("Shape_bound_Back")
 
 [node name="Mansion" parent="Grounds" instance=ExtResource("29_mansion_exte")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
@@ -1256,6 +1302,53 @@ count = 14000
 keep_clear = Array[Rect2]([Rect2(-11, -42, 22, 22), Rect2(-37, -26, 16, 21), Rect2(24, 3, 8, 10), Rect2(-24, -52, 48, 12)])
 path_points = PackedVector2Array(0, 56, 5, 36, 7, 20, -4, 4, -6, -10, 0, -22)
 
+[node name="Scares" type="Node3D" parent="."]
+
+[node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
+script = ExtResource("31_gate_slam_sc")
+hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
+hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
+blocker = NodePath("../../Grounds/SouthGate/Shape")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/GateSlam"]
+shape = SubResource("Shape_GateSlam")
+
+[node name="FootstepsBehind" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
+script = ExtResource("32_footsteps_sc")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
+shape = SubResource("Shape_FootstepsBehind")
+
+[node name="CrowBurst" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
+script = ExtResource("33_crow_scare")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
+shape = SubResource("Shape_CrowBurst")
+
+[node name="Perch" type="Marker3D" parent="Scares/CrowBurst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.5, -1)
+
+[node name="CrowTree" type="StaticBody3D" parent="Grounds/Trees"]
+transform = Transform3D(0.764842, 0, 0.644218, 0, 1, 0, -0.644218, 0, 0.764842, -10, 0, 4)
+script = ExtResource("14_dead_tree")
+tree_seed = 777
+height = 13.0
+trunk_radius = 0.5
+
+[node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
+script = ExtResource("34_window_scare")
+watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
+shape = SubResource("Shape_WatcherWindow")
+
+[node name="NightAmbience" type="Node" parent="."]
+script = ExtResource("35_night_ambien")
+
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
 light_color = Color(0.55, 0.65, 0.85, 1)
@@ -1316,7 +1409,7 @@ transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.72, 0.6, -40.5)
 locked = true
 
 [node name="Player" parent="." instance=ExtResource("11_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 51)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 62)
 
 [node name="PauseMenu" parent="." instance=ExtResource("9_pause_menu")]
 

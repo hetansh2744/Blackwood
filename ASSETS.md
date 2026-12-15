@@ -34,3 +34,13 @@ Rule: free assets only (Kenney, ambientCG, Poly Haven, freesound.org and similar
 | Chapter 1 path mask | `assets/textures/generated/chapter1_path_mask.png` | Made for this project (drawn by script) | Project | Own work | Where the gravel path is |
 
 The images in `references/` are for visual reference only. They are not used in the game and are not committed.
+| Wind howl (ambience loop) | `assets/audio/ambience/wind_loop.ogg` | https://freesound.org/s/117611/ | swiftoid (Freesound) | CC0 | Chapter 1 ambient scares |
+| Crow caws | `assets/audio/sfx/scares/crow_caws.ogg` | https://freesound.org/s/361470/ | Jofae (Freesound) | CC0 | Chapter 1 ambient scares |
+| Single crow | `assets/audio/sfx/scares/crow_single.ogg` | https://freesound.org/s/75162/ | nigelcoop (Freesound) | CC0 | Chapter 1 ambient scares |
+| Wings flapping | `assets/audio/sfx/scares/wings_flap.ogg` | https://freesound.org/s/386706/ | tommy_mooney (Freesound) | CC0 | Chapter 1 ambient scares |
+| Gate slam (door smash, mixed) | `assets/audio/sfx/scares/gate_slam.ogg` | https://freesound.org/s/218890/ | qubodup (Freesound) | CC0 | Chapter 1 ambient scares |
+| Gate slam (metal gate, mixed) | `assets/audio/sfx/scares/gate_slam.ogg` | https://freesound.org/s/184935/ | qubodup (Freesound) | CC0 | Chapter 1 ambient scares |
+| Footsteps on gravel | `assets/audio/sfx/scares/footsteps_behind.ogg` | https://freesound.org/s/352870/ | PotatokingXII (Freesound) | CC0 | Chapter 1 ambient scares |
+| Creak | `assets/audio/sfx/scares/creak.ogg` | https://freesound.org/s/326460/ | miekyj (Freesound) | CC0 | Chapter 1 ambient scares |
+| Piano shock sting | `assets/audio/sfx/scares/sting_piano.ogg` | https://freesound.org/s/460042/ | DianneLaChauveSouris (Freesound) | CC0 | Chapter 1 ambient scares |
+| Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

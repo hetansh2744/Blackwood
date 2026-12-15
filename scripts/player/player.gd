@@ -90,6 +90,11 @@ var bob_time: float = 0.0        # keeps track of where we are in the bob "wave"
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
+# Camera shake (used by scares): how strong, and how long is left.
+var shake_strength: float = 0.0
+var shake_time_left: float = 0.0
+
+
 func _ready() -> void:
 	# Hide the mouse and lock it to the window so it can turn the camera.
 	capture_mouse()
@@ -438,3 +443,23 @@ func clamp_hidden_look() -> void:
 	rotation.y = hide_yaw + clamp(offset, -yaw_limit, yaw_limit)
 	var pitch_limit := deg_to_rad(hiding_spot.look_pitch_limit)
 	head.rotation.x = clamp(head.rotation.x, -pitch_limit, pitch_limit)
+
+
+# --- Camera shake ---
+
+# Shake the view for a moment, e.g. when a gate slams. Camera3D's h_offset
+# and v_offset nudge the picture without moving the player or the head-bob.
+func shake(strength: float, seconds: float) -> void:
+	shake_strength = strength
+	shake_time_left = seconds
+
+
+func _process(delta: float) -> void:
+	if shake_time_left > 0.0:
+		shake_time_left -= delta
+		var s := shake_strength * clampf(shake_time_left * 3.0, 0.0, 1.0)   # fades out
+		camera.h_offset = randf_range(-s, s)
+		camera.v_offset = randf_range(-s, s)
+	elif camera.h_offset != 0.0 or camera.v_offset != 0.0:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0

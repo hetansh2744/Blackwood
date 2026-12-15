@@ -140,6 +140,12 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
 3. **Ambient scares** (cheap and constant, no ghost needed): doors slamming, a crow bursting out of a dead tree, footsteps on gravel behind you, whispers, a window lighting up then going dark, the flashlight dying at the worst moment.
 - Built in: Milestone 4 (systemic, with the ghost), Milestone 6 (sound stings) and Milestone 7 (scripted). Ambient ones can start in Chapter 1's look pass.
 - Anything showing the ghost needs Hetansh's ghost reference images first (CLAUDE.md rule).
+- **Built 15 Dec: first ambient scares in Chapter 1** (`scripts/scares/`, each plays once per save):
+  - New Game now starts *outside* the South Iron Gate. Walk in and the gate slams shut behind you (it stays shut).
+  - Footsteps on the gravel follow you on the driveway; they stop the moment you turn round.
+  - Crows burst out of a dead tree at the driveway bend.
+  - In the courtyard a light flares in the top turret window with whispers, then every light in the house goes out for a few seconds.
+  - Night ambience: wind loop plus random distant crows and creaks.
 
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.

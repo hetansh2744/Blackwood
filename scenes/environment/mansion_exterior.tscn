@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3]
+[gd_scene load_steps=62 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/plaster.tres" id="1_plaster"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -153,6 +153,15 @@ size = Vector3(1.3, 0.14, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_0p8_0p05_0p05"]
 size = Vector3(0.8, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_watcher"]
+albedo_color = Color(0.9, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.85, 0.9, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="Box_0p8_2_0p02"]
+size = Vector3(0.8, 2, 0.02)
 
 [sub_resource type="BoxMesh" id="Box_0p34_0p3_0p34"]
 size = Vector3(0.34, 0.3, 0.34)
@@ -480,7 +489,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.15, 1.68)
 mesh = SubResource("Box_0p3_3p1_0p3")
 material_override = ExtResource("2_castle_stone")
 
-[node name="Fanlight" type="CSGCylinder3D" parent="."]
+[node name="Fanlight" type="CSGCylinder3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 1.15)
 radius = 0.8
 height = 0.04
@@ -615,7 +624,7 @@ operation = 2
 size = Vector3(1.2, 2, 0.7)
 material = ExtResource("4_old_wood")
 
-[node name="M60" type="MeshInstance3D" parent="."]
+[node name="M60" type="MeshInstance3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10.3, -0.25)
 mesh = SubResource("Box_1p2_2_0p04")
 material_override = ExtResource("7_glass_lit")
@@ -915,7 +924,7 @@ operation = 2
 size = Vector3(1.2, 2.4, 0.7)
 material = ExtResource("4_old_wood")
 
-[node name="M117" type="MeshInstance3D" parent="."]
+[node name="M117" type="MeshInstance3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, -0.25)
 mesh = SubResource("Box_1p2_2p4_0p04")
 material_override = ExtResource("7_glass_lit")
@@ -1455,7 +1464,7 @@ operation = 2
 size = Vector3(1.1, 2, 0.7)
 material = ExtResource("4_old_wood")
 
-[node name="M222" type="MeshInstance3D" parent="."]
+[node name="M222" type="MeshInstance3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.3, 1.35)
 mesh = SubResource("Box_1p1_2_0p04")
 material_override = ExtResource("7_glass_lit")
@@ -1985,14 +1994,14 @@ material = ExtResource("4_old_wood")
 [node name="M321" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.2, 2.2064)
 mesh = SubResource("Box_0p8_2_0p04")
-material_override = ExtResource("7_glass_lit")
+material_override = ExtResource("6_glass_dark")
 
 [node name="ArchGlass322" type="CSGCylinder3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 15.2, 2.1964)
 radius = 0.4
 height = 0.04
 sides = 16
-material = ExtResource("7_glass_lit")
+material = ExtResource("6_glass_dark")
 
 [node name="M323" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.45, 14.2, 2.4964)
@@ -2562,6 +2571,18 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 14.533, -0.5)
 mesh = SubResource("Box_0p8_0p05_0p05")
 material_override = ExtResource("5_painted_wood")
 
+[node name="WatcherLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.3, 3.1564)
+visible = false
+light_color = Color(0.8, 0.85, 1, 1)
+light_energy = 4.0
+omni_range = 6.0
+
+[node name="Glow" type="MeshInstance3D" parent="WatcherLight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.92)
+mesh = SubResource("Box_0p8_2_0p02")
+material_override = SubResource("Mat_watcher")
+
 [node name="Porch" type="CSGCombiner3D" parent="."]
 use_collision = true
 
@@ -2707,13 +2728,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.9, 5)
 script = ExtResource("9_railing")
 length = 20
 
-[node name="DoorLight" type="OmniLight3D" parent="."]
+[node name="DoorLight" type="OmniLight3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 2.6)
 light_color = Color(1, 0.35, 0.22, 1)
 light_energy = 0.8
 omni_range = 6.0
 
-[node name="WindowGlow" type="OmniLight3D" parent="."]
+[node name="WindowGlow" type="OmniLight3D" parent="." groups=["mansion_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, 0.8)
 light_color = Color(1, 0.3, 0.15, 1)
 light_energy = 0.35
