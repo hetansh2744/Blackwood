@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3]
+[gd_scene load_steps=49 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -30,12 +30,13 @@
 [ext_resource type="Material" path="res://assets/materials/world/ground_chapter1.tres" id="28_ground_chapt"]
 [ext_resource type="PackedScene" path="res://scenes/environment/mansion_exterior.tscn" id="29_mansion_exte"]
 [ext_resource type="PackedScene" path="res://scenes/environment/conservatory.tscn" id="30_conservatory"]
-[ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="31_grass_scatte"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="32_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="33_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="34_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="35_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="36_night_ambien"]
+[ext_resource type="PackedScene" path="res://scenes/environment/caretakers_shed.tscn" id="31_caretakers_s"]
+[ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="32_grass_scatte"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="33_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="34_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="35_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="36_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="37_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("16_kloppenheim_")
@@ -242,13 +243,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
 [node name="Conservatory" parent="Grounds" instance=ExtResource("30_conservatory")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -11)
 
-[node name="CaretakersShed" type="Node3D" parent="Grounds"]
-
-[node name="Placeholder" type="CSGBox3D" parent="Grounds/CaretakersShed"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, 12)
-use_collision = true
-size = Vector3(6, 3, 8)
-material = ExtResource("6_old_wood")
+[node name="CaretakersShed" parent="Grounds" instance=ExtResource("31_caretakers_s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 12)
 
 [node name="Trees" type="Node3D" parent="Grounds"]
 
@@ -1292,7 +1288,7 @@ material = ExtResource("17_bark_wrapped")
 
 [node name="DryGrass" type="MultiMeshInstance3D" parent="Grounds"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
-script = ExtResource("31_grass_scatte")
+script = ExtResource("32_grass_scatte")
 area_size = Vector2(79, 101)
 count = 14000
 keep_clear = Array[Rect2]([Rect2(-11, -42, 22, 22), Rect2(-37, -26, 16, 21), Rect2(24, 3, 8, 10), Rect2(-24, -52, 48, 12)])
@@ -1302,7 +1298,7 @@ path_points = PackedVector2Array(0, 56, 5, 36, 7, 20, -4, 4, -6, -10, 0, -22)
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("32_gate_slam_sc")
+script = ExtResource("33_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -1312,14 +1308,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("33_footsteps_sc")
+script = ExtResource("34_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("34_crow_scare")
+script = ExtResource("35_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -1336,14 +1332,14 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("35_window_scare")
+script = ExtResource("36_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("36_night_ambien")
+script = ExtResource("37_night_ambien")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)

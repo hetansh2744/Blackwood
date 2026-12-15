@@ -124,15 +124,15 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 
 ### Milestone 3b — Greybox Chapter 1: Gatehouse & Grounds (80 × 110 m, Hetansh chose 13 Dec)
 1. **Layout**: ground, iron fence, locked South Iron Gate (start), winding gravel driveway, courtyard + dry fountain, mansion front with porch and locked front door, placeholder blocks + signs for the side buildings. New Game now starts here.
-2. **Side buildings**: Conservatory (west, glass roof frame, dead vines) and Caretaker's Shed (east, enterable).
-3. **Hiding spots**: Tall Tool Locker in the shed; bushes/alcove by the Conservatory.
+2. **Side buildings**: Conservatory (west, glass roof frame, dead vines) and Caretaker's Shed (east, enterable). DONE 15 Dec.
+3. **Hiding spots**: Tall Tool Locker in the shed (DONE 15 Dec); bushes/alcove by the Conservatory (next).
 4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback).
 5. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
 
 ### Chapter 1 look pass (Hetansh, 14 Dec: "make it look like real buildings, more detailed, darker")
 - Done: CC0 Poly Haven textures and models, procedural dead trees (bark-wrapped, snapped/leaning variants), wrought-iron fence, detailed mansion facade, ground shader (forest floor + leaf patches + gravel path from a mask), dry grass, branches/logs/ferns/weeds/wood pile, darker night lighting, Medium/High desktop effects.
 - Done 15 Dec: the **Conservatory** (`scenes/environment/conservatory.tscn`): rusted iron-and-glass frame on a stone base, smashed roof with a dead tree growing through it, broken panes and glass on the floor, dead vines (`dead_vines.gd`), rotting potting benches, toppled clay pots, an empty rocking chair.
-- Still greybox: the Caretaker's Shed (next).
+- Done 15 Dec: the **Caretaker's Shed** (`scenes/environment/caretakers_shed.tscn`): plank walls on a stone footing, a working door, a roof with missing boards, a boarded window, workbench with vice and tools. Inside: the **Tall Tool Locker** hiding spot (`scenes/interactables/tool_locker.tscn`, peek through its vents) and the **Fuse Box** (placeholder `fuse_box.gd`; the timed puzzle hooks into its `FuseBoxSpot` in Milestone 5).
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:

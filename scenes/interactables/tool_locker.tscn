@@ -1,0 +1,84 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="Material" path="res://assets/materials/world/rusty_iron.tres" id="2_iron"]
+
+[sub_resource type="BoxShape3D" id="Shape_locker"]
+size = Vector3(0.9, 2.1, 0.62)
+
+[node name="ToolLocker" type="StaticBody3D"]
+script = ExtResource("1_hide")
+prompt_text = "Hide in tool locker"
+hide_prompt = "Hide in tool locker"
+look_yaw_limit = 25.0
+look_pitch_limit = 15.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Shape_locker")
+
+[node name="Model" type="CSGCombiner3D" parent="."]
+
+[node name="Shell" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+size = Vector3(0.9, 2.1, 0.62)
+material = ExtResource("2_iron")
+
+[node name="Inside" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.01)
+operation = 2
+size = Vector3(0.84, 2.0, 0.6)
+material = ExtResource("2_iron")
+
+[node name="DoorSeam" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.31)
+operation = 2
+size = Vector3(0.012, 1.9, 0.04)
+material = ExtResource("2_iron")
+
+[node name="Vent1" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.68, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Vent2" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.62, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Vent3" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.56, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Vent4" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.68, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Vent5" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.62, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Vent6" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.56, 0.31)
+operation = 2
+size = Vector3(0.3, 0.025, 0.06)
+material = ExtResource("2_iron")
+
+[node name="Handle" type="CSGBox3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.05, 0.33)
+size = Vector3(0.025, 0.16, 0.03)
+material = ExtResource("2_iron")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.6, 0.18)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.85)

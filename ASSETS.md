@@ -51,3 +51,11 @@ The images in `references/` are for visual reference only. They are not used in 
 | Wooden Bucket 01 (3D model) | `assets/models/wooden_bucket_01/` | https://polyhaven.com/a/wooden_bucket_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
 | Small Wooden Table 01 (3D model) | `assets/models/small_wooden_table_01/` | https://polyhaven.com/a/small_wooden_table_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
 | Dirty glass / soil materials | `assets/materials/world/glass_dirty.tres`, `soil_leaves.tres` | Made for this project (soil uses dry decay leaves, above) | Project | Own work | Conservatory |
+| Wooden Axe (3D model) | `assets/models/wooden_axe/` | https://polyhaven.com/a/wooden_axe | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Handsaw Wood (3D model) | `assets/models/handsaw_wood/` | https://polyhaven.com/a/handsaw_wood | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Wooden Crate 01 (3D model) | `assets/models/wooden_crate_01/` | https://polyhaven.com/a/wooden_crate_01 | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Wooden Ladder (3D model) | `assets/models/wooden_ladder/` | https://polyhaven.com/a/wooden_ladder | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Bench Vice 01 (3D model) | `assets/models/bench_vice_01/` | https://polyhaven.com/a/bench_vice_01 | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Wooden Lantern 01 (3D model) | `assets/models/wooden_lantern_01/` | https://polyhaven.com/a/wooden_lantern_01 | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Can Rusted (3D model) | `assets/models/can_rusted/` | https://polyhaven.com/a/can_rusted | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
+| Oil Tin (3D model) | `assets/models/oil_tin/` | https://polyhaven.com/a/oil_tin | Poly Haven | CC0 | Caretaker's Shed (Chapter 1) |
