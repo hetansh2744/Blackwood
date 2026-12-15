@@ -10,6 +10,7 @@ signal closed
 @onready var music_slider: HSlider = $Panel/VBox/MusicRow/Slider
 @onready var sfx_slider: HSlider = $Panel/VBox/SfxRow/Slider
 @onready var sensitivity_slider: HSlider = $Panel/VBox/SensitivityRow/Slider
+@onready var brightness_slider: HSlider = $Panel/VBox/BrightnessRow/Slider
 @onready var quality_option: OptionButton = $Panel/VBox/QualityRow/Option
 @onready var back_button: Button = $Panel/VBox/BackButton
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	music_slider.value_changed.connect(_on_music_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
+	brightness_slider.value_changed.connect(_on_brightness_changed)
 	quality_option.item_selected.connect(_on_quality_selected)
 	back_button.pressed.connect(_on_back_pressed)
 
@@ -35,6 +37,7 @@ func open() -> void:
 	music_slider.set_value_no_signal(Settings.music_volume)
 	sfx_slider.set_value_no_signal(Settings.sfx_volume)
 	sensitivity_slider.set_value_no_signal(Settings.mouse_sensitivity)
+	brightness_slider.set_value_no_signal(Settings.brightness)
 	quality_option.select(Settings.quality)
 	visible = true
 	master_slider.grab_focus()
@@ -62,6 +65,11 @@ func _on_sfx_changed(value: float) -> void:
 
 func _on_sensitivity_changed(value: float) -> void:
 	Settings.mouse_sensitivity = value
+	_apply_and_save()
+
+
+func _on_brightness_changed(value: float) -> void:
+	Settings.brightness = value
 	_apply_and_save()
 
 

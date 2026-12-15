@@ -129,9 +129,21 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback).
 5. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
 
+### Chapter 1 look pass (Hetansh, 14 Dec: "make it look like real buildings, more detailed, darker")
+- Done: CC0 Poly Haven textures and models, procedural dead trees (bark-wrapped, snapped/leaning variants), wrought-iron fence, detailed mansion facade, ground shader (forest floor + leaf patches + gravel path from a mask), dry grass, branches/logs/ferns/weeds/wood pile, darker night lighting, Medium/High desktop effects.
+- Still greybox: the Conservatory and the Caretaker's Shed (next).
+
+### Scares plan (Hetansh asked 14 Dec for good jumpscares)
+Jumpscares work best when rare and earned, so the plan mixes three kinds:
+1. **Scripted jumpscares** (one or two per chapter, at story moments): e.g. the ghost's face in a window when the flashlight sweeps it, a figure at the end of the driveway that's gone when the flashlight flickers back, the ghost bursting out of a wardrobe you were about to hide in.
+2. **Systemic scares** (from the ghost AI, Milestone 4): the ghost appearing behind you when you turn round, a sudden shriek when it spots you, a chase sting.
+3. **Ambient scares** (cheap and constant, no ghost needed): doors slamming, a crow bursting out of a dead tree, footsteps on gravel behind you, whispers, a window lighting up then going dark, the flashlight dying at the worst moment.
+- Built in: Milestone 4 (systemic, with the ghost), Milestone 6 (sound stings) and Milestone 7 (scripted). Ambient ones can start in Chapter 1's look pass.
+- Anything showing the ghost needs Hetansh's ghost reference images first (CLAUDE.md rule).
+
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.
-- Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Add a Brightness/gamma slider + calibration screen in Settings so very dark/bright monitors can adjust.
+- Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Brightness slider added to Settings (14 Dec); a first-launch calibration screen ("adjust until the symbol is barely visible") is still to do.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
 - Own game icon and boot splash (replace Godot's defaults).

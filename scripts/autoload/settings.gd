@@ -24,6 +24,10 @@ var mouse_sensitivity: float = 0.002
 # Graphics quality: 0 = Low, 1 = Medium, 2 = High.
 var quality: int = 1
 
+# Brightness (gamma), 0.5 = darker ... 1.5 = brighter. Screens differ a lot,
+# so players can adjust it. Levels read it in world_quality.gd.
+var brightness: float = 1.0
+
 
 func _ready() -> void:
 	load_settings()
@@ -80,6 +84,7 @@ func save_settings() -> void:
 	config.set_value("audio", "sfx_volume", sfx_volume)
 	config.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
 	config.set_value("graphics", "quality", quality)
+	config.set_value("graphics", "brightness", brightness)
 	config.save(SAVE_PATH)
 
 
@@ -93,3 +98,4 @@ func load_settings() -> void:
 	sfx_volume = config.get_value("audio", "sfx_volume", sfx_volume)
 	mouse_sensitivity = config.get_value("controls", "mouse_sensitivity", mouse_sensitivity)
 	quality = config.get_value("graphics", "quality", quality)
+	brightness = config.get_value("graphics", "brightness", brightness)

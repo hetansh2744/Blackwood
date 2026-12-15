@@ -9,8 +9,12 @@
 # so they stay off there.
 extends WorldEnvironment
 
+# The level's normal exposure; the Brightness setting multiplies it.
+var base_exposure: float = 1.0
+
 
 func _ready() -> void:
+	base_exposure = environment.tonemap_exposure
 	Settings.settings_changed.connect(apply)
 	apply()
 
@@ -23,3 +27,4 @@ func apply() -> void:
 	environment.ssil_enabled = desktop and q >= 2
 	environment.sdfgi_enabled = desktop and q >= 2
 	environment.glow_enabled = true
+	environment.tonemap_exposure = base_exposure * Settings.brightness
