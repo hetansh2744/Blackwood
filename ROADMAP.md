@@ -131,7 +131,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 
 ### Chapter 1 look pass (Hetansh, 14 Dec: "make it look like real buildings, more detailed, darker")
 - Done: CC0 Poly Haven textures and models, procedural dead trees (bark-wrapped, snapped/leaning variants), wrought-iron fence, detailed mansion facade, ground shader (forest floor + leaf patches + gravel path from a mask), dry grass, branches/logs/ferns/weeds/wood pile, darker night lighting, Medium/High desktop effects.
-- Still greybox: the Conservatory and the Caretaker's Shed (next).
+- Done 15 Dec: the **Conservatory** (`scenes/environment/conservatory.tscn`): rusted iron-and-glass frame on a stone base, smashed roof with a dead tree growing through it, broken panes and glass on the floor, dead vines (`dead_vines.gd`), rotting potting benches, toppled clay pots, an empty rocking chair.
+- Still greybox: the Caretaker's Shed (next).
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:
@@ -146,6 +147,12 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
   - Crows burst out of a dead tree at the driveway bend.
   - In the courtyard a light flares in the top turret window with whispers, then every light in the house goes out for a few seconds.
   - Night ambience: wind loop plus random distant crows and creaks.
+- **Visible scares to add as the game goes on** (Hetansh, 14 Dec: "we need the ones people can actually see"):
+  - A black cat with glowing green eyes watching from the dark, bolting away when the flashlight hits it.
+  - Bats flying straight at the player when entering a room (attic, chapel, cellar).
+  - Skeletons and bones lying around the map (grounds, cellar, catacomb-like areas).
+  - More ideas in the same spirit: a rat swarm in the cellar, a body-shaped sheet that's gone on the next visit, a doll that turns its head, a hanging coat that looks like a person.
+  - The cat and the bats are creatures, so Claude asks Hetansh for reference images before building them (CLAUDE.md rule).
 
 ## Backlog (noted for later milestones)
 - Difficulty setting: Easy = unlimited flashlight battery.

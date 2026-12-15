@@ -44,3 +44,10 @@ The images in `references/` are for visual reference only. They are not used in 
 | Creak | `assets/audio/sfx/scares/creak.ogg` | https://freesound.org/s/326460/ | miekyj (Freesound) | CC0 | Chapter 1 ambient scares |
 | Piano shock sting | `assets/audio/sfx/scares/sting_piano.ogg` | https://freesound.org/s/460042/ | DianneLaChauveSouris (Freesound) | CC0 | Chapter 1 ambient scares |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |
+| Planter Pot Clay (3D model) | `assets/models/planter_pot_clay/` | https://polyhaven.com/a/planter_pot_clay | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Ceramic Pot (3D model) | `assets/models/ceramic_pot/` | https://polyhaven.com/a/ceramic_pot | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Watering Can Metal 01 (3D model) | `assets/models/watering_can_metal_01/` | https://polyhaven.com/a/watering_can_metal_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Rocking Chair 01 (3D model) | `assets/models/Rockingchair_01/` | https://polyhaven.com/a/Rockingchair_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Wooden Bucket 01 (3D model) | `assets/models/wooden_bucket_01/` | https://polyhaven.com/a/wooden_bucket_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Small Wooden Table 01 (3D model) | `assets/models/small_wooden_table_01/` | https://polyhaven.com/a/small_wooden_table_01 | Poly Haven | CC0 | Conservatory (Chapter 1) |
+| Dirty glass / soil materials | `assets/materials/world/glass_dirty.tres`, `soil_leaves.tres` | Made for this project (soil uses dry decay leaves, above) | Project | Own work | Conservatory |

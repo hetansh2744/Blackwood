@@ -1,0 +1,3331 @@
+[gd_scene load_steps=224 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="1_castle_stone"]
+[ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="2_cobblestone"]
+[ext_resource type="Material" path="res://assets/materials/world/rusty_iron.tres" id="3_rusty_iron"]
+[ext_resource type="Material" path="res://assets/materials/world/old_wood.tres" id="4_old_wood"]
+[ext_resource type="Material" path="res://assets/materials/world/glass_dirty.tres" id="5_glass_dirty"]
+[ext_resource type="Material" path="res://assets/materials/world/soil_leaves.tres" id="6_soil_leaves"]
+[ext_resource type="Material" path="res://assets/materials/world/painted_wood.tres" id="7_painted_wood"]
+[ext_resource type="Script" path="res://scripts/environment/dead_vines.gd" id="8_dead_vines"]
+[ext_resource type="Script" path="res://scripts/environment/dead_tree.gd" id="9_dead_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/planter_pot_clay/planter_pot_clay.gltf" id="10_planter_pot_"]
+[ext_resource type="PackedScene" path="res://assets/models/ceramic_pot/ceramic_pot.gltf" id="11_ceramic_pot"]
+[ext_resource type="PackedScene" path="res://assets/models/watering_can_metal_01/watering_can_metal_01.gltf" id="12_watering_can"]
+[ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="13_Rockingchair"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="14_wooden_bucke"]
+[ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="15_small_wooden"]
+[ext_resource type="PackedScene" path="res://assets/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="16_dry_branches"]
+
+[sub_resource type="BoxShape3D" id="Shape_North"]
+size = Vector3(12, 2.65, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_South"]
+size = Vector3(12, 2.65, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_West"]
+size = Vector3(0.2, 2.65, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_EastN"]
+size = Vector3(0.2, 2.65, 7)
+
+[sub_resource type="BoxShape3D" id="Shape_EastS"]
+size = Vector3(0.2, 2.65, 7)
+
+[sub_resource type="BoxShape3D" id="Shape_EastOverDoor"]
+size = Vector3(0.2, 1.1, 2)
+
+[sub_resource type="BoxMesh" id="Box_12p07_0p07_0p07"]
+size = Vector3(12.07, 0.07, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_0p07_2p65_0p07"]
+size = Vector3(0.07, 2.65, 0.07)
+
+[sub_resource type="PrismMesh" id="Prism_1p03_0p91_0p01_1"]
+left_to_right = 1
+size = Vector3(1.03, 0.91, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p5_0p85_0p01_0"]
+left_to_right = 0
+size = Vector3(0.5, 0.85, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p99_0p8_0p01_0"]
+left_to_right = 0
+size = Vector3(0.99, 0.8, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p73_0p01_1"]
+left_to_right = 1
+size = Vector3(1, 0.73, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p55_0p38_0p01_1"]
+left_to_right = 1
+size = Vector3(0.55, 0.38, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p46_0p01_0"]
+left_to_right = 0
+size = Vector3(1, 0.46, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_1p313_1p18_0p012"]
+size = Vector3(1.313, 1.18, 0.012)
+
+[sub_resource type="BoxMesh" id="Box_1p313_1p39_0p012"]
+size = Vector3(1.313, 1.39, 0.012)
+
+[sub_resource type="PrismMesh" id="Prism_0p89_0p67_0p01_0"]
+left_to_right = 0
+size = Vector3(0.89, 0.67, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p97_0p77_0p01_1"]
+left_to_right = 1
+size = Vector3(0.97, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p02_0p63_0p01_0"]
+left_to_right = 0
+size = Vector3(1.02, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p72_0p53_0p01_0"]
+left_to_right = 0
+size = Vector3(0.72, 0.53, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p57_0p51_0p01_1"]
+left_to_right = 1
+size = Vector3(0.57, 0.51, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p62_0p7_0p01_1"]
+left_to_right = 1
+size = Vector3(0.62, 0.7, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p7_0p76_0p01_1"]
+left_to_right = 1
+size = Vector3(0.7, 0.76, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p92_0p55_0p01_1"]
+left_to_right = 1
+size = Vector3(0.92, 0.55, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p8_0p38_0p01_1"]
+left_to_right = 1
+size = Vector3(0.8, 0.38, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p74_0p68_0p01_0"]
+left_to_right = 0
+size = Vector3(0.74, 0.68, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p73_0p66_0p01_1"]
+left_to_right = 1
+size = Vector3(0.73, 0.66, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p81_0p38_0p01_0"]
+left_to_right = 0
+size = Vector3(0.81, 0.38, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p04_0p41_0p01_1"]
+left_to_right = 1
+size = Vector3(1.04, 0.41, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p92_0p36_0p01_1"]
+left_to_right = 1
+size = Vector3(0.92, 0.36, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p87_0p63_0p01_0"]
+left_to_right = 0
+size = Vector3(0.87, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p95_0p58_0p01_0"]
+left_to_right = 0
+size = Vector3(0.95, 0.58, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p03_0p65_0p01_1"]
+left_to_right = 1
+size = Vector3(1.03, 0.65, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p72_0p48_0p01_0"]
+left_to_right = 0
+size = Vector3(0.72, 0.48, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p58_0p38_0p01_0"]
+left_to_right = 0
+size = Vector3(0.58, 0.38, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p75_0p53_0p01_0"]
+left_to_right = 0
+size = Vector3(0.75, 0.53, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p72_0p82_0p01_0"]
+left_to_right = 0
+size = Vector3(0.72, 0.82, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p71_0p75_0p01_0"]
+left_to_right = 0
+size = Vector3(0.71, 0.75, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p86_0p79_0p01_1"]
+left_to_right = 1
+size = Vector3(0.86, 0.79, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p87_0p95_0p01_0"]
+left_to_right = 0
+size = Vector3(0.87, 0.95, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p61_0p62_0p01_0"]
+left_to_right = 0
+size = Vector3(0.61, 0.62, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p89_0p42_0p01_0"]
+left_to_right = 0
+size = Vector3(0.89, 0.42, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p93_0p58_0p01_1"]
+left_to_right = 1
+size = Vector3(0.93, 0.58, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p53_0p69_0p01_0"]
+left_to_right = 0
+size = Vector3(0.53, 0.69, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p59_0p68_0p01_0"]
+left_to_right = 0
+size = Vector3(0.59, 0.68, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p6_0p79_0p01_0"]
+left_to_right = 0
+size = Vector3(0.6, 0.79, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p86_0p49_0p01_1"]
+left_to_right = 1
+size = Vector3(0.86, 0.49, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p47_0p71_0p01_0"]
+left_to_right = 0
+size = Vector3(0.47, 0.71, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p65_0p75_0p01_1"]
+left_to_right = 1
+size = Vector3(0.65, 0.75, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p6_0p37_0p01_1"]
+left_to_right = 1
+size = Vector3(0.6, 0.37, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p77_0p49_0p01_0"]
+left_to_right = 0
+size = Vector3(0.77, 0.49, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p84_0p73_0p01_0"]
+left_to_right = 0
+size = Vector3(0.84, 0.73, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p89_0p75_0p01_1"]
+left_to_right = 1
+size = Vector3(0.89, 0.75, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p88_0p01_0"]
+left_to_right = 0
+size = Vector3(1, 0.88, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p54_0p7_0p01_0"]
+left_to_right = 0
+size = Vector3(0.54, 0.7, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p76_0p71_0p01_0"]
+left_to_right = 0
+size = Vector3(0.76, 0.71, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p96_0p74_0p01_1"]
+left_to_right = 1
+size = Vector3(0.96, 0.74, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p87_0p65_0p01_0"]
+left_to_right = 0
+size = Vector3(0.87, 0.65, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p51_0p46_0p01_0"]
+left_to_right = 0
+size = Vector3(0.51, 0.46, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_16p07_0p07_0p07"]
+size = Vector3(16.07, 0.07, 0.07)
+
+[sub_resource type="PrismMesh" id="Prism_0p78_0p86_0p01_0"]
+left_to_right = 0
+size = Vector3(0.78, 0.86, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p67_0p74_0p01_0"]
+left_to_right = 0
+size = Vector3(0.67, 0.74, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p55_0p53_0p01_1"]
+left_to_right = 1
+size = Vector3(0.55, 0.53, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p88_0p46_0p01_1"]
+left_to_right = 1
+size = Vector3(0.88, 0.46, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p84_0p55_0p01_0"]
+left_to_right = 0
+size = Vector3(0.84, 0.55, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p81_0p59_0p01_0"]
+left_to_right = 0
+size = Vector3(0.81, 0.59, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p05_0p69_0p01_1"]
+left_to_right = 1
+size = Vector3(1.05, 0.69, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p02_0p77_0p01_1"]
+left_to_right = 1
+size = Vector3(1.02, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p86_0p44_0p01_1"]
+left_to_right = 1
+size = Vector3(0.86, 0.44, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p6_0p79_0p01_1"]
+left_to_right = 1
+size = Vector3(0.6, 0.79, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p95_0p78_0p01_0"]
+left_to_right = 0
+size = Vector3(0.95, 0.78, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p71_0p38_0p01_0"]
+left_to_right = 0
+size = Vector3(0.71, 0.38, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p77_0p56_0p01_1"]
+left_to_right = 1
+size = Vector3(0.77, 0.56, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p98_0p7_0p01_1"]
+left_to_right = 1
+size = Vector3(0.98, 0.7, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p95_0p01_1"]
+left_to_right = 1
+size = Vector3(1, 0.95, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p78_0p47_0p01_0"]
+left_to_right = 0
+size = Vector3(0.78, 0.47, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p61_0p66_0p01_0"]
+left_to_right = 0
+size = Vector3(0.61, 0.66, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p98_0p48_0p01_0"]
+left_to_right = 0
+size = Vector3(0.98, 0.48, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p05_0p76_0p01_0"]
+left_to_right = 0
+size = Vector3(1.05, 0.76, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p76_0p74_0p01_1"]
+left_to_right = 1
+size = Vector3(0.76, 0.74, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p6_0p84_0p01_0"]
+left_to_right = 0
+size = Vector3(0.6, 0.84, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p96_0p65_0p01_0"]
+left_to_right = 0
+size = Vector3(0.96, 0.65, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p85_0p76_0p01_0"]
+left_to_right = 0
+size = Vector3(0.85, 0.76, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p67_0p01_0"]
+left_to_right = 0
+size = Vector3(1, 0.67, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p03_0p61_0p01_0"]
+left_to_right = 0
+size = Vector3(1.03, 0.61, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p9_0p77_0p01_0"]
+left_to_right = 0
+size = Vector3(0.9, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p86_0p67_0p01_1"]
+left_to_right = 1
+size = Vector3(0.86, 0.67, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p9_0p63_0p01_0"]
+left_to_right = 0
+size = Vector3(0.9, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p68_0p4_0p01_1"]
+left_to_right = 1
+size = Vector3(0.68, 0.4, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_0p07_0p07_7"]
+size = Vector3(0.07, 0.07, 7)
+
+[sub_resource type="PrismMesh" id="Prism_1p02_0p46_0p01_1"]
+left_to_right = 1
+size = Vector3(1.02, 0.46, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p6_0p81_0p01_0"]
+left_to_right = 0
+size = Vector3(0.6, 0.81, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p41_0p01_0"]
+left_to_right = 0
+size = Vector3(1, 0.41, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p55_0p83_0p01_1"]
+left_to_right = 1
+size = Vector3(0.55, 0.83, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p5_0p63_0p01_1"]
+left_to_right = 1
+size = Vector3(0.5, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p65_0p77_0p01_1"]
+left_to_right = 1
+size = Vector3(0.65, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p54_0p52_0p01_1"]
+left_to_right = 1
+size = Vector3(0.54, 0.52, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p66_0p47_0p01_1"]
+left_to_right = 1
+size = Vector3(0.66, 0.47, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p63_0p8_0p01_1"]
+left_to_right = 1
+size = Vector3(0.63, 0.8, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p78_0p7_0p01_0"]
+left_to_right = 0
+size = Vector3(0.78, 0.7, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p99_0p6_0p01_1"]
+left_to_right = 1
+size = Vector3(0.99, 0.6, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p7_0p37_0p01_0"]
+left_to_right = 0
+size = Vector3(0.7, 0.37, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p59_0p54_0p01_0"]
+left_to_right = 0
+size = Vector3(0.59, 0.54, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p05_0p64_0p01_0"]
+left_to_right = 0
+size = Vector3(1.05, 0.64, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p68_0p58_0p01_1"]
+left_to_right = 1
+size = Vector3(0.68, 0.58, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p91_0p55_0p01_0"]
+left_to_right = 0
+size = Vector3(0.91, 0.55, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p03_0p41_0p01_0"]
+left_to_right = 0
+size = Vector3(1.03, 0.41, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p5_0p67_0p01_0"]
+left_to_right = 0
+size = Vector3(0.5, 0.67, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p77_0p61_0p01_0"]
+left_to_right = 0
+size = Vector3(0.77, 0.61, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p58_0p45_0p01_1"]
+left_to_right = 1
+size = Vector3(0.58, 0.45, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_0p1_2p4_0p1"]
+size = Vector3(0.1, 2.4, 0.1)
+
+[sub_resource type="BoxMesh" id="Box_0p1_0p1_2p1"]
+size = Vector3(0.1, 0.1, 2.1)
+
+[sub_resource type="BoxMesh" id="Box_0p07_1p1_0p07"]
+size = Vector3(0.07, 1.1, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_6p391_0p09_0p06"]
+size = Vector3(6.391, 0.09, 0.06)
+
+[sub_resource type="BoxMesh" id="Box_0p06_0p06_16"]
+size = Vector3(0.06, 0.06, 16)
+
+[sub_resource type="BoxMesh" id="Box_0p16_0p04_16p2"]
+size = Vector3(0.16, 0.04, 16.2)
+
+[sub_resource type="PrismMesh" id="Prism_1p04_0p54_0p01_1"]
+left_to_right = 1
+size = Vector3(1.04, 0.54, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_2p069_0p012_1p293"]
+size = Vector3(2.069, 0.012, 1.293)
+
+[sub_resource type="PrismMesh" id="Prism_0p88_0p63_0p01_0"]
+left_to_right = 0
+size = Vector3(0.88, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p92_0p78_0p01_1"]
+left_to_right = 1
+size = Vector3(0.92, 0.78, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_2p133_0p012_1p293"]
+size = Vector3(2.133, 0.012, 1.293)
+
+[sub_resource type="PrismMesh" id="Prism_1p15_0p48_0p01_0"]
+left_to_right = 0
+size = Vector3(1.15, 0.48, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p05_0p63_0p01_0p5"]
+left_to_right = 0.5
+size = Vector3(1.05, 0.63, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p1_0p81_0p01_1"]
+left_to_right = 1
+size = Vector3(1.1, 0.81, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1_0p77_0p01_0p5"]
+left_to_right = 0.5
+size = Vector3(1, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p72_0p46_0p01_0"]
+left_to_right = 0
+size = Vector3(0.72, 0.46, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p14_0p67_0p01_0"]
+left_to_right = 0
+size = Vector3(1.14, 0.67, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p67_0p77_0p01_0"]
+left_to_right = 0
+size = Vector3(0.67, 0.77, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p68_0p42_0p01_0p5"]
+left_to_right = 0.5
+size = Vector3(0.68, 0.42, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p79_0p74_0p01_0p5"]
+left_to_right = 0.5
+size = Vector3(0.79, 0.74, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_1p05_0p61_0p01_0p5"]
+left_to_right = 0.5
+size = Vector3(1.05, 0.61, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p74_0p62_0p01_1"]
+left_to_right = 1
+size = Vector3(0.74, 0.62, 0.01)
+
+[sub_resource type="PrismMesh" id="Prism_0p7_0p51_0p01_0"]
+left_to_right = 0
+size = Vector3(0.7, 0.51, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_0p12_0p14_16p3"]
+size = Vector3(0.12, 0.14, 16.3)
+
+[sub_resource type="BoxMesh" id="Box_0p025_0p34_0p025"]
+size = Vector3(0.025, 0.34, 0.025)
+
+[sub_resource type="SphereMesh" id="Sphere_finial"]
+radius = 0.09
+height = 0.3
+
+[sub_resource type="BoxMesh" id="Box_0p07_0p489_0p07"]
+size = Vector3(0.07, 0.489, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_0p07_0p978_0p07"]
+size = Vector3(0.07, 0.978, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_0p07_1p467_0p07"]
+size = Vector3(0.07, 1.467, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_0p07_1p956_0p07"]
+size = Vector3(0.07, 1.956, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_6p391_0p09_0p08"]
+size = Vector3(6.391, 0.09, 0.08)
+
+[sub_resource type="BoxMesh" id="Box_1p2_1p4_0p012"]
+size = Vector3(1.2, 1.4, 0.012)
+
+[sub_resource type="BoxMesh" id="Box_0p8_0p05_2p6"]
+size = Vector3(0.8, 0.05, 2.6)
+
+[sub_resource type="BoxMesh" id="Box_0p7_0p04_2p5"]
+size = Vector3(0.7, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="Box_0p07_0p82_0p07"]
+size = Vector3(0.07, 0.82, 0.07)
+
+[sub_resource type="BoxShape3D" id="Shape_Bench48"]
+size = Vector3(0.8, 1.0, 2.6)
+
+[sub_resource type="BoxShape3D" id="Shape_Bench146"]
+size = Vector3(0.8, 1.0, 2.6)
+
+[sub_resource type="BoxMesh" id="Box_3p6_0p09_0p06"]
+size = Vector3(3.6, 0.09, 0.06)
+
+[sub_resource type="BoxMesh" id="Box_1p1_0p012_0p9"]
+size = Vector3(1.1, 0.012, 0.9)
+
+[sub_resource type="PrismMesh" id="Prism_0p15_0p1_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.15, 0.1, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p13_0p08_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.13, 0.08, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p23_0p16_0p006_1"]
+left_to_right = 1
+size = Vector3(0.23, 0.16, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p08_0p06_0p006_0"]
+left_to_right = 0
+size = Vector3(0.08, 0.06, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p28_0p39_0p006_1"]
+left_to_right = 1
+size = Vector3(0.28, 0.39, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p23_0p17_0p006_0"]
+left_to_right = 0
+size = Vector3(0.23, 0.17, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p23_0p23_0p006_1"]
+left_to_right = 1
+size = Vector3(0.23, 0.23, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p13_0p1_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.13, 0.1, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p14_0p08_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.14, 0.08, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p21_0p14_0p006_0"]
+left_to_right = 0
+size = Vector3(0.21, 0.14, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p35_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.29, 0.35, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p23_0p21_0p006_0"]
+left_to_right = 0
+size = Vector3(0.23, 0.21, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p17_0p14_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.17, 0.14, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p08_0p11_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.08, 0.11, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p17_0p16_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.17, 0.16, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p11_0p11_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.11, 0.11, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p28_0p23_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.28, 0.23, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p14_0p16_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.14, 0.16, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p11_0p08_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.11, 0.08, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p17_0p18_0p006_1"]
+left_to_right = 1
+size = Vector3(0.17, 0.18, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p16_0p22_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.16, 0.22, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p15_0p09_0p006_1"]
+left_to_right = 1
+size = Vector3(0.15, 0.09, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p19_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.29, 0.19, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p25_0p32_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.25, 0.32, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p22_0p006_0"]
+left_to_right = 0
+size = Vector3(0.29, 0.22, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p2_0p12_0p006_1"]
+left_to_right = 1
+size = Vector3(0.2, 0.12, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p24_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.29, 0.24, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p26_0p2_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.26, 0.2, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p28_0p24_0p006_1"]
+left_to_right = 1
+size = Vector3(0.28, 0.24, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p14_0p17_0p006_0"]
+left_to_right = 0
+size = Vector3(0.14, 0.17, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p1_0p12_0p006_0"]
+left_to_right = 0
+size = Vector3(0.1, 0.12, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p09_0p06_0p006_1"]
+left_to_right = 1
+size = Vector3(0.09, 0.06, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p11_0p11_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.11, 0.11, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p22_0p19_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.22, 0.19, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p21_0p2_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.21, 0.2, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p28_0p22_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.28, 0.22, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p24_0p27_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.24, 0.27, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p27_0p31_0p006_1"]
+left_to_right = 1
+size = Vector3(0.27, 0.31, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p16_0p19_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.16, 0.19, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p15_0p13_0p006_0"]
+left_to_right = 0
+size = Vector3(0.15, 0.13, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p13_0p11_0p006_1"]
+left_to_right = 1
+size = Vector3(0.13, 0.11, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p39_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.29, 0.39, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p15_0p15_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.15, 0.15, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p26_0p18_0p006_1"]
+left_to_right = 1
+size = Vector3(0.26, 0.18, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p09_0p12_0p006_0p7"]
+left_to_right = 0.7
+size = Vector3(0.09, 0.12, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p22_0p25_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.22, 0.25, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p28_0p26_0p006_0"]
+left_to_right = 0
+size = Vector3(0.28, 0.26, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p18_0p21_0p006_1"]
+left_to_right = 1
+size = Vector3(0.18, 0.21, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p27_0p27_0p006_0"]
+left_to_right = 0
+size = Vector3(0.27, 0.27, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p14_0p16_0p006_1"]
+left_to_right = 1
+size = Vector3(0.14, 0.16, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p09_0p1_0p006_1"]
+left_to_right = 1
+size = Vector3(0.09, 0.1, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p21_0p25_0p006_0"]
+left_to_right = 0
+size = Vector3(0.21, 0.25, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p29_0p27_0p006_0p3"]
+left_to_right = 0.3
+size = Vector3(0.29, 0.27, 0.006)
+
+[sub_resource type="PrismMesh" id="Prism_0p26_0p22_0p006_0"]
+left_to_right = 0
+size = Vector3(0.26, 0.22, 0.006)
+
+[sub_resource type="BoxMesh" id="Box_0p95_0p06_0p05"]
+size = Vector3(0.95, 0.06, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p95_0p1_0p05"]
+size = Vector3(0.95, 0.1, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p08_2p14_0p05"]
+size = Vector3(0.08, 2.14, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p82_1_0p01"]
+size = Vector3(0.82, 1, 0.01)
+
+[node name="Conservatory" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Glass" type="Node3D" parent="."]
+
+[node name="Interior" type="Node3D" parent="."]
+
+[node name="Vines" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+size = Vector3(12, 0.08, 16)
+material = ExtResource("2_cobblestone")
+use_collision = true
+
+[node name="BaseNorth" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, -8)
+size = Vector3(12.35, 0.75, 0.35)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="BaseSouth" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 8)
+size = Vector3(12.35, 0.75, 0.35)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="BaseWest" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.375, 0)
+size = Vector3(0.35, 0.75, 16)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="BaseEastN" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.375, -4.5)
+size = Vector3(0.35, 0.75, 7)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="BaseEastS" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.375, 4.5)
+size = Vector3(0.35, 0.75, 7)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="DoorStep" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 0, 0)
+size = Vector3(0.6, 0.08, 2.2)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="CapN" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -8)
+size = Vector3(12.5, 0.07, 0.48)
+material = ExtResource("1_castle_stone")
+
+[node name="CapS" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 8)
+size = Vector3(12.5, 0.07, 0.48)
+material = ExtResource("1_castle_stone")
+
+[node name="CapW" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.78, 0)
+size = Vector3(0.48, 0.07, 16)
+material = ExtResource("1_castle_stone")
+
+[node name="CapEN" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.78, -4.5)
+size = Vector3(0.48, 0.07, 7)
+material = ExtResource("1_castle_stone")
+
+[node name="CapES" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.78, 4.5)
+size = Vector3(0.48, 0.07, 7)
+material = ExtResource("1_castle_stone")
+
+[node name="GlassWalls" type="StaticBody3D" parent="Structure"]
+
+[node name="North" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.075, -8)
+shape = SubResource("Shape_North")
+
+[node name="South" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.075, 8)
+shape = SubResource("Shape_South")
+
+[node name="West" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 0)
+shape = SubResource("Shape_West")
+
+[node name="EastN" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -4.5)
+shape = SubResource("Shape_EastN")
+
+[node name="EastS" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 4.5)
+shape = SubResource("Shape_EastS")
+
+[node name="EastOverDoor" type="CollisionShape3D" parent="Structure/GlassWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.85, 0)
+shape = SubResource("Shape_EastOverDoor")
+
+[node name="M1" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, 8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M2" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M3" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M4" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M5" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6667, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M6" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3333, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M7" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M8" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66667, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M9" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66667, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M10" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M11" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3333, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M12" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6667, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M13" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="Shard14" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -5.4849, 1.7465, 8)
+mesh = SubResource("Prism_1p03_0p91_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard15" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7486, 1.2171, 8)
+mesh = SubResource("Prism_0p5_0p85_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard16" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -5.1618, 1.7989, 8)
+mesh = SubResource("Prism_0p99_0p8_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard17" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -5.4977, 3.0349, 8)
+mesh = SubResource("Prism_1_0p73_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard18" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -5.724, 3.2119, 8)
+mesh = SubResource("Prism_0p55_0p38_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard19" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4994, 2.4288, 8)
+mesh = SubResource("Prism_1_0p46_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M20" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, 8)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M21" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6667, 2.8, 8)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M22" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3333, 1.495, 8)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard23" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -1.1094, 3.0654, 8)
+mesh = SubResource("Prism_0p89_0p67_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard24" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.152, 2.5875, 8)
+mesh = SubResource("Prism_0p97_0p77_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard25" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -1.1752, 3.0828, 8)
+mesh = SubResource("Prism_1p02_0p63_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard26" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30615, 1.0546, 8)
+mesh = SubResource("Prism_0p72_0p53_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard27" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38037, 1.0434, 8)
+mesh = SubResource("Prism_0p57_0p51_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard28" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35909, 1.1398, 8)
+mesh = SubResource("Prism_0p62_0p7_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M29" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3333, 1.495, 8)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard30" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6514, 2.5816, 8)
+mesh = SubResource("Prism_0p7_0p76_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard31" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 1.1278, 3.1272, 8)
+mesh = SubResource("Prism_0p92_0p55_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard32" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 1.0644, 3.2112, 8)
+mesh = SubResource("Prism_0p8_0p38_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard33" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7044, 1.1313, 8)
+mesh = SubResource("Prism_0p74_0p68_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard34" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2999, 1.119, 8)
+mesh = SubResource("Prism_0p73_0p66_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M35" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.8, 8)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M36" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3333, 1.495, 8)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard37" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 5.5974, 3.2119, 8)
+mesh = SubResource("Prism_0p81_0p38_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard38" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4791, 2.4045, 8)
+mesh = SubResource("Prism_1p04_0p41_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard39" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5377, 2.3815, 8)
+mesh = SubResource("Prism_0p92_0p36_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M40" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.79, -8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M41" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.2, -8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M42" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3.4, -8)
+mesh = SubResource("Box_12p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M43" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M44" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6667, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M45" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3333, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M46" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M47" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66667, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M48" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66667, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M49" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M50" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3333, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M51" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6667, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M52" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="Shard53" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5665, 1.1068, -8)
+mesh = SubResource("Prism_0p87_0p63_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard54" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5266, 1.0796, -8)
+mesh = SubResource("Prism_0p95_0p58_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard55" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 5.4842, 3.0744, -8)
+mesh = SubResource("Prism_1p03_0p65_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard56" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.6408, 2.4389, -8)
+mesh = SubResource("Prism_0p72_0p48_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard57" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.7084, 2.3921, -8)
+mesh = SubResource("Prism_0p58_0p38_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard58" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 3.7087, 3.1369, -8)
+mesh = SubResource("Prism_0p75_0p53_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard59" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 3.6946, 2.9888, -8)
+mesh = SubResource("Prism_0p72_0p82_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard60" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 2.3546, 1.8246, -8)
+mesh = SubResource("Prism_0p71_0p75_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard61" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 2.9019, 1.8064, -8)
+mesh = SubResource("Prism_0p86_0p79_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard62" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8996, 1.2647, -8)
+mesh = SubResource("Prism_0p87_0p95_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard63" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.029, 2.5104, -8)
+mesh = SubResource("Prism_0p61_0p62_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard64" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.8882, 2.4112, -8)
+mesh = SubResource("Prism_0p89_0p42_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard65" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.4672, 2.4894, -8)
+mesh = SubResource("Prism_0p93_0p58_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard66" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.93396, 1.8542, -8)
+mesh = SubResource("Prism_0p53_0p69_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard67" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.7056, 1.132, -8)
+mesh = SubResource("Prism_0p59_0p68_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard68" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.36697, 1.1848, -8)
+mesh = SubResource("Prism_0p6_0p79_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard69" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.23857, 1.9555, -8)
+mesh = SubResource("Prism_0p86_0p49_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard70" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.43076, 2.557, -8)
+mesh = SubResource("Prism_0p47_0p71_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard71" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.34148, 3.0256, -8)
+mesh = SubResource("Prism_0p65_0p75_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard72" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.36571, 3.2149, -8)
+mesh = SubResource("Prism_0p6_0p37_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard73" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -1.6168, 1.9564, -8)
+mesh = SubResource("Prism_0p77_0p49_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard74" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.0858, 1.1539, -8)
+mesh = SubResource("Prism_0p84_0p73_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M75" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.6667, 1.495, -8)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard76" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -3.78, 1.8237, -8)
+mesh = SubResource("Prism_0p89_0p75_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard77" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.8328, 1.2321, -8)
+mesh = SubResource("Prism_1_0p88_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard78" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.602, 2.5504, -8)
+mesh = SubResource("Prism_0p54_0p7_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard79" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.7155, 2.5565, -8)
+mesh = SubResource("Prism_0p76_0p71_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M80" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.3333, 1.495, -8)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard81" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -5.1469, 3.0308, -8)
+mesh = SubResource("Prism_0p96_0p74_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard82" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -5.5658, 3.0773, -8)
+mesh = SubResource("Prism_0p87_0p65_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard83" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -5.7463, 3.1703, -8)
+mesh = SubResource("Prism_0p51_0p46_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M84" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 0.79, 0)
+mesh = SubResource("Box_16p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M85" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.2, 0)
+mesh = SubResource("Box_16p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M86" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 3.4, 0)
+mesh = SubResource("Box_16p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M87" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M88" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -6.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M89" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -5.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M90" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -4)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M91" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -2.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M92" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, -1.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M93" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 0)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M94" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 1.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M95" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 2.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M96" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 4)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M97" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 5.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M98" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 6.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M99" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M100" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.8, -7.3333)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard101" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.2188, -4.9427)
+mesh = SubResource("Prism_0p78_0p86_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard102" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 1.8298, -4.3354)
+mesh = SubResource("Prism_0p67_0p74_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard103" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.4626, -4.276)
+mesh = SubResource("Prism_0p55_0p53_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard104" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.4284, -4.4397)
+mesh = SubResource("Prism_0p88_0p46_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard105" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.4726, -4.9124)
+mesh = SubResource("Prism_0p84_0p55_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard106" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.1043, -3.071)
+mesh = SubResource("Prism_0p81_0p59_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard107" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.0548, -3.4739)
+mesh = SubResource("Prism_1p05_0p69_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard108" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5844, -3.1747)
+mesh = SubResource("Prism_1p02_0p77_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M109" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.495, -2)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard110" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.1803, -2.2353)
+mesh = SubResource("Prism_0p86_0p44_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard111" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5951, -1.6327)
+mesh = SubResource("Prism_0p6_0p79_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M112" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.495, -0.66667)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard113" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5893, -0.8573)
+mesh = SubResource("Prism_0p95_0p78_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard114" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.3918, -0.97778)
+mesh = SubResource("Prism_0p71_0p38_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M115" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.8, 0.66667)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard116" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.0684, 2.2805)
+mesh = SubResource("Prism_0p77_0p56_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard117" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.1376, 2.1755)
+mesh = SubResource("Prism_0p98_0p7_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard118" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.2671, 2.1681)
+mesh = SubResource("Prism_1_0p95_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard119" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.4355, 1.7221)
+mesh = SubResource("Prism_0p78_0p47_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard120" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5322, 1.6368)
+mesh = SubResource("Prism_0p61_0p66_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard121" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.159, 2.1785)
+mesh = SubResource("Prism_0p98_0p48_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M122" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.495, 3.3333)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M123" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.8, 3.3333)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard124" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 1.8184, 4.8079)
+mesh = SubResource("Prism_1p05_0p76_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard125" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.1583, 4.9509)
+mesh = SubResource("Prism_0p76_0p74_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard126" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.619, 4.3016)
+mesh = SubResource("Prism_0p6_0p84_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard127" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5248, 4.4788)
+mesh = SubResource("Prism_0p96_0p65_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard128" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.021, 4.9081)
+mesh = SubResource("Prism_0p85_0p76_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard129" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.0628, 6.1676)
+mesh = SubResource("Prism_1_0p67_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard130" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.5041, 5.8506)
+mesh = SubResource("Prism_1p03_0p61_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard131" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 1.8154, 7.5523)
+mesh = SubResource("Prism_0p9_0p77_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard132" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 1.1234, 7.5696)
+mesh = SubResource("Prism_0p86_0p67_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard133" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, -6, 3.0857, 7.5493)
+mesh = SubResource("Prism_0p9_0p63_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard134" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 2.4011, 7.6577)
+mesh = SubResource("Prism_0p68_0p4_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M135" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.79, -4.5)
+mesh = SubResource("Box_0p07_0p07_7")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M136" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.79, 4.5)
+mesh = SubResource("Box_0p07_0p07_7")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M137" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.2, -4.5)
+mesh = SubResource("Box_0p07_0p07_7")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M138" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.2, 4.5)
+mesh = SubResource("Box_0p07_0p07_7")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M139" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 3.4, 0)
+mesh = SubResource("Box_16p07_0p07_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M140" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M141" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 6.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M142" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 5.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M143" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 4)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M144" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 2.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M145" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 1.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M146" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -1.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M147" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -2.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M148" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -4)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M149" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -5.3333)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M150" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -6.6667)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M151" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -8)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="Shard152" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1696, 7.4892)
+mesh = SubResource("Prism_1p02_0p46_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard153" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 2.9925, 6.969)
+mesh = SubResource("Prism_0p6_0p81_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard154" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1938, 7.1653)
+mesh = SubResource("Prism_1_0p41_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M155" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.495, 6)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M156" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.8, 6)
+mesh = SubResource("Box_1p313_1p18_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M157" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.495, 4.6667)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard158" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 2.9849, 5.0561)
+mesh = SubResource("Prism_0p55_0p83_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard159" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.0851, 5.0818)
+mesh = SubResource("Prism_0p5_0p63_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard160" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.0158, 5.0079)
+mesh = SubResource("Prism_0p65_0p77_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M161" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.495, 3.3333)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M162" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.495, 2)
+mesh = SubResource("Box_1p313_1p39_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard163" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.4619, 1.6053)
+mesh = SubResource("Prism_0p54_0p52_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard164" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1643, 2.3369)
+mesh = SubResource("Prism_0p66_0p47_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard165" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.002, 2.3536)
+mesh = SubResource("Prism_0p63_0p8_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard166" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.1387, -1.7233)
+mesh = SubResource("Prism_0p78_0p7_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard167" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 1.0877, -2.1701)
+mesh = SubResource("Prism_0p99_0p6_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard168" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.3832, -3.0151)
+mesh = SubResource("Prism_0p7_0p37_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard169" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.13, -3.704)
+mesh = SubResource("Prism_0p59_0p54_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard170" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.5194, -4.5263)
+mesh = SubResource("Prism_1p05_0p64_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard171" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1121, -4.3382)
+mesh = SubResource("Prism_0p68_0p58_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard172" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1233, -4.8794)
+mesh = SubResource("Prism_0p91_0p55_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard173" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.4051, -5.8488)
+mesh = SubResource("Prism_1p03_0p41_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard174" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 2.5368, -5.585)
+mesh = SubResource("Prism_0p5_0p67_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard175" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.0935, -7.6129)
+mesh = SubResource("Prism_0p77_0p61_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="Shard176" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 6, 3.1768, -6.9572)
+mesh = SubResource("Prism_0p58_0p45_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M177" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2, -1)
+mesh = SubResource("Box_0p1_2p4_0p1")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M178" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2, 1)
+mesh = SubResource("Box_0p1_2p4_0p1")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M179" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.3, 0)
+mesh = SubResource("Box_0p1_0p1_2p1")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M180" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, -1.5)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M181" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.075, 1.5)
+mesh = SubResource("Box_0p07_2p65_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M182" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.85, 0)
+mesh = SubResource("Box_0p07_1p1_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M183" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -8)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M184" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -6.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M185" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -5.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M186" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -4)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M187" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -2.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M188" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -1.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M189" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 0)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M190" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 1.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M191" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 2.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M192" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 4)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M193" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 5.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M194" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 6.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M195" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 8)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M196" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02, 4.126, 0)
+mesh = SubResource("Box_0p06_0p06_16")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M197" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.04, 4.852, 0)
+mesh = SubResource("Box_0p06_0p06_16")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M198" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.08, 3.35, 0)
+mesh = SubResource("Box_0p16_0p04_16p2")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="RoofShard199" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 3.72, 4.236, -7.3333)
+mesh = SubResource("Prism_1p04_0p54_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard200" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 5.7, 3.51, -4.6667)
+mesh = SubResource("Prism_0p84_0p55_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M201" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3.03, 4.539, -4.6667)
+mesh = SubResource("Box_2p069_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard202" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 5.7, 3.51, -3.3333)
+mesh = SubResource("Prism_0p88_0p63_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard203" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 3.72, 4.236, -3.3333)
+mesh = SubResource("Prism_0p92_0p78_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M204" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 1.02, 5.276, -3.3333)
+mesh = SubResource("Box_2p133_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard205" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 3.72, 4.236, -0.66667)
+mesh = SubResource("Prism_1p15_0p48_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M206" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 1.02, 5.276, -0.66667)
+mesh = SubResource("Box_2p133_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard207" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 5.7, 3.51, 0.66667)
+mesh = SubResource("Prism_1p05_0p63_0p01_0p5")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard208" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 1.74, 4.962, 2)
+mesh = SubResource("Prism_1p1_0p81_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M209" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3.03, 4.539, 4.6667)
+mesh = SubResource("Box_2p069_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard210" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, -0.0014448, 1, 0, -1, -0.0014448, 0, 3.72, 4.236, 7.3333)
+mesh = SubResource("Prism_1_0p77_0p01_0p5")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M211" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -8)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M212" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -6.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M213" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -5.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M214" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -4)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M215" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -2.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M216" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -1.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M217" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 0)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M218" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 1.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M219" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 2.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M220" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 4)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M221" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 5.3333)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M222" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 6.6667)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M223" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 8)
+mesh = SubResource("Box_6p391_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M224" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02, 4.126, 0)
+mesh = SubResource("Box_0p06_0p06_16")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M225" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.04, 4.852, 0)
+mesh = SubResource("Box_0p06_0p06_16")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M226" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.08, 3.35, 0)
+mesh = SubResource("Box_0p16_0p04_16p2")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="RoofShard227" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -3.72, 4.236, -7.3333)
+mesh = SubResource("Prism_0p72_0p46_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard228" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -5.7, 3.51, -6)
+mesh = SubResource("Prism_1p14_0p67_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M229" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3.03, 4.539, -6)
+mesh = SubResource("Box_2p069_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M230" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -1.02, 5.276, -6)
+mesh = SubResource("Box_2p133_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard231" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -1.74, 4.962, -3.3333)
+mesh = SubResource("Prism_0p67_0p77_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard232" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -1.74, 4.962, -2)
+mesh = SubResource("Prism_0p68_0p42_0p01_0p5")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M233" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -1.02, 5.276, -0.66667)
+mesh = SubResource("Box_2p133_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard234" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -5.7, 3.51, 0.66667)
+mesh = SubResource("Prism_0p79_0p74_0p01_0p5")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard235" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -5.7, 3.51, 2)
+mesh = SubResource("Prism_1p05_0p61_0p01_0p5")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M236" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -5.01, 3.813, 3.3333)
+mesh = SubResource("Box_2p069_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard237" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -5.7, 3.51, 6)
+mesh = SubResource("Prism_0p74_0p62_0p01_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="RoofShard238" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0, 0, 1, 0.0014448, 1, 0, -1, 0.0014448, 0, -3.72, 4.236, 7.3333)
+mesh = SubResource("Prism_0p7_0p51_0p01_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M239" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -1.02, 5.276, 7.3333)
+mesh = SubResource("Box_2p133_0p012_1p293")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M240" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.64, 0)
+mesh = SubResource("Box_0p12_0p14_16p3")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M241" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M242" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -7.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M243" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -7.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M244" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -6.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M245" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -6.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M246" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M247" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -5.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M248" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -5.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M249" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -4.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M250" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -4.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M251" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M252" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -3.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M253" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -3.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M254" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -2.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M255" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -2.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M256" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M257" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -1.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M258" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -1.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M259" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -0.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M260" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, -0.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M261" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 0)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M262" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 0.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M263" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 0.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M264" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 1.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M265" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 1.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M266" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M267" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 2.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M268" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 2.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M269" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 3.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M270" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 3.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M271" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M272" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 4.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M273" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 4.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M274" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 5.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M275" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 5.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M276" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M277" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 6.4)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M278" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 6.8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M279" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 7.2)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M280" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 7.6)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="M281" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.86, 8)
+mesh = SubResource("Box_0p025_0p34_0p025")
+material_override = ExtResource("3_rusty_iron")
+cast_shadow = 0
+
+[node name="Finial282" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.15, -8.1)
+mesh = SubResource("Sphere_finial")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="Finial283" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.15, 8.1)
+mesh = SubResource("Sphere_finial")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M284" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6667, 3.6444, -8)
+mesh = SubResource("Box_0p07_0p489_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M285" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3333, 3.8889, -8)
+mesh = SubResource("Box_0p07_0p978_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M286" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.1333, -8)
+mesh = SubResource("Box_0p07_1p467_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M287" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66667, 4.3778, -8)
+mesh = SubResource("Box_0p07_1p956_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M288" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66667, 4.3778, -8)
+mesh = SubResource("Box_0p07_1p956_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M289" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.1333, -8)
+mesh = SubResource("Box_0p07_1p467_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M290" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3333, 3.8889, -8)
+mesh = SubResource("Box_0p07_0p978_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M291" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6667, 3.6444, -8)
+mesh = SubResource("Box_0p07_0p489_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M292" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, -8)
+mesh = SubResource("Box_6p391_0p09_0p08")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M293" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, -8)
+mesh = SubResource("Box_6p391_0p09_0p08")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M294" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67, 4.3, -8)
+mesh = SubResource("Box_1p2_1p4_0p012")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="M295" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6667, 3.6444, 8)
+mesh = SubResource("Box_0p07_0p489_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M296" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3333, 3.8889, 8)
+mesh = SubResource("Box_0p07_0p978_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M297" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.1333, 8)
+mesh = SubResource("Box_0p07_1p467_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M298" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66667, 4.3778, 8)
+mesh = SubResource("Box_0p07_1p956_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M299" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66667, 4.3778, 8)
+mesh = SubResource("Box_0p07_1p956_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M300" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.1333, 8)
+mesh = SubResource("Box_0p07_1p467_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M301" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3333, 3.8889, 8)
+mesh = SubResource("Box_0p07_0p978_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M302" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6667, 3.6444, 8)
+mesh = SubResource("Box_0p07_0p489_0p07")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M303" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, 0.34425, 0, -0.34425, 0.93888, 0, 0, 0, 1, 3, 4.5, 8)
+mesh = SubResource("Box_6p391_0p09_0p08")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M304" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(0.93888, -0.34425, 0, 0.34425, 0.93888, 0, 0, 0, 1, -3, 4.5, 8)
+mesh = SubResource("Box_6p391_0p09_0p08")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="BedKerb" type="CSGBox3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.35, 0)
+size = Vector3(0.12, 0.6, 14.4)
+material = ExtResource("1_castle_stone")
+use_collision = true
+
+[node name="BedSoil" type="CSGBox3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0.6, 0)
+size = Vector3(0.85, 0.1, 14.4)
+material = ExtResource("6_soil_leaves")
+
+[node name="DeadShrub0" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(0.82368, 0, 0.56705, 0, 1, 0, -0.56705, 0, 0.82368, -5.35, 0.62, -6.5173)
+script = ExtResource("9_dead_tree")
+tree_seed = 300
+height = 1.02
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub1" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(0.15904, 0, 0.98727, 0, 1, 0, -0.98727, 0, 0.15904, -5.35, 0.62, -5.0421)
+script = ExtResource("9_dead_tree")
+tree_seed = 301
+height = 1.72
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub2" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(0.54665, 0, -0.83736, 0, 1, 0, 0.83736, 0, 0.54665, -5.35, 0.62, -3.0564)
+script = ExtResource("9_dead_tree")
+tree_seed = 302
+height = 1.09
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub3" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(0.61975, 0, 0.7848, 0, 1, 0, -0.7848, 0, 0.61975, -5.35, 0.62, -0.94762)
+script = ExtResource("9_dead_tree")
+tree_seed = 303
+height = 1.19
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub4" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(-0.87592, 0, -0.48246, 0, 1, 0, 0.48246, 0, -0.87592, -5.35, 0.62, 0.44281)
+script = ExtResource("9_dead_tree")
+tree_seed = 304
+height = 1.64
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub5" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(-0.31795, 0, 0.94811, 0, 1, 0, -0.94811, 0, -0.31795, -5.35, 0.62, 2.2631)
+script = ExtResource("9_dead_tree")
+tree_seed = 305
+height = 1.11
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub6" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(-0.46846, 0, -0.88349, 0, 1, 0, 0.88349, 0, -0.46846, -5.35, 0.62, 3.9849)
+script = ExtResource("9_dead_tree")
+tree_seed = 306
+height = 1.12
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="DeadShrub7" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(-0.53181, 0, 0.84687, 0, 1, 0, -0.84687, 0, -0.53181, -5.35, 0.62, 5.7112)
+script = ExtResource("9_dead_tree")
+tree_seed = 307
+height = 1.03
+trunk_radius = 0.035
+branch_levels = 3
+
+[node name="M305" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.95, -5.2)
+mesh = SubResource("Box_0p8_0p05_2p6")
+material_override = ExtResource("4_old_wood")
+
+[node name="M306" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.35, -5.2)
+mesh = SubResource("Box_0p7_0p04_2p5")
+material_override = ExtResource("4_old_wood")
+
+[node name="M307" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, 0.53, -6.42)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M308" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.48, 0.53, -6.42)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M309" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, 0.53, -3.98)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M310" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.48, 0.53, -3.98)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="Bench48" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.5, -5.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Interior/Bench48"]
+shape = SubResource("Shape_Bench48")
+
+[node name="Planter311" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.58918, 0, 0.75016, 0, 0.95387, 0, -0.75016, 0, 0.58918, 5.3686, 0.98, -4.1421)
+
+[node name="Planter312" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.73783, 0, -0.99174, 0, 1.2361, 0, 0.99174, 0, 0.73783, 4.9583, 0.98, -6.1787)
+
+[node name="Planter313" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.98551, 0, -0.56415, 0, 1.1356, 0, 0.56415, 0, -0.98551, 5.1385, 0.98, -4.6324)
+
+[node name="Planter314" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.17523, 0, -0.93359, 0, 0.94989, 0, 0.93359, 0, -0.17523, 5.3991, 0.98, -5.4792)
+
+[node name="Planter315" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.1279, 0, 1.1405, 0, 1.1477, 0, -1.1405, 0, 0.1279, 5.148, 0.98, -4.3189)
+
+[node name="Planter316" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.51756, 0, -1.281, 0, 1.3816, 0, 1.281, 0, 0.51756, 5.0397, 0.98, -4.1975)
+
+[node name="Planter317" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.1014, 0, 1.0953, 0, 1.1, 0, -1.0953, 0, -0.1014, 5.1723, 0.37, -5.2018)
+
+[node name="Planter318" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.17065, 0, -1.0867, 0, 1.1, 0, 1.0867, 0, -0.17065, 5.0048, 0.37, -6.0443)
+
+[node name="Planter319" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(1.0136, 0, -0.4273, 0, 1.1, 0, 0.4273, 0, 1.0136, 4.9722, 0.37, -4.6594)
+
+[node name="M320" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.95, 4.6)
+mesh = SubResource("Box_0p8_0p05_2p6")
+material_override = ExtResource("4_old_wood")
+
+[node name="M321" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.35, 4.6)
+mesh = SubResource("Box_0p7_0p04_2p5")
+material_override = ExtResource("4_old_wood")
+
+[node name="M322" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, 0.53, 3.38)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M323" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.48, 0.53, 3.38)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M324" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.82, 0.53, 5.82)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="M325" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.48, 0.53, 5.82)
+mesh = SubResource("Box_0p07_0p82_0p07")
+material_override = ExtResource("4_old_wood")
+
+[node name="Bench146" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0.5, 4.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Interior/Bench146"]
+shape = SubResource("Shape_Bench146")
+
+[node name="Planter326" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.18172, 0, 1.0191, 0, 1.0351, 0, -1.0191, 0, 0.18172, 5.3758, 0.98, 4.5151)
+
+[node name="Planter327" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.64648, 0, -0.93074, 0, 1.1332, 0, 0.93074, 0, -0.64648, 5.378, 0.98, 3.992)
+
+[node name="Planter328" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.47187, 0, 0.82842, 0, 0.95339, 0, -0.82842, 0, -0.47187, 5.2755, 0.98, 3.9033)
+
+[node name="Planter329" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.99189, 0, -0.91749, 0, 1.3512, 0, 0.91749, 0, -0.99189, 5.092, 0.98, 5.467)
+
+[node name="Planter330" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.15783, 0, -0.95777, 0, 0.97068, 0, 0.95777, 0, -0.15783, 4.9551, 0.98, 3.894)
+
+[node name="Planter331" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-0.11753, 1.1942, -4.3867e-06, 0, -4.4078e-06, -1.2, -1.1942, -0.11753, 4.3173e-07, 5.108, 1.1, 4.9057)
+
+[node name="Planter332" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(1.0995, 0, 0.033618, 0, 1.1, 0, -0.033618, 0, 1.0995, 5.0539, 0.37, 4.6346)
+
+[node name="Planter333" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.19414, 0, -1.0827, 0, 1.1, 0, 1.0827, 0, 0.19414, 4.9745, 0.37, 4.69)
+
+[node name="Planter334" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(0.83166, 0, 0.71995, 0, 1.1, 0, -0.71995, 0, 0.83166, 5.3395, 0.37, 3.9464)
+
+[node name="Planter335" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-1.15, -0.60621, 2.2267e-06, 0, -4.7752e-06, -1.3, 0.60621, -1.15, 4.2242e-06, 2.6, 0.04, -1.8)
+
+[node name="Planter336" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(-1.0907, -0.70739, 2.5984e-06, 0, -4.7752e-06, -1.3, 0.70739, -1.0907, 4.0063e-06, -2.2, 0.04, 3.2)
+
+[node name="Planter337" parent="Interior" instance=ExtResource("10_planter_pot_")]
+transform = Transform3D(1.2814, -0.21941, 8.0594e-07, 0, -4.7752e-06, -1.3, 0.21941, 1.2814, -4.7067e-06, 3.8, 0.04, 6.4)
+
+[node name="Ceramic338" parent="Interior" instance=ExtResource("11_ceramic_pot")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -3.6, 0.04, -7)
+
+[node name="Ceramic339" parent="Interior" instance=ExtResource("11_ceramic_pot")]
+transform = Transform3D(-0.070731, 0.41009, 0.9093, 0.98545, 0.16997, 0, -0.15455, 0.89607, -0.41615, 4.9, 0.04, -1.6)
+
+[node name="Watering340" parent="Interior" instance=ExtResource("12_watering_can")]
+transform = Transform3D(-0.5885, 0, 0.8085, 0, 1, 0, -0.8085, 0, -0.5885, -2.8, 0.04, -2.6)
+
+[node name="Wooden341" parent="Interior" instance=ExtResource("14_wooden_bucke")]
+transform = Transform3D(-3.2235e-06, -0.87758, 0.47943, 1, -3.6732e-06, 0, 1.761e-06, 0.47943, 0.87758, 4.5, 0.04, 2.2)
+
+[node name="Small342" parent="Interior" instance=ExtResource("15_small_wooden")]
+transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 1, 0.04, -6.4)
+
+[node name="Dry343" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(0.4536, 0, 0.89121, 0, 1, 0, -0.89121, 0, 0.4536, 1.5, 0.04, 1.8)
+
+[node name="Dry344" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(-0.65364, 0, -0.7568, 0, 1, 0, 0.7568, 0, -0.65364, -1.8, 0.04, -5.2)
+
+[node name="RockingChair" parent="Interior" instance=ExtResource("13_Rockingchair")]
+transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -2.2, 0.04, 6.2)
+
+[node name="DeadTree" type="StaticBody3D" parent="Interior"]
+transform = Transform3D(0.62161, 0, 0.78333, 0, 1, 0, -0.78333, 0, 0.62161, -1, 0.1, -2.4)
+script = ExtResource("9_dead_tree")
+tree_seed = 4242
+height = 11.0
+trunk_radius = 0.3
+
+[node name="Dry345" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(1.0575, 0, 0.33334, 0, 1.1088, 0, -0.33334, 0, 1.0575, 3.2833, 0.04, -1.8041)
+
+[node name="Dry346" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(-0.81607, 0, -0.080992, 0, 0.82008, 0, 0.080992, 0, -0.81607, -4.1638, 0.04, 6.0815)
+
+[node name="Dry347" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(0.41112, 0, -0.92787, 0, 1.0149, 0, 0.92787, 0, 0.41112, 1.4423, 0.04, 3.6648)
+
+[node name="Dry348" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(-0.62821, 0, 0.45125, 0, 0.77348, 0, -0.45125, 0, -0.62821, -0.8602, 0.04, 6.2191)
+
+[node name="Dry349" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(0.72355, 0, 0.31804, 0, 0.79037, 0, -0.31804, 0, 0.72355, -3.8032, 0.04, -4.5911)
+
+[node name="Dry350" parent="Interior" instance=ExtResource("16_dry_branches")]
+transform = Transform3D(-0.3128, 0, -0.81664, 0, 0.8745, 0, 0.81664, 0, -0.3128, 1.154, 0.04, 5.6487)
+
+[node name="M351" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(0.80131, -0.35784, 0.47943, 0.40776, 0.91309, 0, -0.43776, 0.19549, 0.87758, 1.6, 0.9, 1)
+mesh = SubResource("Box_3p6_0p09_0p06")
+material_override = ExtResource("3_rusty_iron")
+
+[node name="M352" type="MeshInstance3D" parent="Interior"]
+transform = Transform3D(0.80131, -0.35784, 0.47943, 0.40776, 0.91309, 0, -0.43776, 0.19549, 0.87758, 2, 1.05, 1.3)
+mesh = SubResource("Box_1p1_0p012_0p9")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard353" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.96761, -0.25231, 0.0089436, 0, 0.035425, 0.99937, -0.25246, 0.967, -0.034277, 4.0553, 0.045, 0.36742)
+mesh = SubResource("Prism_0p15_0p1_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard354" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.9656, 0.2588, 0.025383, 0, -0.097611, 0.99522, 0.26004, -0.96099, -0.094253, -4.519, 0.045, -7.0398)
+mesh = SubResource("Prism_0p13_0p08_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard355" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.082116, 0.99437, -0.066968, 0, 0.067195, 0.99774, 0.99662, -0.08193, 0.0055177, -2.8351, 0.045, 6.25)
+mesh = SubResource("Prism_0p23_0p16_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard356" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.97185, -0.23502, 0.016798, 0, 0.071291, 0.99746, -0.23562, 0.96937, -0.069283, 0.34239, 0.045, -0.98621)
+mesh = SubResource("Prism_0p08_0p06_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard357" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.92457, 0.38043, -0.021061, 0, 0.055277, 0.99847, 0.38102, -0.92316, 0.051107, -3.1732, 0.045, 5.7492)
+mesh = SubResource("Prism_0p28_0p39_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard358" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.98173, -0.19028, 0.0016143, 0, 0.0084833, 0.99996, -0.19029, 0.98169, -0.0083283, 3.0192, 0.045, -4.6038)
+mesh = SubResource("Prism_0p23_0p17_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard359" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.85051, -0.52483, 0.034444, 0, 0.065487, 0.99785, -0.52596, 0.84868, -0.055698, -2.3443, 0.045, 0.57015)
+mesh = SubResource("Prism_0p23_0p23_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard360" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.89624, 0.44349, 0.0080579, 0, -0.018166, 0.99983, 0.44356, 0.8961, 0.016282, 2.3347, 0.045, -5.1297)
+mesh = SubResource("Prism_0p13_0p1_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard361" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.75166, 0.65955, -0.00088986, 0, 0.0013492, 1, 0.65955, 0.75166, -0.0010141, -1.225, 0.045, 1.1527)
+mesh = SubResource("Prism_0p14_0p08_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard362" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.12112, 0.9924, 0.021657, 0, -0.021818, 0.99976, 0.99264, -0.1211, -0.0026427, 3.0282, 0.045, -2.7472)
+mesh = SubResource("Prism_0p21_0p14_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard363" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.95802, 0.2863, -0.015057, 0, 0.05252, 0.99862, 0.28669, -0.9567, 0.050316, -2.9599, 0.045, 7.2302)
+mesh = SubResource("Prism_0p29_0p35_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard364" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.98313, -0.18267, 0.0095505, 0, 0.052212, 0.99864, -0.18292, 0.98179, -0.051331, -2.8338, 0.045, 2.0092)
+mesh = SubResource("Prism_0p23_0p21_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard365" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.35006, 0.93617, 0.032187, 0, -0.034361, 0.99941, 0.93673, 0.34985, 0.012028, 4.7409, 0.045, 2.2855)
+mesh = SubResource("Prism_0p17_0p14_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard366" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.70434, -0.70936, -0.026746, 0, -0.037678, 0.99929, -0.70987, -0.70384, -0.026538, 3.1074, 0.045, 3.1526)
+mesh = SubResource("Prism_0p08_0p11_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard367" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.1426, 0.98858, -0.048737, 0, 0.049241, 0.99879, 0.98978, 0.14243, -0.0070217, -0.13717, 0.045, 6.9901)
+mesh = SubResource("Prism_0p17_0p16_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard368" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.91129, 0.41177, 0.0016465, 0, -0.0039986, 0.99999, 0.41177, -0.91128, -0.0036439, 0.56491, 0.045, -1.3998)
+mesh = SubResource("Prism_0p11_0p11_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard369" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.50567, -0.85999, 0.068656, 0, 0.07958, 0.99683, -0.86273, -0.50407, 0.040242, 4.8867, 0.045, 2.7973)
+mesh = SubResource("Prism_0p28_0p23_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard370" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.34204, -0.93691, -0.072127, 0, -0.076757, 0.99705, -0.93968, 0.34104, 0.026254, 2.3015, 0.045, -7.1936)
+mesh = SubResource("Prism_0p14_0p16_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard371" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.4033, -0.91373, -0.049581, 0, -0.054183, 0.99853, -0.91507, -0.4027, -0.021852, -4.1596, 0.045, -1.0036)
+mesh = SubResource("Prism_0p11_0p08_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard372" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.98854, -0.15045, 0.012713, 0, 0.084199, 0.99645, -0.15098, 0.98503, -0.083234, 4.1057, 0.045, -7.2744)
+mesh = SubResource("Prism_0p17_0p18_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard373" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.91027, 0.41295, -0.029505, 0, 0.071266, 0.99746, 0.41401, 0.90796, -0.064872, 5.0246, 0.045, 0.51799)
+mesh = SubResource("Prism_0p16_0p22_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard374" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.55417, -0.83211, -0.021905, 0, -0.026316, 0.99965, -0.8324, -0.55398, -0.014584, 2.8187, 0.045, 5.2014)
+mesh = SubResource("Prism_0p15_0p09_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard375" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.69383, 0.71862, -0.046871, 0, 0.065085, 0.99788, 0.72014, -0.69235, 0.045158, 5.0854, 0.045, -0.86624)
+mesh = SubResource("Prism_0p29_0p19_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard376" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.97891, 0.20418, 0.0062573, 0, -0.030632, 0.99953, 0.20427, 0.97845, 0.029986, -4.5512, 0.045, -2.7027)
+mesh = SubResource("Prism_0p25_0p32_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard377" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.90694, -0.42054, -0.024819, 0, -0.058916, 0.99826, -0.42127, -0.90536, -0.053433, -1.6937, 0.045, 2.706)
+mesh = SubResource("Prism_0p29_0p22_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard378" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.14776, 0.9861, 0.075956, 0, -0.076799, 0.99705, 0.98902, -0.14733, -0.011348, 3.8138, 0.045, 2.0133)
+mesh = SubResource("Prism_0p23_0p23_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard379" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.56254, 0.82569, -0.042238, 0, 0.051088, 0.99869, 0.82677, 0.56181, -0.028739, 2.5613, 0.045, -2.0132)
+mesh = SubResource("Prism_0p2_0p12_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard380" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.94269, 0.33264, -0.026157, 0, 0.078391, 0.99692, 0.33367, 0.93979, -0.073899, -1.9714, 0.045, -1.5339)
+mesh = SubResource("Prism_0p29_0p24_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard381" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.99711, -0.07595, -0.0006231, 0, -0.0082038, 0.99997, -0.075953, -0.99708, -0.0081801, 2.3509, 0.045, -3.9284)
+mesh = SubResource("Prism_0p26_0p2_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard382" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.73862, -0.67411, -0.0046322, 0, -0.0068715, 0.99998, -0.67412, 0.7386, 0.0050754, 2.6042, 0.045, 3.6277)
+mesh = SubResource("Prism_0p28_0p24_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard383" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.92754, -0.37315, 0.020536, 0, 0.054949, 0.99849, -0.37372, -0.92614, 0.050968, 1.135, 0.045, -0.4387)
+mesh = SubResource("Prism_0p14_0p17_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard384" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.47932, -0.87663, -0.042188, 0, -0.04807, 0.99884, -0.87764, 0.47876, 0.023041, 1.9864, 0.045, -2.3393)
+mesh = SubResource("Prism_0p1_0p12_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard385" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.97226, -0.23293, -0.021366, 0, -0.091345, 0.99582, -0.2339, 0.9682, 0.088811, 3.8468, 0.045, -2.7863)
+mesh = SubResource("Prism_0p09_0p06_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard386" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.63782, 0.7688, -0.046056, 0, 0.059798, 0.99821, 0.77018, 0.63668, -0.038141, 3.4322, 0.045, -1.5338)
+mesh = SubResource("Prism_0p11_0p11_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard387" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.60796, -0.79392, -0.0088891, 0, -0.011196, 0.99994, -0.79397, 0.60792, 0.0068066, -0.010795, 0.045, -0.44154)
+mesh = SubResource("Prism_0p22_0p19_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard388" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.97935, 0.20199, 0.0088559, 0, -0.043801, 0.99904, 0.20218, 0.97841, 0.042897, -1.2118, 0.045, 2.0862)
+mesh = SubResource("Prism_0p21_0p2_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard389" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.42642, -0.90421, 0.024045, 0, 0.026583, 0.99965, -0.90453, 0.42627, -0.011336, 2.6497, 0.045, -4.8652)
+mesh = SubResource("Prism_0p28_0p22_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard390" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.78746, -0.61636, 0.0027776, 0, 0.0045064, 0.99999, -0.61637, 0.78745, -0.0035486, 3.2774, 0.045, 0.34973)
+mesh = SubResource("Prism_0p24_0p27_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard391" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.74751, -0.66304, -0.040112, 0, -0.060386, 0.99818, -0.66425, -0.74615, -0.04514, 4.1718, 0.045, 3.5775)
+mesh = SubResource("Prism_0p27_0p31_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard392" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.66848, 0.74369, 0.0079313, 0, -0.010664, 0.99994, 0.74373, -0.66844, -0.0071288, 2.404, 0.045, -1.0039)
+mesh = SubResource("Prism_0p16_0p19_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard393" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.21537, -0.97565, -0.041551, 0, -0.04255, 0.99909, -0.97653, -0.21518, -0.009164, 3.4979, 0.045, -5.3214)
+mesh = SubResource("Prism_0p15_0p13_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard394" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.74703, 0.66454, -0.018457, 0, 0.027764, 0.99961, 0.6648, -0.74674, 0.02074, 1.1383, 0.045, 7.4571)
+mesh = SubResource("Prism_0p13_0p11_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard395" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.41629, 0.90921, 0.0063188, 0, -0.0069497, 0.99998, 0.90923, 0.41628, 0.0028931, -2.5264, 0.045, 1.0824)
+mesh = SubResource("Prism_0p29_0p39_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard396" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.98083, -0.19477, -0.0067979, 0, -0.034882, 0.99939, -0.19488, -0.98023, -0.034213, -1.2667, 0.045, -1.381)
+mesh = SubResource("Prism_0p15_0p15_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard397" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.82666, -0.5617, -0.033527, 0, -0.059581, 0.99822, -0.5627, -0.82519, -0.049254, 1.0175, 0.045, 4.6826)
+mesh = SubResource("Prism_0p26_0p18_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard398" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.99996, 0.0090215, 0.00075715, 0, -0.083633, 0.9965, 0.0090532, 0.99646, 0.08363, -4.3371, 0.045, 3.0922)
+mesh = SubResource("Prism_0p09_0p12_0p006_0p7")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard399" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.97604, 0.21698, 0.016047, 0, -0.073756, 0.99728, 0.21757, -0.97339, -0.071989, -0.57943, 0.045, -1.6496)
+mesh = SubResource("Prism_0p22_0p25_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard400" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.9327, 0.36, -0.02161, 0, 0.059921, 0.9982, 0.36065, -0.93103, 0.055888, 4.5119, 0.045, -0.35581)
+mesh = SubResource("Prism_0p28_0p26_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard401" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.50048, -0.86566, -0.012011, 0, -0.013873, 0.9999, -0.86575, -0.50043, -0.0069433, 2.3588, 0.045, -3.8912)
+mesh = SubResource("Prism_0p18_0p21_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard402" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.19072, 0.98162, 0.0076051, 0, -0.0077473, 0.99997, 0.98164, -0.19071, -0.0014775, 1.2322, 0.045, 7.0032)
+mesh = SubResource("Prism_0p27_0p27_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard403" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.42923, -0.90075, -0.066426, 0, -0.073545, 0.99729, -0.9032, 0.42807, 0.031568, 2.3606, 0.045, 3.3936)
+mesh = SubResource("Prism_0p14_0p16_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard404" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.45528, 0.88802, -0.064311, 0, 0.072231, 0.99739, 0.89035, -0.45409, 0.032885, 4.9499, 0.045, 2.0602)
+mesh = SubResource("Prism_0p09_0p1_0p006_1")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard405" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.31528, 0.94708, 0.060286, 0, -0.063526, 0.99798, 0.949, 0.31464, 0.020028, -1.0213, 0.045, 5.1535)
+mesh = SubResource("Prism_0p21_0p25_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard406" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(-0.89382, -0.44716, -0.033608, 0, -0.074947, 0.99719, -0.44842, 0.89131, 0.06699, 4.2112, 0.045, 2.1895)
+mesh = SubResource("Prism_0p29_0p27_0p006_0p3")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FloorShard407" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(0.98178, -0.18985, 0.0081674, 0, 0.04298, 0.99908, -0.19003, -0.98087, 0.042197, -1.5788, 0.045, 3.8301)
+mesh = SubResource("Prism_0p26_0p22_0p006_0")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="FallenDoor" type="Node3D" parent="Structure"]
+transform = Transform3D(0.16985, 0.036103, 0.98481, -0.20791, 0.97815, 0, -0.96329, -0.20475, 0.17365, 6.7, 0, 2.4)
+
+[node name="M408" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("Box_0p95_0p06_0p05")
+material_override = ExtResource("7_painted_wood")
+
+[node name="M409" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("Box_0p95_0p1_0p05")
+material_override = ExtResource("7_painted_wood")
+
+[node name="M410" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("Box_0p95_0p1_0p05")
+material_override = ExtResource("7_painted_wood")
+
+[node name="M411" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.07, 0)
+mesh = SubResource("Box_0p08_2p14_0p05")
+material_override = ExtResource("7_painted_wood")
+
+[node name="M412" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.07, 0)
+mesh = SubResource("Box_0p08_2p14_0p05")
+material_override = ExtResource("7_painted_wood")
+
+[node name="M413" type="MeshInstance3D" parent="Structure/FallenDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("Box_0p82_1_0p01")
+material_override = ExtResource("5_glass_dirty")
+cast_shadow = 0
+
+[node name="SouthWall" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0.1, 8.2)
+script = ExtResource("8_dead_vines")
+vine_seed = 11
+area = Vector2(5, 3.8)
+vine_count = 6
+
+[node name="SouthWall2" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.1, 8.2)
+script = ExtResource("8_dead_vines")
+vine_seed = 12
+area = Vector2(4, 3)
+vine_count = 3
+
+[node name="WestWall" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.2, 0.1, 7.5)
+script = ExtResource("8_dead_vines")
+vine_seed = 13
+area = Vector2(9, 3.6)
+vine_count = 7
+
+[node name="WestWall2" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.2, 0.1, -2.5)
+script = ExtResource("8_dead_vines")
+vine_seed = 14
+area = Vector2(5, 4.2)
+vine_count = 4
+
+[node name="NorthWall" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0.1, -8.2)
+script = ExtResource("8_dead_vines")
+vine_seed = 15
+area = Vector2(6, 4.6)
+vine_count = 6
+
+[node name="EastWall" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.2, 0.1, 7.6)
+script = ExtResource("8_dead_vines")
+vine_seed = 16
+area = Vector2(6, 3.2)
+vine_count = 4
+
+[node name="EastWall2" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.2, 0.1, -2.2)
+script = ExtResource("8_dead_vines")
+vine_seed = 17
+area = Vector2(5, 3.4)
+vine_count = 4
+
+[node name="Hanging0" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(-0.13297, 0, 0.99112, 0, 1, 0, -0.99112, 0, -0.13297, -2, 2, -5)
+script = ExtResource("8_dead_vines")
+vine_seed = 20
+area = Vector2(1.6, 2.8)
+vine_count = 3
+hang_down = true
+
+[node name="Hanging1" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(-0.232, 0, 0.97272, 0, 1, 0, -0.97272, 0, -0.232, 2.4, 2, -1)
+script = ExtResource("8_dead_vines")
+vine_seed = 21
+area = Vector2(1.6, 2.8)
+vine_count = 3
+hang_down = true
+
+[node name="Hanging2" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(0.54755, 0, 0.83677, 0, 1, 0, -0.83677, 0, 0.54755, -2.4, 2, 3.5)
+script = ExtResource("8_dead_vines")
+vine_seed = 22
+area = Vector2(1.6, 2.8)
+vine_count = 3
+hang_down = true
+
+[node name="Hanging3" type="MeshInstance3D" parent="Vines"]
+transform = Transform3D(-0.79179, 0, 0.61079, 0, 1, 0, -0.61079, 0, -0.79179, 1.8, 2, 5.8)
+script = ExtResource("8_dead_vines")
+vine_seed = 23
+area = Vector2(1.6, 2.8)
+vine_count = 3
+hang_down = true
