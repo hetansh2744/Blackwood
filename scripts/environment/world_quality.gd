@@ -5,6 +5,8 @@
 #   Medium - + SSAO (soft contact shadows in corners) + volumetric fog
 #   High   - + SSIL (light bouncing off nearby surfaces) + SDFGI (global
 #            illumination: light bouncing around the whole scene)
+#            + moonlight shadows (the moon is so dim they're subtle, but
+#            they cost a lot: every tree is drawn again into the shadow map)
 # The web build uses the simpler Compatibility renderer, which can't do these,
 # so they stay off there.
 extends WorldEnvironment
@@ -28,3 +30,10 @@ func apply() -> void:
 	environment.sdfgi_enabled = desktop and q >= 2
 	environment.glow_enabled = true
 	environment.tonemap_exposure = base_exposure * Settings.brightness
+	# Moon (any DirectionalLight3D in the level): shadows only on High,
+	# and then only 2 shadow "cascades" up to 40 m away instead of 4.
+	for node in get_parent().find_children("*", "DirectionalLight3D", true, false):
+		var moon := node as DirectionalLight3D
+		moon.shadow_enabled = desktop and q >= 2
+		moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		moon.directional_shadow_max_distance = 40.0

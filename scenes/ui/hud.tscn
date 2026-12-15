@@ -1,6 +1,7 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/fps_counter.gd" id="2_fps"]
 [ext_resource type="Shader" path="res://assets/shaders/old_paper.gdshader" id="2_paper"]
 [ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="3_hand"]
 
@@ -261,3 +262,6 @@ theme_override_colors/font_color = Color(0.75, 0.75, 0.7, 0.7)
 theme_override_font_sizes/font_size = 13
 text = "Hiding  •  stay still and quiet  •  E to come out"
 horizontal_alignment = 1
+
+[node name="FPSCounter" type="Label" parent="."]
+script = ExtResource("2_fps")

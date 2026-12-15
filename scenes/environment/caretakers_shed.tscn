@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/oil_tin/oil_tin.gltf" id="17_oil_tin"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="18_wooden_bucke"]
 [ext_resource type="PackedScene" path="res://assets/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="19_dry_branches"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="99_merge"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_cloth"]
 albedo_color = Color(0.07, 0.065, 0.06, 1)
@@ -106,6 +107,7 @@ size = Vector3(0.03, 0.1, 0.03)
 size = Vector3(0.04, 0.5, 0.04)
 
 [node name="CaretakersShed" type="Node3D"]
+script = ExtResource("99_merge")
 
 [node name="Walls" type="CSGCombiner3D" parent="."]
 use_collision = true

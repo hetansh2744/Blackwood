@@ -22,11 +22,16 @@ func _ready() -> void:
 	bar.bottom_radius = 0.012
 	bar.height = height
 	bar.radial_segments = 6
+	bar.rings = 0            # no extra rings along the bar: far fewer triangles
+	bar.cap_top = false      # nobody sees the ends of a thin bar
+	bar.cap_bottom = false
 	var tip := CylinderMesh.new()
 	tip.top_radius = 0.0
 	tip.bottom_radius = 0.03
 	tip.height = 0.14
 	tip.radial_segments = 4
+	tip.rings = 0
+	tip.cap_bottom = false
 	add_copies(bar, count, height / 2.0)
 	add_copies(tip, count, height + 0.07)
 
@@ -60,4 +65,7 @@ func add_copies(mesh: Mesh, count: int, y: float) -> void:
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
 	instance.material_override = iron_material
+	# Bars this thin hardly show a shadow, but drawing them into every
+	# shadow map costs a lot (thousands of bars), so they don't cast one.
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(instance)

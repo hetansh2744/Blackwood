@@ -160,5 +160,7 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Brightness slider added to Settings (14 Dec); a first-launch calibration screen ("adjust until the symbol is barely visible") is still to do.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
+- FPS counter (top right, F3 toggles) is on by default for testing: hide it by default (or move it to Settings) before release.
+- Performance pass 15 Dec (Hetansh's laptop lagged on High): moon shadows only on High (2 cascades, 40 m), no shadows from grass and fence bars, lighter fence bars, `merge_meshes.gd` merges the Conservatory, Shed and Mansion pieces. Measured in Chapter 1: draw calls ~1000 -> ~350 on High and ~150-250 on Medium, triangles 2.6M -> 0.9M (High) / 0.3-0.6M (Medium).
 - Own game icon and boot splash (replace Godot's defaults).
 - Decide: catacomb reference images, real rooms or just the Flooded Hall's look?

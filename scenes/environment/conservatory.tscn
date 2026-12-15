@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="14_wooden_bucke"]
 [ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="15_small_wooden"]
 [ext_resource type="PackedScene" path="res://assets/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="16_dry_branches"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="99_merge"]
 
 [sub_resource type="BoxShape3D" id="Shape_North"]
 size = Vector3(12, 2.65, 0.2)
@@ -807,6 +808,7 @@ size = Vector3(0.08, 2.14, 0.05)
 size = Vector3(0.82, 1, 0.01)
 
 [node name="Conservatory" type="Node3D"]
+script = ExtResource("99_merge")
 
 [node name="Structure" type="Node3D" parent="."]
 

@@ -9,6 +9,7 @@
 [ext_resource type="Material" path="res://assets/materials/world/glass_lit.tres" id="7_glass_lit"]
 [ext_resource type="Material" path="res://assets/materials/world/rusty_iron.tres" id="8_rusty_iron"]
 [ext_resource type="Script" path="res://scripts/environment/railing.gd" id="9_railing"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="99_merge"]
 
 [sub_resource type="BoxMesh" id="Box_44p3_0p25_0p3"]
 size = Vector3(44.3, 0.25, 0.3)
@@ -170,6 +171,7 @@ size = Vector3(0.34, 0.3, 0.34)
 size = Vector3(0.36, 0.2, 0.36)
 
 [node name="Mansion" type="Node3D"]
+script = ExtResource("99_merge")
 
 [node name="House" type="CSGCombiner3D" parent="."]
 use_collision = true

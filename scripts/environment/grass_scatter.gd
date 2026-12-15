@@ -20,6 +20,9 @@ extends MultiMeshInstance3D
 
 
 func _ready() -> void:
+	# Thousands of grass cards in the shadow maps cost a lot and the
+	# shadows are invisible at night anyway, so grass casts none.
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var rng := RandomNumberGenerator.new()
 	rng.seed = scatter_seed
 
