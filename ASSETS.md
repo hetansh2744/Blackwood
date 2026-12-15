@@ -26,5 +26,6 @@ Rule: free assets only (Kenney, ambientCG, Poly Haven, freesound.org and similar
 | Large Castle Door (3D model) | `assets/models/large_castle_door/` | https://polyhaven.com/a/large_castle_door | Poly Haven | CC0 | Chapter 1 grounds |
 | Street Lamp 02 (3D model) | `assets/models/street_lamp_02/` | https://polyhaven.com/a/street_lamp_02 | Poly Haven | CC0 | Chapter 1 grounds |
 | Kloppenheim 07 Pure Sky (night HDRI) | `assets/sky/kloppenheim_07_puresky_2k.hdr` | https://polyhaven.com/a/kloppenheim_07_puresky | Poly Haven | CC0 | Night sky, Chapter 1 |
+| Dry grass tuft texture | `assets/textures/generated/dry_grass_tuft.png` | Made for this project (drawn by script) | Project | Same as the game (own work) | Grass clumps in Chapter 1 |
 
 The images in `references/` are for visual reference only. They are not used in the game and are not committed.

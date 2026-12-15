@@ -1,0 +1,2720 @@
+[gd_scene load_steps=60 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/world/plaster.tres" id="1_plaster"]
+[ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
+[ext_resource type="Material" path="res://assets/materials/world/roof_slate.tres" id="3_roof_slate"]
+[ext_resource type="Material" path="res://assets/materials/world/old_wood.tres" id="4_old_wood"]
+[ext_resource type="Material" path="res://assets/materials/world/painted_wood.tres" id="5_painted_wood"]
+[ext_resource type="Material" path="res://assets/materials/world/glass_dark.tres" id="6_glass_dark"]
+[ext_resource type="Material" path="res://assets/materials/world/glass_lit.tres" id="7_glass_lit"]
+[ext_resource type="Material" path="res://assets/materials/world/rusty_iron.tres" id="8_rusty_iron"]
+[ext_resource type="Script" path="res://scripts/environment/railing.gd" id="9_railing"]
+
+[sub_resource type="BoxMesh" id="Box_44p3_0p25_0p3"]
+size = Vector3(44.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_10p3_0p25_0p25"]
+size = Vector3(10.3, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_44p8_0p45_0p6"]
+size = Vector3(44.8, 0.45, 0.6)
+
+[sub_resource type="BoxMesh" id="Box_0p18_0p35_0p35"]
+size = Vector3(0.18, 0.35, 0.35)
+
+[sub_resource type="BoxMesh" id="Box_0p3_3p1_0p3"]
+size = Vector3(0.3, 3.1, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_0p35_0p45_0p3"]
+size = Vector3(0.35, 0.45, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p2_2p4_0p04"]
+size = Vector3(1.2, 2.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p1_2p6_0p16"]
+size = Vector3(0.1, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_0p22_0p3_0p2"]
+size = Vector3(0.22, 0.3, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_1p55_0p12_0p3"]
+size = Vector3(1.55, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p7_0p14_0p2"]
+size = Vector3(1.7, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_0p05_2p4_0p05"]
+size = Vector3(0.05, 2.4, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p2_0p05_0p05"]
+size = Vector3(1.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p4_0p1_0p16"]
+size = Vector3(1.4, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_1p2_2_0p04"]
+size = Vector3(1.2, 2, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p1_2p2_0p16"]
+size = Vector3(0.1, 2.2, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_0p05_2_0p05"]
+size = Vector3(0.05, 2, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p6_0p18_0p04"]
+size = Vector3(1.6, 0.18, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_2p2_2p4_0p04"]
+size = Vector3(2.2, 2.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_2p4_0p1_0p16"]
+size = Vector3(2.4, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_2p55_0p12_0p3"]
+size = Vector3(2.55, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_2p7_0p14_0p2"]
+size = Vector3(2.7, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_2p2_0p05_0p05"]
+size = Vector3(2.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p1_2p4_0p04"]
+size = Vector3(1.1, 2.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_1p3_0p1_0p16"]
+size = Vector3(1.3, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_1p45_0p12_0p3"]
+size = Vector3(1.45, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p6_0p14_0p2"]
+size = Vector3(1.6, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_1p1_0p05_0p05"]
+size = Vector3(1.1, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p1_2_0p04"]
+size = Vector3(1.1, 2, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_1p4_2p2_0p04"]
+size = Vector3(1.4, 2.2, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p1_2p4_0p16"]
+size = Vector3(0.1, 2.4, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_1p75_0p12_0p3"]
+size = Vector3(1.75, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p9_0p14_0p2"]
+size = Vector3(1.9, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_0p05_2p2_0p05"]
+size = Vector3(0.05, 2.2, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_1p4_0p05_0p05"]
+size = Vector3(1.4, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p9_1p4_0p04"]
+size = Vector3(0.9, 1.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p1_1p6_0p16"]
+size = Vector3(0.1, 1.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_1p1_0p1_0p16"]
+size = Vector3(1.1, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_1p25_0p12_0p3"]
+size = Vector3(1.25, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p4_0p14_0p2"]
+size = Vector3(1.4, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_0p05_1p4_0p05"]
+size = Vector3(0.05, 1.4, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p9_0p05_0p05"]
+size = Vector3(0.9, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p9_2p4_0p04"]
+size = Vector3(0.9, 2.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p9_2_0p04"]
+size = Vector3(0.9, 2, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0p8_2_0p04"]
+size = Vector3(0.8, 2, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_1p15_0p12_0p3"]
+size = Vector3(1.15, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_1p3_0p14_0p2"]
+size = Vector3(1.3, 0.14, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_0p8_0p05_0p05"]
+size = Vector3(0.8, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0p34_0p3_0p34"]
+size = Vector3(0.34, 0.3, 0.34)
+
+[sub_resource type="BoxMesh" id="Box_0p36_0p2_0p36"]
+size = Vector3(0.36, 0.2, 0.36)
+
+[node name="Mansion" type="Node3D"]
+
+[node name="House" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Body" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -7)
+size = Vector3(44, 12, 14)
+material = ExtResource("1_plaster")
+
+[node name="Base" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -7)
+size = Vector3(44.4, 1.2, 14.4)
+material = ExtResource("2_castle_stone")
+
+[node name="EntranceBay" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0.8)
+size = Vector3(10, 14, 1.6)
+material = ExtResource("1_plaster")
+
+[node name="EntranceGable" type="CSGPolygon3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 1.6)
+polygon = PackedVector2Array(-5.4, 0, 5.4, 0, 0, 4.5)
+depth = 9.0
+material = ExtResource("3_roof_slate")
+
+[node name="DoorHole" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 1.6)
+operation = 2
+size = Vector3(1.6, 3.1, 1.2)
+material = ExtResource("4_old_wood")
+
+[node name="DoorArch" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 1.6)
+operation = 2
+radius = 0.8
+height = 1.2
+sides = 20
+material = ExtResource("4_old_wood")
+
+[node name="BayW" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.4, 0.6)
+size = Vector3(4, 7.6, 1.2)
+material = ExtResource("1_plaster")
+
+[node name="BayE" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.4, 0.6)
+size = Vector3(4, 7.6, 1.2)
+material = ExtResource("1_plaster")
+
+[node name="Turret" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 9, -0.5)
+radius = 3.2
+height = 18.0
+sides = 8
+material = ExtResource("1_plaster")
+
+[node name="TurretBase" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 0.6, -0.5)
+radius = 3.4
+height = 1.2
+sides = 8
+material = ExtResource("2_castle_stone")
+
+[node name="Roof" type="CSGPolygon3D" parent="House"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.4, 12, -7)
+polygon = PackedVector2Array(-7.8, 0, 7.8, 0, 0, 7)
+depth = 44.8
+material = ExtResource("3_roof_slate")
+
+[node name="Chimney1" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 18, -8)
+size = Vector3(1.3, 6, 1.3)
+material = ExtResource("2_castle_stone")
+
+[node name="ChimneyCap1" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 21.1, -8)
+size = Vector3(1.6, 0.3, 1.6)
+material = ExtResource("2_castle_stone")
+
+[node name="Chimney2" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 18, -8)
+size = Vector3(1.3, 6, 1.3)
+material = ExtResource("2_castle_stone")
+
+[node name="ChimneyCap2" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 21.1, -8)
+size = Vector3(1.6, 0.3, 1.6)
+material = ExtResource("2_castle_stone")
+
+[node name="Chimney3" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 18, -8)
+size = Vector3(1.3, 6, 1.3)
+material = ExtResource("2_castle_stone")
+
+[node name="ChimneyCap3" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 21.1, -8)
+size = Vector3(1.6, 0.3, 1.6)
+material = ExtResource("2_castle_stone")
+
+[node name="Dormer1" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.8, -2.2)
+size = Vector3(2.2, 3, 2.4)
+material = ExtResource("1_plaster")
+
+[node name="DormerRoof1" type="CSGPolygon3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 15.3, -1)
+polygon = PackedVector2Array(-1.4, 0, 1.4, 0, 0, 1.3)
+depth = 2.6
+material = ExtResource("3_roof_slate")
+
+[node name="Dormer2" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.8, -2.2)
+size = Vector3(2.2, 3, 2.4)
+material = ExtResource("1_plaster")
+
+[node name="DormerRoof2" type="CSGPolygon3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 15.3, -1)
+polygon = PackedVector2Array(-1.4, 0, 1.4, 0, 0, 1.3)
+depth = 2.6
+material = ExtResource("3_roof_slate")
+
+[node name="M1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0.1)
+mesh = SubResource("Box_44p3_0p25_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 1.65)
+mesh = SubResource("Box_10p3_0p25_0p25")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 0.1)
+mesh = SubResource("Box_44p3_0p25_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 1.65)
+mesh = SubResource("Box_10p3_0p25_0p25")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.2, 0.25)
+mesh = SubResource("Box_44p8_0p45_0p6")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.1, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M24" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M25" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M26" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M27" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M28" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 11.85, 0.2)
+mesh = SubResource("Box_0p18_0p35_0p35")
+material_override = ExtResource("5_painted_wood")
+
+[node name="TurretRoof" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 21.5, -0.5)
+radius = 3.7
+height = 7.0
+cone = true
+sides = 8
+material = ExtResource("3_roof_slate")
+
+[node name="Finial" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 25.6, -0.5)
+radius = 0.05
+height = 1.6
+sides = 6
+material = ExtResource("8_rusty_iron")
+
+[node name="TurretBand29" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 4.6, -0.5)
+radius = 3.32
+height = 0.25
+sides = 8
+material = ExtResource("2_castle_stone")
+
+[node name="TurretBand30" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 8.6, -0.5)
+radius = 3.32
+height = 0.25
+sides = 8
+material = ExtResource("2_castle_stone")
+
+[node name="TurretBand31" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, -21, 17.8, -0.5)
+radius = 3.32
+height = 0.25
+sides = 8
+material = ExtResource("2_castle_stone")
+
+[node name="BayLid32" type="CSGPolygon3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.8, 8.2, 0.6)
+polygon = PackedVector2Array(-0.8, 0, 0.8, 0, -0.8, 0.9)
+depth = 4.4
+material = ExtResource("3_roof_slate")
+
+[node name="BayLid33" type="CSGPolygon3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.2, 8.2, 0.6)
+polygon = PackedVector2Array(-0.8, 0, 0.8, 0, -0.8, 0.9)
+depth = 4.4
+material = ExtResource("3_roof_slate")
+
+[node name="M34" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.15, 1.68)
+mesh = SubResource("Box_0p3_3p1_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M35" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.15, 1.68)
+mesh = SubResource("Box_0p3_3p1_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="Fanlight" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 1.15)
+radius = 0.8
+height = 0.04
+sides = 20
+material = ExtResource("7_glass_lit")
+
+[node name="M36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.75, 1.72)
+mesh = SubResource("Box_0p35_0p45_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="C37" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.1, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch38" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -17, 4.3, 0)
+operation = 2
+radius = 0.6
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M39" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.1, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass40" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -17, 4.3, -0.26)
+radius = 0.6
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M41" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.65, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M42" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.35, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M43" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 5.02, 0.06)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M44" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.84, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M45" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 5.2, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M46" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.1, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M47" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2.7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M48" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.5, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C49" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6.6, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M50" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6.6, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M51" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.65, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M52" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.35, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M53" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 7.85, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M54" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 5.34, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M55" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 8.1, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M56" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6.6, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M57" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6.2, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M58" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C59" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10.3, 0)
+operation = 2
+size = Vector3(1.2, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M60" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10.3, -0.25)
+mesh = SubResource("Box_1p2_2_0p04")
+material_override = ExtResource("7_glass_lit")
+
+[node name="M61" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.65, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M62" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.35, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M63" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 11.35, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M64" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 9.24, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 11.6, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M66" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10.3, -0.22)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M67" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 9.9667, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M68" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10.633, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C69" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.1, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch70" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -9, 4.3, 0)
+operation = 2
+radius = 0.6
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M71" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.1, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass72" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -9, 4.3, -0.26)
+radius = 0.6
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M73" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M74" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M75" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.02, 0.06)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M76" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.84, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M77" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.2, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M78" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.1, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M79" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M80" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.5, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M81" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.87758, -0.47943, 0, 0.47943, 0.87758, 0, 0, 0, 1, -9, 2.62, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="M82" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.92106, 0.38942, 0, -0.38942, 0.92106, 0, 0, 0, 1, -9, 3.148, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="M83" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98877, -0.14944, 0, 0.14944, 0.98877, 0, 0, 0, 1, -9, 3.676, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="C84" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 6.6, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M85" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 6.6, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M86" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M87" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M88" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 7.85, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M89" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.34, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M90" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 8.1, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M91" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 6.6, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M92" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 6.2, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M93" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C94" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10.3, 0)
+operation = 2
+size = Vector3(1.2, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M95" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10.3, -0.25)
+mesh = SubResource("Box_1p2_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M96" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M97" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M98" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 11.35, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M99" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 9.24, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M100" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 11.6, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M101" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10.3, -0.22)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M102" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 9.9667, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M103" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10.633, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C104" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.1, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch105" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 9, 4.3, 0)
+operation = 2
+radius = 0.6
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M106" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.1, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass107" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 9, 4.3, -0.26)
+radius = 0.6
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M108" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.35, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M109" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M110" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.02, 0.06)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M111" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.84, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M112" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.2, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M113" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.1, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M114" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2.7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M115" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.5, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C116" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M117" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("7_glass_lit")
+
+[node name="M118" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.35, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M119" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M120" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 7.85, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M121" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.34, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M122" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 8.1, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M123" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M124" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.2, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M125" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C126" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 10.3, 0)
+operation = 2
+size = Vector3(1.2, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M127" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 10.3, -0.25)
+mesh = SubResource("Box_1p2_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M128" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.35, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M129" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M130" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 11.35, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M131" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 9.24, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M132" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 11.6, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M133" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 10.3, -0.22)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M134" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 9.9667, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M135" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 10.633, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C136" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.1, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch137" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 17, 4.3, 0)
+operation = 2
+radius = 0.6
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M138" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.1, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass139" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 17, 4.3, -0.26)
+radius = 0.6
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M140" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.35, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M141" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.65, 3.1, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M142" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 5.02, 0.06)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M143" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.84, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M144" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 5.2, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M145" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.1, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M146" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M147" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.5, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C148" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 6.6, 0)
+operation = 2
+size = Vector3(1.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M149" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 6.6, -0.25)
+mesh = SubResource("Box_1p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M150" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.35, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M151" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.65, 6.6, 0.04)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M152" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 7.85, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M153" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 5.34, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M154" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 8.1, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M155" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 6.6, -0.22)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M156" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 6.2, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M157" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 7, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M158" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.87758, -0.47943, 0, 0.47943, 0.87758, 0, 0, 0, 1, 17, 6.12, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="M159" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.92106, 0.38942, 0, -0.38942, 0.92106, 0, 0, 0, 1, 17, 6.648, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="M160" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98877, -0.14944, 0, 0.14944, 0.98877, 0, 0, 0, 1, 17, 7.176, 0.12)
+mesh = SubResource("Box_1p6_0p18_0p04")
+material_override = ExtResource("4_old_wood")
+
+[node name="C161" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10.3, 0)
+operation = 2
+size = Vector3(1.2, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M162" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10.3, -0.25)
+mesh = SubResource("Box_1p2_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M163" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.35, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M164" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.65, 10.3, 0.04)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M165" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 11.35, 0.04)
+mesh = SubResource("Box_1p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M166" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 9.24, 0.1)
+mesh = SubResource("Box_1p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M167" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 11.6, 0.08)
+mesh = SubResource("Box_1p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M168" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10.3, -0.22)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M169" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 9.9667, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M170" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10.633, -0.22)
+mesh = SubResource("Box_1p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C171" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.1, 1.2)
+operation = 2
+size = Vector3(2.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M172" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.1, 0.95)
+mesh = SubResource("Box_2p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M173" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 3.1, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M174" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.85, 3.1, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M175" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.35, 1.24)
+mesh = SubResource("Box_2p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M176" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.84, 1.3)
+mesh = SubResource("Box_2p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M177" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.6, 1.28)
+mesh = SubResource("Box_2p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M178" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.1, 0.98)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M179" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.7, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M180" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.5, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C181" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6.6, 1.2)
+operation = 2
+size = Vector3(2.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M182" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6.6, 0.95)
+mesh = SubResource("Box_2p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M183" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 6.6, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M184" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.85, 6.6, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M185" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7.85, 1.24)
+mesh = SubResource("Box_2p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M186" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5.34, 1.3)
+mesh = SubResource("Box_2p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M187" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 8.1, 1.28)
+mesh = SubResource("Box_2p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M188" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6.6, 0.98)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M189" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6.2, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M190" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C191" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.1, 1.2)
+operation = 2
+size = Vector3(2.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M192" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.1, 0.95)
+mesh = SubResource("Box_2p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M193" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.85, 3.1, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M194" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.15, 3.1, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M195" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.35, 1.24)
+mesh = SubResource("Box_2p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M196" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.84, 1.3)
+mesh = SubResource("Box_2p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M197" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.6, 1.28)
+mesh = SubResource("Box_2p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M198" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.1, 0.98)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M199" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2.7, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M200" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.5, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C201" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6.6, 1.2)
+operation = 2
+size = Vector3(2.2, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M202" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6.6, 0.95)
+mesh = SubResource("Box_2p2_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M203" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.85, 6.6, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M204" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.15, 6.6, 1.24)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M205" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 7.85, 1.24)
+mesh = SubResource("Box_2p4_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M206" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5.34, 1.3)
+mesh = SubResource("Box_2p55_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M207" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 8.1, 1.28)
+mesh = SubResource("Box_2p7_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M208" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6.6, 0.98)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M209" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6.2, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M210" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 7, 0.98)
+mesh = SubResource("Box_2p2_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C211" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.6, 1.6)
+operation = 2
+size = Vector3(1.1, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M212" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.6, 1.35)
+mesh = SubResource("Box_1p1_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M213" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 6.6, 1.64)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M214" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 6.6, 1.64)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M215" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 7.85, 1.64)
+mesh = SubResource("Box_1p3_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M216" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 5.34, 1.7)
+mesh = SubResource("Box_1p45_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M217" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 8.1, 1.68)
+mesh = SubResource("Box_1p6_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M218" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.6, 1.38)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M219" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.2, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M220" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 7, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C221" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.3, 1.6)
+operation = 2
+size = Vector3(1.1, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M222" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.3, 1.35)
+mesh = SubResource("Box_1p1_2_0p04")
+material_override = ExtResource("7_glass_lit")
+
+[node name="M223" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 10.3, 1.64)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M224" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 10.3, 1.64)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M225" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 11.35, 1.64)
+mesh = SubResource("Box_1p3_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M226" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 9.24, 1.7)
+mesh = SubResource("Box_1p45_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M227" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 11.6, 1.68)
+mesh = SubResource("Box_1p6_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M228" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.3, 1.38)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M229" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 9.9667, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M230" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.633, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C231" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.6, 1.6)
+operation = 2
+size = Vector3(1.1, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M232" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.6, 1.35)
+mesh = SubResource("Box_1p1_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M233" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 6.6, 1.64)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M234" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 6.6, 1.64)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M235" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 7.85, 1.64)
+mesh = SubResource("Box_1p3_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M236" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 5.34, 1.7)
+mesh = SubResource("Box_1p45_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M237" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 8.1, 1.68)
+mesh = SubResource("Box_1p6_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M238" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.6, 1.38)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M239" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.2, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M240" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 7, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C241" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.3, 1.6)
+operation = 2
+size = Vector3(1.1, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M242" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.3, 1.35)
+mesh = SubResource("Box_1p1_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M243" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 10.3, 1.64)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M244" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 10.3, 1.64)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M245" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 11.35, 1.64)
+mesh = SubResource("Box_1p3_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M246" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 9.24, 1.7)
+mesh = SubResource("Box_1p45_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M247" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 11.6, 1.68)
+mesh = SubResource("Box_1p6_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M248" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.3, 1.38)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M249" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 9.9667, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M250" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.633, 1.38)
+mesh = SubResource("Box_1p1_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C251" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, 1.6)
+operation = 2
+size = Vector3(1.4, 2.2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch252" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11.5, 1.6)
+operation = 2
+radius = 0.7
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M253" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, 1.35)
+mesh = SubResource("Box_1p4_2p2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass254" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11.5, 1.34)
+radius = 0.7
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M255" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 10.4, 1.64)
+mesh = SubResource("Box_0p1_2p4_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M256" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 10.4, 1.64)
+mesh = SubResource("Box_0p1_2p4_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M257" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.32, 1.66)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M258" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.24, 1.7)
+mesh = SubResource("Box_1p75_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M259" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, 1.68)
+mesh = SubResource("Box_1p9_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M260" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, 1.38)
+mesh = SubResource("Box_0p05_2p2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M261" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.033, 1.38)
+mesh = SubResource("Box_1p4_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M262" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.767, 1.38)
+mesh = SubResource("Box_1p4_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C263" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.5, -1)
+operation = 2
+size = Vector3(0.9, 1.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M264" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.5, -1.25)
+mesh = SubResource("Box_0p9_1p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M265" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 13.5, -0.96)
+mesh = SubResource("Box_0p1_1p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M266" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 13.5, -0.96)
+mesh = SubResource("Box_0p1_1p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M267" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 14.25, -0.96)
+mesh = SubResource("Box_1p1_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M268" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 12.74, -0.9)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M269" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 14.5, -0.92)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M270" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.5, -1.22)
+mesh = SubResource("Box_0p05_1p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M271" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.267, -1.22)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M272" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 13.733, -1.22)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C273" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.5, -1)
+operation = 2
+size = Vector3(0.9, 1.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="M274" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.5, -1.25)
+mesh = SubResource("Box_0p9_1p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="M275" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 13.5, -0.96)
+mesh = SubResource("Box_0p1_1p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M276" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 13.5, -0.96)
+mesh = SubResource("Box_0p1_1p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M277" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 14.25, -0.96)
+mesh = SubResource("Box_1p1_0p1_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M278" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 12.74, -0.9)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M279" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 14.5, -0.92)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M280" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.5, -1.22)
+mesh = SubResource("Box_0p05_1p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M281" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.267, -1.22)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M282" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 13.733, -1.22)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C283" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.1, 2.4564)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch284" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 4.3, 2.4564)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M285" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.1, 2.2064)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass286" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 4.3, 2.1964)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M287" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 3.1, 2.4964)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M288" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3.1, 2.4964)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M289" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 4.87, 2.5164)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M290" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 1.84, 2.5564)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M291" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 5.05, 2.5364)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M292" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.1, 2.2364)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M293" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.7, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M294" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.5, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C295" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6.6, 2.4564)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch296" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 7.8, 2.4564)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M297" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6.6, 2.2064)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass298" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 7.8, 2.1964)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M299" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 6.6, 2.4964)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M300" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 6.6, 2.4964)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M301" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 8.37, 2.5164)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M302" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 5.34, 2.5564)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M303" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 8.55, 2.5364)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M304" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6.6, 2.2364)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M305" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6.2, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M306" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 7, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C307" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.3, 2.4564)
+operation = 2
+size = Vector3(0.9, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch308" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 11.3, 2.4564)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M309" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.3, 2.2064)
+mesh = SubResource("Box_0p9_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass310" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 11.3, 2.1964)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M311" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 10.3, 2.4964)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M312" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 10.3, 2.4964)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M313" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 11.87, 2.5164)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M314" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 9.24, 2.5564)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M315" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 12.05, 2.5364)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M316" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.3, 2.2364)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M317" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 9.9667, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M318" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10.633, 2.2364)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C319" type="CSGBox3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.2, 2.4564)
+operation = 2
+size = Vector3(0.8, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch320" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 15.2, 2.4564)
+operation = 2
+radius = 0.4
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M321" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.2, 2.2064)
+mesh = SubResource("Box_0p8_2_0p04")
+material_override = ExtResource("7_glass_lit")
+
+[node name="ArchGlass322" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -21, 15.2, 2.1964)
+radius = 0.4
+height = 0.04
+sides = 16
+material = ExtResource("7_glass_lit")
+
+[node name="M323" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.45, 14.2, 2.4964)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M324" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.55, 14.2, 2.4964)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M325" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 15.72, 2.5164)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M326" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 13.14, 2.5564)
+mesh = SubResource("Box_1p15_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M327" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 15.9, 2.5364)
+mesh = SubResource("Box_1p3_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M328" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.2, 2.2364)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M329" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 13.867, 2.2364)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M330" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 14.533, 2.2364)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C331" type="CSGBox3D" parent="House"]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.091, 3.1, 1.5905)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch332" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -23.091, 4.3, 1.5905)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M333" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.914, 3.1, 1.4137)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass334" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -22.907, 4.3, 1.4067)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M335" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.472, 3.1, 1.2652)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M336" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.765, 3.1, 1.9723)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M337" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.133, 4.87, 1.6329)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M338" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.161, 1.84, 1.6612)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M339" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.147, 5.05, 1.6471)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M340" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 3.1, 1.4349)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M341" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 2.7, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M342" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 3.5, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C343" type="CSGBox3D" parent="House"]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.091, 6.6, 1.5905)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch344" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -23.091, 7.8, 1.5905)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M345" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.914, 6.6, 1.4137)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass346" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -22.907, 7.8, 1.4067)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M347" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.472, 6.6, 1.2652)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M348" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.765, 6.6, 1.9723)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M349" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.133, 8.37, 1.6329)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M350" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.161, 5.34, 1.6612)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M351" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.147, 8.55, 1.6471)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M352" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 6.6, 1.4349)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M353" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 6.2, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M354" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 7, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C355" type="CSGBox3D" parent="House"]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.091, 10.3, 1.5905)
+operation = 2
+size = Vector3(0.9, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch356" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -23.091, 11.3, 1.5905)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M357" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.914, 10.3, 1.4137)
+mesh = SubResource("Box_0p9_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass358" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -22.907, 11.3, 1.4067)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M359" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.472, 10.3, 1.2652)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M360" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.765, 10.3, 1.9723)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M361" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.133, 11.87, 1.6329)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M362" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.161, 9.24, 1.6612)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M363" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.147, 12.05, 1.6471)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M364" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 10.3, 1.4349)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M365" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 9.9667, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M366" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 10.633, 1.4349)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C367" type="CSGBox3D" parent="House"]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.091, 14.2, 1.5905)
+operation = 2
+size = Vector3(0.8, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch368" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -23.091, 15.2, 1.5905)
+operation = 2
+radius = 0.4
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M369" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.914, 14.2, 1.4137)
+mesh = SubResource("Box_0p8_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass370" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.70711, -0.70711, 0, 0, 0, -1, 0.70711, 0.70711, 0, -22.907, 15.2, 1.4067)
+radius = 0.4
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M371" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.437, 14.2, 1.3006)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M372" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.801, 14.2, 1.937)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M373" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.133, 15.72, 1.6329)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M374" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.161, 13.14, 1.6612)
+mesh = SubResource("Box_1p15_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M375" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -23.147, 15.9, 1.6471)
+mesh = SubResource("Box_1p3_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M376" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 14.2, 1.4349)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M377" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 13.867, 1.4349)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M378" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, -22.935, 14.533, 1.4349)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C379" type="CSGBox3D" parent="House"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.956, 3.1, -0.5)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch380" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.956, 4.3, -0.5)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M381" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.706, 3.1, -0.5)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass382" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.696, 4.3, -0.5)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M383" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 3.1, -1)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M384" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 3.1, 0)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M385" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.016, 4.87, -0.5)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M386" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.056, 1.84, -0.5)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M387" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.036, 5.05, -0.5)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M388" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 3.1, -0.5)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M389" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 2.7, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M390" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 3.5, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C391" type="CSGBox3D" parent="House"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.956, 6.6, -0.5)
+operation = 2
+size = Vector3(0.9, 2.4, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch392" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.956, 7.8, -0.5)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M393" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.706, 6.6, -0.5)
+mesh = SubResource("Box_0p9_2p4_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass394" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.696, 7.8, -0.5)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M395" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 6.6, -1)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M396" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 6.6, 0)
+mesh = SubResource("Box_0p1_2p6_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M397" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.016, 8.37, -0.5)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M398" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.056, 5.34, -0.5)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M399" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.036, 8.55, -0.5)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M400" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 6.6, -0.5)
+mesh = SubResource("Box_0p05_2p4_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M401" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 6.2, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M402" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 7, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C403" type="CSGBox3D" parent="House"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.956, 10.3, -0.5)
+operation = 2
+size = Vector3(0.9, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch404" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.956, 11.3, -0.5)
+operation = 2
+radius = 0.45
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M405" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.706, 10.3, -0.5)
+mesh = SubResource("Box_0p9_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass406" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.696, 11.3, -0.5)
+radius = 0.45
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M407" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 10.3, -1)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M408" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 10.3, 0)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M409" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.016, 11.87, -0.5)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M410" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.056, 9.24, -0.5)
+mesh = SubResource("Box_1p25_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M411" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.036, 12.05, -0.5)
+mesh = SubResource("Box_1p4_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M412" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 10.3, -0.5)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M413" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 9.9667, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M414" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 10.633, -0.5)
+mesh = SubResource("Box_0p9_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="C415" type="CSGBox3D" parent="House"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.956, 14.2, -0.5)
+operation = 2
+size = Vector3(0.8, 2, 0.7)
+material = ExtResource("4_old_wood")
+
+[node name="Arch416" type="CSGCylinder3D" parent="House"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.956, 15.2, -0.5)
+operation = 2
+radius = 0.4
+height = 0.7
+sides = 16
+material = ExtResource("4_old_wood")
+
+[node name="M417" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.706, 14.2, -0.5)
+mesh = SubResource("Box_0p8_2_0p04")
+material_override = ExtResource("6_glass_dark")
+
+[node name="ArchGlass418" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -23.696, 15.2, -0.5)
+radius = 0.4
+height = 0.04
+sides = 16
+material = ExtResource("6_glass_dark")
+
+[node name="M419" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 14.2, -0.95)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M420" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.996, 14.2, -0.05)
+mesh = SubResource("Box_0p1_2p2_0p16")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M421" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.016, 15.72, -0.5)
+mesh = SubResource("Box_0p22_0p3_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M422" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.056, 13.14, -0.5)
+mesh = SubResource("Box_1p15_0p12_0p3")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M423" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24.036, 15.9, -0.5)
+mesh = SubResource("Box_1p3_0p14_0p2")
+material_override = ExtResource("2_castle_stone")
+
+[node name="M424" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 14.2, -0.5)
+mesh = SubResource("Box_0p05_2_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M425" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 13.867, -0.5)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M426" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.736, 14.533, -0.5)
+mesh = SubResource("Box_0p8_0p05_0p05")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Porch" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Deck" type="CSGBox3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 3.3)
+size = Vector3(20, 0.6, 3.4)
+material = ExtResource("4_old_wood")
+
+[node name="Ramp" type="CSGBox3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 0.98894, -0.14834, 0, 0.14834, 0.98894, 0, 0.2, 7)
+size = Vector3(3.5, 0.2, 4.06)
+material = ExtResource("4_old_wood")
+
+[node name="Roof" type="CSGBox3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 3.4)
+size = Vector3(20.4, 0.25, 3.8)
+material = ExtResource("5_painted_wood")
+
+[node name="Column1" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M427" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M428" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Column2" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M429" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M430" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Column3" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M431" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M432" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Column4" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M433" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M434" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Column5" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M435" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M436" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="Column6" type="CSGCylinder3D" parent="Porch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2.15, 4.7)
+radius = 0.13
+height = 3.1
+sides = 10
+material = ExtResource("5_painted_wood")
+
+[node name="M437" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0.75, 4.7)
+mesh = SubResource("Box_0p34_0p3_0p34")
+material_override = ExtResource("5_painted_wood")
+
+[node name="M438" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 3.55, 4.7)
+mesh = SubResource("Box_0p36_0p2_0p36")
+material_override = ExtResource("5_painted_wood")
+
+[node name="RailFrontW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0.6, 4.7)
+script = ExtResource("9_railing")
+length = 7.5
+
+[node name="RailFrontE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.6, 4.7)
+script = ExtResource("9_railing")
+length = 7.5
+
+[node name="RailSideW" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.7, 0.6, 1.6)
+script = ExtResource("9_railing")
+length = 3.1
+
+[node name="RailSideE" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.7, 0.6, 1.6)
+script = ExtResource("9_railing")
+length = 3.1
+
+[node name="BalconyFront" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.9, 5)
+script = ExtResource("9_railing")
+length = 20
+
+[node name="DoorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 2.6)
+light_color = Color(1, 0.35, 0.22, 1)
+light_energy = 0.8
+omni_range = 6.0
+
+[node name="WindowGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6.6, 0.8)
+light_color = Color(1, 0.3, 0.15, 1)
+light_energy = 0.35
+omni_range = 4.0

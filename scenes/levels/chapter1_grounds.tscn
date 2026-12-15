@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/ground_leaves.tres" id="1_ground_leave"]
 [ext_resource type="Material" path="res://assets/materials/world/driveway.tres" id="2_driveway"]
@@ -24,6 +24,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/shrub_02/shrub_02.gltf" id="22_shrub_02"]
 [ext_resource type="PackedScene" path="res://assets/models/dead_tree_trunk_02/dead_tree_trunk_02.gltf" id="23_dead_tree_tr"]
 [ext_resource type="PackedScene" path="res://assets/models/tree_stump_01/tree_stump_01.gltf" id="24_tree_stump_0"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="25_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/environment/mansion_exterior.tscn" id="26_mansion_exte"]
+[ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="27_grass_scatte"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("18_kloppenheim_")
@@ -49,6 +52,17 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.02
 volumetric_fog_albedo = Color(0.6, 0.65, 0.7, 1)
 volumetric_fog_length = 40.0
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 2.5
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 0.6
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+glow_hdr_threshold = 0.8
 
 [sub_resource type="BoxShape3D" id="Shape_gate"]
 size = Vector3(5.9, 2.9, 0.2)
@@ -57,6 +71,7 @@ size = Vector3(5.9, 2.9, 0.2)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch1")
+script = ExtResource("25_world_qualit")
 
 [node name="Grounds" type="Node3D" parent="."]
 
@@ -154,12 +169,12 @@ length = 36.3
 [node name="FenceNorthW" type="StaticBody3D" parent="Grounds/Fence"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -47)
 script = ExtResource("17_iron_fence")
-length = 10
+length = 18
 
 [node name="FenceNorthE" type="StaticBody3D" parent="Grounds/Fence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -47)
 script = ExtResource("17_iron_fence")
-length = 10
+length = 18
 
 [node name="SouthGate" type="StaticBody3D" parent="Grounds"]
 
@@ -197,201 +212,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, 55)
 [node name="GateE" parent="Grounds/SouthGate" instance=ExtResource("19_large_iron_g")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.48, 0, 55)
 
-[node name="Mansion" type="Node3D" parent="Grounds"]
-
-[node name="House" type="CSGCombiner3D" parent="Grounds/Mansion"]
-use_collision = true
-
-[node name="Body" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -49)
-size = Vector3(60, 14, 14)
-material = ExtResource("6_damaged_plas")
-
-[node name="Base" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -49)
-size = Vector3(60.3, 1.2, 14.3)
-material = ExtResource("4_castle_stone")
-
-[node name="TowerW" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 9, -41.5)
-size = Vector3(6, 18, 5)
-material = ExtResource("6_damaged_plas")
-
-[node name="DoorHole" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -42)
-operation = 2
-size = Vector3(1.2, 2.7, 1)
-material = ExtResource("6_damaged_plas")
-
-[node name="Win0_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win0_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win1_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win1_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win5_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win5_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win8_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win8_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win9_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win9_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win10_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win10_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win11_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win11_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win12_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win12_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win13_0" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3.2, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Win13_1" type="CSGBox3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 8.6, -42)
-operation = 2
-size = Vector3(1.3, 2.4, 0.5)
-material = ExtResource("8_old_wood")
-
-[node name="Roof" type="CSGPolygon3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30.5, 14, -49)
-polygon = PackedVector2Array(-7.6, 0, 7.6, 0, 0, 6)
-depth = 61.0
-material = ExtResource("7_roof_slate")
-
-[node name="TowerRoof" type="CSGCylinder3D" parent="Grounds/Mansion/House"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 21, -41.5)
-radius = 4.2
-height = 6.0
-cone = true
-sides = 8
-material = ExtResource("7_roof_slate")
-
-[node name="Porch" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -40)
-use_collision = true
-size = Vector3(12, 0.6, 4)
-material = ExtResource("8_old_wood")
-
-[node name="PorchRamp" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 0.988936, -0.14834, 0, 0.14834, 0.988936, 0, 0.2, -36)
-use_collision = true
-size = Vector3(5, 0.2, 4.06)
-material = ExtResource("8_old_wood")
-
-[node name="PorchRoof" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -40)
-use_collision = true
-size = Vector3(12.4, 0.2, 4.4)
-material = ExtResource("8_old_wood")
-
-[node name="Column1" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 2.1, -38.3)
-use_collision = true
-size = Vector3(0.25, 3, 0.25)
-material = ExtResource("8_old_wood")
-
-[node name="Column2" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.1, -38.3)
-use_collision = true
-size = Vector3(0.25, 3, 0.25)
-material = ExtResource("8_old_wood")
-
-[node name="Column3" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.1, -38.3)
-use_collision = true
-size = Vector3(0.25, 3, 0.25)
-material = ExtResource("8_old_wood")
-
-[node name="Column4" type="CSGBox3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.1, -38.3)
-use_collision = true
-size = Vector3(0.25, 3, 0.25)
-material = ExtResource("8_old_wood")
-
-[node name="DoorLight" type="OmniLight3D" parent="Grounds/Mansion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -41.2)
-light_color = Color(1, 0.35, 0.22, 1)
-light_energy = 0.8
-omni_range = 6.0
+[node name="Mansion" parent="Grounds" instance=ExtResource("26_mansion_exte")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
 
 [node name="Conservatory" type="Node3D" parent="Grounds"]
 
@@ -562,22 +384,22 @@ tree_seed = 25
 height = 7.8
 
 [node name="DeadTree26" type="StaticBody3D" parent="Grounds/Trees"]
-transform = Transform3D(-0.991042, 0, 0.133551, 0, 1, 0, -0.133551, 0, -0.991042, 27.9722, 0, -29.4743)
-script = ExtResource("16_dead_tree")
-tree_seed = 26
-height = 9.2
-
-[node name="DeadTree27" type="StaticBody3D" parent="Grounds/Trees"]
 transform = Transform3D(0.226432, 0, 0.974027, 0, 1, 0, -0.974027, 0, 0.226432, -11.7821, 0, 33.7732)
 script = ExtResource("16_dead_tree")
-tree_seed = 27
+tree_seed = 26
 height = 11.3
 
-[node name="DeadTree28" type="StaticBody3D" parent="Grounds/Trees"]
+[node name="DeadTree27" type="StaticBody3D" parent="Grounds/Trees"]
 transform = Transform3D(-0.992402, 0, -0.123041, 0, 1, 0, 0.123041, 0, -0.992402, 12.6606, 0, 46.7286)
 script = ExtResource("16_dead_tree")
-tree_seed = 28
+tree_seed = 27
 height = 12.5
+
+[node name="DeadTree28" type="StaticBody3D" parent="Grounds/Trees"]
+transform = Transform3D(0.651395, 0, 0.758739, 0, 1, 0, -0.758739, 0, 0.651395, 30.2158, 0, -32.8091)
+script = ExtResource("16_dead_tree")
+tree_seed = 28
+height = 10.2
 
 [node name="DeadTree29" type="StaticBody3D" parent="Grounds/Trees"]
 transform = Transform3D(-0.295247, 0, 0.955421, 0, 1, 0, -0.955421, 0, -0.295247, -15.237, 0, 49.3003)
@@ -914,6 +736,14 @@ transform = Transform3D(-0.878912, 0, -0.476984, 0, 1, 0, 0.476984, 0, -0.878912
 [node name="FallenLog3" parent="Grounds/Props" instance=ExtResource("23_dead_tree_tr")]
 transform = Transform3D(-0.999745, 0, -0.0225636, 0, 1, 0, 0.0225636, 0, -0.999745, 22.1729, 0.1, 22.7913)
 
+[node name="DryGrass" type="MultiMeshInstance3D" parent="Grounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+script = ExtResource("27_grass_scatte")
+area_size = Vector2(79, 101)
+count = 7000
+keep_clear = Array[Rect2]([Rect2(-11, -42, 22, 22), Rect2(-37, -26, 16, 21), Rect2(24, 3, 8, 10), Rect2(-24, -52, 48, 12)])
+path_points = PackedVector2Array(0, 56, 5, 36, 7, 20, -4, 4, -6, -10, 0, -22)
+
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
 light_color = Color(0.55, 0.65, 0.85, 1)
@@ -969,8 +799,8 @@ font_size = 64
 outline_size = 8
 text = "Caretaker's Shed"
 
-[node name="FrontDoor" parent="Grounds/Mansion" instance=ExtResource("15_door")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.48, 0, -42.1)
+[node name="FrontDoor" parent="Grounds" instance=ExtResource("15_door")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.72, 0.6, -40.5)
 locked = true
 
 [node name="Player" parent="." instance=ExtResource("13_player")]

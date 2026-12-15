@@ -51,7 +51,8 @@ func _set_bus_volume(bus_name: String, value: float) -> void:
 
 
 # For now quality changes the 3D render resolution, anti-aliasing and
-# shadows. Later milestones will also switch fog, SDFGI and SSAO here.
+# shadows. Fog, SSAO, SSIL and SDFGI are switched per level by
+# scripts/environment/world_quality.gd (it listens for settings_changed).
 # Easy way to see it: on Low the crate's shadow disappears and edges get blurry.
 func _apply_quality() -> void:
 	var viewport := get_viewport()
