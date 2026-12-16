@@ -135,6 +135,11 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 - Done 15 Dec: the **Conservatory** (`scenes/environment/conservatory.tscn`): rusted iron-and-glass frame on a stone base, smashed roof with a dead tree growing through it, broken panes and glass on the floor, dead vines (`dead_vines.gd`), rotting potting benches, toppled clay pots, an empty rocking chair.
 - Done 15 Dec: the **Caretaker's Shed** (`scenes/environment/caretakers_shed.tscn`): plank walls on a stone footing, a working door, a roof with missing boards, a boarded window, workbench with vice and tools. Inside: the **Tall Tool Locker** hiding spot (`scenes/interactables/tool_locker.tscn`, peek through its vents) and the **Fuse Box** (placeholder `fuse_box.gd`; the timed puzzle hooks into its `FuseBoxSpot` in Milestone 5).
 
+### Ghost model (16 Dec, before Milestone 4)
+- Hetansh's reference: a video of a veiled woman, glowing eyes, long gown, still then jerking, head snapping, mouth stretching. He chose the free Sketchfab "Terrifying Hooded Horror Woman" (CC BY) plus Mixamo animations.
+- Built: `scenes/characters/ghost.tscn` (`ghost_body.gd`: matte material, animations idle/walk/run/scream/attack/crawl, retargeted through bone maps) and `head_twitch.gd` (the head-snap from the video). Test stage: `scenes/characters/ghost_preview.tscn` (F6, keys 1-6).
+- Next (Milestone 4): her AI (dormant, stalking, hunting), hiding checks, catch = chapter restart.
+
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:
 1. **Scripted jumpscares** (one or two per chapter, at story moments): e.g. the ghost's face in a window when the flashlight sweeps it, a figure at the end of the driveway that's gone when the flashlight flickers back, the ghost bursting out of a wardrobe you were about to hide in.
@@ -162,5 +167,6 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
 - Remove the temporary debug keys (`scripts/debug/debug_keys.gd`) before release.
 - FPS counter (top right, F3 toggles) is on by default for testing: hide it by default (or move it to Settings) before release.
 - Performance pass 15 Dec (Hetansh's laptop lagged on High): moon shadows only on High (2 cascades, 40 m), no shadows from grass and fence bars, lighter fence bars, `merge_meshes.gd` merges the Conservatory, Shed and Mansion pieces. Measured in Chapter 1: draw calls ~1000 -> ~350 on High and ~150-250 on Medium, triangles 2.6M -> 0.9M (High) / 0.3-0.6M (Medium).
+- **Credits screen** (main menu): must credit "Terrifying Hooded Horror Woman" by PurplePoint (CC BY 4.0) for the ghost model.
 - Own game icon and boot splash (replace Godot's defaults).
 - Decide: catacomb reference images, real rooms or just the Flooded Hall's look?

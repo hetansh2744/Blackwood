@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/ghost_body.gd" id="1_body"]
+[ext_resource type="PackedScene" path="res://assets/characters/ghost/hooded_woman.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/characters/head_twitch.gd" id="3_twitch"]
+
+[node name="Ghost" type="Node3D"]
+script = ExtResource("1_body")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 0, 0, 0)
+
+[node name="HeadTwitch" type="SkeletonModifier3D" parent="Model/Armature/GeneralSkeleton"]
+script = ExtResource("3_twitch")
