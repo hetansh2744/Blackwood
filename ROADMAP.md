@@ -69,7 +69,7 @@ Your spec gives each chapter its zone, its main timed puzzle and its hiding spot
 | Textures (stone, oak, wallpaper, brick, marble) | ambientCG.com, polyhaven.com | CC0 |
 | HDRI sky (night/fog) | polyhaven.com | CC0 |
 | Furniture & props | polyhaven.com models, Kenney.nl (furniture, tools) | CC0 |
-| Ghost model | built from a free CC0/CC-BY base (e.g. Quaternius or Poly Pizza CC0) + our own dress/veil shader; to be confirmed in Milestone 4 | CC0 / CC-BY |
+| Ghost model | "Terrifying Hooded Horror Woman" by PurplePoint (Sketchfab, CC BY 4.0) + Mixamo animations (chosen by Hetansh 16 Dec) | CC BY (credited) / Mixamo licence |
 | Sound effects | freesound.org (CC0 preferred; CC-BY credited), Kenney audio packs | CC0 / CC-BY |
 | Music / drones | freesound.org CC0 drones, or made in free tools | CC0 |
 | Fonts | Google Fonts (e.g. IM Fell for 1920s notes) | OFL |
@@ -81,7 +81,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | 1 | Project scaffold: folders, input map, main scene, pause, settings, save/load, export presets | **Done** (tag `Milestone-1-complete`): tested in editor, Windows .exe and browser |
 | 2 | First-person controller + flashlight with battery | **Done** (tag `Milestone2-complete`): walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | **Done** (tag `Milestone-3-complete`) |
-| 3b | **Greybox Chapter 1** (Gatehouse & Grounds from the spec, simple grey shapes, real size/layout, hiding spots) so the ghost is built in a real space | **In progress**: step 1 done (Hetansh to test) |
+| 3b | **Chapter 1 grounds** (Gatehouse & Grounds from the spec, realistic look, side buildings, hiding spots, fog, pines, first ambient scares) | **Done** 16 Dec (tag `Milestone-3b-complete`) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
 | 6 | Audio: drones, tension layers, stingers, spatial whispers | |
@@ -139,7 +139,14 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 ### Ghost model (16 Dec, before Milestone 4)
 - Hetansh's reference: a video of a veiled woman, glowing eyes, long gown, still then jerking, head snapping, mouth stretching. He chose the free Sketchfab "Terrifying Hooded Horror Woman" (CC BY) plus Mixamo animations.
 - Built: `scenes/characters/ghost.tscn` (`ghost_body.gd`: matte material, animations idle/walk/run/scream/attack/crawl, retargeted through bone maps) and `head_twitch.gd` (the head-snap from the video). Test stage: `scenes/characters/ghost_preview.tscn` (F6, keys 1-6).
-- Next (Milestone 4): her AI (dormant, stalking, hunting), hiding checks, catch = chapter restart.
+- **Milestone 4 plan (steps):**
+  1. She walks the yard: navigation mesh for Chapter 1, patrol points, walk/idle (dormant + stalking).
+  2. Senses: sight cone (you're easier to see with the flashlight on), hearing (sprinting, doors), hiding hides you unless she saw you get in.
+  3. States driven by tension: dormant, stalking, hunting (faster, searches, gives up after a while). Until the Milestone 5 timer exists, a debug key starts a hunt.
+  4. Caught: attack-animation jumpscare with a scream, then the chapter restarts.
+  5. Sanity: drops near her and in the dark; heartbeat, screen distortion, HUD bar.
+  6. Her sounds: dragging footsteps, off-key humming that grows louder, a stinger when a hunt starts.
+  7. Systemic scares: eyes that glint in the flashlight, dark mist at her feet, appearing behind you.
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:
