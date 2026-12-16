@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="Script" path="res://scripts/environment/overgrown_hedge.gd" id="2_hedge"]
+
+[sub_resource type="BoxShape3D" id="Shape_hedge"]
+size = Vector3(4.6, 1.7, 1.2)
+
+[node name="HidingHedge" type="StaticBody3D"]
+script = ExtResource("1_hide")
+prompt_text = "Hide in the bushes"
+hide_prompt = "Hide in the bushes"
+look_yaw_limit = 45.0
+look_pitch_limit = 20.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.8, -0.35)
+shape = SubResource("Shape_hedge")
+
+[node name="Hedge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -0.35)
+script = ExtResource("2_hedge")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.1, 0.95, 0.32)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.1, 0, 1.2)

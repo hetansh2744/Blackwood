@@ -122,12 +122,13 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 7. Save picked-up items and read notes with the game; commit, tag, update this roadmap.
 8. **Title screen** (Hetansh's request): New Game / Load Game / Settings / Quit; pause menu gets Save Game and Quit to Main Menu.
 
-### Milestone 3b — Greybox Chapter 1: Gatehouse & Grounds (80 × 110 m, Hetansh chose 13 Dec)
+### Milestone 3b — Chapter 1: Gatehouse & Grounds (80 × 110 m, Hetansh chose 13 Dec) — DONE 16 Dec
 1. **Layout**: ground, iron fence, locked South Iron Gate (start), winding gravel driveway, courtyard + dry fountain, mansion front with porch and locked front door, placeholder blocks + signs for the side buildings. New Game now starts here.
 2. **Side buildings**: Conservatory (west, glass roof frame, dead vines) and Caretaker's Shed (east, enterable). DONE 15 Dec.
-3. **Hiding spots**: Tall Tool Locker in the shed (DONE 15 Dec); bushes/alcove by the Conservatory (next).
-4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback).
-5. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
+3. **Hiding spots**: Tall Tool Locker in the shed (DONE 15 Dec); overgrown hedge by the Conservatory's south end (DONE 16 Dec, `hiding_hedge.tscn`).
+4. **Night outside**: placeholder sky, ankle-to-waist ground fog, tree line/pines (with web-safe fallback). DONE 16 Dec: `GroundFog` FogVolume (Medium/High desktop; height fog is the fallback on Low/web) and ~75 procedural swaying pines (`pine_tree.gd`, `pine_needles.gdshader`).
+5. **Walk-through timing (16 Dec):** the full route (gate, Conservatory key, shed battery, front door) is about 220 m, so under 2 minutes of pure walking, or roughly 5-10 minutes on a first, careful play in the dark. The 3-hour target needs about 35 minutes per chapter, so Chapter 1 still needs its timed Fuse Box puzzle, notes, a Memory Relic or two and ghost encounters (Milestones 4-7).
+6. **Hooks**: Fuse Box spot in the shed (puzzle comes with the chapter system), hidden spare battery, walk-through timing check.
    - 15 Dec (Hetansh: "can't find a key or battery"): Front Door Key on the small table at the back of the Conservatory (moves behind the Fuse Box puzzle in Milestone 5); spare battery under the shed workbench. Fallen logs, stumps and rocks are now solid.
 
 ### Chapter 1 look pass (Hetansh, 14 Dec: "make it look like real buildings, more detailed, darker")
