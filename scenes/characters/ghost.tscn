@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/ghost_body.gd" id="1_body"]
-[ext_resource type="PackedScene" path="res://assets/characters/ghost/hooded_woman.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/ghost/ghost_model.scn" id="2_model"]
 [ext_resource type="Script" path="res://scripts/characters/head_twitch.gd" id="3_twitch"]
 
 [node name="Ghost" type="Node3D"]

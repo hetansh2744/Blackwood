@@ -3,22 +3,20 @@
 # that decides when to stalk or hunt, comes in Milestone 4 and will simply
 # call play("walk"), play("scream") and so on.)
 #
+# Her files: ghost_model.scn (the model, textures inside) and
+# ghost_animations.res (all her moves in one AnimationLibrary). They are
+# plain Godot files, so Godot loads them directly with no importing.
+# The original .glb/.fbx downloads sit in source/, which has a .gdignore
+# file so Godot skips that folder.
+#
 # New concept: RETARGETING. Her model and the Mixamo animations were made
-# with different skeletons (different bone names). In each file's Import
-# settings, a BoneMap renames both skeletons to Godot's standard humanoid
-# bone names ("Hips", "Head", "LeftUpperArm"...), so any humanoid
-# animation can play on her. The bone maps are ghost_bone_map.tres and
-# animations/mixamo_bone_map.tres.
+# with different skeletons (different bone names). A BoneMap renamed both
+# skeletons to Godot's standard humanoid bone names ("Hips", "Head"...),
+# so any humanoid animation can play on her.
 extends Node3D
 
-# Every animation she knows: name -> file it comes from.
-const ANIMATION_FILES := {
-	"idle": "res://assets/characters/ghost/animations/zombie_idle.fbx",
-	"walk": "res://assets/characters/ghost/animations/mutant_walking.fbx",
-	"scream": "res://assets/characters/ghost/animations/zombie_scream.fbx",
-	"attack": "res://assets/characters/ghost/animations/zombie_attack.fbx",
-	"crawl": "res://assets/characters/ghost/animations/zombie_crawl.fbx",
-}
+# All her animations (idle, walk, run, scream, attack, crawl) in one file.
+const ANIMATIONS_FILE := "res://assets/characters/ghost/ghost_animations.res"
 # These loop forever; the others play once.
 const LOOPING := ["idle", "walk", "crawl", "run"]
 
@@ -53,22 +51,16 @@ func make_matte() -> void:
 			mi.set_surface_override_material(i, mat)
 
 
-# Copy the animations out of the Mixamo files into one library called
-# "ghost" on her AnimationPlayer. (Her own file's fast run is added too.)
+# Load her animation library and add it to her AnimationPlayer as "ghost".
 func load_animations() -> void:
-	var library := AnimationLibrary.new()
-	for anim_name in ANIMATION_FILES:
-		var source: Node = load(ANIMATION_FILES[anim_name]).instantiate()
-		var source_player: AnimationPlayer = source.find_children("*", "AnimationPlayer", true, false)[0]
-		var anim: Animation = source_player.get_animation("mixamo_com").duplicate()
-		source.free()
-		keep_in_place(anim)
-		library.add_animation(anim_name, anim)
-	var run: Animation = anim_player.get_animation(anim_player.get_animation_list()[0]).duplicate()
-	library.add_animation("run", run)
+	# duplicate(true) gives this ghost her own copy, so changing it below
+	# never touches the file on disk.
+	var library: AnimationLibrary = load(ANIMATIONS_FILE).duplicate(true)
 	for anim_name in library.get_animation_list():
-		var a := library.get_animation(anim_name)
-		a.loop_mode = Animation.LOOP_LINEAR if anim_name in LOOPING else Animation.LOOP_NONE
+		var anim := library.get_animation(anim_name)
+		if anim_name != "run":
+			keep_in_place(anim)
+		anim.loop_mode = Animation.LOOP_LINEAR if anim_name in LOOPING else Animation.LOOP_NONE
 	anim_player.add_animation_library("ghost", library)
 
 
