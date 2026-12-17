@@ -47,18 +47,22 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var min_pause: float = 3.0           # seconds she stands still at a point
 @export var max_pause: float = 8.0
 @export var investigate_speed: float = 1.7    # a bit faster when she's curious
-@export var stare_time: float = 2.0           # seconds she stares before coming for you
+@export var stare_time: float = 0.6           # seconds she stares before coming for you
 @export var look_around_time: float = 6.0     # seconds she searches where the sound was
 
 @export_group("Tension & hunting")
 ## Tension she gains per second while she can see you.
-@export var tension_per_second_seen: float = 20.0
+@export var tension_per_second_seen: float = 50.0
 ## Tension she gains each time she hears you.
 @export var tension_per_noise: float = 8.0
 ## Tension she loses per second while nothing is happening.
 @export var tension_fade: float = 2.0
 ## At or above this tension she's STALKING.
 @export var stalk_tension: float = 35.0
+## If she sees you closer than this, the hunt starts immediately.
+@export var instant_hunt_range: float = 7.0
+## Seconds of screaming before she runs (her warning to you).
+@export var scream_time: float = 0.8
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
 ## scripted events can start one, e.g. for a calmer first chapter.)
 @export var sight_starts_hunt: bool = true
@@ -147,8 +151,8 @@ func _physics_process(delta: float) -> void:
 				stand_still()   # nothing here; back to wandering
 		State.SCREAM:
 			stop_moving()
-			face(target_position - global_position, delta)
-			if state_time > 2.2:   # the scream animation is ~2.8 s; start running near its end
+			face(target_position - global_position, delta * 3.0)   # snap round to face you
+			if state_time > scream_time:   # a short shriek, then she bolts
 				change_state(State.CHASE)
 				agent.target_position = target_position
 				body.play("run", 0.2)
@@ -194,6 +198,10 @@ func update_tension(delta: float) -> void:
 	cooldown_left -= delta
 	if senses.can_see_player:
 		tension += tension_per_second_seen * delta
+		# Too close: no slow build-up, she comes for you right now.
+		var player := get_tree().get_first_node_in_group("player") as Node3D
+		if player != null and global_position.distance_to(player.global_position) < instant_hunt_range:
+			tension = 100.0
 	elif get_mood() != Mood.HUNTING:
 		tension -= tension_fade * delta
 	tension = clampf(tension, 0.0, 100.0)
