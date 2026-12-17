@@ -141,7 +141,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 - Built: `scenes/characters/ghost.tscn` (`ghost_body.gd`: matte material, animations idle/walk/run/scream/attack/crawl, retargeted through bone maps) and `head_twitch.gd` (the head-snap from the video). Test stage: `scenes/characters/ghost_preview.tscn` (F6, keys 1-6).
 - **Milestone 4 plan (steps):**
   1. She walks the yard: navigation mesh for Chapter 1, patrol points, walk/idle (dormant + stalking). **DONE 17 Dec**: `ghost_ai.tscn`/`ghost_ai.gd`, 14 patrol points north of the driveway bend, navmesh `assets/navigation/chapter1_navmesh.res` (re-bake with `tools/bake_chapter1_navmesh.gd` after moving obstacles). She can't hurt you yet.
-  2. Senses: sight cone (you're easier to see with the flashlight on), hearing (sprinting, doors), hiding hides you unless she saw you get in.
+  2. Senses: sight cone (you're easier to see with the flashlight on), hearing (sprinting, doors), hiding hides you unless she saw you get in. **DONE 17 Dec**: `ghost_senses.gd` (sight 9 m dark / 24 m flashlight, x0.6 crouched, 120° view, 2 m "feels you behind her", walls block, glass + fence bars don't; footsteps 15/5/1.2 m sprint/walk/crouch, doors 8 m). New states: WATCH (stares 2 s), INVESTIGATE, LOOK_AROUND. F4 shows her state in debug runs. The ghost files are now native `ghost_model.scn` + `ghost_animations.res` (originals in `source/`, ignored by Godot).
   3. States driven by tension: dormant, stalking, hunting (faster, searches, gives up after a while). Until the Milestone 5 timer exists, a debug key starts a hunt.
   4. Caught: attack-animation jumpscare with a scream, then the chapter restarts.
   5. Sanity: drops near her and in the dark; heartbeat, screen distortion, HUD bar.

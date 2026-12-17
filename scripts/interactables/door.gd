@@ -14,6 +14,7 @@ extends Interactable
 @export var use_up_key: bool = false      # true = the key disappears after unlocking
 @export var open_angle: float = 100.0     # degrees
 @export var open_time: float = 0.6        # seconds to swing open/shut
+@export var noise_range: float = 8.0      # the ghost hears the door creak this far away
 
 var is_open: bool = false
 var closed_rotation: float = 0.0
@@ -70,6 +71,8 @@ func try_unlock() -> void:
 
 
 func swing_to(angle: float) -> void:
+	# Doors creak: tell every ghost where the noise came from.
+	get_tree().call_group("ghost", "hear_noise", global_position, noise_range)
 	# Stop any swing already happening, then start a new smooth one.
 	if tween:
 		tween.kill()

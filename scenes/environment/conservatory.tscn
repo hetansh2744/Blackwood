@@ -887,7 +887,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.78, 4.5)
 size = Vector3(0.48, 0.07, 7)
 material = ExtResource("1_castle_stone")
 
-[node name="GlassWalls" type="StaticBody3D" parent="Structure"]
+[node name="GlassWalls" type="StaticBody3D" parent="Structure" groups=["see_through"]]
 
 [node name="North" type="CollisionShape3D" parent="Structure/GlassWalls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.075, -8)

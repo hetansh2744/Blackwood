@@ -14,6 +14,8 @@ extends StaticBody3D
 
 
 func _ready() -> void:
+	# The ghost can see between the bars (see ghost_senses.gd).
+	add_to_group("see_through")
 	var count := int(length / bar_spacing) + 1
 
 	# One bar, and one spear tip on top of it.

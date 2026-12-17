@@ -7,6 +7,7 @@
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
 #   P = print the current progress
+#   F4 = show/hide what the ghost is thinking (a label above her head)
 extends Node
 
 
@@ -34,3 +35,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_tree().reload_current_scene()
 		KEY_P:
 			print("Debug: progress ", GameState.to_dict())
+		KEY_F4:
+			# call_group() calls a function on every node in a group.
+			get_tree().call_group("ghost", "toggle_debug")
