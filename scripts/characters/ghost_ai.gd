@@ -81,19 +81,24 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var hunt_cooldown: float = 25.0
 
 @export_group("Catch & blink")
-## During a hunt, if she can see you this close, she blinks into your face.
-@export var kill_range: float = 4.0
+## During a hunt, if she can see you this close, she vanishes and
+## reappears right in your face for the kill.
+@export var kill_range: float = 9.0
+## How long she's gone (invisible) during a blink, in seconds.
+@export var blink_time: float = 0.3
 ## How far in front of your eyes she appears for the kill.
 @export var face_distance: float = 0.85
-## Chance per second (0-1) that she blinks ahead of you mid-chase.
-@export var blink_chance: float = 0.12
+## Seconds into a chase before her first blink ahead of you.
+@export var first_blink_delay: float = 2.0
+## After that, chance per second (0-1) that she blinks ahead of you again.
+@export var blink_chance: float = 0.25
 ## She only blinks when you're between these distances...
-@export var blink_min_distance: float = 7.0
+@export var blink_min_distance: float = 12.0
 @export var blink_max_distance: float = 22.0
 ## ...and at least this many seconds apart.
 @export var blink_cooldown: float = 6.0
 ## How far ahead of you she reappears.
-@export var blink_ahead: float = 7.0
+@export var blink_ahead: float = 11.0
 
 const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
 const HUNT_SHRIEK := preload("res://assets/audio/sfx/ghost/hunt_shriek.ogg")
@@ -117,6 +122,7 @@ var search_left: float = 0.0  # seconds of searching left in this hunt
 var blink_cooldown_left: float = 0.0
 var voice: AudioStreamPlayer3D   # her shrieks come from where she is
 var attacking: bool = false
+var blink_to_kill: bool = false   # true = this blink ends in your face
 
 
 func _ready() -> void:
@@ -204,8 +210,13 @@ func _physics_process(delta: float) -> void:
 				stop_moving()
 				face(target_position - global_position, delta)
 		State.BLINK:
-			if state_time > 0.35:
-				reappear_ahead()
+			if state_time > blink_time:
+				var player := get_tree().get_first_node_in_group("player") as Node3D
+				if blink_to_kill and player != null:
+					body.visible = true
+					catch_player(player)
+				else:
+					reappear_ahead()
 		State.CATCH:
 			# The kill plays out by itself: shriek in your face, then attack.
 			if state_time > 0.9 and not attacking:
@@ -305,14 +316,16 @@ func try_catch_or_blink(delta: float) -> bool:
 	if player == null:
 		return false
 	var distance := global_position.distance_to(player.global_position)
-	if senses.can_see_player and distance < kill_range:
-		catch_player(player)
+	# (state_time > 0.6: after she appears you get a split second to react.)
+	if senses.can_see_player and distance < kill_range and state_time > 0.6:
+		start_blink(true)   # gone... and then she's in your face
 		return true
-	# Mid-chase blink: now and then she vanishes and reappears ahead of you.
+	# Mid-chase blink: she vanishes and reappears ahead of you. The first one
+	# comes soon after the chase starts, then more at random.
 	blink_cooldown_left -= delta
 	if blink_cooldown_left <= 0.0 and distance > blink_min_distance and distance < blink_max_distance:
-		if randf() < blink_chance * delta:
-			start_blink()
+		if state_time > first_blink_delay or randf() < blink_chance * delta:
+			start_blink(false)
 	return false
 
 
@@ -356,11 +369,16 @@ func get_head_position() -> Vector3:
 
 
 # She vanishes...
-func start_blink() -> void:
+func start_blink(for_kill: bool) -> void:
+	blink_to_kill = for_kill
 	change_state(State.BLINK)
 	stop_moving()
 	body.visible = false
 	blink_cooldown_left = blink_cooldown
+	# A jolt of the view as she vanishes, so you notice she's GONE.
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and player.has_method("shake"):
+		player.shake(0.02, 0.25)
 
 
 # ...and appears a few metres ahead of you, facing you.
