@@ -8,6 +8,7 @@
 #   L = load the game (and reload the level, so picked-up things vanish)
 #   P = print the current progress
 #   F4 = show/hide what the ghost is thinking (a label above her head)
+#   H = make the ghost start a hunt right now
 extends Node
 
 
@@ -38,3 +39,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F4:
 			# call_group() calls a function on every node in a group.
 			get_tree().call_group("ghost", "toggle_debug")
+		KEY_H:
+			get_tree().call_group("ghost", "start_hunt")
