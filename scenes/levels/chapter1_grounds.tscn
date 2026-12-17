@@ -1,4 +1,4 @@
-[gd_scene load_steps=86 format=3]
+[gd_scene load_steps=88 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -34,13 +34,15 @@
 [ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="32_grass_scatte"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/hiding_hedge.tscn" id="33_hiding_hedge"]
 [ext_resource type="Script" path="res://scripts/environment/pine_tree.gd" id="34_pine_tree"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="35_item_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="36_battery_pick"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="37_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="38_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="39_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="40_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="41_night_ambien"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter1_navmesh.res" id="35_chapter1_nav"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="36_ghost_ai"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="37_item_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="38_battery_pick"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="39_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="40_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="41_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="42_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="43_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("16_kloppenheim_")
@@ -2184,21 +2186,72 @@ tree_seed = 204
 height = 11.1
 trunk_radius = 0.3
 
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("35_chapter1_nav")
+
+[node name="GhostPatrol" type="Node3D" parent="."]
+
+[node name="Point1" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -33)
+
+[node name="Point2" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -32)
+
+[node name="Point3" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -22)
+
+[node name="Point4" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -20)
+
+[node name="Point5" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -11)
+
+[node name="Point6" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -8)
+
+[node name="Point7" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 2.6)
+
+[node name="Point8" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
+[node name="Point9" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -6)
+
+[node name="Point10" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 4)
+
+[node name="Point11" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 13)
+
+[node name="Point12" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -30)
+
+[node name="Point13" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -30)
+
+[node name="Point14" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -24)
+
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("36_ghost_ai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -33)
+patrol_points = NodePath("../GhostPatrol")
+
 [node name="Items" type="Node3D" parent="."]
 
-[node name="FrontDoorKey" parent="Items" instance=ExtResource("35_item_pickup")]
+[node name="FrontDoorKey" parent="Items" instance=ExtResource("37_item_pickup")]
 transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -28, 0.6, -17.4)
 item_id = "front_door_key"
 item_name = "Front Door Key"
 
-[node name="SpareBattery" parent="Items" instance=ExtResource("36_battery_pick")]
+[node name="SpareBattery" parent="Items" instance=ExtResource("38_battery_pick")]
 transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 30, 0.4, 13.5)
 
 [node name="Scares" type="Node3D" parent="."]
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("37_gate_slam_sc")
+script = ExtResource("39_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -2208,14 +2261,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("38_footsteps_sc")
+script = ExtResource("40_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("39_crow_scare")
+script = ExtResource("41_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -2232,14 +2285,14 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("40_window_scare")
+script = ExtResource("42_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("41_night_ambien")
+script = ExtResource("43_night_ambien")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
