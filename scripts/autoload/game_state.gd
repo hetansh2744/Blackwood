@@ -137,6 +137,30 @@ func read_note(id: String, title: String, body: String) -> void:
 	notes_read.append({"id": id, "title": title, "body": body})
 
 
+# --- Chapter restart (when the ghost catches you) ---
+
+# A copy of the progress at the moment the chapter (level) started.
+var chapter_start_state: Dictionary = {}
+
+
+# Remember the progress right now, as the point to go back to if you die.
+# Called by the main menu just before a level loads (New Game / Load Game).
+func remember_chapter_start() -> void:
+	# duplicate(true) = a deep copy, so later changes don't alter it.
+	chapter_start_state = to_dict().duplicate(true)
+
+
+# The ghost caught you: put progress back to the chapter start and reload
+# the level. The completion timer keeps counting (deaths cost time!).
+func restart_chapter() -> void:
+	var time := play_time_seconds
+	if not chapter_start_state.is_empty():
+		from_dict(chapter_start_state.duplicate(true))
+	play_time_seconds = time
+	get_tree().reload_current_scene()
+	chapter_started.emit(current_chapter)
+
+
 # Called by the chapter system (Milestone 5) when a chapter begins or restarts.
 func start_chapter(chapter: int) -> void:
 	current_chapter = chapter

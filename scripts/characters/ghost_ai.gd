@@ -18,7 +18,11 @@
 #                          gives up after a while (tension drops back down).
 #   - A hunt also starts when start_hunt() is called: the debug key H now,
 #     and the timed tasks' "time ran out" in Milestone 5.
-# (Catching you comes in step 4.)
+# Step 4: the CATCH. During a hunt, once she's within a few metres and can
+# see you, she BLINKS: vanishes and appears right in your face, screams and
+# attacks. The screen flashes red, goes black, and the chapter restarts.
+# Mid-chase she may also blink AHEAD of you, cutting you off (Hetansh's
+# choice, 17 Dec: "mix" = you can still escape, but she's unpredictable).
 #
 # Her body (model + animations) is the child "Body" (ghost.tscn).
 # NavigationAgent3D finds a path around trees, logs and buildings using the
@@ -36,6 +40,8 @@ enum State {
 	SCREAM,       # a hunt is starting: she screams first (your warning!)
 	CHASE,        # hunting: running at you / your last known position
 	SEARCH,       # hunting, but she lost you: checking spots nearby
+	BLINK,        # vanished for a moment, about to reappear ahead of you
+	CATCH,        # she has you
 }
 # Her general mood, decided by the tension.
 enum Mood { DORMANT, STALKING, HUNTING }
@@ -74,6 +80,25 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## After a hunt she can't start another one from tension for this long.
 @export var hunt_cooldown: float = 25.0
 
+@export_group("Catch & blink")
+## During a hunt, if she can see you this close, she blinks into your face.
+@export var kill_range: float = 4.0
+## How far in front of your eyes she appears for the kill.
+@export var face_distance: float = 0.85
+## Chance per second (0-1) that she blinks ahead of you mid-chase.
+@export var blink_chance: float = 0.12
+## She only blinks when you're between these distances...
+@export var blink_min_distance: float = 7.0
+@export var blink_max_distance: float = 22.0
+## ...and at least this many seconds apart.
+@export var blink_cooldown: float = 6.0
+## How far ahead of you she reappears.
+@export var blink_ahead: float = 7.0
+
+const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
+const HUNT_SHRIEK := preload("res://assets/audio/sfx/ghost/hunt_shriek.ogg")
+const CaughtOverlay := preload("res://scripts/ui/caught_overlay.gd")
+
 @onready var body: Node3D = $Body
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var senses: Node3D = $Senses
@@ -89,6 +114,9 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var target_position: Vector3 = Vector3.ZERO   # where she last saw or heard you
 var state_time: float = 0.0   # seconds spent in the current state
 var search_left: float = 0.0  # seconds of searching left in this hunt
+var blink_cooldown_left: float = 0.0
+var voice: AudioStreamPlayer3D   # her shrieks come from where she is
+var attacking: bool = false
 
 
 func _ready() -> void:
@@ -97,11 +125,16 @@ func _ready() -> void:
 	# Signals: the senses node "calls out", and these functions answer.
 	senses.player_seen.connect(_on_player_seen)
 	senses.noise_heard.connect(_on_noise_heard)
+	voice = AudioStreamPlayer3D.new()
+	voice.position.y = 1.6
+	voice.unit_size = 8.0     # loud: carries across the grounds
+	voice.max_db = 6.0
+	add_child(voice)
 
 
 # Her mood, worked out from what she's doing and how tense she is.
 func get_mood() -> Mood:
-	if state == State.SCREAM or state == State.CHASE or state == State.SEARCH:
+	if state in [State.SCREAM, State.CHASE, State.SEARCH, State.BLINK, State.CATCH]:
 		return Mood.HUNTING
 	if tension >= stalk_tension:
 		return Mood.STALKING
@@ -157,6 +190,8 @@ func _physics_process(delta: float) -> void:
 				agent.target_position = target_position
 				body.play("run", 0.2)
 		State.CHASE:
+			if try_catch_or_blink(delta):
+				return
 			# Only re-plan the path when you've moved a bit (planning is work).
 			if agent.target_position.distance_to(target_position) > 0.5:
 				agent.target_position = target_position
@@ -168,6 +203,19 @@ func _physics_process(delta: float) -> void:
 			else:
 				stop_moving()
 				face(target_position - global_position, delta)
+		State.BLINK:
+			if state_time > 0.35:
+				reappear_ahead()
+		State.CATCH:
+			# The kill plays out by itself: shriek in your face, then attack.
+			if state_time > 0.9 and not attacking:
+				attacking = true
+				body.play("attack", 0.1, 1.3)
+			# Keep your eyes locked on her face as she moves.
+			var player := get_tree().get_first_node_in_group("player")
+			if player != null:
+				player.caught_look_point = get_head_position()
+			return
 		State.SEARCH:
 			search_left -= delta
 			if search_left <= 0.0:
@@ -225,6 +273,7 @@ func start_hunt() -> void:
 		target_position = player.global_position
 	change_state(State.SCREAM)
 	body.play("scream", 0.2)
+	play_voice(HUNT_SHRIEK)
 
 
 func start_search() -> void:
@@ -246,6 +295,97 @@ func end_hunt() -> void:
 	tension = stalk_tension + 15.0
 	cooldown_left = hunt_cooldown
 	stand_still()
+
+
+# --- Catch and blink ---
+
+# Called every frame while chasing. Returns true if she caught you.
+func try_catch_or_blink(delta: float) -> bool:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return false
+	var distance := global_position.distance_to(player.global_position)
+	if senses.can_see_player and distance < kill_range:
+		catch_player(player)
+		return true
+	# Mid-chase blink: now and then she vanishes and reappears ahead of you.
+	blink_cooldown_left -= delta
+	if blink_cooldown_left <= 0.0 and distance > blink_min_distance and distance < blink_max_distance:
+		if randf() < blink_chance * delta:
+			start_blink()
+	return false
+
+
+func catch_player(player: Node3D) -> void:
+	change_state(State.CATCH)
+	stop_moving()
+	$CollisionShape3D.disabled = true   # so she doesn't shove you around
+	# Appear right in front of your eyes (on your side of any hiding spot).
+	player.get_caught(global_position)  # first: drag you out if you're hidden
+	var forward: Vector3 = -player.global_transform.basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+	global_position = player.global_position + forward * face_distance
+	var to_player: Vector3 = player.global_position - global_position
+	rotation.y = atan2(to_player.x, to_player.z)
+	# Lock your view onto her face.
+	player.get_caught(get_head_position())
+	attacking = false
+	body.play("scream", 0.05, 1.3)   # mouth stretching open, right in your face
+	play_voice(KILL_SCREAM)
+	# A faint cold light on her face, so you SEE her even with no flashlight.
+	var face_light := OmniLight3D.new()
+	face_light.light_color = Color(0.7, 0.8, 1.0)
+	face_light.light_energy = 0.6
+	face_light.omni_range = 2.0
+	add_child(face_light)
+	face_light.global_position = global_position + to_player.normalized() * 0.6 + Vector3(0, 1.4, 0)
+	if player.has_method("shake"):
+		player.shake(0.05, 1.6)
+	# The overlay does the red flash, the fade to black and the restart.
+	get_tree().current_scene.add_child(CaughtOverlay.new())
+
+
+# Where her head is right now (it moves with her animations).
+func get_head_position() -> Vector3:
+	var skeleton := body.get_node_or_null("Model/Armature/GeneralSkeleton") as Skeleton3D
+	if skeleton == null:
+		return global_position + Vector3(0, 1.65, 0)
+	var head := skeleton.find_bone("Head")
+	return skeleton.global_transform * skeleton.get_bone_global_pose(head).origin
+
+
+# She vanishes...
+func start_blink() -> void:
+	change_state(State.BLINK)
+	stop_moving()
+	body.visible = false
+	blink_cooldown_left = blink_cooldown
+
+
+# ...and appears a few metres ahead of you, facing you.
+func reappear_ahead() -> void:
+	var player := get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if player != null:
+		# "Ahead" = the way you're running, or the way you're looking if you stand still.
+		var ahead := Vector3(player.velocity.x, 0.0, player.velocity.z)
+		if ahead.length() < 0.5:
+			ahead = -player.global_transform.basis.z
+			ahead.y = 0.0
+		var wanted := player.global_position + ahead.normalized() * blink_ahead
+		global_position = NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
+		var to_player := player.global_position - global_position
+		rotation.y = atan2(to_player.x, to_player.z)
+		target_position = player.global_position
+	body.visible = true
+	play_voice(HUNT_SHRIEK)
+	change_state(State.CHASE)
+	body.play("run", 0.1)
+
+
+func play_voice(sound: AudioStream) -> void:
+	voice.stream = sound
+	voice.play()
 
 
 # --- Moving ---
@@ -285,7 +425,7 @@ func unstick() -> void:
 func _on_player_seen(player_position: Vector3) -> void:
 	target_position = player_position
 	match state:
-		State.SCREAM, State.CHASE:
+		State.SCREAM, State.CHASE, State.BLINK, State.CATCH:
 			pass   # already coming for you; target_position keeps her on you
 		State.SEARCH:
 			# Found you again!
@@ -303,7 +443,7 @@ func _on_player_seen(player_position: Vector3) -> void:
 func _on_noise_heard(noise_position: Vector3) -> void:
 	tension = minf(tension + tension_per_noise, 100.0)
 	match state:
-		State.WATCH, State.SCREAM, State.CHASE:
+		State.WATCH, State.SCREAM, State.CHASE, State.BLINK, State.CATCH:
 			return   # she's already focused on you
 		State.SEARCH:
 			target_position = noise_position   # search around the noise instead

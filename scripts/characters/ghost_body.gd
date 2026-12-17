@@ -34,8 +34,9 @@ func _ready() -> void:
 
 
 # Play one of her animations by name, blending smoothly from the last one.
-func play(anim_name: String, blend_seconds: float = 0.25) -> void:
-	anim_player.play("ghost/" + anim_name, blend_seconds)
+# speed: 1.0 = normal, 2.0 = twice as fast.
+func play(anim_name: String, blend_seconds: float = 0.25, speed: float = 1.0) -> void:
+	anim_player.play("ghost/" + anim_name, blend_seconds, speed)
 
 
 # The model file came with a built-in glow and a shiny, plastic look.

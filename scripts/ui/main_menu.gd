@@ -50,11 +50,13 @@ func _ready() -> void:
 
 func _on_new_game_pressed() -> void:
 	GameState.reset()
+	GameState.remember_chapter_start()
 	get_tree().change_scene_to_file(LEVEL_SCENE)
 
 
 func _on_load_game_pressed() -> void:
 	if SaveSystem.load_game():
+		GameState.remember_chapter_start()
 		get_tree().change_scene_to_file(LEVEL_SCENE)
 
 

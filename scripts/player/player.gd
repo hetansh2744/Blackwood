@@ -93,6 +93,8 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 # Camera shake (used by scares): how strong, and how long is left.
 var shake_strength: float = 0.0
 var shake_time_left: float = 0.0
+var is_caught: bool = false            # the ghost has us: no more control
+var caught_look_point: Vector3 = Vector3.ZERO   # her face; our eyes are forced onto it
 
 
 func _ready() -> void:
@@ -111,6 +113,8 @@ func capture_mouse() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_caught:
+		return   # no escaping now
 	# While examining, the mouse turns the object instead of the camera,
 	# and E puts it back.
 	# While hiding: E gets out; the mouse can only look around a little.
@@ -163,6 +167,14 @@ func look(yaw: float, pitch: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Caught by the ghost: we can't move, and our view is dragged onto her face.
+	if is_caught:
+		var to_face := caught_look_point - camera.global_position
+		var flat := Vector2(to_face.x, to_face.z).length()
+		rotation.y = lerp_angle(rotation.y, atan2(-to_face.x, -to_face.z), minf(1.0, 14.0 * delta))
+		head.rotation.x = lerp_angle(head.rotation.x, atan2(to_face.y, flat), minf(1.0, 14.0 * delta))
+		return
+
 	# While hiding we don't move at all (no gravity either: our body's
 	# collision is switched off so we fit inside the furniture).
 	if hiding_spot != null:
@@ -443,6 +455,21 @@ func clamp_hidden_look() -> void:
 	rotation.y = hide_yaw + clamp(offset, -yaw_limit, yaw_limit)
 	var pitch_limit := deg_to_rad(hiding_spot.look_pitch_limit)
 	head.rotation.x = clamp(head.rotation.x, -pitch_limit, pitch_limit)
+
+
+# --- Caught by the ghost ---
+
+# The ghost calls this when she gets you. look_point = her face.
+func get_caught(look_point: Vector3) -> void:
+	if hiding_spot != null:
+		exit_hiding()   # she drags you out of your hiding place
+	if examining != null:
+		end_examine()
+	reading = false
+	is_caught = true
+	velocity = Vector3.ZERO
+	caught_look_point = look_point
+	interaction_prompt_changed.emit("")
 
 
 # --- Camera shake ---
