@@ -45,7 +45,7 @@ The images in `references/` are for visual reference only. They are not used in 
 | Piano shock sting | `assets/audio/sfx/scares/sting_piano.ogg` | https://freesound.org/s/460042/ | DianneLaChauveSouris (Freesound) | CC0 | Chapter 1 ambient scares |
 | Ghost kill scream ("Horror shrieks woman", trimmed) | `assets/audio/sfx/ghost/kill_scream.ogg` | https://freesound.org/s/320740/ | AderuMoro (Freesound) | CC0 | Ghost catch jumpscare |
 | Ghost hunt shriek ("WomanScream.wav", trimmed) | `assets/audio/sfx/ghost/hunt_shriek.ogg` | https://freesound.org/s/261419/ | Archeos (Freesound) | CC0 | Ghost: hunt start + blink |
-| Heartbeat ("Single Heartbeat Clean HQ") | `assets/audio/sfx/heartbeat.ogg` | https://freesound.org/s/22440/ | Lunardrive (Freesound) | CC0 | Sanity heartbeat |
+| Heartbeat ("Single Heartbeat Clean HQ", pitched down + low-passed) | `assets/audio/sfx/heartbeat.ogg` | https://freesound.org/s/22440/ | Lunardrive (Freesound) | CC0 | Sanity heartbeat |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |
 | Planter Pot Clay (3D model) | `assets/models/planter_pot_clay/` | https://polyhaven.com/a/planter_pot_clay | Poly Haven | CC0 | Conservatory (Chapter 1) |
 | Ceramic Pot (3D model) | `assets/models/ceramic_pot/` | https://polyhaven.com/a/ceramic_pot | Poly Haven | CC0 | Conservatory (Chapter 1) |
