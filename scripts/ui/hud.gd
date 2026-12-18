@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var stamina_bar: ProgressBar = $Bars/StaminaRow/Bar
 @onready var stamina_row: Control = $Bars/StaminaRow
 @onready var battery_bar: ProgressBar = $Bars/BatteryRow/Bar
+@onready var sanity_bar: ProgressBar = $Bars/SanityRow/Bar
 @onready var spares_label: Label = $Bars/SparesLabel
 @onready var crosshair: Control = $Crosshair
 @onready var prompt_label: Label = $Prompt
@@ -61,6 +62,9 @@ func _ready() -> void:
 		else:
 			pickup.picked_up.connect(_on_spare_found)
 	_update_spares_label()
+	var sanity = player.get_node_or_null("Sanity")
+	if sanity:
+		sanity.sanity_changed.connect(_on_sanity_changed)
 	var flashlight = player.get_node_or_null("Flashlight")
 	if flashlight:
 		flashlight.battery_changed.connect(_on_battery_changed)
@@ -73,6 +77,14 @@ func _on_stamina_changed(value: float, max_value: float) -> void:
 	# Fade the bar out when full, in when used. lerp moves smoothly.
 	var target_alpha := 0.0 if value >= max_value else 1.0
 	stamina_row.modulate.a = lerp(stamina_row.modulate.a, target_alpha, 0.08)
+
+
+func _on_sanity_changed(value: float, max_value: float) -> void:
+	sanity_bar.max_value = max_value
+	sanity_bar.value = value
+	# The bar flickers when sanity is low.
+	var low := value < max_value * 0.3
+	sanity_bar.modulate.a = randf_range(0.4, 1.0) if low else 1.0
 
 
 func _on_battery_changed(value: float, max_value: float) -> void:
