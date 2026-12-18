@@ -136,12 +136,13 @@ func _process(delta: float) -> void:
 	var fear := clampf((70.0 - sanity) / 70.0, 0.0, 1.0)
 
 	# Heartbeat: none when calm, a slow 50 bpm at first, up to ~105 bpm.
-	# (The sound file is low-passed so it's a deep thump, not a knock.)
+	# (The sound file is muffled so it's a thump, not a knock, but still
+	# audible on laptop speakers, which can't play very deep sounds.)
 	if fear > 0.0:
 		beat_timer -= delta
 		if beat_timer <= 0.0:
 			beat_timer = 60.0 / lerpf(50.0, 105.0, fear)
-			heartbeat.volume_db = lerpf(-20.0, -3.0, fear)
+			heartbeat.volume_db = lerpf(-12.0, 0.0, fear)
 			heartbeat.play()
 			pulse = 1.0
 	pulse = maxf(pulse - delta * 5.0, 0.0)
