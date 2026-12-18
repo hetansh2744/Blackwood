@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/ghost_ai.gd" id="1_ai"]
 [ext_resource type="PackedScene" path="res://scenes/characters/ghost.tscn" id="2_body"]
 [ext_resource type="Script" path="res://scripts/characters/ghost_senses.gd" id="3_senses"]
 [ext_resource type="Script" path="res://scripts/characters/ghost_sounds.gd" id="4_sounds"]
+[ext_resource type="Script" path="res://scripts/characters/ghost_presence.gd" id="5_presence"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_ghost"]
 radius = 0.35
@@ -42,3 +43,6 @@ text = "IDLE"
 
 [node name="Sounds" type="Node3D" parent="."]
 script = ExtResource("4_sounds")
+
+[node name="Presence" type="Node3D" parent="."]
+script = ExtResource("5_presence")

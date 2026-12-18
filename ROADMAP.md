@@ -4,8 +4,8 @@
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
-**0 min of 180 min target.** (Updated after every milestone, honestly.)
-Milestones 1–2 are the foundation (menus, saving, exports, player, flashlight): no chapter content yet, so still 0 min.
+**About 5–10 min of 180 min target** (18 Dec, after Milestone 4). (Updated after every milestone, honestly.)
+Chapter 1's grounds can be explored with the ghost stalking and hunting you, but there are no objectives yet: the ~30–35 min Chapter 1 arrives with Milestone 5 (objective chain, fuses, timed Fuse Box).
 
 ---
 
@@ -82,7 +82,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | 2 | First-person controller + flashlight with battery | **Done** (tag `Milestone2-complete`): walk, look, sprint/stamina, crouch, head-bob, controller, flashlight, battery, HUD |
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | **Done** (tag `Milestone-3-complete`) |
 | 3b | **Chapter 1 grounds** (Gatehouse & Grounds from the spec, realistic look, side buildings, hiding spots, fog, pines, first ambient scares) | **Done** 16 Dec (tag `Milestone-3b-complete`) |
-| 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | |
+| 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | **Done** 18 Dec (7 steps: patrol, senses, hunts, teleport kill, sanity, sounds, systemic scares) |
 | 5 | Chapter/objective system, pocket-watch timer, journal | |
 | 6 | Audio: drones, tension layers, stingers, spatial whispers | |
 | 7 | Story, notes, scripted scares, relics, both endings | |
@@ -146,7 +146,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
   4. Caught: attack-animation jumpscare with a scream, then the chapter restarts. Hetansh (17 Dec): once she can kill you, she must close in FAST (sprint/run animation) and lunge aggressively, so the catch lands as a real jumpscare, not a slow walk-up. **DONE 17 Dec** (Hetansh chose the "mix"): during a hunt, if she sees you within 9 m she VANISHES (0.3 s) and reappears in your face (0.85 m) (17 Dec: Hetansh said 4 m looked like running), shrieks (scream anim + CC0 scream), attacks; red flash, black, "She found you.", chapter restarts (`GameState.restart_chapter()` restores progress from when the level loaded; the play timer keeps counting). Mid-chase she blinks 11 m ahead of you (first after 2 s, then every ~6 s, when 12-22 m away). Hiding: if she saw you get in, she drags you out.
   5. Sanity: drops near her and in the dark; heartbeat, screen distortion, HUD bar. **DONE 18 Dec**: `scripts/player/sanity.gd` (child of Player). Drains near her (up to 5/s), while she is on screen (4/s), in the dark with the light off (0.6/s), during hunts (1/s); recovers 2.5/s after 3 calm seconds. Below 70: heartbeat (50-105 bpm, muffled thump; Hetansh: faster sounded like knocking) + `sanity_effect.gdshader` (wobble, colour split, closing dark edges, desaturation; web-safe). Below 30: whispers, HUD bar flickers. At 0 she senses your fear and hunts (sanity back to 30).
   6. Her sounds: dragging footsteps, off-key humming that grows louder, a stinger when a hunt starts. **DONE 18 Dec**: `ghost_sounds.gd` (child "Sounds" of GhostAI): 3D dragging steps timed to her speed (louder running), looping humming pitched to 0.92 (louder when stalking, cuts out during hunts/blinks), hunt sting via the new `hunt_started` signal. All CC0 Freesound.
-  7. Systemic scares: eyes that glint in the flashlight, dark mist at her feet, appearing behind you.
+  7. Systemic scares: eyes that glint in the flashlight, dark mist at her feet, appearing behind you. **DONE 18 Dec**: `ghost_presence.gd` (eyes on a BoneAttachment3D: faint glow in the dark, bright glint in your beam; CPUParticles3D dark mist trail, web-safe). "Behind you" = new LURK state in `ghost_ai.gd`: every 70-150 s while not hunting she appears 3.5 m behind you (you hear the humming at your back); when you turn and see her she vanishes back to where she was. Debug key J. **Milestone 4 complete** (awaiting Hetansh's test + tag).
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:

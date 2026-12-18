@@ -9,6 +9,7 @@
 #   P = print the current progress
 #   F4 = show/hide what the ghost is thinking (a label above her head)
 #   H = make the ghost start a hunt right now
+#   J = make the ghost appear behind you ("behind you" scare)
 extends Node
 
 
@@ -41,3 +42,5 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().call_group("ghost", "toggle_debug")
 		KEY_H:
 			get_tree().call_group("ghost", "start_hunt")
+		KEY_J:
+			get_tree().call_group("ghost", "start_lurk")
