@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/ghost_ai.gd" id="1_ai"]
 [ext_resource type="PackedScene" path="res://scenes/characters/ghost.tscn" id="2_body"]
 [ext_resource type="Script" path="res://scripts/characters/ghost_senses.gd" id="3_senses"]
+[ext_resource type="Script" path="res://scripts/characters/ghost_sounds.gd" id="4_sounds"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_ghost"]
 radius = 0.35
@@ -38,3 +39,6 @@ modulate = Color(1, 0.3, 0.3, 1)
 font_size = 48
 outline_size = 8
 text = "IDLE"
+
+[node name="Sounds" type="Node3D" parent="."]
+script = ExtResource("4_sounds")

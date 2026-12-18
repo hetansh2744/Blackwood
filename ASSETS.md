@@ -46,6 +46,9 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ghost kill scream ("Horror shrieks woman", trimmed) | `assets/audio/sfx/ghost/kill_scream.ogg` | https://freesound.org/s/320740/ | AderuMoro (Freesound) | CC0 | Ghost catch jumpscare |
 | Ghost hunt shriek ("WomanScream.wav", trimmed) | `assets/audio/sfx/ghost/hunt_shriek.ogg` | https://freesound.org/s/261419/ | Archeos (Freesound) | CC0 | Ghost: hunt start + blink |
 | Heartbeat ("Single Heartbeat Clean HQ", pitched down + muffled) | `assets/audio/sfx/heartbeat.ogg` | https://freesound.org/s/22440/ | Lunardrive (Freesound) | CC0 | Sanity heartbeat |
+| Ghost dragging footsteps (6 single drags cut from "Foot Drag Dirt 4" and "Foot Drags Dirt 2") | `assets/audio/sfx/ghost/drag_1-6.ogg` | https://freesound.org/s/319204/ and https://freesound.org/s/319210/ | worthahep88 (Freesound) | CC0 | Ghost footsteps |
+| Ghost humming ("woman humming distant echo", 40 s loop) | `assets/audio/sfx/ghost/humming.ogg` | https://freesound.org/s/816686/ | Pennywind (Freesound) | CC0 | Ghost humming (played pitched down) |
+| Hunt sting ("HorrorSting1", trimmed) | `assets/audio/sfx/ghost/hunt_sting.ogg` | https://freesound.org/s/513332/ | shelbyshark (Freesound) | CC0 | Hunt start |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |
 | Planter Pot Clay (3D model) | `assets/models/planter_pot_clay/` | https://polyhaven.com/a/planter_pot_clay | Poly Haven | CC0 | Conservatory (Chapter 1) |
 | Ceramic Pot (3D model) | `assets/models/ceramic_pot/` | https://polyhaven.com/a/ceramic_pot | Poly Haven | CC0 | Conservatory (Chapter 1) |

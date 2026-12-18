@@ -43,6 +43,9 @@ enum State {
 	BLINK,        # vanished for a moment, about to reappear ahead of you
 	CATCH,        # she has you
 }
+## Sent when a hunt begins (ghost_sounds.gd plays the sting).
+signal hunt_started
+
 # Her general mood, decided by the tension.
 enum Mood { DORMANT, STALKING, HUNTING }
 
@@ -285,6 +288,7 @@ func start_hunt() -> void:
 	change_state(State.SCREAM)
 	body.play("scream", 0.2)
 	play_voice(HUNT_SHRIEK)
+	hunt_started.emit()
 
 
 func start_search() -> void:
