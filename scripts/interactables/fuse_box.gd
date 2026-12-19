@@ -15,6 +15,10 @@ func _ready() -> void:
 		enabled = false   # already repaired in this save
 
 
+func hint_events() -> Array[String]:
+	return ["power_restored"] if enabled else []
+
+
 func get_prompt() -> String:
 	return "Repair fuse box (%d/3 fuses)" % fuses_carried()
 

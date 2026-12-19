@@ -37,6 +37,13 @@ func _ready() -> void:
 		GameState.event_reported.connect(_on_event_reported)
 
 
+# A locked door helps with "unlock it" and "try it" objectives.
+func hint_events() -> Array[String]:
+	if not locked:
+		return []
+	return ["unlocked:" + name, "tried_locked:" + name]
+
+
 func get_prompt() -> String:
 	if locked:
 		if key_id != "" and GameState.has_item(key_id):

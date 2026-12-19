@@ -19,6 +19,24 @@ extends CollisionObject3D
 # jammed until a puzzle is solved).
 @export var enabled: bool = true
 
+## Where this is, in words, for the Hard-difficulty hint when the player is
+## stuck for 5 minutes, e.g. "Something glinted on top of the woodpile."
+## Leave empty for no area hint. (See scripts/hints/hints.gd.)
+@export_multiline var hint_area: String = ""
+
+
+# _enter_tree() runs when the node is added to the scene, before _ready().
+# The hint system finds usable objects through this group.
+func _enter_tree() -> void:
+	add_to_group("interactable")
+
+
+# The objective events this object helps with, e.g. ["picked:fuse"].
+# While one of them is the current objective, the hint system points the
+# player here. Scripts override this; most objects return nothing.
+func hint_events() -> Array[String]:
+	return []
+
 
 # The player calls this to decide what to show. Scripts can override it
 # to change the text, e.g. "Open door" / "Close door".

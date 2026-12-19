@@ -17,6 +17,10 @@ func _ready() -> void:
 		queue_free()
 
 
+func hint_events() -> Array[String]:
+	return [objective_event if objective_event != "" else "picked:" + item_id]
+
+
 func get_prompt() -> String:
 	return "Pick up " + item_name
 

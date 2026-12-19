@@ -57,6 +57,16 @@ func get_current_text() -> String:
 	return ""
 
 
+## The current objective itself (null when all are done).
+func get_current_objective() -> Objective:
+	if chapter == null:
+		return null
+	for objective in chapter.objectives:
+		if not is_done(objective):
+			return objective
+	return null
+
+
 ## True once every objective of this chapter is done.
 func all_done() -> bool:
 	return chapter != null and get_current_text() == ""

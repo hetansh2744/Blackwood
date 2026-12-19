@@ -2247,18 +2247,22 @@ patrol_points = NodePath("../GhostPatrol")
 transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -28, 0.6, -17.4)
 item_id = "shed_key"
 item_name = "Shed Key"
+hint_area = "Something glinted on a little table at the back of the Conservatory."
 
 [node name="Fuse1" parent="Items" instance=ExtResource("41_fuse_pickup")]
 transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 2.85, 0.71, -27)
 item_id = "fuse_1"
+hint_area = "Something glinted on the rim of the fountain in the courtyard."
 
 [node name="Fuse2" parent="Items" instance=ExtResource("41_fuse_pickup")]
 transform = Transform3D(-0.148651, 0, 0.98889, 0, 1, 0, -0.98889, 0, -0.148651, 24.37, 1.22, 8.47)
 item_id = "fuse_2"
+hint_area = "Something glinted on top of the woodpile beside the shed."
 
 [node name="Fuse3" parent="Items" instance=ExtResource("41_fuse_pickup")]
 transform = Transform3D(-0.416147, 0, 0.909297, 0, 1, 0, -0.909297, 0, -0.416147, -18.9, 0.42, 36.07)
 item_id = "fuse_3"
+hint_area = "Something glinted on an old tree stump in the tall grass, near the west fence by the gate."
 
 [node name="PorchPower" type="Node3D" parent="Grounds"]
 script = ExtResource("42_power_lights")
