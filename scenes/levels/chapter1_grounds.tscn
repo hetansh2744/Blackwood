@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3]
+[gd_scene load_steps=92 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -40,11 +40,13 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="38_ghost_ai"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="39_item_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="40_battery_pick"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="41_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="42_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="43_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="44_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="45_night_ambien"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/fuse_pickup.tscn" id="41_fuse_pickup"]
+[ext_resource type="Script" path="res://scripts/environment/power_lights.gd" id="42_power_lights"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="43_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="44_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="45_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="46_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="47_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("18_kloppenheim_")
@@ -2241,10 +2243,39 @@ patrol_points = NodePath("../GhostPatrol")
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="FrontDoorKey" parent="Items" instance=ExtResource("39_item_pickup")]
+[node name="ShedKey" parent="Items" instance=ExtResource("39_item_pickup")]
 transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -28, 0.6, -17.4)
-item_id = "front_door_key"
-item_name = "Front Door Key"
+item_id = "shed_key"
+item_name = "Shed Key"
+
+[node name="Fuse1" parent="Items" instance=ExtResource("41_fuse_pickup")]
+transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 2.85, 0.71, -27)
+item_id = "fuse_1"
+
+[node name="Fuse2" parent="Items" instance=ExtResource("41_fuse_pickup")]
+transform = Transform3D(-0.148651, 0, 0.98889, 0, 1, 0, -0.98889, 0, -0.148651, 24.37, 1.22, 8.47)
+item_id = "fuse_2"
+
+[node name="Fuse3" parent="Items" instance=ExtResource("41_fuse_pickup")]
+transform = Transform3D(-0.416147, 0, 0.909297, 0, 1, 0, -0.909297, 0, -0.416147, -18.9, 0.42, 36.07)
+item_id = "fuse_3"
+
+[node name="PorchPower" type="Node3D" parent="Grounds"]
+script = ExtResource("42_power_lights")
+
+[node name="PorchLamp1" type="OmniLight3D" parent="Grounds/PorchPower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.9, -38.6)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 1.6
+omni_range = 9.0
+shadow_enabled = false
+
+[node name="PorchLamp2" type="OmniLight3D" parent="Grounds/PorchPower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.9, -38.6)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 1.6
+omni_range = 9.0
+shadow_enabled = false
 
 [node name="SpareBattery" parent="Items" instance=ExtResource("40_battery_pick")]
 transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 30, 0.4, 13.5)
@@ -2253,7 +2284,7 @@ transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("41_gate_slam_sc")
+script = ExtResource("43_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -2263,14 +2294,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("42_footsteps_sc")
+script = ExtResource("44_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("43_crow_scare")
+script = ExtResource("45_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -2287,14 +2318,14 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("44_window_scare")
+script = ExtResource("46_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("45_night_ambien")
+script = ExtResource("47_night_ambien")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
@@ -2354,7 +2385,9 @@ text = "Caretaker's Shed"
 [node name="FrontDoor" parent="Grounds" instance=ExtResource("15_door")]
 transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.72, 0.6, -40.5)
 locked = true
-key_id = "front_door_key"
+key_id = ""
+locked_message = "Locked tight. Not a single light in the house... the power must be out."
+unlock_event = "power_restored"
 
 [node name="Player" parent="." instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 62)

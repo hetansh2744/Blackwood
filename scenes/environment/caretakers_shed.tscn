@@ -740,10 +740,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 3.6, 2.2)
 mesh = SubResource("Pipe")
 material_override = ExtResource("2_rusty_iron")
 
-[node name="Door" parent="." instance=ExtResource("6_door")]
+[node name="ShedDoor" parent="." instance=ExtResource("6_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.08, 0.6)
+locked = true
+key_id = "shed_key"
+use_up_key = true
+locked_message = "Locked. The caretaker must have kept the key somewhere."
 
-[node name="Mesh" parent="Door"]
+[node name="Mesh" parent="ShedDoor"]
 material_override = ExtResource("1_old_wood")
 
 [node name="Interior" type="Node3D" parent="."]

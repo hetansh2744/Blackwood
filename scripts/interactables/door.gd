@@ -15,6 +15,11 @@ extends Interactable
 @export var open_angle: float = 100.0     # degrees
 @export var open_time: float = 0.6        # seconds to swing open/shut
 @export var noise_range: float = 8.0      # the ghost hears the door creak this far away
+## What you're told when you try it while it's locked.
+@export_multiline var locked_message: String = "It's locked."
+## If set, the door unlocks by itself when this event happens
+## (e.g. "power_restored" for the mansion's electric front door lock).
+@export var unlock_event: String = ""
 
 var is_open: bool = false
 var closed_rotation: float = 0.0
@@ -26,6 +31,10 @@ func _ready() -> void:
 	# Unlocked in this save already? Then it stays unlocked.
 	if GameState.is_done(save_id()):
 		locked = false
+	if unlock_event != "":
+		if GameState.event_count(unlock_event) > 0:
+			locked = false
+		GameState.event_reported.connect(_on_event_reported)
 
 
 func get_prompt() -> String:
@@ -68,8 +77,14 @@ func try_unlock() -> void:
 		get_tree().call_group("hud", "show_message", "Unlocked with the " + key_name + ".")
 		GameState.report("unlocked:" + name)        # for objectives
 	else:
-		get_tree().call_group("hud", "show_message", "It's locked.")
+		get_tree().call_group("hud", "show_message", locked_message)
 		GameState.report("tried_locked:" + name)    # for objectives
+
+
+func _on_event_reported(event: String) -> void:
+	if event == unlock_event and locked:
+		locked = false
+		GameState.mark_done(save_id())
 
 
 func swing_to(angle: float) -> void:

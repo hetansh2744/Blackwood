@@ -6,6 +6,9 @@ extends Interactable
 
 @export var item_id: String = "test_key"
 @export var item_name: String = "Old Brass Key"
+## The event reported for objectives when picked up. Empty = "picked:<item_id>".
+## (The 3 fuses have item_id fuse_1/2/3 but all report "picked:fuse".)
+@export var objective_event: String = ""
 
 
 func _ready() -> void:
@@ -22,5 +25,5 @@ func interact(_player: Node) -> void:
 	GameState.add_item(item_id, item_name)
 	GameState.mark_done(save_id())
 	get_tree().call_group("hud", "show_message", "Picked up: " + item_name)
-	GameState.report("picked:" + item_id)   # for objectives
+	GameState.report(objective_event if objective_event != "" else "picked:" + item_id)
 	queue_free()
