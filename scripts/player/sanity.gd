@@ -94,6 +94,8 @@ func _physics_process(delta: float) -> void:
 	var drain := get_drain()
 	if player.is_hidden:
 		drain *= hidden_drain_factor
+	# Difficulty: gentler on Easy, harsher on Hard.
+	drain *= GameState.by_difficulty(0.5, 0.6, 1.0, 1.3)
 	if drain > 0.0:
 		calm_time = 0.0
 		sanity -= drain * delta

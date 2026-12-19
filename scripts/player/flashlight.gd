@@ -92,6 +92,9 @@ func _set_brightness(amount: float) -> void:
 func update_battery(delta: float) -> void:
 	if not is_on or battery <= 0.0:
 		return
+	# Explore and Easy difficulty: the battery never runs down.
+	if GameState.by_difficulty(true, true, false, false):
+		return
 	battery -= (max_battery / battery_life_seconds) * delta
 	if battery <= 0.0:
 		battery = 0.0

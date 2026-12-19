@@ -159,6 +159,25 @@ func _ready() -> void:
 	voice.max_db = 6.0
 	add_child(voice)
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
+	apply_difficulty()
+
+
+# Tune her for the difficulty chosen on New Game (see game_state.gd).
+func apply_difficulty() -> void:
+	if GameState.difficulty == GameState.Difficulty.EXPLORE:
+		# No ghost at all. call_deferred() waits until the level has
+		# finished loading before switching her off.
+		set_switched_off.call_deferred(true, false)
+		return
+	var speed: float = GameState.by_difficulty(1.0, 0.8, 1.0, 1.15)
+	walk_speed *= speed
+	investigate_speed *= speed
+	stalk_speed *= speed
+	hunt_speed *= speed
+	search_speed *= speed
+	kill_range = GameState.by_difficulty(kill_range, 6.0, kill_range, 11.0)
+	instant_hunt_range = GameState.by_difficulty(instant_hunt_range, 5.0, instant_hunt_range, 9.0)
+	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 
 
 # Her mood, worked out from what she's doing and how tense she is.
@@ -313,7 +332,7 @@ func update_tension(delta: float) -> void:
 ## Called when tension maxes out, by the debug key H, and (Milestone 5) when
 ## a timed task runs out of time.
 func start_hunt() -> void:
-	if get_mood() == Mood.HUNTING:
+	if is_switched_off() or get_mood() == Mood.HUNTING:
 		return
 	tension = 100.0
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -536,6 +555,8 @@ func investigate(where: Vector3) -> void:
 ## Doors and other noisy things call this (through the "ghost" group).
 ## "loudness" = how many metres away the sound can be heard.
 func hear_noise(noise_position: Vector3, loudness: float) -> void:
+	if is_switched_off():
+		return
 	senses.hear_noise(noise_position, loudness)
 
 
@@ -557,7 +578,7 @@ func try_lurk(delta: float) -> bool:
 func start_lurk(player: Node3D = null) -> bool:
 	if player == null:
 		player = get_tree().get_first_node_in_group("player") as Node3D
-	if player == null or get_mood() == Mood.HUNTING:
+	if player == null or is_switched_off() or get_mood() == Mood.HUNTING:
 		return false
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	var behind: Vector3 = player.global_transform.basis.z   # the player looks along -Z, so +Z is behind
@@ -661,11 +682,17 @@ func face(direction: Vector3, delta: float) -> void:
 # --- Testing: switch her off completely (debug key X) ---
 # (The "Explore" difficulty in Milestone 5 will use this too.)
 
+# True when she's switched off (Explore difficulty, or debug key X).
+# Other scripts can still call her functions then, so those check this first.
+func is_switched_off() -> bool:
+	return process_mode == Node.PROCESS_MODE_DISABLED
+
+
 func toggle_switched_off() -> void:
 	set_switched_off(process_mode != Node.PROCESS_MODE_DISABLED)
 
 
-func set_switched_off(off: bool) -> void:
+func set_switched_off(off: bool, announce: bool = true) -> void:
 	# PROCESS_MODE_DISABLED stops all her scripts (and her children's).
 	process_mode = Node.PROCESS_MODE_DISABLED if off else Node.PROCESS_MODE_INHERIT
 	visible = not off
@@ -673,7 +700,8 @@ func set_switched_off(off: bool) -> void:
 	# Silence her humming and footsteps too.
 	for sound in find_children("*", "AudioStreamPlayer3D", true, false):
 		sound.stream_paused = off
-	get_tree().call_group("hud", "show_message", "Ghost switched OFF (X)" if off else "Ghost switched ON (X)")
+	if announce:
+		get_tree().call_group("hud", "show_message", "Ghost switched OFF (X)" if off else "Ghost switched ON (X)")
 
 
 # --- Debug view (F4 in debug runs): shows what she's doing above her head ---

@@ -44,6 +44,16 @@ var world_done: Array[String] = []
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
 
+# Difficulty, chosen on New Game and kept in the save file.
+# New concept: an "enum" is a list of named numbers. Difficulty.EASY is 1, etc.
+#   EXPLORE - no ghost, unlimited flashlight, hints point the way
+#   EASY    - slower, gentler ghost, unlimited flashlight, hints point the way
+#   NORMAL  - the game as designed
+#   HARD    - faster ghost who kills from further away, sanity drains faster
+enum Difficulty { EXPLORE, EASY, NORMAL, HARD }
+const DIFFICULTY_NAMES: Array[String] = ["Explore", "Easy", "Normal", "Hard"]
+var difficulty: Difficulty = Difficulty.NORMAL
+
 # How many times each game event has happened, e.g. {"picked:fuse": 2}.
 # Objectives read this. (A Dictionary = a list of "key: value" pairs.)
 var event_counts: Dictionary = {}
@@ -73,6 +83,7 @@ func to_dict() -> Dictionary:
 		"notes_read": notes_read,
 		"world_done": world_done,
 		"event_counts": event_counts,
+		"difficulty": difficulty,
 	}
 
 
@@ -103,6 +114,19 @@ func from_dict(data: Dictionary) -> void:
 	var counts: Dictionary = data.get("event_counts", {})
 	for event in counts:
 		event_counts[str(event)] = int(counts[event])
+	difficulty = clampi(int(data.get("difficulty", Difficulty.NORMAL)), 0, 3) as Difficulty
+
+
+# --- Difficulty ---
+
+# Pick a value for the current difficulty. Other scripts use this to tune
+# themselves, e.g. ghost speed: GameState.by_difficulty(0.8, 0.8, 1.0, 1.15)
+func by_difficulty(explore, easy, normal, hard):
+	return [explore, easy, normal, hard][difficulty]
+
+
+func difficulty_name() -> String:
+	return DIFFICULTY_NAMES[difficulty]
 
 
 # --- Events (for objectives) ---

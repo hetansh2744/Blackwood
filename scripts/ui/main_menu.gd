@@ -1,7 +1,8 @@
 # main_menu.gd
 # The title screen: the first thing you see when the game starts.
 # The background picture is assets/textures/menu_background.jpg.
-#   New Game  - start fresh (your old save stays until you save over it)
+#   New Game  - pick a difficulty, then start fresh (your old save stays
+#               until you save over it)
 #   Load Game - carry on from your last save (greyed out if there's none)
 #   Settings  - the same settings screen as the pause menu
 #   Quit      - close the game (hidden in the web build)
@@ -21,6 +22,16 @@ const LEVEL_SCENE := "res://scenes/levels/chapter1_grounds.tscn"
 @onready var settings_button: Button = $Center/VBox/SettingsButton
 @onready var quit_button: Button = $Center/VBox/QuitButton
 @onready var settings_menu: Control = $SettingsMenu
+@onready var difficulty_box: Control = $Center/DifficultyBox
+@onready var difficulty_description: Label = $Center/DifficultyBox/Description
+
+# What each difficulty means, shown under the buttons.
+const DIFFICULTY_TEXT := {
+	"Explore": "No ghost. Your flashlight never runs out, and hints point you to what you need. Just explore the estate and its story.",
+	"Easy": "She is slower and more forgiving. Your flashlight never runs out, and hints point you to what you need.",
+	"Normal": "The way Blackwood Estate is meant to be played. Important items glint in your flashlight.",
+	"Hard": "She is faster and strikes from further away. Your mind breaks sooner. Hints only come if you're stuck for a long time.",
+}
 
 
 func _ready() -> void:
@@ -35,6 +46,22 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 	settings_menu.closed.connect(_on_settings_closed)
 
+	# The difficulty buttons. Each one starts a new game at that difficulty.
+	# bind() fixes the value passed to the function, so one function serves all four.
+	var choices := {
+		"ExploreButton": GameState.Difficulty.EXPLORE,
+		"EasyButton": GameState.Difficulty.EASY,
+		"NormalButton": GameState.Difficulty.NORMAL,
+		"HardButton": GameState.Difficulty.HARD,
+	}
+	for button_name in choices:
+		var button: Button = difficulty_box.get_node(button_name)
+		button.pressed.connect(_start_new_game.bind(choices[button_name]))
+		# Show the description when the mouse is over it or it has controller focus.
+		button.mouse_entered.connect(_show_difficulty_text.bind(button.text))
+		button.focus_entered.connect(_show_difficulty_text.bind(button.text))
+	$Center/DifficultyBox/BackButton.pressed.connect(_on_difficulty_back)
+
 	# No save file yet? Then there's nothing to load.
 	load_game_button.disabled = not SaveSystem.has_save()
 	# A browser tab can't be "quit", so hide that button in the web build.
@@ -48,8 +75,26 @@ func _ready() -> void:
 		load_game_button.grab_focus()
 
 
+# New Game: show the difficulty choice first.
 func _on_new_game_pressed() -> void:
+	buttons.visible = false
+	difficulty_box.visible = true
+	$Center/DifficultyBox/NormalButton.grab_focus()
+
+
+func _on_difficulty_back() -> void:
+	difficulty_box.visible = false
+	buttons.visible = true
+	new_game_button.grab_focus()
+
+
+func _show_difficulty_text(difficulty_name: String) -> void:
+	difficulty_description.text = DIFFICULTY_TEXT[difficulty_name]
+
+
+func _start_new_game(difficulty: GameState.Difficulty) -> void:
 	GameState.reset()
+	GameState.difficulty = difficulty
 	GameState.remember_chapter_start()
 	get_tree().change_scene_to_file(LEVEL_SCENE)
 
