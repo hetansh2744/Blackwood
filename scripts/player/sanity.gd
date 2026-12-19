@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 func get_drain() -> float:
 	var drain := 0.0
 	var ghost := get_tree().get_first_node_in_group("ghost") as GhostAI
-	if ghost != null and ghost.body.visible:
+	if ghost != null and ghost.body.is_visible_in_tree():   # (not while she's switched off)
 		var distance := player.global_position.distance_to(ghost.global_position)
 		if distance < near_range:
 			drain += near_drain * (1.0 - distance / near_range)

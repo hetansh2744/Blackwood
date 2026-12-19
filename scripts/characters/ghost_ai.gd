@@ -658,6 +658,24 @@ func face(direction: Vector3, delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, target_yaw, min(1.0, turn_speed * delta))
 
 
+# --- Testing: switch her off completely (debug key X) ---
+# (The "Explore" difficulty in Milestone 5 will use this too.)
+
+func toggle_switched_off() -> void:
+	set_switched_off(process_mode != Node.PROCESS_MODE_DISABLED)
+
+
+func set_switched_off(off: bool) -> void:
+	# PROCESS_MODE_DISABLED stops all her scripts (and her children's).
+	process_mode = Node.PROCESS_MODE_DISABLED if off else Node.PROCESS_MODE_INHERIT
+	visible = not off
+	$CollisionShape3D.disabled = off
+	# Silence her humming and footsteps too.
+	for sound in find_children("*", "AudioStreamPlayer3D", true, false):
+		sound.stream_paused = off
+	get_tree().call_group("hud", "show_message", "Ghost switched OFF (X)" if off else "Ghost switched ON (X)")
+
+
 # --- Debug view (F4 in debug runs): shows what she's doing above her head ---
 
 func toggle_debug() -> void:
