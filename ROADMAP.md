@@ -155,6 +155,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 3. **Timed tasks + pocket watch**: a reusable "timed task" (starts when you open the panel; 90-120 s for the Fuse Box). A pocket-watch dial in the corner of the screen plus a ticking that speeds up near the end (the spec: the timer must always be visible or audible). Time runs out = the ghost hunts (`start_hunt()`), and you must hide.
 4. **Fuse Box puzzle**: insert the 3 fuses, then set the switches to match a wiring diagram found on a note in the shed, all against the clock. Wrong switch = sparks + noise the ghost can hear.
 5. **Journal** (J / Tab): pauses the game; pages for current objective, notes read (re-readable), items carried, Memory Relics found (x / 12), spare batteries. (The debug "behind you" key moves from J to G.)
+5b. **Difficulty** (Hetansh asked 19 Dec): chosen on New Game, shown in the pause menu. Proposed: **Explore** (no ghost, timers can't fail: learn the map), **Easy** (unlimited battery, faint objective marker, longer timers, slower ghost, slower sanity drain), **Normal** (as built), **Hard** (shorter timers, faster ghost, bigger kill range, faster sanity drain, fewer blinks of warning).
 6. **Chapter end**: walking through the Front Door ends Chapter 1: a short title card ("Chapter 1 complete", time taken), autosave, then a "to be continued" card until Chapter 2 is built.
 7. Playtest pass: tune the Chapter 1 chain to the 30-35 min target, update the playtime estimate.
 
