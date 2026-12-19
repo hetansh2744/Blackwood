@@ -33,6 +33,10 @@ signal sanity_changed(value: float, max_value: float)
 @export var calm_delay: float = 3.0
 ## After she senses your fear at zero, sanity comes back to this.
 @export var after_fear_sanity: float = 30.0
+## Drain is multiplied by this while you're hidden (holding your breath).
+@export var hidden_drain_factor: float = 0.4
+## Seconds after a "fear" hunt before your fear can call her again.
+@export var fear_cooldown: float = 60.0
 
 const HEARTBEAT := preload("res://assets/audio/sfx/heartbeat.ogg")
 const WHISPERS := preload("res://assets/audio/sfx/scares/whispers.ogg")
@@ -40,6 +44,7 @@ const EFFECT_SHADER := preload("res://assets/shaders/sanity_effect.gdshader")
 
 var sanity: float = 100.0
 var calm_time: float = 0.0
+var fear_cooldown_left: float = 0.0
 var beat_timer: float = 0.0
 var pulse: float = 0.0
 var player: CharacterBody3D
@@ -85,7 +90,10 @@ func make_screen_effect() -> void:
 func _physics_process(delta: float) -> void:
 	if player.is_caught:
 		return
+	fear_cooldown_left -= delta
 	var drain := get_drain()
+	if player.is_hidden:
+		drain *= hidden_drain_factor
 	if drain > 0.0:
 		calm_time = 0.0
 		sanity -= drain * delta
@@ -94,10 +102,12 @@ func _physics_process(delta: float) -> void:
 		if calm_time > calm_delay:
 			sanity += recover_rate * delta
 	sanity = clampf(sanity, 0.0, max_sanity)
-	if sanity <= 0.0:
-		# She feels your fear... and comes for you.
+	if sanity <= 0.0 and not player.is_hidden and fear_cooldown_left <= 0.0:
+		# She feels your fear... and comes for you. (Never while you're
+		# hidden: hiding is how you escape a hunt, as the design doc says.)
 		get_tree().call_group("ghost", "start_hunt")
 		sanity = after_fear_sanity
+		fear_cooldown_left = fear_cooldown
 	sanity_changed.emit(sanity, max_sanity)
 
 

@@ -232,9 +232,14 @@ func _physics_process(delta: float) -> void:
 			# Only re-plan the path when you've moved a bit (planning is work).
 			if agent.target_position.distance_to(target_position) > 0.5:
 				agent.target_position = target_position
-			if senses.time_since_seen > 1.0 and agent.is_navigation_finished():
-				# She reached the last place she saw you, and you're gone.
+			# (state_time > 0.5: give the new path a moment to be worked out.)
+			var lost_you: bool = senses.time_since_seen > 1.0 and state_time > 0.5
+			if lost_you and (agent.is_navigation_finished() or not agent.is_target_reachable()):
+				# She reached the last place she saw you (or can't get there),
+				# and you're gone: search the area instead.
 				start_search()
+			elif lost_you and senses.time_since_seen > 6.0 and state_time > 6.0:
+				start_search()   # chasing a memory for too long: start searching
 			elif not agent.is_navigation_finished():
 				walk_along_path(hunt_speed, delta)
 			else:
@@ -313,8 +318,13 @@ func start_hunt() -> void:
 	tension = 100.0
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player != null:
-		# She always knows roughly where you are when a hunt starts.
+		# She always knows ROUGHLY where you are when a hunt starts. If you're
+		# hidden (and she didn't see you get in), only roughly: she heads for
+		# a spot a few metres off and has to search.
 		target_position = player.global_position
+		if player.is_hidden and not senses.saw_player_hide:
+			var angle := randf() * TAU
+			target_position += Vector3(cos(angle), 0.0, sin(angle)) * randf_range(4.0, 7.0)
 	change_state(State.SCREAM)
 	body.play("scream", 0.2)
 	play_voice(HUNT_SHRIEK)
@@ -336,10 +346,13 @@ func search_next_spot() -> void:
 
 
 # She gives up. Tension drops to "stalking", so she stays close for a while.
+# She gives up and drifts away to the far side of the grounds, calm again.
+# (Bug fix 19 Dec: she used to stay "stalking" right next to your hiding
+# spot, and hunt again and again.)
 func end_hunt() -> void:
-	tension = stalk_tension + 15.0
+	tension = stalk_tension * 0.5
 	cooldown_left = hunt_cooldown
-	stand_still()
+	go_to_far_point()
 
 
 # --- Catch and blink ---
@@ -467,7 +480,9 @@ func change_state(new_state: State) -> void:
 # Blocked for too long: choose another destination.
 func unstick() -> void:
 	match state:
-		State.CHASE, State.SEARCH:
+		State.CHASE:
+			start_search()   # can't reach where you were: search nearby instead
+		State.SEARCH:
 			search_next_spot()
 		_:
 			go_to_next_point()
@@ -596,7 +611,8 @@ func go_to_next_point() -> void:
 		return
 	var choices := patrol_points.get_children().filter(func(p): return p != last_point)
 	var player := get_tree().get_first_node_in_group("player") as Node3D
-	if get_mood() == Mood.STALKING and player != null:
+	# (Not while you're hidden: then she doesn't know where you are.)
+	if get_mood() == Mood.STALKING and player != null and not player.is_hidden:
 		# sort_custom sorts with our own rule: nearest to the player first.
 		choices.sort_custom(func(a, b):
 			return a.global_position.distance_to(player.global_position) < b.global_position.distance_to(player.global_position))
@@ -604,6 +620,22 @@ func go_to_next_point() -> void:
 	var target: Node3D = choices.pick_random()
 	last_point = target
 	agent.target_position = target.global_position
+	change_state(State.WALK)
+	body.play("walk", 0.4)
+
+
+# Walk to the patrol point farthest from the player.
+func go_to_far_point() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if patrol_points == null or patrol_points.get_child_count() == 0 or player == null:
+		stand_still()
+		return
+	var far: Node3D = patrol_points.get_child(0)
+	for point in patrol_points.get_children():
+		if point.global_position.distance_to(player.global_position) > far.global_position.distance_to(player.global_position):
+			far = point
+	last_point = far
+	agent.target_position = far.global_position
 	change_state(State.WALK)
 	body.play("walk", 0.4)
 
