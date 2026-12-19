@@ -10,6 +10,9 @@ extends Node
 # Sent when a chapter starts (or restarts after dying), so other systems can
 # reset: e.g. the flashlight refills its battery.
 signal chapter_started(chapter: int)
+# Sent when something happens that objectives might care about
+# (see report() below and objective_tracker.gd).
+signal event_reported(event: String)
 # Sent when an item is added or removed, so the HUD list can update.
 signal inventory_changed
 
@@ -41,6 +44,10 @@ var world_done: Array[String] = []
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
 
+# How many times each game event has happened, e.g. {"picked:fuse": 2}.
+# Objectives read this. (A Dictionary = a list of "key: value" pairs.)
+var event_counts: Dictionary = {}
+
 
 func _ready() -> void:
 	# _ready() runs once, when this node is created.
@@ -65,6 +72,7 @@ func to_dict() -> Dictionary:
 		"inventory": inventory,
 		"notes_read": notes_read,
 		"world_done": world_done,
+		"event_counts": event_counts,
 	}
 
 
@@ -91,6 +99,22 @@ func from_dict(data: Dictionary) -> void:
 	world_done.clear()
 	for id in data.get("world_done", []):
 		world_done.append(str(id))
+	event_counts.clear()
+	var counts: Dictionary = data.get("event_counts", {})
+	for event in counts:
+		event_counts[str(event)] = int(counts[event])
+
+
+# --- Events (for objectives) ---
+
+# Something happened! e.g. report("picked:fuse"). Objectives listen.
+func report(event: String) -> void:
+	event_counts[event] = event_count(event) + 1
+	event_reported.emit(event)
+
+
+func event_count(event: String) -> int:
+	return int(event_counts.get(event, 0))
 
 
 # --- World objects (picked up / unlocked) ---

@@ -22,4 +22,5 @@ func interact(_player: Node) -> void:
 	GameState.add_item(item_id, item_name)
 	GameState.mark_done(save_id())
 	get_tree().call_group("hud", "show_message", "Picked up: " + item_name)
+	GameState.report("picked:" + item_id)   # for objectives
 	queue_free()

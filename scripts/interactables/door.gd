@@ -66,8 +66,10 @@ func try_unlock() -> void:
 		if use_up_key:
 			GameState.remove_item(key_id)
 		get_tree().call_group("hud", "show_message", "Unlocked with the " + key_name + ".")
+		GameState.report("unlocked:" + name)        # for objectives
 	else:
 		get_tree().call_group("hud", "show_message", "It's locked.")
+		GameState.report("tried_locked:" + name)    # for objectives
 
 
 func swing_to(angle: float) -> void:

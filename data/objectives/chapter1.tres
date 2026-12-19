@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
+[ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("2_objective")
+text = "Find a way into the mansion"
+complete_on = "tried_locked:FrontDoor"
+count = 1
+
+[sub_resource type="Resource" id="Objective_2"]
+script = ExtResource("2_objective")
+text = "Search the grounds for the front door key"
+complete_on = "picked:front_door_key"
+count = 1
+
+[sub_resource type="Resource" id="Objective_3"]
+script = ExtResource("2_objective")
+text = "Unlock the front door"
+complete_on = "unlocked:FrontDoor"
+count = 1
+
+[resource]
+script = ExtResource("1_chapter")
+chapter_title = "Chapter 1: The Gatehouse & Grounds"
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3")])

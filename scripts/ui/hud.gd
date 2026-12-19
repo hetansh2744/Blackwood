@@ -11,6 +11,8 @@ extends CanvasLayer
 @onready var stamina_row: Control = $Bars/StaminaRow
 @onready var battery_bar: ProgressBar = $Bars/BatteryRow/Bar
 @onready var sanity_bar: ProgressBar = $Bars/SanityRow/Bar
+@onready var objective_label: Label = $Objective
+var objective_tween: Tween
 @onready var spares_label: Label = $Bars/SparesLabel
 @onready var crosshair: Control = $Crosshair
 @onready var prompt_label: Label = $Prompt
@@ -62,6 +64,12 @@ func _ready() -> void:
 		else:
 			pickup.picked_up.connect(_on_spare_found)
 	_update_spares_label()
+	# The current objective (top-left), from the level's ObjectiveTracker.
+	var tracker := get_tree().get_first_node_in_group("objectives")
+	if tracker:
+		tracker.objective_changed.connect(_on_objective_changed)
+		show_objective(tracker.get_current_text(), false)
+
 	var sanity = player.get_node_or_null("Sanity")
 	if sanity:
 		sanity.sanity_changed.connect(_on_sanity_changed)
@@ -77,6 +85,29 @@ func _on_stamina_changed(value: float, max_value: float) -> void:
 	# Fade the bar out when full, in when used. lerp moves smoothly.
 	var target_alpha := 0.0 if value >= max_value else 1.0
 	stamina_row.modulate.a = lerp(stamina_row.modulate.a, target_alpha, 0.08)
+
+
+func _on_objective_changed(text: String) -> void:
+	show_objective(text, true)
+
+
+# Show the objective. When it's new, it fades in bright, then settles to a
+# dimmer level so it doesn't spoil the darkness.
+func show_objective(text: String, is_new: bool) -> void:
+	objective_label.text = text
+	if objective_tween:
+		objective_tween.kill()
+	if text == "":
+		objective_label.modulate.a = 0.0
+		return
+	if not is_new:
+		objective_label.modulate.a = 0.55
+		return
+	objective_label.modulate.a = 0.0
+	objective_tween = create_tween()
+	objective_tween.tween_property(objective_label, "modulate:a", 1.0, 0.8)
+	objective_tween.tween_interval(5.0)
+	objective_tween.tween_property(objective_label, "modulate:a", 0.55, 2.0)
 
 
 func _on_sanity_changed(value: float, max_value: float) -> void:
