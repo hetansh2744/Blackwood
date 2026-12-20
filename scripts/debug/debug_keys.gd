@@ -11,6 +11,7 @@
 #   H = make the ghost start a hunt right now
 #   J = make the ghost appear behind you ("behind you" scare)
 #   X = switch the ghost OFF / back ON (for testing objectives in peace)
+#   T = start a 20-second test timer (pocket watch); press again to stop it
 extends Node
 
 
@@ -47,3 +48,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().call_group("ghost", "start_lurk")
 		KEY_X:
 			get_tree().call_group("ghost", "toggle_switched_off")
+		KEY_T:
+			var watch = get_tree().get_first_node_in_group("task_timer")
+			if watch == null:
+				return
+			if watch.is_running():
+				watch.cancel_task()
+			else:
+				watch.start_task("Test timer", 20.0)

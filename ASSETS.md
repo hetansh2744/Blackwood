@@ -49,6 +49,7 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ghost dragging footsteps (6 single drags cut from "Foot Drag Dirt 4" and "Foot Drags Dirt 2") | `assets/audio/sfx/ghost/drag_1-6.ogg` | https://freesound.org/s/319204/ and https://freesound.org/s/319210/ | worthahep88 (Freesound) | CC0 | Ghost footsteps |
 | Ghost humming ("woman humming distant echo", 40 s loop) | `assets/audio/sfx/ghost/humming.ogg` | https://freesound.org/s/816686/ | Pennywind (Freesound) | CC0 | Ghost humming (played pitched down) |
 | Hunt sting ("HorrorSting1", trimmed) | `assets/audio/sfx/ghost/hunt_sting.ogg` | https://freesound.org/s/513332/ | shelbyshark (Freesound) | CC0 | Hunt start |
+| Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |
 | Planter Pot Clay (3D model) | `assets/models/planter_pot_clay/` | https://polyhaven.com/a/planter_pot_clay | Poly Haven | CC0 | Conservatory (Chapter 1) |
 | Ceramic Pot (3D model) | `assets/models/ceramic_pot/` | https://polyhaven.com/a/ceramic_pot | Poly Haven | CC0 | Conservatory (Chapter 1) |
