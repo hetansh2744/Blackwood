@@ -13,7 +13,38 @@
 #       (was J, which now opens the journal)
 #   X = switch the ghost OFF / back ON (for testing objectives in peace)
 #   T = start a 20-second test timer (pocket watch); press again to stop it
+#
+# PLAYTEST LOG: in debug runs, every game event (picking things up, doors,
+# hunts, deaths...) is written with the play time to user://playtest_log.txt
+# (Godot: Project > Open User Data Folder). Send it to Claude after a run.
 extends Node
+
+const LOG_PATH := "user://playtest_log.txt"
+
+
+func _ready() -> void:
+	if not OS.is_debug_build():
+		return
+	log_line("--- level loaded: chapter %d, %s, caught %d times so far" % [
+		GameState.current_chapter, GameState.difficulty_name(), GameState.times_caught])
+	GameState.event_reported.connect(log_line)
+	# Hunts aren't game events, so listen to the ghost too.
+	await get_tree().process_frame
+	var ghost := get_tree().get_first_node_in_group("ghost")
+	if ghost != null:
+		ghost.hunt_started.connect(log_line.bind("HUNT started"))
+
+
+func log_line(text: String) -> void:
+	# READ_WRITE keeps what's already in the file; seek_end() adds to the end.
+	var file := FileAccess.open(LOG_PATH, FileAccess.READ_WRITE)
+	if file == null:
+		file = FileAccess.open(LOG_PATH, FileAccess.WRITE)   # first time: create it
+	if file == null:
+		return
+	file.seek_end()
+	var seconds := int(GameState.play_time_seconds)
+	file.store_line("%d:%02d  %s" % [floori(seconds / 60.0), seconds % 60, text])
 
 
 func _unhandled_input(event: InputEvent) -> void:
