@@ -43,6 +43,10 @@ var world_done: Array[String] = []
 
 # Completion timer: total seconds played. Shown on the end screen.
 var play_time_seconds: float = 0.0
+# play_time_seconds when the current chapter began (for the chapter's own time).
+var chapter_start_time: float = 0.0
+# How many times she has caught you in this playthrough (never reset by death).
+var times_caught: int = 0
 
 # Difficulty, chosen on New Game and kept in the save file.
 # New concept: an "enum" is a list of named numbers. Difficulty.EASY is 1, etc.
@@ -84,6 +88,8 @@ func to_dict() -> Dictionary:
 		"world_done": world_done,
 		"event_counts": event_counts,
 		"difficulty": difficulty,
+		"chapter_start_time": chapter_start_time,
+		"times_caught": times_caught,
 	}
 
 
@@ -114,6 +120,8 @@ func from_dict(data: Dictionary) -> void:
 	var counts: Dictionary = data.get("event_counts", {})
 	for event in counts:
 		event_counts[str(event)] = int(counts[event])
+	chapter_start_time = float(data.get("chapter_start_time", 0.0))
+	times_caught = int(data.get("times_caught", 0))
 	difficulty = clampi(int(data.get("difficulty", Difficulty.NORMAL)), 0, 3) as Difficulty
 
 
@@ -202,11 +210,30 @@ func remember_chapter_start() -> void:
 # the level. The completion timer keeps counting (deaths cost time!).
 func restart_chapter() -> void:
 	var time := play_time_seconds
+	var caught := times_caught + 1
 	if not chapter_start_state.is_empty():
 		from_dict(chapter_start_state.duplicate(true))
 	play_time_seconds = time
+	times_caught = caught
 	get_tree().reload_current_scene()
 	chapter_started.emit(current_chapter)
+
+
+# The player finished the current chapter: move on to the next one.
+# (The chapter end screen calls this, then saves the game.)
+func complete_chapter() -> void:
+	if not current_chapter in completed_chapters:
+		completed_chapters.append(current_chapter)
+	current_chapter += 1
+	chapter_start_time = play_time_seconds
+	event_counts.clear()      # events belong to one chapter
+	inventory.clear()         # (Chapter 2 starts with empty pockets)
+	inventory_changed.emit()
+
+
+# Time spent in the current chapter, in seconds.
+func chapter_time() -> float:
+	return play_time_seconds - chapter_start_time
 
 
 # Called by the chapter system (Milestone 5) when a chapter begins or restarts.
