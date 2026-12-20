@@ -369,6 +369,7 @@ func search_next_spot() -> void:
 # (Bug fix 19 Dec: she used to stay "stalking" right next to your hiding
 # spot, and hunt again and again.)
 func end_hunt() -> void:
+	GameState.report("ghost:hunt_ended")
 	tension = stalk_tension * 0.5
 	cooldown_left = hunt_cooldown
 	go_to_far_point()

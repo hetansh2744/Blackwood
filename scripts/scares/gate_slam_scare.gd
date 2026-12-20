@@ -37,6 +37,7 @@ func scare(player: Node) -> void:
 		if player.has_method("shake"):
 			player.shake(0.05, 0.45)
 		get_tree().call_group("hud", "show_message", "The gate slammed shut.")
+		GameState.report("scare:gate_slam")   # the player reacts (voice line)
 	)
 
 

@@ -15,4 +15,5 @@ func get_prompt() -> String:
 
 func interact(player: Node) -> void:
 	GameState.read_note(note_id, title, body)
+	GameState.report("read:" + note_id)
 	player.start_reading(title, body)

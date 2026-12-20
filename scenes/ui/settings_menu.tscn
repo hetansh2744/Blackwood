@@ -85,6 +85,22 @@ min_value = 0
 max_value = 1
 step = 0.05
 
+[node name="VoiceRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBox/VoiceRow"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Voice volume"
+
+[node name="Slider" type="HSlider" parent="Panel/VBox/VoiceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0
+max_value = 1
+step = 0.05
+
 [node name="SensitivityRow" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
 
