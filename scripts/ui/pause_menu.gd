@@ -40,6 +40,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# This runs whenever the player presses a key/button that no UI used.
 	if event.is_action_pressed("pause"):
+		# The journal closes itself on Esc; don't also open this menu.
+		var journal := get_tree().get_first_node_in_group("journal")
+		if journal != null and journal.is_open:
+			return
 		if settings_menu.visible:
 			settings_menu.close()  # Esc in Settings goes back to the pause menu
 		elif get_tree().paused:

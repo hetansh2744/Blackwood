@@ -1,0 +1,154 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal.gd" id="1_journal"]
+[ext_resource type="Shader" path="res://assets/shaders/old_paper.gdshader" id="2_paper"]
+[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="3_hand"]
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
+[sub_resource type="ShaderMaterial" id="Mat_paper"]
+shader = ExtResource("2_paper")
+shader_parameter/paper_color = Color(0.82, 0.73, 0.54, 1)
+shader_parameter/stain_color = Color(0.45, 0.3, 0.12, 1)
+shader_parameter/edge_color = Color(0.16, 0.09, 0.04, 1)
+shader_parameter/age = 0.55
+shader_parameter/seed = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Style_list"]
+bg_color = Color(0.3, 0.22, 0.12, 0.12)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Journal" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_journal")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Book" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -300.0
+offset_right = 460.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_empty")
+
+[node name="Paper" type="ColorRect" parent="Book"]
+material = SubResource("Mat_paper")
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Book"]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="Book/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Tabs" type="HBoxContainer" parent="Book/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 36
+
+[node name="ObjectivesTab" type="Button" parent="Book/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.17, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.08, 0.05, 1)
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 28
+toggle_mode = true
+flat = true
+text = "Objectives"
+
+[node name="NotesTab" type="Button" parent="Book/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.17, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.08, 0.05, 1)
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 28
+toggle_mode = true
+flat = true
+text = "Notes"
+
+[node name="ItemsTab" type="Button" parent="Book/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.17, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.08, 0.05, 1)
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 28
+toggle_mode = true
+flat = true
+text = "Items"
+
+[node name="ProgressTab" type="Button" parent="Book/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.17, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.08, 0.05, 1)
+theme_override_fonts/font = ExtResource("3_hand")
+theme_override_font_sizes/font_size = 28
+toggle_mode = true
+flat = true
+text = "Progress"
+
+[node name="Line" type="ColorRect" parent="Book/Margin/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.3, 0.2, 0.1, 0.5)
+
+[node name="Content" type="HBoxContainer" parent="Book/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="NoteList" type="ItemList" parent="Book/Margin/VBox/Content"]
+visible = false
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_colors/font_selected_color = Color(0.45, 0.08, 0.05, 1)
+theme_override_colors/font_hovered_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/panel = SubResource("Style_list")
+
+[node name="Page" type="RichTextLabel" parent="Book/Margin/VBox/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.16, 0.1, 0.06, 1)
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+bbcode_enabled = true
+scroll_active = true
+
+[node name="Hint" type="Label" parent="Book/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.23, 0.14, 1)
+theme_override_font_sizes/font_size = 13
+text = "J / Tab to close     Left / Right: change page"
+horizontal_alignment = 1
