@@ -183,6 +183,7 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
   - The cat and the bats are creatures, so Claude asks Hetansh for reference images before building them (CLAUDE.md rule).
 
 ## Backlog (noted for later milestones)
+- **Tutorial (Hetansh, 20 Dec)**: teach the controls inside Chapter 1's opening (outside the gate, before it slams: a safe zone), not as a separate level. Each control prompt shows once, the first time it's needed: move/look, sprint (on the drive), flashlight F, E to pick up/use, examine, crouch + hide at the hedge, J journal after the first objective. Shows keyboard or controller buttons depending on what's being used; can be switched off in Settings. Build it near the end, once the controls are final.
 - Difficulty setting: Easy = unlimited flashlight battery.
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Brightness slider added to Settings (14 Dec); a first-launch calibration screen ("adjust until the symbol is barely visible") is still to do.
 - HUD (Hetansh's request): on-screen bars so players can see their status. Stamina + flashlight battery in Milestone 2 step 5; sanity added in Milestone 4. (No health bar in the spec, since a catch restarts the chapter: awaiting Hetansh's decision.)
