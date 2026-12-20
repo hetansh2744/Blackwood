@@ -9,7 +9,6 @@ signal closed
 @onready var master_slider: HSlider = $Panel/VBox/MasterRow/Slider
 @onready var music_slider: HSlider = $Panel/VBox/MusicRow/Slider
 @onready var sfx_slider: HSlider = $Panel/VBox/SfxRow/Slider
-@onready var voice_slider: HSlider = $Panel/VBox/VoiceRow/Slider
 @onready var sensitivity_slider: HSlider = $Panel/VBox/SensitivityRow/Slider
 @onready var brightness_slider: HSlider = $Panel/VBox/BrightnessRow/Slider
 @onready var quality_option: OptionButton = $Panel/VBox/QualityRow/Option
@@ -24,7 +23,6 @@ func _ready() -> void:
 	master_slider.value_changed.connect(_on_master_changed)
 	music_slider.value_changed.connect(_on_music_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
-	voice_slider.value_changed.connect(_on_voice_changed)
 	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
 	brightness_slider.value_changed.connect(_on_brightness_changed)
 	quality_option.item_selected.connect(_on_quality_selected)
@@ -38,7 +36,6 @@ func open() -> void:
 	master_slider.set_value_no_signal(Settings.master_volume)
 	music_slider.set_value_no_signal(Settings.music_volume)
 	sfx_slider.set_value_no_signal(Settings.sfx_volume)
-	voice_slider.set_value_no_signal(Settings.voice_volume)
 	sensitivity_slider.set_value_no_signal(Settings.mouse_sensitivity)
 	brightness_slider.set_value_no_signal(Settings.brightness)
 	quality_option.select(Settings.quality)
@@ -63,11 +60,6 @@ func _on_music_changed(value: float) -> void:
 
 func _on_sfx_changed(value: float) -> void:
 	Settings.sfx_volume = value
-	_apply_and_save()
-
-
-func _on_voice_changed(value: float) -> void:
-	Settings.voice_volume = value
 	_apply_and_save()
 
 

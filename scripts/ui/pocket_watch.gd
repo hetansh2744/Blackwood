@@ -107,7 +107,6 @@ func run_out() -> void:
 	else:
 		get_tree().call_group("hud", "show_message", "Time's up. She knows where you are. HIDE!", 4.0)
 		get_tree().call_group("ghost", "start_hunt")
-		GameState.report("timer:ran_out")
 	time_ran_out.emit(task_name)
 
 

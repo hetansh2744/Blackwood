@@ -90,7 +90,6 @@ func interact(_player: Node) -> void:
 		Step.CLOSED:
 			if fuses_carried() < FUSES.size():
 				show_message("Three of the fuse slots are empty. I need %d more fuses." % (FUSES.size() - fuses_carried()))
-				GameState.report("fusebox:empty")
 				return
 			open_panel()
 		Step.INSERTING:
@@ -112,7 +111,6 @@ func open_panel() -> void:
 	fuses_in = 0
 	swing_panel(true)
 	show_message("The panel creaks open... she will have heard that. Be quick.")
-	GameState.report("fusebox:opened")
 	# Opening the rusty panel is noisy: the ghost may come to look.
 	get_tree().call_group("ghost", "hear_noise", global_position, 10.0)
 	var watch := get_watch()
@@ -146,7 +144,6 @@ func short_circuit() -> void:
 	if watch != null and watch.is_running():
 		watch.time_left = maxf(watch.time_left - wrong_penalty, 1.0)
 	show_message("BANG! Sparks spit out of the box. Wrong switches... and that was LOUD.")
-	GameState.report("fusebox:sparks")
 
 
 func restore_power() -> void:

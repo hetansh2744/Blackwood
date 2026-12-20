@@ -122,8 +122,6 @@ func get_drain() -> float:
 		if distance < near_range:
 			drain += near_drain * (1.0 - distance / near_range)
 		if distance < see_range and can_see(ghost):
-			if GameState.event_count("ghost:first_seen") == 0:
-				GameState.report("ghost:first_seen")   # the first time you ever see her
 			drain += see_drain
 		if ghost.get_mood() == GhostAI.Mood.HUNTING:
 			drain += hunt_drain

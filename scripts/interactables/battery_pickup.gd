@@ -32,7 +32,6 @@ func interact(player: Node) -> void:
 	if flashlight == null:
 		return
 	if flashlight.add_battery(charge):
-		GameState.report("picked:battery")
 		# call_group() calls a function on every node in a group. The HUD is
 		# in the "hud" group, so this shows a short message on screen.
 		get_tree().call_group("hud", "show_message", "Picked up a spare battery.")

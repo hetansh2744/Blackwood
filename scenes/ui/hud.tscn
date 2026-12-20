@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/ui/fps_counter.gd" id="2_fps"]
@@ -6,7 +6,6 @@
 [ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="3_hand"]
 [ext_resource type="Script" path="res://scripts/hints/hints.gd" id="4_hints"]
 [ext_resource type="Script" path="res://scripts/ui/pocket_watch.gd" id="5_watch"]
-[ext_resource type="Script" path="res://scripts/audio/player_voice.gd" id="6_voice"]
 
 [sub_resource type="StyleBoxFlat" id="Style_bg"]
 bg_color = Color(0, 0, 0, 0.45)
@@ -327,6 +326,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_watch")
-
-[node name="PlayerVoice" type="Node" parent="."]
-script = ExtResource("6_voice")
