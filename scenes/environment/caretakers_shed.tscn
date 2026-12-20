@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/old_wood.tres" id="1_old_wood"]
 [ext_resource type="Material" path="res://assets/materials/world/rusty_iron.tres" id="2_rusty_iron"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="18_wooden_bucke"]
 [ext_resource type="PackedScene" path="res://assets/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="19_dry_branches"]
 [ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="99_merge"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="20_note"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_cloth"]
 albedo_color = Color(0.07, 0.065, 0.06, 1)
@@ -888,3 +889,9 @@ script = ExtResource("9_dead_vines")
 vine_seed = 42
 area = Vector2(3, 2.2)
 vine_count = 3
+
+[node name="WiringDiagram" parent="." instance=ExtResource("20_note")]
+transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 1.95, 1.0, 0.95)
+note_id = "ch1_wiring_diagram"
+title = "Wiring Diagram"
+body = "FUSE BOX - when the power goes again\n\nFuses in first, all three.\nThen the little switches, left to right:\n\n    1  -  UP\n    2  -  DOWN\n    3  -  DOWN\n    4  -  UP\n    5  -  UP\n\nTHEN the main lever. Not before.\nGet them wrong and the box spits sparks and bangs loud enough to wake the dead.\nDon't wake her."
