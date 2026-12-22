@@ -40,7 +40,24 @@ func refresh() -> void:
 		objective_changed.emit(text)
 
 
+# An objective is done when its event has happened enough times, OR when
+# any LATER objective is done: the player skipped ahead (e.g. never tried
+# the locked front door but went straight for the shed key). Without this,
+# a skipped objective would stay "current" forever and the chapter could
+# never end. (Fix 22 Dec, found in Hetansh's playtest log.)
 func is_done(objective: Objective) -> bool:
+	if own_event_done(objective):
+		return true
+	var later := false
+	for other in chapter.objectives:
+		if later and own_event_done(other):
+			return true
+		if other == objective:
+			later = true
+	return false
+
+
+func own_event_done(objective: Objective) -> bool:
 	return GameState.event_count(objective.complete_on) >= objective.count
 
 
