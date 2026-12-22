@@ -69,6 +69,7 @@ func interact(player: Node) -> void:
 			side = 1.0
 		swing_to(closed_rotation + deg_to_rad(open_angle) * side)
 		is_open = true
+		GameState.report("opened:" + name)   # e.g. opened:FrontDoor (Chapter 1's ending)
 
 
 func try_unlock() -> void:

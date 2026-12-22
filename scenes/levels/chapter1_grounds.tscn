@@ -201,7 +201,7 @@ height_falloff = 1.6
 edge_fade = 0.3
 
 [sub_resource type="BoxShape3D" id="Shape_MansionEntrance"]
-size = Vector3(1.4, 2.4, 0.8)
+size = Vector3(2.4, 2.4, 3.4)
 
 [sub_resource type="BoxShape3D" id="Shape_GateSlam"]
 size = Vector3(16, 3, 2)
@@ -2269,9 +2269,10 @@ item_id = "fuse_3"
 hint_area = "Something glinted on an old tree stump in the tall grass, near the west fence by the gate."
 
 [node name="MansionEntrance" type="Area3D" parent="Items"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -41)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -40.5)
 script = ExtResource("42_objective_ar")
 collision_layer = 0
+required_event = "opened:FrontDoor"
 
 [node name="Shape" type="CollisionShape3D" parent="Items/MansionEntrance"]
 shape = SubResource("Shape_MansionEntrance")
