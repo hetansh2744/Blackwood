@@ -53,6 +53,12 @@ The images in `references/` are for visual reference only. They are not used in 
 | Footsteps on grass ("Hiking Boot Footsteps on Grass", cut into 6 steps) | `assets/audio/sfx/footsteps/grass_*.ogg` | https://freesound.org/s/521587/ | Fission9 (Freesound) | CC0 | Player footsteps (grass and leaves) |
 | Footsteps on stone ("Hiking Boot Footsteps on Stone", cut into 6 steps) | `assets/audio/sfx/footsteps/stone_*.ogg` | https://freesound.org/s/521590/ | Fission9 (Freesound) | CC0 | Player footsteps (courtyard, Conservatory) |
 | Footsteps on wood ("Footsteps_Wood_Walk_Mono.wav", cut into 6 steps) | `assets/audio/sfx/footsteps/wood_*.ogg` | https://freesound.org/s/543685/ | Nox_Sound (Freesound) | CC0 | Player footsteps (porch, shed) |
+| Tree creaking (3 cuts) | `assets/audio/ambience/places/tree_creak_*.ogg` | https://freesound.org/s/554651/ | HMTSCCSound (Freesound) | CC0 | Chapter 1 ambience |
+| Glass rattle (chandelier, 3 cuts) | `assets/audio/ambience/places/glass_rattle_*.ogg` | https://freesound.org/s/345745/ | PhilllChabbb (Freesound) | CC0 | Chapter 1 ambience |
+| Loose board banging ("hard door banging", 3 cuts) | `assets/audio/ambience/places/board_bang_*.ogg` | https://freesound.org/s/268126/ | vate (Freesound) | CC0 | Chapter 1 ambience |
+| Tawny owl hooting (3 cuts) | `assets/audio/ambience/places/owl_*.ogg` | https://freesound.org/s/745208/ | Patrick_Corra (Freesound) | CC0 | Chapter 1 ambience |
+| Distant dogs barking (2 cuts) | `assets/audio/ambience/places/dog_*.ogg` | https://freesound.org/s/705299/ | felix.blume (Freesound) | CC0 | Chapter 1 ambience |
+| Wind gust ("medium heavy wind gusts 1", one cut) | `assets/audio/ambience/places/wind_gust.ogg` | https://freesound.org/s/331222/ | Yoyodaman234 (Freesound) | CC0 | Chapter 1 ambience |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

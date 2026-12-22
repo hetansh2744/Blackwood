@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=3]
+[gd_scene load_steps=111 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -50,6 +50,21 @@
 [ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="48_crow_scare"]
 [ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="49_window_scare"]
 [ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="50_night_ambien"]
+[ext_resource type="Script" path="res://scripts/environment/place_sound.gd" id="51_place_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_1.ogg" id="52_tree_creak_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_2.ogg" id="53_tree_creak_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_3.ogg" id="54_tree_creak_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_1.ogg" id="55_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_2.ogg" id="56_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_3.ogg" id="57_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_1.ogg" id="58_board_bang_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_2.ogg" id="59_board_bang_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_3.ogg" id="60_board_bang_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_1.ogg" id="61_owl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_2.ogg" id="62_owl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_3.ogg" id="63_owl_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_1.ogg" id="64_dog_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_2.ogg" id="65_dog_2"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("18_kloppenheim_")
@@ -2357,6 +2372,110 @@ shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
 script = ExtResource("50_night_ambien")
+
+[node name="PlaceSounds" type="Node3D" parent="."]
+
+[node name="PineCreak1" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 6, -44)
+volume_db = -4
+unit_size = 8
+max_distance = 60
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="PineCreak2" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 6, -43)
+volume_db = -4
+unit_size = 8
+max_distance = 60
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="PineCreak3" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 6, 30)
+volume_db = -4
+unit_size = 8
+max_distance = 60
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="PineCreak4" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 6, 48)
+volume_db = -4
+unit_size = 8
+max_distance = 60
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="PineCreak5" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 6, 50)
+volume_db = -4
+unit_size = 8
+max_distance = 60
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="CrowTreeCreak" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, 4)
+volume_db = -4
+unit_size = 8
+max_distance = 50
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("52_tree_creak_1"), ExtResource("53_tree_creak_2"), ExtResource("54_tree_creak_3")])
+with_gusts = true
+gust_chance = 0.5
+
+[node name="ConservatoryGlass" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 3, -11)
+volume_db = -12
+unit_size = 6
+max_distance = 40
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("55_glass_rattle"), ExtResource("56_glass_rattle"), ExtResource("57_glass_rattle")])
+with_gusts = true
+gust_chance = 0.8
+
+[node name="ShedLooseBoard" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 12)
+volume_db = -8
+unit_size = 6
+max_distance = 45
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("58_board_bang_1"), ExtResource("59_board_bang_2"), ExtResource("60_board_bang_3")])
+with_gusts = true
+gust_chance = 0.6
+
+[node name="Owl" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 9, 18)
+volume_db = -10
+unit_size = 14
+max_distance = 90
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("61_owl_1"), ExtResource("62_owl_2"), ExtResource("63_owl_3")])
+min_gap = 50.0
+max_gap = 120.0
+silent_in_hunt = true
+
+[node name="DistantDog" type="AudioStreamPlayer3D" parent="PlaceSounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1, 95)
+volume_db = -12
+unit_size = 40
+max_distance = 200
+script = ExtResource("51_place_sound")
+sounds = Array[AudioStream]([ExtResource("64_dog_1"), ExtResource("65_dog_2")])
+min_gap = 80.0
+max_gap = 180.0
+silent_in_hunt = true
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)
