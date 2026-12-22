@@ -67,15 +67,15 @@ enum Mood { DORMANT, STALKING, HUNTING }
 
 @export_group("Tension & hunting")
 ## Tension she gains per second while she can see you.
-@export var tension_per_second_seen: float = 50.0
+@export var tension_per_second_seen: float = 35.0   # ~3 s of being seen from afar starts a hunt
 ## Tension she gains each time she hears you.
 @export var tension_per_noise: float = 8.0
 ## Tension she loses per second while nothing is happening.
-@export var tension_fade: float = 2.0
+@export var tension_fade: float = 5.0              # break line of sight and she calms down
 ## At or above this tension she's STALKING.
 @export var stalk_tension: float = 35.0
 ## If she sees you closer than this, the hunt starts immediately.
-@export var instant_hunt_range: float = 7.0
+@export var instant_hunt_range: float = 5.0
 ## Seconds of screaming before she runs (her warning to you).
 @export var scream_time: float = 0.8
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
@@ -176,7 +176,10 @@ func apply_difficulty() -> void:
 	hunt_speed *= speed
 	search_speed *= speed
 	kill_range = GameState.by_difficulty(kill_range, 6.0, kill_range, 11.0)
-	instant_hunt_range = GameState.by_difficulty(instant_hunt_range, 5.0, instant_hunt_range, 9.0)
+	instant_hunt_range = GameState.by_difficulty(instant_hunt_range, 4.0, instant_hunt_range, 7.0)
+	# How far she can see you (Hetansh, 22 Dec): flashlight on / off.
+	senses.sight_range_flashlight = GameState.by_difficulty(9.0, 9.0, 9.0, 16.0)
+	senses.sight_range_dark = GameState.by_difficulty(5.0, 4.0, 5.0, 9.0)
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 
 

@@ -19,9 +19,11 @@
 extends Node3D
 
 ## She can see this far (metres) when your flashlight is off.
-@export var sight_range_dark: float = 9.0
+## (These are the Normal values; ghost_ai.gd changes them for other difficulties.
+## Hetansh, 22 Dec: 9 m with the flashlight on, 16 m on Hard.)
+@export var sight_range_dark: float = 5.0
 ## ...and this far when your flashlight is on (a light in the dark is easy to spot).
-@export var sight_range_flashlight: float = 24.0
+@export var sight_range_flashlight: float = 9.0
 ## Crouching multiplies the sight range by this (0.6 = 40% shorter).
 @export var crouch_sight_factor: float = 0.6
 ## How wide her view is, in degrees (180 would be everything in front of her).
