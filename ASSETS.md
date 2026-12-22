@@ -59,6 +59,9 @@ The images in `references/` are for visual reference only. They are not used in 
 | Tawny owl hooting (3 cuts) | `assets/audio/ambience/places/owl_*.ogg` | https://freesound.org/s/745208/ | Patrick_Corra (Freesound) | CC0 | Chapter 1 ambience |
 | Distant dogs barking (2 cuts) | `assets/audio/ambience/places/dog_*.ogg` | https://freesound.org/s/705299/ | felix.blume (Freesound) | CC0 | Chapter 1 ambience |
 | Wind gust ("medium heavy wind gusts 1", one cut) | `assets/audio/ambience/places/wind_gust.ogg` | https://freesound.org/s/331222/ | Yoyodaman234 (Freesound) | CC0 | Chapter 1 ambience |
+| Calm music layer ("Textured Low Drone 03 - Loop", trimmed) | `assets/audio/music/calm_drone.ogg` | https://freesound.org/s/874894/ | kkenny101 (Freesound) | CC0 | Tension music |
+| Tension music layer (two drones mixed: "Dark Atmospheric Drone" + "TRUBBLE - Horror Tension Drone") | `assets/audio/music/tension_pulse.ogg` | https://freesound.org/s/865550/ + https://freesound.org/s/871722/ | kkenny101 + zawert (Freesound) | CC0 (both) | Tension music |
+| Hunt music layer (drums + strings) | `assets/audio/music/hunt_chase.ogg` | Made for this project with a sound-generating script | Blackwood Estate | Ours | Tension music |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |
