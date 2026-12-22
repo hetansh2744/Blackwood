@@ -18,7 +18,7 @@ extends CharacterBody3D
 @export var max_stamina: float = 100.0
 @export var stamina_drain: float = 20.0       # per second while sprinting (5 s of sprint)
 @export var stamina_regen: float = 15.0       # per second while not sprinting
-@export var regen_delay: float = 1.0          # seconds of rest before stamina comes back
+@export var regen_delay: float = 2.5          # seconds of rest before stamina comes back
 @export var recover_threshold: float = 30.0   # after running out, wait until this much is back
 
 @export_group("Crouch")

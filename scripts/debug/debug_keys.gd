@@ -33,6 +33,8 @@ func _ready() -> void:
 	var ghost := get_tree().get_first_node_in_group("ghost")
 	if ghost != null:
 		ghost.hunt_started.connect(log_line.bind("HUNT started"))
+		ghost.lurk_started.connect(log_line.bind("ghost appeared behind you"))
+		ghost.visit_started.connect(log_line.bind("ghost drifts over to you"))
 
 
 func log_line(text: String) -> void:

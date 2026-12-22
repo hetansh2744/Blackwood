@@ -4,8 +4,8 @@
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
-**About 5–10 min of 180 min target** (18 Dec, after Milestone 4). (Updated after every milestone, honestly.)
-Chapter 1's grounds can be explored with the ghost stalking and hunting you, but there are no objectives yet: the ~30–35 min Chapter 1 arrives with Milestone 5 (objective chain, fuses, timed Fuse Box).
+**About 7–10 min of 180 min target** (22 Dec, measured: a first-time player took 7:06 on Easy). (Updated after every milestone, honestly.)
+Chapter 1 is playable from start to end (objectives, fuses, timed Fuse Box, ghost, ending), but it's well short of its 30–35 min target and needs more to do.
 
 ---
 
@@ -163,6 +163,12 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
    - Chapter 1 now has **3 spare batteries** (shed, Conservatory bench, front porch).
 6. **Chapter end**: walking through the Front Door ends Chapter 1: a short title card ("Chapter 1 complete", time taken), autosave, then a "to be continued" card until Chapter 2 is built. **DONE 20 Dec**: invisible `MansionEntrance` area just inside the front door (reached:MansionEntrance). `scripts/ui/chapter_end.gd` (in the HUD): ghost off, watch stops, fade to black, "Chapter 1 Complete" with chapter time, times she found you (`GameState.times_caught`, survives deaths), relics, notes; "To be continued..." + Main Menu. Autosaves at the start of Chapter 2 (`GameState.complete_chapter()`); Load Game says "Chapter 2 is coming soon" until that level exists (`CHAPTER_LEVELS` in main_menu.gd).
 7. Playtest pass: tune the Chapter 1 chain to the 30-35 min target, update the playtime estimate. **22 Dec, Hetansh's log:** run 1 ~9 min (caught 3 times, before the sight tuning), run 2 3:43 (knows every spot after ~15-20 runs). Fix: a skipped objective (never trying the locked front door) blocked the ending; now a later objective done = earlier ones done. **Waiting for a first-time player (Hetansh's friend) to playtest before changing Chapter 1's length.** Chapter 1 stays frozen (layout, items, difficulty) until then.
+
+**First-time playtest, 22 Dec (Hetansh's friend, Easy): finished in 7:06, no hunts, no ghost encounters noticed; never died.** So Chapter 1 is really ~7-10 min for a new player (the 15-25 min guess was too high). Fixes:
+- The ghost worked, but wandered the big grounds at random and could miss you. Now if she's been over 18 m away for 65 s (Easy) / 50 s (Normal) / 35 s (Hard), she drifts to your part of the grounds (`visit_player()` in ghost_ai.gd); she still has to see or hear you. Replays of the friend's route by a test bot on Easy: every run now has a hunt and at least 3 sightings.
+- "Behind you" now whispers behind you so you turn round, and retries after 5 s if there was no room.
+- Stamina waits 2.5 s (was 1 s) before refilling (friend's suggestion).
+- The playtest log also records "ghost appeared behind you" and "ghost drifts over to you".
 
 ### Milestone 6 plan: audio (proposed 22 Dec)
 Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't change how it plays.

@@ -51,6 +51,10 @@ enum State {
 }
 ## Sent when a hunt begins (ghost_sounds.gd plays the sting).
 signal hunt_started
+## Sent when she appears behind you, and when she drifts over to your area
+## (only the playtest log listens to these).
+signal lurk_started
+signal visit_started
 
 # Her general mood, decided by the tension.
 enum Mood { DORMANT, STALKING, HUNTING }
@@ -117,9 +121,22 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var lurk_distance: float = 3.5
 ## If you don't turn round in this many seconds, she leaves anyway.
 @export var lurk_time: float = 9.0
+
+@export_group("Never far away")
+# The grounds are big and she wanders at random, so she could miss a player
+# completely (it happened to our first playtester, 22 Dec). If she hasn't been
+# near you for a while, she drifts over to your part of the grounds. She
+# doesn't know exactly where you are: she still has to see or hear you.
+## Seconds without her near you before she drifts over (Normal).
+@export var lonely_time: float = 50.0
+## "Near you" means closer than this (metres).
+@export var near_distance: float = 18.0
+## She heads for a spot about this far from you.
+@export var visit_distance: float = 9.0
 @export_group("")
 
 const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
+const LURK_WHISPER := preload("res://assets/audio/sfx/scares/whispers.ogg")
 const HUNT_SHRIEK := preload("res://assets/audio/sfx/ghost/hunt_shriek.ogg")
 const CaughtOverlay := preload("res://scripts/ui/caught_overlay.gd")
 
@@ -145,6 +162,7 @@ var blink_to_kill: bool = false   # true = this blink ends in your face
 var lurk_wait_left: float = 60.0  # countdown to her next "behind you"
 var lurk_return_position: Vector3 = Vector3.ZERO
 var lurk_seen_time: float = 0.0
+var lonely_seconds: float = 0.0   # how long since she was last near you
 
 
 func _ready() -> void:
@@ -181,6 +199,7 @@ func apply_difficulty() -> void:
 	senses.sight_range_flashlight = GameState.by_difficulty(9.0, 9.0, 9.0, 16.0)
 	senses.sight_range_dark = GameState.by_difficulty(5.0, 4.0, 5.0, 9.0)
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
+	lonely_time *= GameState.by_difficulty(1.0, 1.3, 1.0, 0.7)
 
 
 # Her mood, worked out from what she's doing and how tense she is.
@@ -200,6 +219,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 
 	update_tension(delta)
+	update_loneliness(delta)
 	state_time += delta
 	match state:
 		State.LURK:
@@ -472,8 +492,9 @@ func reappear_ahead() -> void:
 	body.play("run", 0.1)
 
 
-func play_voice(sound: AudioStream) -> void:
+func play_voice(sound: AudioStream, volume_db: float = 0.0) -> void:
 	voice.stream = sound
+	voice.volume_db = volume_db
 	voice.play()
 
 
@@ -590,7 +611,8 @@ func start_lurk(player: Node3D = null) -> bool:
 	var wanted: Vector3 = player.global_position + behind.normalized() * lurk_distance
 	var spot := NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
 	if spot.distance_to(wanted) > 1.5:
-		return false   # no room behind you (a wall?): try again next time
+		lurk_wait_left = 5.0
+		return false   # no room behind you (a wall?): try again in a moment
 	lurk_return_position = global_position
 	spot.y = player.global_position.y   # stand on the ground you're standing on
 	global_position = spot
@@ -600,6 +622,9 @@ func start_lurk(player: Node3D = null) -> bool:
 	lurk_seen_time = 0.0
 	change_state(State.LURK)
 	body.play("idle", 0.0)
+	# A whisper right behind you, so you feel you have to turn round.
+	play_voice(LURK_WHISPER, -12.0)   # quiet: she's right behind you
+	lurk_started.emit()
 	return true
 
 
@@ -619,6 +644,7 @@ func update_lurk(delta: float) -> void:
 
 
 func end_lurk() -> void:
+	voice.stop()   # the whisper stops the moment she's gone
 	body.visible = false
 	global_position = lurk_return_position
 	stand_still()
@@ -626,6 +652,51 @@ func end_lurk() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if is_instance_valid(body):
 			body.visible = true)
+
+
+# --- Never far away ---
+
+# Counts how long she's been away from you. When it's been too long and she's
+# only wandering, she comes over to your part of the grounds.
+func update_loneliness(delta: float) -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return
+	if state == State.LURK or global_position.distance_to(player.global_position) < near_distance:
+		lonely_seconds = 0.0
+		return
+	lonely_seconds += delta
+	var wandering := state == State.IDLE or state == State.WALK
+	if lonely_seconds > lonely_time and wandering and not player.is_hidden and not player.is_caught:
+		visit_player(player)
+
+
+func visit_player(player: Node3D) -> void:
+	# Try a few random directions until we find a spot she can walk to.
+	var map := agent.get_navigation_map()
+	for attempt in 10:
+		var angle := randf() * TAU
+		var direction := Vector3(cos(angle), 0.0, sin(angle))
+		var wanted: Vector3 = player.global_position + direction * visit_distance
+		var goal := NavigationServer3D.map_get_closest_point(map, wanted)
+		# On the far side of the grounds? Then she skips most of the walk, by
+		# appearing out in the dark where you can't see her arrive.
+		var far_wanted: Vector3 = player.global_position + direction * near_distance * 1.4
+		var start := NavigationServer3D.map_get_closest_point(map, far_wanted)
+		if goal.distance_to(wanted) > 2.0 or start.distance_to(far_wanted) > 4.0:
+			continue   # that's outside the fence or inside a building
+		if global_position.distance_to(player.global_position) > near_distance * 2.0:
+			var looking: Vector3 = -player.global_transform.basis.z
+			if looking.dot(direction) > 0.3:
+				continue   # you're looking that way: she'd pop up in view
+			global_position = start
+		lonely_seconds = 0.0
+		agent.target_position = goal
+		change_state(State.WALK)
+		body.play("walk", 0.4)
+		visit_started.emit()
+		return
+	lonely_seconds = lonely_time - 3.0   # no good spot: try again in 3 seconds
 
 
 # Pick a patrol point and walk there. Dormant: any point. Stalking: one of
