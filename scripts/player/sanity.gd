@@ -39,7 +39,6 @@ signal sanity_changed(value: float, max_value: float)
 @export var fear_cooldown: float = 60.0
 
 const HEARTBEAT := preload("res://assets/audio/sfx/heartbeat.ogg")
-const WHISPERS := preload("res://assets/audio/sfx/scares/whispers.ogg")
 const EFFECT_SHADER := preload("res://assets/shaders/sanity_effect.gdshader")
 
 var sanity: float = 100.0
@@ -49,7 +48,6 @@ var beat_timer: float = 0.0
 var pulse: float = 0.0
 var player: CharacterBody3D
 var heartbeat: AudioStreamPlayer
-var whispers: AudioStreamPlayer
 var effect: ShaderMaterial
 var effect_rect: ColorRect
 
@@ -61,12 +59,6 @@ func _ready() -> void:
 	heartbeat = AudioStreamPlayer.new()
 	heartbeat.stream = HEARTBEAT
 	add_child(heartbeat)
-	whispers = AudioStreamPlayer.new()
-	var looping := WHISPERS.duplicate() as AudioStreamOggVorbis
-	looping.loop = true
-	whispers.stream = looping
-	whispers.volume_db = -60.0
-	add_child(whispers)
 	make_screen_effect()
 	sanity_changed.emit(sanity, max_sanity)
 
@@ -159,13 +151,7 @@ func _process(delta: float) -> void:
 			pulse = 1.0
 	pulse = maxf(pulse - delta * 5.0, 0.0)
 
-	# Whispers fade in below 30 sanity.
-	var whisper_amount := clampf((30.0 - sanity) / 30.0, 0.0, 1.0)
-	if whisper_amount > 0.0 and not whispers.playing:
-		whispers.play()
-	elif whisper_amount <= 0.0 and whispers.playing:
-		whispers.stop()
-	whispers.volume_db = lerpf(-30.0, -4.0, whisper_amount)
+	# (The whispers you hear at low sanity are in scripts/audio/whispers.gd.)
 
 	# Screen effect.
 	effect_rect.visible = fear > 0.0

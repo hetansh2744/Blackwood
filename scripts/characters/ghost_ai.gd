@@ -136,7 +136,7 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export_group("")
 
 const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
-const LURK_WHISPER := preload("res://assets/audio/sfx/scares/whispers.ogg")
+const LURK_WHISPER := preload("res://assets/audio/sfx/whispers/whisper_3.ogg")
 const HUNT_SHRIEK := preload("res://assets/audio/sfx/ghost/hunt_shriek.ogg")
 const CaughtOverlay := preload("res://scripts/ui/caught_overlay.gd")
 
@@ -623,7 +623,7 @@ func start_lurk(player: Node3D = null) -> bool:
 	change_state(State.LURK)
 	body.play("idle", 0.0)
 	# A whisper right behind you, so you feel you have to turn round.
-	play_voice(LURK_WHISPER, -12.0)   # quiet: she's right behind you
+	play_voice(LURK_WHISPER, -8.0)   # quiet: she's right behind you
 	lurk_started.emit()
 	return true
 
