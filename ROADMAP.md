@@ -84,7 +84,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | 3b | **Chapter 1 grounds** (Gatehouse & Grounds from the spec, realistic look, side buildings, hiding spots, fog, pines, first ambient scares) | **Done** 16 Dec (tag `Milestone-3b-complete`) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | **Done** 18 Dec (7 steps: patrol, senses, hunts, teleport kill, sanity, sounds, systemic scares) |
 | 5 | Chapter/objective system, pocket-watch timer, journal | Steps 1-6 done; step 7 waits for a first-time playtest |
-| 6 | Audio: drones, tension layers, stingers, spatial whispers | In progress (steps 1-3 done) |
+| 6 | Audio: drones, tension layers, stingers, spatial whispers | In progress (steps 1-4 done) |
 | 7 | Story, notes, scripted scares, relics, both endings | |
 | 8+ | Build the 5 zones chapter by chapter, then polish & release on itch.io | |
 
@@ -169,7 +169,7 @@ Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't c
 1. **Player footsteps** by surface: gravel driveway, grass/leaves, stone courtyard + Conservatory, wood porch + shed. Quiet when crouched, loud when sprinting, timed to the head-bob. **DONE 22 Dec**: `scripts/player/footsteps.gd` (child of the Player; the player fires `footstep` once per bob wave). Surface = `surface` metadata on the floor you stand on (Porch, shed Walls = wood; Conservatory Structure, Fountain = stone), else the level's `SurfaceMap` (`scripts/environment/surface_map.gd`: driveway from the path mask picture, courtyard circle = stone), else grass. CC0 Freesound recordings cut into single steps.
 2. **Living ambience in 3D**: sounds that come from real places (creaking pines, rattling Conservatory glass, the shed door banging, a distant dog/owl), wind gusts that rise and fall. **DONE 22 Dec**: `scripts/environment/place_sound.gd` on 10 speakers under `PlaceSounds` in the level (6 pines, Conservatory glass, loose shed board, an owl, a distant dog). `night_ambience.gd` blows a wind gust every 25-60 s, which sets off the ones with `with_gusts` on. Owl and dog go quiet during a hunt.
 3. **Tension music**: a low drone always there, a second layer that fades in as her tension rises, a third for hunts; crossfaded so it never cuts. **DONE 22 Dec**: `scripts/audio/tension_music.gd` (`TensionMusic` node in the level, reusable in every chapter): three loops always play together and only their volumes change. Calm drone always; tension pulse grows from tension 10 to 100; hunt drums hit in 0.5 s, drop 9 dB while she searches, fade out over 5 s. Uses the Music volume slider.
-4. **Stingers**: first time you see her, close calls (she passes your hiding spot), objective done.
+4. **Stingers**: first time you see her, close calls (she passes your hiding spot), objective done. **DONE 22 Dec**: `scripts/audio/stingers.gd` (`Stingers` node in the level, reusable). First sight: she comes into view within 14 m after 60 s unseen. Close call: she comes within 4 m of you while you're hidden (again only after she's been 9 m away). Objective done: two bell notes when the objective changes (not for each fuse).
 5. **Spatial whispers** from her direction when she's near or sanity is low.
 6. **Room sound**: echo inside the shed and Conservatory, muffled sound while hiding.
 
