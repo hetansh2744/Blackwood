@@ -28,6 +28,10 @@ extends Node3D
 @export var view_angle: float = 120.0
 ## Closer than this she notices you even behind her back.
 @export var sense_radius: float = 2.0
+## She only "saw you get in" a hiding spot if she was this close (metres).
+@export var saw_hide_range: float = 15.0
+## If she saw you hide, she can only find you again within this distance.
+@export var hidden_find_range: float = 9.0
 ## How far each kind of footstep can be heard (metres).
 @export var sprint_noise: float = 15.0
 @export var walk_noise: float = 5.0
@@ -69,8 +73,9 @@ func _physics_process(delta: float) -> void:
 # Returns true if she can see the player right now.
 func check_sight() -> bool:
 	if player.is_hidden:
-		# Hidden players are invisible... unless she watched them get in.
-		return saw_player_hide
+		# Hidden players are invisible... unless she watched them get in,
+		# and then only once she's near the hiding spot.
+		return saw_player_hide and global_position.distance_to(player.global_position) < hidden_find_range
 
 	var eyes := global_position
 	var target: Vector3 = player.camera.global_position
@@ -137,5 +142,16 @@ func hear_noise(noise_position: Vector3, loudness: float) -> bool:
 
 
 func _on_player_hiding_changed(is_hidden: bool) -> void:
-	# If she saw you a moment ago, she saw you climb in.
-	saw_player_hide = is_hidden and time_since_seen < 0.6
+	# If she saw you a moment ago (and was close and really looking, not just
+	# doing her "behind you" scare), she saw you climb in.
+	var ghost := get_parent()
+	var close := global_position.distance_to(player.global_position) < saw_hide_range
+	var lurking: bool = ghost.state == ghost.State.LURK
+	saw_player_hide = is_hidden and time_since_seen < 0.6 and close and not lurking
+
+
+## She lost track of you (a hunt ended): forget that she saw you hide.
+## (Fix 22 Dec: before, she remembered it forever, so walking past your
+## hiding spot minutes later she "spotted" you and killed you.)
+func forget_hiding() -> void:
+	saw_player_hide = false
