@@ -2586,6 +2586,7 @@ mesh = SubResource("Box_0p8_2_0p02")
 material_override = SubResource("Mat_watcher")
 
 [node name="Porch" type="CSGCombiner3D" parent="."]
+metadata/surface = "wood"
 use_collision = true
 
 [node name="Deck" type="CSGBox3D" parent="Porch"]

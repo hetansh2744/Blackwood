@@ -47,6 +47,9 @@ signal note_closed
 signal hiding_changed(is_hidden: bool)
 
 # Sent whenever stamina changes, so a HUD bar can show it later (step 5).
+# Fired once per step while walking (footsteps.gd plays the sound).
+signal footstep
+
 signal stamina_changed(value: float, max_value: float)
 
 # The Head turns up/down; the whole body turns left/right.
@@ -265,7 +268,11 @@ func update_head_bob(delta: float) -> void:
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
 	if is_on_floor() and ground_speed > 0.2:
 		# Faster movement = faster steps.
+		var old_step := floori(bob_time / TAU)
 		bob_time += delta * bob_frequency * (ground_speed / walk_speed) * TAU
+		# One full bob wave = one step. When we start a new wave, a foot lands.
+		if floori(bob_time / TAU) != old_step:
+			footstep.emit()
 		var amount := bob_amount
 		if is_crouching:
 			amount *= 0.5  # smaller, quieter steps when crouched

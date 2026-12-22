@@ -811,6 +811,7 @@ size = Vector3(0.82, 1, 0.01)
 script = ExtResource("99_merge")
 
 [node name="Structure" type="Node3D" parent="."]
+metadata/surface = "stone"
 
 [node name="Frame" type="Node3D" parent="."]
 

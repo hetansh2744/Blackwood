@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3]
+[gd_scene load_steps=96 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -30,24 +30,26 @@
 [ext_resource type="PackedScene" path="res://assets/models/weed_plant_02/weed_plant_02.gltf" id="28_weed_plant_0"]
 [ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="29_world_qualit"]
 [ext_resource type="Material" path="res://assets/materials/world/ground_chapter1.tres" id="30_ground_chapt"]
-[ext_resource type="PackedScene" path="res://scenes/environment/mansion_exterior.tscn" id="31_mansion_exte"]
-[ext_resource type="PackedScene" path="res://scenes/environment/conservatory.tscn" id="32_conservatory"]
-[ext_resource type="PackedScene" path="res://scenes/environment/caretakers_shed.tscn" id="33_caretakers_s"]
-[ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="34_grass_scatte"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/hiding_hedge.tscn" id="35_hiding_hedge"]
-[ext_resource type="Script" path="res://scripts/environment/pine_tree.gd" id="36_pine_tree"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter1_navmesh.res" id="37_chapter1_nav"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="38_ghost_ai"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="39_item_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="40_battery_pick"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/fuse_pickup.tscn" id="41_fuse_pickup"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="42_objective_ar"]
-[ext_resource type="Script" path="res://scripts/environment/power_lights.gd" id="43_power_lights"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="44_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="45_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="46_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="47_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="48_night_ambien"]
+[ext_resource type="Script" path="res://scripts/environment/surface_map.gd" id="31_surface_map"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/chapter1_path_mask.png" id="32_chapter1_pat"]
+[ext_resource type="PackedScene" path="res://scenes/environment/mansion_exterior.tscn" id="33_mansion_exte"]
+[ext_resource type="PackedScene" path="res://scenes/environment/conservatory.tscn" id="34_conservatory"]
+[ext_resource type="PackedScene" path="res://scenes/environment/caretakers_shed.tscn" id="35_caretakers_s"]
+[ext_resource type="Script" path="res://scripts/environment/grass_scatter.gd" id="36_grass_scatte"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hiding_hedge.tscn" id="37_hiding_hedge"]
+[ext_resource type="Script" path="res://scripts/environment/pine_tree.gd" id="38_pine_tree"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter1_navmesh.res" id="39_chapter1_nav"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="40_ghost_ai"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="41_item_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="42_battery_pick"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/fuse_pickup.tscn" id="43_fuse_pickup"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="44_objective_ar"]
+[ext_resource type="Script" path="res://scripts/environment/power_lights.gd" id="45_power_lights"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="46_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="47_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="48_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="49_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="50_night_ambien"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("18_kloppenheim_")
@@ -229,6 +231,11 @@ use_collision = true
 size = Vector3(160, 0.5, 190)
 material = ExtResource("30_ground_chapt")
 
+[node name="SurfaceMap" type="Node" parent="Grounds"]
+script = ExtResource("31_surface_map")
+path_mask = ExtResource("32_chapter1_pat")
+stone_circles = Array[Vector3]([Vector3(0, -27, 11)])
+
 [node name="Courtyard" type="Node3D" parent="Grounds"]
 
 [node name="Paving" type="CSGCylinder3D" parent="Grounds/Courtyard"]
@@ -241,6 +248,7 @@ material = ExtResource("1_cobblestone")
 [node name="Fountain" type="CSGCombiner3D" parent="Grounds/Courtyard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27)
 use_collision = true
+metadata/surface = "stone"
 
 [node name="Basin" type="CSGCylinder3D" parent="Grounds/Courtyard/Fountain"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
@@ -353,13 +361,13 @@ shape = SubResource("Shape_bound_Right")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 66.5)
 shape = SubResource("Shape_bound_Back")
 
-[node name="Mansion" parent="Grounds" instance=ExtResource("31_mansion_exte")]
+[node name="Mansion" parent="Grounds" instance=ExtResource("33_mansion_exte")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
 
-[node name="Conservatory" parent="Grounds" instance=ExtResource("32_conservatory")]
+[node name="Conservatory" parent="Grounds" instance=ExtResource("34_conservatory")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -11)
 
-[node name="CaretakersShed" parent="Grounds" instance=ExtResource("33_caretakers_s")]
+[node name="CaretakersShed" parent="Grounds" instance=ExtResource("35_caretakers_s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 12)
 
 [node name="Trees" type="Node3D" parent="Grounds"]
@@ -1583,13 +1591,13 @@ material = ExtResource("19_bark_wrapped")
 
 [node name="DryGrass" type="MultiMeshInstance3D" parent="Grounds"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
-script = ExtResource("34_grass_scatte")
+script = ExtResource("36_grass_scatte")
 area_size = Vector2(79, 101)
 count = 14000
 keep_clear = Array[Rect2]([Rect2(-11, -42, 22, 22), Rect2(-37, -26, 16, 21), Rect2(24, 3, 8, 10), Rect2(-24, -52, 48, 12)])
 path_points = PackedVector2Array(0, 56, 5, 36, 7, 20, -4, 4, -6, -10, 0, -22)
 
-[node name="HidingHedge" parent="Grounds" instance=ExtResource("35_hiding_hedge")]
+[node name="HidingHedge" parent="Grounds" instance=ExtResource("37_hiding_hedge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 0, -0.6)
 
 [node name="GroundFog" type="FogVolume" parent="Grounds"]
@@ -1601,7 +1609,7 @@ material = SubResource("Fog_ground")
 
 [node name="Pine1" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.124423, 0, 0.992229, 0, 1, 0, -0.992229, 0, 0.124423, -62.8159, 0, 19.9159)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 1
 height = 12.1
 trunk_radius = 0.23
@@ -1609,7 +1617,7 @@ cast_shadow = 0
 
 [node name="Pine2" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.845032, 0, 0.534716, 0, 1, 0, -0.534716, 0, 0.845032, -58.014, 0, 35.0732)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 2
 height = 16.0
 trunk_radius = 0.25
@@ -1617,7 +1625,7 @@ cast_shadow = 0
 
 [node name="Pine3" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.235989, 0, -0.971756, 0, 1, 0, 0.971756, 0, 0.235989, 61.829, 0, 48.8921)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 3
 height = 17.6
 trunk_radius = 0.36
@@ -1625,7 +1633,7 @@ cast_shadow = 0
 
 [node name="Pine4" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.585426, 0, -0.810726, 0, 1, 0, 0.810726, 0, 0.585426, 47.8728, 0, 29.0852)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 4
 height = 13.7
 trunk_radius = 0.37
@@ -1633,7 +1641,7 @@ cast_shadow = 0
 
 [node name="Pine5" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.404162, 0, 0.914688, 0, 1, 0, -0.914688, 0, -0.404162, 64.6761, 0, -56.8297)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 5
 height = 11.3
 trunk_radius = 0.31
@@ -1641,7 +1649,7 @@ cast_shadow = 0
 
 [node name="Pine6" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.977216, 0, -0.212248, 0, 1, 0, 0.212248, 0, -0.977216, -68.4795, 0, 78.4355)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 6
 height = 14.7
 trunk_radius = 0.36
@@ -1649,7 +1657,7 @@ cast_shadow = 0
 
 [node name="Pine7" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.688776, 0, 0.724975, 0, 1, 0, -0.724975, 0, 0.688776, 57.8064, 0, -62.3023)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 7
 height = 18.6
 trunk_radius = 0.33
@@ -1657,7 +1665,7 @@ cast_shadow = 0
 
 [node name="Pine8" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.937498, 0, -0.34799, 0, 1, 0, 0.34799, 0, 0.937498, -55.9466, 0, 77.4332)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 8
 height = 16.3
 trunk_radius = 0.23
@@ -1665,7 +1673,7 @@ cast_shadow = 0
 
 [node name="Pine9" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.872682, 0, 0.488289, 0, 1, 0, -0.488289, 0, -0.872682, -69.522, 0, 32.5797)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 9
 height = 18.5
 trunk_radius = 0.32
@@ -1673,7 +1681,7 @@ cast_shadow = 0
 
 [node name="Pine10" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.479167, 0, 0.877724, 0, 1, 0, -0.877724, 0, -0.479167, 52.9138, 0, -69.1498)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 10
 height = 15.2
 trunk_radius = 0.25
@@ -1681,7 +1689,7 @@ cast_shadow = 0
 
 [node name="Pine11" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.959952, 0, -0.280164, 0, 1, 0, 0.280164, 0, -0.959952, -54.5061, 0, -3.55408)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 11
 height = 17.6
 trunk_radius = 0.24
@@ -1689,7 +1697,7 @@ cast_shadow = 0
 
 [node name="Pine12" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.654172, 0, -0.756345, 0, 1, 0, 0.756345, 0, 0.654172, -45.4896, 0, -50.361)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 12
 height = 15.8
 trunk_radius = 0.34
@@ -1697,7 +1705,7 @@ cast_shadow = 0
 
 [node name="Pine13" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.734729, 0, 0.67836, 0, 1, 0, -0.67836, 0, 0.734729, 73.1191, 0, -51.345)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 13
 height = 13.4
 trunk_radius = 0.38
@@ -1705,7 +1713,7 @@ cast_shadow = 0
 
 [node name="Pine14" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.928192, 0, -0.372102, 0, 1, 0, 0.372102, 0, -0.928192, -70.3436, 0, -38.8631)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 14
 height = 17.2
 trunk_radius = 0.35
@@ -1713,7 +1721,7 @@ cast_shadow = 0
 
 [node name="Pine15" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.392196, 0, 0.919881, 0, 1, 0, -0.919881, 0, 0.392196, -53.5901, 0, -55.3295)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 15
 height = 11.6
 trunk_radius = 0.27
@@ -1721,7 +1729,7 @@ cast_shadow = 0
 
 [node name="Pine16" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.714985, 0, 0.69914, 0, 1, 0, -0.69914, 0, -0.714985, 69.6417, 0, -19.3848)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 16
 height = 13.7
 trunk_radius = 0.35
@@ -1729,7 +1737,7 @@ cast_shadow = 0
 
 [node name="Pine17" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.835402, 0, 0.549639, 0, 1, 0, -0.549639, 0, 0.835402, -61.7499, 0, -14.3535)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 17
 height = 18.0
 trunk_radius = 0.37
@@ -1737,7 +1745,7 @@ cast_shadow = 0
 
 [node name="Pine18" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.603678, 0, -0.797228, 0, 1, 0, 0.797228, 0, 0.603678, -50.3337, 0, -35.4685)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 18
 height = 12.8
 trunk_radius = 0.34
@@ -1745,7 +1753,7 @@ cast_shadow = 0
 
 [node name="Pine19" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.196673, 0, 0.980469, 0, 1, 0, -0.980469, 0, 0.196673, -47.0246, 0, 38.1088)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 19
 height = 17.5
 trunk_radius = 0.33
@@ -1753,7 +1761,7 @@ cast_shadow = 0
 
 [node name="Pine20" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.966367, 0, -0.257166, 0, 1, 0, 0.257166, 0, 0.966367, 55.2737, 0, -4.28119)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 20
 height = 18.1
 trunk_radius = 0.29
@@ -1761,7 +1769,7 @@ cast_shadow = 0
 
 [node name="Pine21" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.400256, 0, -0.916403, 0, 1, 0, 0.916403, 0, -0.400256, -60.2453, 0, -71.2091)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 21
 height = 13.6
 trunk_radius = 0.30
@@ -1769,7 +1777,7 @@ cast_shadow = 0
 
 [node name="Pine22" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.733819, 0, -0.679345, 0, 1, 0, 0.679345, 0, 0.733819, 72.7546, 0, -31.4746)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 22
 height = 14.3
 trunk_radius = 0.33
@@ -1777,7 +1785,7 @@ cast_shadow = 0
 
 [node name="Pine23" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.43708, 0, -0.899423, 0, 1, 0, 0.899423, 0, -0.43708, 48.1014, 0, -13.1562)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 23
 height = 17.9
 trunk_radius = 0.32
@@ -1785,7 +1793,7 @@ cast_shadow = 0
 
 [node name="Pine24" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.32358, 0, 0.946201, 0, 1, 0, -0.946201, 0, 0.32358, -68.7769, 0, -19.4729)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 24
 height = 11.0
 trunk_radius = 0.28
@@ -1793,7 +1801,7 @@ cast_shadow = 0
 
 [node name="Pine25" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.510802, 0, -0.859698, 0, 1, 0, 0.859698, 0, -0.510802, 65.0506, 0, -74.2017)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 25
 height = 12.4
 trunk_radius = 0.32
@@ -1801,7 +1809,7 @@ cast_shadow = 0
 
 [node name="Pine26" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.118352, 0, 0.992972, 0, 1, 0, -0.992972, 0, 0.118352, -51.2235, 0, 59.9414)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 26
 height = 17.9
 trunk_radius = 0.28
@@ -1809,7 +1817,7 @@ cast_shadow = 0
 
 [node name="Pine27" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.294669, 0, 0.955599, 0, 1, 0, -0.955599, 0, 0.294669, -74.8842, 0, 5.24844)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 27
 height = 15.2
 trunk_radius = 0.37
@@ -1817,7 +1825,7 @@ cast_shadow = 0
 
 [node name="Pine28" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.91171, 0, -0.410835, 0, 1, 0, 0.410835, 0, 0.91171, 59.3557, 0, 50.8688)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 28
 height = 13.1
 trunk_radius = 0.36
@@ -1825,7 +1833,7 @@ cast_shadow = 0
 
 [node name="Pine29" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.73116, 0, -0.682206, 0, 1, 0, 0.682206, 0, -0.73116, -60.0232, 0, 9.65466)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 29
 height = 16.1
 trunk_radius = 0.34
@@ -1833,7 +1841,7 @@ cast_shadow = 0
 
 [node name="Pine30" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.789777, 0, 0.613395, 0, 1, 0, -0.613395, 0, 0.789777, -41.9602, 0, -79.3815)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 30
 height = 13.5
 trunk_radius = 0.31
@@ -1841,7 +1849,7 @@ cast_shadow = 0
 
 [node name="Pine31" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.936668, 0, -0.350218, 0, 1, 0, 0.350218, 0, -0.936668, -61.6633, 0, -14.616)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 31
 height = 18.6
 trunk_radius = 0.31
@@ -1849,7 +1857,7 @@ cast_shadow = 0
 
 [node name="Pine32" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.653123, 0, -0.757252, 0, 1, 0, 0.757252, 0, 0.653123, -42.8395, 0, -76.9967)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 32
 height = 14.2
 trunk_radius = 0.35
@@ -1857,7 +1865,7 @@ cast_shadow = 0
 
 [node name="Pine33" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.681806, 0, 0.731533, 0, 1, 0, -0.731533, 0, 0.681806, -5.48488, 0, -76.1459)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 33
 height = 14.6
 trunk_radius = 0.36
@@ -1865,7 +1873,7 @@ cast_shadow = 0
 
 [node name="Pine34" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.43291, 0, 0.901437, 0, 1, 0, -0.901437, 0, 0.43291, -61.6188, 0, 73.1497)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 34
 height = 13.0
 trunk_radius = 0.26
@@ -1873,7 +1881,7 @@ cast_shadow = 0
 
 [node name="Pine35" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.405369, 0, 0.914153, 0, 1, 0, -0.914153, 0, 0.405369, 70.0191, 0, 34.9627)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 35
 height = 18.3
 trunk_radius = 0.38
@@ -1881,7 +1889,7 @@ cast_shadow = 0
 
 [node name="Pine36" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.988757, 0, 0.149531, 0, 1, 0, -0.149531, 0, -0.988757, 71.5737, 0, 63.3899)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 36
 height = 12.4
 trunk_radius = 0.23
@@ -1889,7 +1897,7 @@ cast_shadow = 0
 
 [node name="Pine37" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.750904, 0, 0.660412, 0, 1, 0, -0.660412, 0, 0.750904, 74.9099, 0, 8.47624)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 37
 height = 17.4
 trunk_radius = 0.23
@@ -1897,7 +1905,7 @@ cast_shadow = 0
 
 [node name="Pine38" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.669817, 0, -0.742527, 0, 1, 0, 0.742527, 0, -0.669817, -56.7722, 0, 9.95181)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 38
 height = 15.7
 trunk_radius = 0.29
@@ -1905,7 +1913,7 @@ cast_shadow = 0
 
 [node name="Pine39" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.798027, 0, 0.602622, 0, 1, 0, -0.602622, 0, -0.798027, 47.3569, 0, 67.9991)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 39
 height = 11.4
 trunk_radius = 0.30
@@ -1913,7 +1921,7 @@ cast_shadow = 0
 
 [node name="Pine40" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.927112, 0, 0.374784, 0, 1, 0, -0.374784, 0, -0.927112, 67.1766, 0, -46.2225)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 40
 height = 16.6
 trunk_radius = 0.29
@@ -1921,7 +1929,7 @@ cast_shadow = 0
 
 [node name="Pine41" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.158614, 0, 0.987341, 0, 1, 0, -0.987341, 0, -0.158614, 46.7494, 0, -44.2245)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 41
 height = 13.9
 trunk_radius = 0.31
@@ -1929,7 +1937,7 @@ cast_shadow = 0
 
 [node name="Pine42" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.605448, 0, 0.795885, 0, 1, 0, -0.795885, 0, -0.605448, 67.8188, 0, -43.954)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 42
 height = 18.7
 trunk_radius = 0.31
@@ -1937,7 +1945,7 @@ cast_shadow = 0
 
 [node name="Pine43" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.587168, 0, 0.809465, 0, 1, 0, -0.809465, 0, 0.587168, -51.8081, 0, 53.7609)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 43
 height = 11.7
 trunk_radius = 0.34
@@ -1945,7 +1953,7 @@ cast_shadow = 0
 
 [node name="Pine44" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.208453, 0, -0.978032, 0, 1, 0, 0.978032, 0, -0.208453, -69.67, 0, 60.6308)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 44
 height = 15.9
 trunk_radius = 0.34
@@ -1953,7 +1961,7 @@ cast_shadow = 0
 
 [node name="Pine45" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.780948, 0, -0.624596, 0, 1, 0, 0.624596, 0, 0.780948, 48.1555, 0, 45.9762)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 45
 height = 17.5
 trunk_radius = 0.29
@@ -1961,7 +1969,7 @@ cast_shadow = 0
 
 [node name="Pine46" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.999731, 0, 0.02321, 0, 1, 0, -0.02321, 0, -0.999731, -44.8594, 0, -76.6659)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 46
 height = 18.7
 trunk_radius = 0.34
@@ -1969,7 +1977,7 @@ cast_shadow = 0
 
 [node name="Pine47" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.266166, 0, -0.963927, 0, 1, 0, 0.963927, 0, 0.266166, -67.605, 0, 67.522)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 47
 height = 17.3
 trunk_radius = 0.38
@@ -1977,7 +1985,7 @@ cast_shadow = 0
 
 [node name="Pine48" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.701545, 0, -0.712625, 0, 1, 0, 0.712625, 0, 0.701545, 57.2032, 0, 48.9403)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 48
 height = 11.6
 trunk_radius = 0.35
@@ -1985,7 +1993,7 @@ cast_shadow = 0
 
 [node name="Pine49" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.38696, 0, 0.922096, 0, 1, 0, -0.922096, 0, -0.38696, 67.7694, 0, -14.0326)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 49
 height = 11.4
 trunk_radius = 0.28
@@ -1993,7 +2001,7 @@ cast_shadow = 0
 
 [node name="Pine50" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.997488, 0, 0.0708391, 0, 1, 0, -0.0708391, 0, 0.997488, 62.8026, 0, -76.0176)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 50
 height = 13.3
 trunk_radius = 0.31
@@ -2001,7 +2009,7 @@ cast_shadow = 0
 
 [node name="Pine51" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.898679, 0, 0.438608, 0, 1, 0, -0.438608, 0, 0.898679, -52.6953, 0, -67.1751)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 51
 height = 13.8
 trunk_radius = 0.32
@@ -2009,7 +2017,7 @@ cast_shadow = 0
 
 [node name="Pine52" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.339212, 0, -0.94071, 0, 1, 0, 0.94071, 0, 0.339212, 48.5213, 0, -60.0803)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 52
 height = 18.7
 trunk_radius = 0.28
@@ -2017,7 +2025,7 @@ cast_shadow = 0
 
 [node name="Pine53" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.348888, 0, -0.937165, 0, 1, 0, 0.937165, 0, -0.348888, 15.4382, 0, -63.5607)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 53
 height = 11.1
 trunk_radius = 0.36
@@ -2025,7 +2033,7 @@ cast_shadow = 0
 
 [node name="Pine54" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.216611, 0, -0.976258, 0, 1, 0, 0.976258, 0, -0.216611, 33.4529, 0, -67.427)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 54
 height = 17.2
 trunk_radius = 0.25
@@ -2033,7 +2041,7 @@ cast_shadow = 0
 
 [node name="Pine55" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.600533, 0, -0.7996, 0, 1, 0, 0.7996, 0, -0.600533, -43.2675, 0, -38.1756)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 55
 height = 12.3
 trunk_radius = 0.31
@@ -2041,7 +2049,7 @@ cast_shadow = 0
 
 [node name="Pine56" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.521052, 0, -0.853525, 0, 1, 0, 0.853525, 0, 0.521052, -74.8618, 0, 71.5407)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 56
 height = 12.1
 trunk_radius = 0.37
@@ -2049,7 +2057,7 @@ cast_shadow = 0
 
 [node name="Pine57" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.407828, 0, 0.913059, 0, 1, 0, -0.913059, 0, 0.407828, -61.422, 0, -53.5952)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 57
 height = 17.1
 trunk_radius = 0.24
@@ -2057,7 +2065,7 @@ cast_shadow = 0
 
 [node name="Pine58" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.988806, 0, -0.149206, 0, 1, 0, 0.149206, 0, 0.988806, -58.9047, 0, 70.5416)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 58
 height = 11.6
 trunk_radius = 0.31
@@ -2065,7 +2073,7 @@ cast_shadow = 0
 
 [node name="Pine59" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.762801, 0, -0.646633, 0, 1, 0, 0.646633, 0, -0.762801, -9.14676, 0, -65.6548)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 59
 height = 14.0
 trunk_radius = 0.25
@@ -2073,7 +2081,7 @@ cast_shadow = 0
 
 [node name="Pine60" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.807515, 0, 0.589847, 0, 1, 0, -0.589847, 0, 0.807515, 58.5085, 0, 37.3203)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 60
 height = 15.9
 trunk_radius = 0.36
@@ -2081,7 +2089,7 @@ cast_shadow = 0
 
 [node name="Pine61" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.0107188, 0, 0.999943, 0, 1, 0, -0.999943, 0, 0.0107188, 47.3076, 0, 40.7228)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 61
 height = 17.7
 trunk_radius = 0.26
@@ -2089,7 +2097,7 @@ cast_shadow = 0
 
 [node name="Pine62" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.685582, 0, -0.727995, 0, 1, 0, 0.727995, 0, 0.685582, 64.5121, 0, 5.67519)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 62
 height = 15.3
 trunk_radius = 0.26
@@ -2097,7 +2105,7 @@ cast_shadow = 0
 
 [node name="Pine63" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.791039, 0, 0.611766, 0, 1, 0, -0.611766, 0, -0.791039, 50.2568, 0, 35.7486)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 63
 height = 15.5
 trunk_radius = 0.26
@@ -2105,7 +2113,7 @@ cast_shadow = 0
 
 [node name="Pine64" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.374001, 0, 0.927428, 0, 1, 0, -0.927428, 0, 0.374001, 37.3966, 0, -69.9743)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 64
 height = 17.3
 trunk_radius = 0.22
@@ -2113,7 +2121,7 @@ cast_shadow = 0
 
 [node name="Pine65" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.890262, 0, -0.455449, 0, 1, 0, 0.455449, 0, 0.890262, -61.0238, 0, -22.7213)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 65
 height = 16.3
 trunk_radius = 0.25
@@ -2121,7 +2129,7 @@ cast_shadow = 0
 
 [node name="Pine66" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.331987, 0, 0.943284, 0, 1, 0, -0.943284, 0, 0.331987, -68.5809, 0, -64.0906)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 66
 height = 13.9
 trunk_radius = 0.25
@@ -2129,7 +2137,7 @@ cast_shadow = 0
 
 [node name="Pine67" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.0643337, 0, 0.997928, 0, 1, 0, -0.997928, 0, -0.0643337, -70.4466, 0, -24.241)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 67
 height = 14.6
 trunk_radius = 0.37
@@ -2137,7 +2145,7 @@ cast_shadow = 0
 
 [node name="Pine68" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.881461, 0, 0.472257, 0, 1, 0, -0.472257, 0, 0.881461, -63.6416, 0, -48.8295)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 68
 height = 17.9
 trunk_radius = 0.22
@@ -2145,7 +2153,7 @@ cast_shadow = 0
 
 [node name="Pine69" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.570568, 0, 0.82125, 0, 1, 0, -0.82125, 0, 0.570568, 54.5788, 0, -72.6513)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 69
 height = 11.6
 trunk_radius = 0.22
@@ -2153,7 +2161,7 @@ cast_shadow = 0
 
 [node name="Pine70" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.0637503, 0, -0.997966, 0, 1, 0, 0.997966, 0, 0.0637503, 50.1078, 0, 23.1096)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 70
 height = 11.6
 trunk_radius = 0.22
@@ -2161,41 +2169,41 @@ cast_shadow = 0
 
 [node name="PineIn1" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.754639, 0, 0.65614, 0, 1, 0, -0.65614, 0, 0.754639, -37, 0, -44)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 200
 height = 11.7
 trunk_radius = 0.3
 
 [node name="PineIn2" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.359202, 0, -0.93326, 0, 1, 0, 0.93326, 0, -0.359202, 36.5, 0, -43)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 201
 height = 13.9
 trunk_radius = 0.3
 
 [node name="PineIn3" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(-0.682612, 0, 0.730781, 0, 1, 0, -0.730781, 0, -0.682612, -37.5, 0, 30)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 202
 height = 11.7
 trunk_radius = 0.3
 
 [node name="PineIn4" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.709929, 0, -0.704273, 0, 1, 0, 0.704273, 0, 0.709929, 37, 0, 48)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 203
 height = 13.1
 trunk_radius = 0.3
 
 [node name="PineIn5" type="MeshInstance3D" parent="Grounds/Pines"]
 transform = Transform3D(0.822996, 0, -0.568047, 0, 1, 0, 0.568047, 0, 0.822996, -36, 0, 50)
-script = ExtResource("36_pine_tree")
+script = ExtResource("38_pine_tree")
 tree_seed = 204
 height = 11.1
 trunk_radius = 0.3
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("37_chapter1_nav")
+navigation_mesh = ExtResource("39_chapter1_nav")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -2241,36 +2249,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -30)
 [node name="Point14" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -24)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("38_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("40_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -33)
 patrol_points = NodePath("../GhostPatrol")
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="ShedKey" parent="Items" instance=ExtResource("39_item_pickup")]
+[node name="ShedKey" parent="Items" instance=ExtResource("41_item_pickup")]
 transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -28, 0.6, -17.4)
 item_id = "shed_key"
 item_name = "Shed Key"
 hint_area = "Something glinted on a little table at the back of the Conservatory."
 
-[node name="Fuse1" parent="Items" instance=ExtResource("41_fuse_pickup")]
+[node name="Fuse1" parent="Items" instance=ExtResource("43_fuse_pickup")]
 transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 2.85, 0.71, -27)
 item_id = "fuse_1"
 hint_area = "Something glinted on the rim of the fountain in the courtyard."
 
-[node name="Fuse2" parent="Items" instance=ExtResource("41_fuse_pickup")]
+[node name="Fuse2" parent="Items" instance=ExtResource("43_fuse_pickup")]
 transform = Transform3D(-0.148651, 0, 0.98889, 0, 1, 0, -0.98889, 0, -0.148651, 24.37, 1.22, 8.47)
 item_id = "fuse_2"
 hint_area = "Something glinted on top of the woodpile beside the shed."
 
-[node name="Fuse3" parent="Items" instance=ExtResource("41_fuse_pickup")]
+[node name="Fuse3" parent="Items" instance=ExtResource("43_fuse_pickup")]
 transform = Transform3D(-0.416147, 0, 0.909297, 0, 1, 0, -0.909297, 0, -0.416147, -18.9, 0.42, 36.07)
 item_id = "fuse_3"
 hint_area = "Something glinted on an old tree stump in the tall grass, near the west fence by the gate."
 
 [node name="MansionEntrance" type="Area3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -40.5)
-script = ExtResource("42_objective_ar")
+script = ExtResource("44_objective_ar")
 collision_layer = 0
 required_event = "opened:FrontDoor"
 
@@ -2278,7 +2286,7 @@ required_event = "opened:FrontDoor"
 shape = SubResource("Shape_MansionEntrance")
 
 [node name="PorchPower" type="Node3D" parent="Grounds"]
-script = ExtResource("43_power_lights")
+script = ExtResource("45_power_lights")
 
 [node name="PorchLamp1" type="OmniLight3D" parent="Grounds/PorchPower"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.9, -38.6)
@@ -2294,20 +2302,20 @@ light_energy = 1.6
 omni_range = 9.0
 shadow_enabled = false
 
-[node name="SpareBattery" parent="Items" instance=ExtResource("40_battery_pick")]
+[node name="SpareBattery" parent="Items" instance=ExtResource("42_battery_pick")]
 transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 30, 0.4, 13.5)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("40_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("42_battery_pick")]
 transform = Transform3D(0.921061, 0, 0.389418, 0, 1, 0, -0.389418, 0, 0.921061, -23.85, 1, -5.4)
 
-[node name="SpareBattery3" parent="Items" instance=ExtResource("40_battery_pick")]
+[node name="SpareBattery3" parent="Items" instance=ExtResource("42_battery_pick")]
 transform = Transform3D(-0.504846, 0, 0.863209, 0, 1, 0, -0.863209, 0, -0.504846, 6.5, 0.63, -39)
 
 [node name="Scares" type="Node3D" parent="."]
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("44_gate_slam_sc")
+script = ExtResource("46_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -2317,14 +2325,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("45_footsteps_sc")
+script = ExtResource("47_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("46_crow_scare")
+script = ExtResource("48_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -2341,14 +2349,14 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("47_window_scare")
+script = ExtResource("49_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("48_night_ambien")
+script = ExtResource("50_night_ambien")
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.825336, 0.270704, -0.49552, 0, 0.877583, 0.479426, 0.564642, -0.395687, 0.7243, 0, 30, 0)

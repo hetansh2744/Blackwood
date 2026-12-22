@@ -49,6 +49,10 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ghost dragging footsteps (6 single drags cut from "Foot Drag Dirt 4" and "Foot Drags Dirt 2") | `assets/audio/sfx/ghost/drag_1-6.ogg` | https://freesound.org/s/319204/ and https://freesound.org/s/319210/ | worthahep88 (Freesound) | CC0 | Ghost footsteps |
 | Ghost humming ("woman humming distant echo", 40 s loop) | `assets/audio/sfx/ghost/humming.ogg` | https://freesound.org/s/816686/ | Pennywind (Freesound) | CC0 | Ghost humming (played pitched down) |
 | Hunt sting ("HorrorSting1", trimmed) | `assets/audio/sfx/ghost/hunt_sting.ogg` | https://freesound.org/s/513332/ | shelbyshark (Freesound) | CC0 | Hunt start |
+| Footsteps on gravel ("Hiking Boot Footsteps on Gravel", cut into 4 steps) | `assets/audio/sfx/footsteps/gravel_*.ogg` | https://freesound.org/s/521588/ | Fission9 (Freesound) | CC0 | Player footsteps (driveway) |
+| Footsteps on grass ("Hiking Boot Footsteps on Grass", cut into 6 steps) | `assets/audio/sfx/footsteps/grass_*.ogg` | https://freesound.org/s/521587/ | Fission9 (Freesound) | CC0 | Player footsteps (grass and leaves) |
+| Footsteps on stone ("Hiking Boot Footsteps on Stone", cut into 6 steps) | `assets/audio/sfx/footsteps/stone_*.ogg` | https://freesound.org/s/521590/ | Fission9 (Freesound) | CC0 | Player footsteps (courtyard, Conservatory) |
+| Footsteps on wood ("Footsteps_Wood_Walk_Mono.wav", cut into 6 steps) | `assets/audio/sfx/footsteps/wood_*.ogg` | https://freesound.org/s/543685/ | Nox_Sound (Freesound) | CC0 | Player footsteps (porch, shed) |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

@@ -83,8 +83,8 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | 3 | Interaction: examine, pick up, notes, doors, hiding spots | **Done** (tag `Milestone-3-complete`) |
 | 3b | **Chapter 1 grounds** (Gatehouse & Grounds from the spec, realistic look, side buildings, hiding spots, fog, pines, first ambient scares) | **Done** 16 Dec (tag `Milestone-3b-complete`) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | **Done** 18 Dec (7 steps: patrol, senses, hunts, teleport kill, sanity, sounds, systemic scares) |
-| 5 | Chapter/objective system, pocket-watch timer, journal | |
-| 6 | Audio: drones, tension layers, stingers, spatial whispers | |
+| 5 | Chapter/objective system, pocket-watch timer, journal | Steps 1-6 done; step 7 waits for a first-time playtest |
+| 6 | Audio: drones, tension layers, stingers, spatial whispers | In progress (step 1 done) |
 | 7 | Story, notes, scripted scares, relics, both endings | |
 | 8+ | Build the 5 zones chapter by chapter, then polish & release on itch.io | |
 
@@ -162,7 +162,16 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
    - **Hints** (Hetansh's design, 19 Dec): items the current objective needs **glint** (Explore/Easy/Normal, visible ~30 m, brighter in the flashlight beam); Explore/Easy also get an **arrow** at the top of the screen to the nearest one; **Hard** gets an area hint ("Something glinted on...") after 5 minutes without progress. Code: scripts/hints/ (works for any chapter via Interactable.hint_events() and hint_area).
    - Chapter 1 now has **3 spare batteries** (shed, Conservatory bench, front porch).
 6. **Chapter end**: walking through the Front Door ends Chapter 1: a short title card ("Chapter 1 complete", time taken), autosave, then a "to be continued" card until Chapter 2 is built. **DONE 20 Dec**: invisible `MansionEntrance` area just inside the front door (reached:MansionEntrance). `scripts/ui/chapter_end.gd` (in the HUD): ghost off, watch stops, fade to black, "Chapter 1 Complete" with chapter time, times she found you (`GameState.times_caught`, survives deaths), relics, notes; "To be continued..." + Main Menu. Autosaves at the start of Chapter 2 (`GameState.complete_chapter()`); Load Game says "Chapter 2 is coming soon" until that level exists (`CHAPTER_LEVELS` in main_menu.gd).
-7. Playtest pass: tune the Chapter 1 chain to the 30-35 min target, update the playtime estimate.
+7. Playtest pass: tune the Chapter 1 chain to the 30-35 min target, update the playtime estimate. **22 Dec, Hetansh's log:** run 1 ~9 min (caught 3 times, before the sight tuning), run 2 3:43 (knows every spot after ~15-20 runs). Fix: a skipped objective (never trying the locked front door) blocked the ending; now a later objective done = earlier ones done. **Waiting for a first-time player (Hetansh's friend) to playtest before changing Chapter 1's length.** Chapter 1 stays frozen (layout, items, difficulty) until then.
+
+### Milestone 6 plan: audio (proposed 22 Dec)
+Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't change how it plays.
+1. **Player footsteps** by surface: gravel driveway, grass/leaves, stone courtyard + Conservatory, wood porch + shed. Quiet when crouched, loud when sprinting, timed to the head-bob. **DONE 22 Dec**: `scripts/player/footsteps.gd` (child of the Player; the player fires `footstep` once per bob wave). Surface = `surface` metadata on the floor you stand on (Porch, shed Walls = wood; Conservatory Structure, Fountain = stone), else the level's `SurfaceMap` (`scripts/environment/surface_map.gd`: driveway from the path mask picture, courtyard circle = stone), else grass. CC0 Freesound recordings cut into single steps.
+2. **Living ambience in 3D**: sounds that come from real places (creaking pines, rattling Conservatory glass, the shed door banging, a distant dog/owl), wind gusts that rise and fall.
+3. **Tension music**: a low drone always there, a second layer that fades in as her tension rises, a third for hunts; crossfaded so it never cuts.
+4. **Stingers**: first time you see her, close calls (she passes your hiding spot), objective done.
+5. **Spatial whispers** from her direction when she's near or sanity is low.
+6. **Room sound**: echo inside the shed and Conservatory, muffled sound while hiding.
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:

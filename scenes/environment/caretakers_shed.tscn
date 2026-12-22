@@ -111,6 +111,7 @@ size = Vector3(0.04, 0.5, 0.04)
 script = ExtResource("99_merge")
 
 [node name="Walls" type="CSGCombiner3D" parent="."]
+metadata/surface = "wood"
 use_collision = true
 
 [node name="Footing" type="CSGBox3D" parent="Walls"]

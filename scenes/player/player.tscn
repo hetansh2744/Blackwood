@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/flashlight.gd" id="2_flashlight"]
 
 [ext_resource type="Script" path="res://scripts/player/sanity.gd" id="20_sanity"]
+[ext_resource type="Script" path="res://scripts/player/footsteps.gd" id="21_footsteps"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
 resource_local_to_scene = true
@@ -61,3 +62,6 @@ spot_angle_attenuation = 0.6
 
 [node name="Sanity" type="Node" parent="."]
 script = ExtResource("20_sanity")
+
+[node name="Footsteps" type="Node" parent="."]
+script = ExtResource("21_footsteps")
