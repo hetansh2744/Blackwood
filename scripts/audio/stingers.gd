@@ -2,7 +2,8 @@
 # A "stinger" is a short burst of music that marks one moment:
 #   - first sight:    the ghost comes into view after you haven't seen her
 #                     for a while
-#   - close call:     she walks right past your hiding spot
+#   - close call:     she walks right past your hiding spot, and then a
+#                     soft falling tune (a "sigh") once she moves away
 #   - objective done: two soft bell notes
 # (The hunt has its own sting in ghost_sounds.gd.)
 # They're kept rare on purpose: a scare you hear every minute stops working.
@@ -10,6 +11,7 @@ extends Node
 
 const FIRST_SIGHT := preload("res://assets/audio/sfx/stingers/first_sight.ogg")
 const CLOSE_CALL := preload("res://assets/audio/sfx/stingers/close_call.ogg")
+const RELIEF := preload("res://assets/audio/sfx/stingers/close_call_relief.ogg")
 const OBJECTIVE_DONE := preload("res://assets/audio/sfx/stingers/objective_done.ogg")
 
 @export_group("First sight")
@@ -22,6 +24,8 @@ const OBJECTIVE_DONE := preload("res://assets/audio/sfx/stingers/objective_done.
 @export_group("Close call")
 @export var close_call_db: float = -4.0
 @export var close_distance: float = 4.0    # metres from your hiding spot
+@export var relief_db: float = -7.0
+@export var relief_distance: float = 7.0   # she's this far away again: phew
 @export var reset_distance: float = 9.0    # she must go this far before it can play again
 
 @export_group("Objective done")
@@ -31,6 +35,7 @@ var scare_player: AudioStreamPlayer      # first sight + close call
 var objective_player: AudioStreamPlayer
 var time_unseen: float = 0.0
 var close_call_ready: bool = true
+var relief_waiting: bool = false   # she came close; the "sigh" plays when she leaves
 var last_objective: Objective = null
 
 
@@ -93,7 +98,15 @@ func check_close_call(player: Node3D, ghost: GhostAI) -> void:
 	if player.is_hidden and close_call_ready and distance < close_distance \
 			and ghost.body.is_visible_in_tree() and ghost.state != GhostAI.State.CATCH:
 		close_call_ready = false
+		relief_waiting = true
 		play_sound(scare_player, CLOSE_CALL, close_call_db)
+
+	# Left the hiding spot, or she grabbed you? Then there's nothing to sigh about.
+	if not player.is_hidden or ghost.state == GhostAI.State.CATCH:
+		relief_waiting = false
+	elif relief_waiting and distance > relief_distance and ghost.body.is_visible_in_tree():
+		relief_waiting = false
+		play_sound(scare_player, RELIEF, relief_db)
 
 
 # The text also changes for "fuses (1/3)", so compare the objective itself.
