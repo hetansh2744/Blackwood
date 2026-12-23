@@ -1,4 +1,4 @@
-[gd_scene load_steps=224 format=3]
+[gd_scene load_steps=226 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="1_castle_stone"]
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="2_cobblestone"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="15_small_wooden"]
 [ext_resource type="PackedScene" path="res://assets/models/dry_branches_medium_01/dry_branches_medium_01.gltf" id="16_dry_branches"]
 [ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="99_merge"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="98_echo"]
 
 [sub_resource type="BoxShape3D" id="Shape_North"]
 size = Vector3(12, 2.65, 0.2)
@@ -806,6 +807,9 @@ size = Vector3(0.08, 2.14, 0.05)
 
 [sub_resource type="BoxMesh" id="Box_0p82_1_0p01"]
 size = Vector3(0.82, 1, 0.01)
+
+[sub_resource type="BoxShape3D" id="Shape_echo_room"]
+size = Vector3(11.6, 3.4, 15.6)
 
 [node name="Conservatory" type="Node3D"]
 script = ExtResource("99_merge")
@@ -3332,3 +3336,14 @@ vine_seed = 23
 area = Vector2(1.6, 2.8)
 vine_count = 3
 hang_down = true
+
+[node name="EchoRoom" type="Area3D" parent="."]
+collision_layer = 0
+script = ExtResource("98_echo")
+echo_amount = 0.28
+room_size = 0.65
+softness = 0.2
+
+[node name="Shape" type="CollisionShape3D" parent="EchoRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("Shape_echo_room")

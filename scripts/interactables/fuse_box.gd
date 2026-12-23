@@ -253,7 +253,7 @@ func make_sparks() -> void:
 	sparks.mesh = dot
 	add_child(sparks)
 	spark_sound.stream = SPARK_SOUND
-	spark_sound.bus = "SFX"
+	spark_sound.bus = "World"
 	spark_sound.unit_size = 6.0
 	add_child(spark_sound)
 

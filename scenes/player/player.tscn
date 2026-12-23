@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/flashlight.gd" id="2_flashlight"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/player/sanity.gd" id="20_sanity"]
 [ext_resource type="Script" path="res://scripts/player/footsteps.gd" id="21_footsteps"]
 [ext_resource type="Script" path="res://scripts/audio/whispers.gd" id="22_whispers"]
+[ext_resource type="Script" path="res://scripts/audio/room_sound.gd" id="23_room_sound"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
 resource_local_to_scene = true
@@ -69,3 +70,6 @@ script = ExtResource("21_footsteps")
 
 [node name="Whispers" type="Node" parent="."]
 script = ExtResource("22_whispers")
+
+[node name="RoomSound" type="Node" parent="."]
+script = ExtResource("23_room_sound")

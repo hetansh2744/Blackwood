@@ -58,6 +58,7 @@ func _ready() -> void:
 	# Sounds that play "in your head" (not from a place in the world).
 	heartbeat = AudioStreamPlayer.new()
 	heartbeat.stream = HEARTBEAT
+	heartbeat.bus = "SFX"
 	add_child(heartbeat)
 	make_screen_effect()
 	sanity_changed.emit(sanity, max_sanity)

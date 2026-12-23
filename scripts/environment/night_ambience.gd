@@ -29,14 +29,14 @@ func _ready() -> void:
 	wind = AudioStreamPlayer.new()
 	wind.stream = wind_sound
 	wind.volume_db = wind_volume_db
-	wind.bus = "SFX"
+	wind.bus = "World"
 	add_child(wind)
 	wind.finished.connect(wind.play)   # loop forever
 	wind.play()
 	gust = AudioStreamPlayer.new()
 	gust.stream = gust_sound
 	gust.volume_db = gust_volume_db
-	gust.bus = "SFX"
+	gust.bus = "World"
 	add_child(gust)
 	random_sound_loop()
 	gust_loop()
@@ -67,7 +67,7 @@ func random_sound_loop() -> void:
 		var sound := AudioStreamPlayer3D.new()
 		sound.stream = random_sounds.pick_random()
 		sound.volume_db = -4.0
-		sound.bus = "SFX"
+		sound.bus = "World"
 		add_child(sound)
 		sound.global_position = where
 		sound.finished.connect(sound.queue_free)

@@ -84,7 +84,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 | 3b | **Chapter 1 grounds** (Gatehouse & Grounds from the spec, realistic look, side buildings, hiding spots, fog, pines, first ambient scares) | **Done** 16 Dec (tag `Milestone-3b-complete`) |
 | 4 | Ghost AI (dormant → stalking → hunting), tension, sanity, chapter-restart on death | **Done** 18 Dec (7 steps: patrol, senses, hunts, teleport kill, sanity, sounds, systemic scares) |
 | 5 | Chapter/objective system, pocket-watch timer, journal | Steps 1-6 done; step 7 waits for a first-time playtest |
-| 6 | Audio: drones, tension layers, stingers, spatial whispers | In progress (steps 1-5 done) |
+| 6 | Audio: drones, tension layers, stingers, spatial whispers | All 6 steps built 22 Dec, step 6 waiting for Hetansh's test |
 | 7 | Story, notes, scripted scares, relics, both endings | |
 | 8+ | Build the 5 zones chapter by chapter, then polish & release on itch.io | |
 
@@ -165,7 +165,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 7. Playtest pass: tune the Chapter 1 chain to the 30-35 min target, update the playtime estimate. **22 Dec, Hetansh's log:** run 1 ~9 min (caught 3 times, before the sight tuning), run 2 3:43 (knows every spot after ~15-20 runs). Fix: a skipped objective (never trying the locked front door) blocked the ending; now a later objective done = earlier ones done. **Waiting for a first-time player (Hetansh's friend) to playtest before changing Chapter 1's length.** Chapter 1 stays frozen (layout, items, difficulty) until then.
 
 **First-time playtest, 22 Dec (Hetansh's friend, Easy): finished in 7:06, no hunts, no ghost encounters noticed; never died.** So Chapter 1 is really ~7-10 min for a new player (the 15-25 min guess was too high). Fixes:
-- The ghost worked, but wandered the big grounds at random and could miss you. Now if she's been over 18 m away for 65 s (Easy) / 50 s (Normal) / 35 s (Hard), she drifts to your part of the grounds (`visit_player()` in ghost_ai.gd); she still has to see or hear you. Replays of the friend's route by a test bot on Easy: every run now has a hunt and at least 3 sightings.
+- The ghost worked, but wandered the big grounds at random and could miss you. Now if she's been over 18 m away for 65 s (Easy) / 50 s (Normal) / 35 s (Hard), she drifts to your part of the grounds (`visit_player()` in ghost_ai.gd; from over 36 m away she skips most of the walk and appears ~25 m from you, outside your view. Hetansh chose to keep that, 22 Dec); she still has to see or hear you. Replays of the friend's route by a test bot on Easy: every run now has a hunt and at least 3 sightings.
 - "Behind you" now whispers behind you so you turn round, and retries after 5 s if there was no room.
 - Stamina waits 2.5 s (was 1 s) before refilling (friend's suggestion).
 - The playtest log also records "ghost appeared behind you" and "ghost drifts over to you".
@@ -184,7 +184,7 @@ Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't c
 3. **Tension music**: a low drone always there, a second layer that fades in as her tension rises, a third for hunts; crossfaded so it never cuts. **DONE 22 Dec**: `scripts/audio/tension_music.gd` (`TensionMusic` node in the level, reusable in every chapter): three loops always play together and only their volumes change. Calm drone always; tension pulse grows from tension 10 to 100; hunt drums hit in 0.5 s, drop 9 dB while she searches, fade out over 5 s. Uses the Music volume slider.
 4. **Stingers**: first time you see her, close calls (she passes your hiding spot), objective done. **DONE 22 Dec**: `scripts/audio/stingers.gd` (`Stingers` node in the level, reusable). First sight: she comes into view within 14 m after 60 s unseen. Close call: she comes within 4 m of you while you're hidden (again only after she's been 9 m away). (A falling "sigh" when she leaves was tried and dropped.) First sight remade darker after his feedback. Objective done: two bell notes when the objective changes (not for each fuse).
 5. **Spatial whispers** from her direction when she's near or sanity is low. **DONE 22 Dec**: `scripts/audio/whispers.gd` (on the Player, works in every chapter). From her: exactly where she is, within 18 m, every 14 s down to 5 s as she gets closer; silent in hunts. From your mind: below 50 sanity, fake whispers from empty spots around you, more often as it drops (replaces the old flat whisper loop). "Behind you" uses one of the new, louder whispers.
-6. **Room sound**: echo inside the shed and Conservatory, muffled sound while hiding.
+6. **Room sound**: echo inside the shed and Conservatory, muffled sound while hiding. **DONE 22 Dec**: new `World` audio bus (inside SFX) with a reverb and a low-pass filter; everything that exists in the world plays through it (music, heartbeat and UI don't). `scripts/audio/room_sound.gd` on the Player fades them; `scripts/audio/echo_room.gd` on an Area3D gives a room its echo (shed: small and dull, Conservatory: bigger and brighter). Hiding muffles the world. Her voice, steps and humming now follow the SFX slider too. Web: browsers may skip these effects; check at the next web export.
 
 ### Scares plan (Hetansh asked 14 Dec for good jumpscares)
 Jumpscares work best when rare and earned, so the plan mixes three kinds:
@@ -207,6 +207,7 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
   - The cat and the bats are creatures, so Claude asks Hetansh for reference images before building them (CLAUDE.md rule).
 
 ## Backlog (noted for later milestones)
+- Doors, item pickups, notes and the flashlight switch have no sound of their own yet: add small CC0 sounds.
 - **Tutorial (Hetansh, 20 Dec)**: teach the controls inside Chapter 1's opening (outside the gate, before it slams: a safe zone), not as a separate level. Each control prompt shows once, the first time it's needed: move/look, sprint (on the drive), flashlight F, E to pick up/use, examine, crouch + hide at the hedge, J journal after the first objective. Shows keyboard or controller buttons depending on what's being used; can be switched off in Settings. Build it near the end, once the controls are final.
 - Difficulty setting: Easy = unlimited flashlight battery.
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Brightness slider added to Settings (14 Dec); a first-launch calibration screen ("adjust until the symbol is barely visible") is still to do.

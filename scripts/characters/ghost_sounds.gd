@@ -38,6 +38,7 @@ func _ready() -> void:
 	steps = AudioStreamPlayer3D.new()
 	steps.unit_size = 3.0         # how far before it starts getting quieter
 	steps.max_distance = 30.0     # silent beyond this
+	steps.bus = "World"
 	add_child(steps)
 
 	hum = AudioStreamPlayer3D.new()
@@ -49,11 +50,13 @@ func _ready() -> void:
 	hum.unit_size = 4.0
 	hum.max_distance = 35.0
 	hum.position.y = 1.6          # from her mouth, roughly
+	hum.bus = "World"
 	add_child(hum)
 	hum.play(randf() * 30.0)      # start somewhere random in the tune
 
 	sting = AudioStreamPlayer.new()
 	sting.stream = HUNT_STING
+	sting.bus = "SFX"
 	add_child(sting)
 	ghost.hunt_started.connect(_on_hunt_started)
 

@@ -20,7 +20,7 @@ var wait_left: float = 0.0
 
 
 func _ready() -> void:
-	bus = "SFX"
+	bus = "World"
 	wait_left = randf_range(min_gap * 0.3, max_gap)
 	if with_gusts:
 		add_to_group("wind_sounds")

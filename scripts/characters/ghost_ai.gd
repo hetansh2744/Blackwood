@@ -175,6 +175,7 @@ func _ready() -> void:
 	voice.position.y = 1.6
 	voice.unit_size = 8.0     # loud: carries across the grounds
 	voice.max_db = 6.0
+	voice.bus = "World"
 	add_child(voice)
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()

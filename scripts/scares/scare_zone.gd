@@ -57,7 +57,7 @@ func play_sound_at(stream: AudioStream, where: Vector3, volume_db: float = 0.0, 
 	player_3d.stream = stream
 	player_3d.volume_db = volume_db
 	player_3d.max_distance = max_distance
-	player_3d.bus = "SFX"
+	player_3d.bus = "World"
 	get_parent().add_child(player_3d)   # parent = the "Scares" node in the level
 	player_3d.global_position = where
 	player_3d.finished.connect(player_3d.queue_free)

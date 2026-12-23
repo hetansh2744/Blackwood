@@ -39,16 +39,16 @@ var mind_wait: float = 4.0
 
 func _ready() -> void:
 	player = get_parent()
-	her_speaker = make_speaker(5.0)
-	mind_speaker = make_speaker(3.0)
+	her_speaker = make_speaker(5.0, "World")
+	mind_speaker = make_speaker(3.0, "SFX")   # in your head: no echo, never muffled
 
 
 # unit_size = how far the sound carries before it gets quieter.
-func make_speaker(carry: float) -> AudioStreamPlayer3D:
+func make_speaker(carry: float, bus_name: String) -> AudioStreamPlayer3D:
 	var speaker := AudioStreamPlayer3D.new()
 	speaker.unit_size = carry
 	speaker.max_distance = 30.0
-	speaker.bus = "SFX"
+	speaker.bus = bus_name
 	add_child(speaker)
 	return speaker
 

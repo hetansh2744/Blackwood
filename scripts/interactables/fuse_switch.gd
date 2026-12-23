@@ -43,7 +43,7 @@ func _ready() -> void:
 
 	click.stream = CLICK
 	click.pitch_scale = 0.55     # the watch tick, pitched down, makes a good "clack"
-	click.bus = "SFX"
+	click.bus = "World"
 	add_child(click)
 	update_handle()
 

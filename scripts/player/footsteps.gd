@@ -32,7 +32,7 @@ func _ready() -> void:
 	player.footstep.connect(_on_footstep)
 	# AudioStreamPlayer (not 3D): our own feet are always right under us.
 	audio = AudioStreamPlayer.new()
-	audio.bus = "SFX"
+	audio.bus = "World"
 	add_child(audio)
 	for surface in SOUNDS:
 		streams[surface] = []
