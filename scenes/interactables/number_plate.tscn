@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/number_plate.gd" id="1_plate"]
+
+[sub_resource type="BoxShape3D" id="Shape_plate"]
+size = Vector3(0.24, 0.2, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color(0.5, 0.38, 0.18, 1)
+metallic = 0.7
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+material = SubResource("Mat_brass")
+size = Vector3(0.2, 0.15, 0.012)
+
+[node name="NumberPlate" type="StaticBody3D"]
+script = ExtResource("1_plate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_plate")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_plate")
+
+[node name="Number" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0075)
+pixel_size = 0.0016
+shaded = true
+modulate = Color(0.06, 0.04, 0.02, 1)
+text = "0"
+font_size = 72
+outline_size = 0

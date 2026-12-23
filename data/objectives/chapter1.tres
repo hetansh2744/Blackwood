@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
@@ -12,6 +12,18 @@ count = 1
 [sub_resource type="Resource" id="Objective_2"]
 script = ExtResource("2_objective")
 text = "The power is out. Search the Conservatory for the shed key"
+complete_on = "tried_locked:KeyBox"
+count = 1
+
+[sub_resource type="Resource" id="Objective_2b"]
+script = ExtResource("2_objective")
+text = "Find the three numbers for the locked box"
+complete_on = "clue:box_code"
+count = 3
+
+[sub_resource type="Resource" id="Objective_2c"]
+script = ExtResource("2_objective")
+text = "Open the box in the Conservatory and take the shed key"
 complete_on = "picked:shed_key"
 count = 1
 
@@ -42,4 +54,4 @@ count = 1
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 1: The Gatehouse & Grounds"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_2b"), SubResource("Objective_2c"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6")])
