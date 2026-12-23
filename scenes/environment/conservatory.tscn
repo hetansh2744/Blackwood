@@ -1,4 +1,4 @@
-[gd_scene load_steps=226 format=3]
+[gd_scene load_steps=231 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="1_castle_stone"]
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="2_cobblestone"]
@@ -807,6 +807,21 @@ size = Vector3(0.08, 2.14, 0.05)
 
 [sub_resource type="BoxMesh" id="Box_0p82_1_0p01"]
 size = Vector3(0.82, 1, 0.01)
+
+[sub_resource type="BoxShape3D" id="Shape_solid_Beam"]
+size = Vector3(3.6, 0.5, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_solid_RockingChair"]
+size = Vector3(0.71, 1, 0.83)
+
+[sub_resource type="BoxShape3D" id="Shape_solid_SmallTable"]
+size = Vector3(0.92, 0.5, 0.44)
+
+[sub_resource type="BoxShape3D" id="Shape_solid_PotNorthWest"]
+size = Vector3(0.6, 0.37, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_solid_FallenDoor"]
+size = Vector3(1, 2.1, 0.12)
 
 [sub_resource type="BoxShape3D" id="Shape_echo_room"]
 size = Vector3(11.6, 3.4, 15.6)
@@ -3347,3 +3362,25 @@ softness = 0.2
 [node name="Shape" type="CollisionShape3D" parent="EchoRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 shape = SubResource("Shape_echo_room")
+
+[node name="SolidProps" type="StaticBody3D" parent="." groups=["see_through"]]
+
+[node name="Beam" type="CollisionShape3D" parent="SolidProps"]
+transform = Transform3D(0.80131, -0.35784, 0.47943, 0.40776, 0.91309, 0, -0.43776, 0.19549, 0.87758, 1.6, 1.05, 1)
+shape = SubResource("Shape_solid_Beam")
+
+[node name="RockingChair" type="CollisionShape3D" parent="SolidProps"]
+transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -2.146, 0.6, 6.169)
+shape = SubResource("Shape_solid_RockingChair")
+
+[node name="SmallTable" type="CollisionShape3D" parent="SolidProps"]
+transform = Transform3D(0.95534, -0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 1, 0.29, -6.4)
+shape = SubResource("Shape_solid_SmallTable")
+
+[node name="PotNorthWest" type="CollisionShape3D" parent="SolidProps"]
+transform = Transform3D(0.92106, -0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -3.6, 0.22, -7)
+shape = SubResource("Shape_solid_PotNorthWest")
+
+[node name="FallenDoor" type="CollisionShape3D" parent="SolidProps"]
+transform = Transform3D(0.16985, 0.036103, 0.98481, -0.20791, 0.97815, 0, -0.96329, -0.20475, 0.17365, 6.92, 1.03, 2.4)
+shape = SubResource("Shape_solid_FallenDoor")
