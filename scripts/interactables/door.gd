@@ -9,6 +9,11 @@
 # door from 0° to 100° over 0.6 seconds, without writing _process code.
 extends Interactable
 
+const OPEN_SOUND := preload("res://assets/audio/sfx/objects/door_open.ogg")
+const CLOSE_SOUND := preload("res://assets/audio/sfx/objects/door_close.ogg")
+const LOCKED_SOUND := preload("res://assets/audio/sfx/objects/door_locked.ogg")
+const KEY_SOUND := preload("res://assets/audio/sfx/objects/keys.ogg")
+
 @export var locked: bool = false
 @export var key_id: String = ""           # which item unlocks it
 @export var use_up_key: bool = false      # true = the key disappears after unlocking
@@ -57,9 +62,11 @@ func interact(player: Node) -> void:
 		try_unlock()
 		return
 	if is_open:
+		WorldSound.play(self, CLOSE_SOUND, -4.0)
 		swing_to(closed_rotation)
 		is_open = false
 	else:
+		WorldSound.play(self, OPEN_SOUND, -4.0)
 		# Swing AWAY from the player, so the door doesn't hit them.
 		# to_local() gives the player's position as seen from the door;
 		# its x tells us which side of the door the player is standing on,
@@ -75,6 +82,7 @@ func interact(player: Node) -> void:
 func try_unlock() -> void:
 	if key_id != "" and GameState.has_item(key_id):
 		locked = false
+		WorldSound.play(self, KEY_SOUND, -4.0)
 		GameState.mark_done(save_id())
 		var key_name := key_id
 		for item in GameState.inventory:
@@ -85,6 +93,7 @@ func try_unlock() -> void:
 		get_tree().call_group("hud", "show_message", "Unlocked with the " + key_name + ".")
 		GameState.report("unlocked:" + name)        # for objectives
 	else:
+		WorldSound.play(self, LOCKED_SOUND, -8.0)
 		get_tree().call_group("hud", "show_message", locked_message)
 		GameState.report("tried_locked:" + name)    # for objectives
 

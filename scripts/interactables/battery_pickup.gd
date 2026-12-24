@@ -3,6 +3,8 @@
 # It refills the flashlight completely.
 extends Interactable
 
+const CLICK_SOUND := preload("res://assets/audio/sfx/objects/flashlight_click.ogg")
+
 # Sent when this battery is picked up, so the HUD counter can update.
 signal picked_up
 
@@ -35,6 +37,7 @@ func interact(player: Node) -> void:
 		# call_group() calls a function on every node in a group. The HUD is
 		# in the "hud" group, so this shows a short message on screen.
 		get_tree().call_group("hud", "show_message", "Picked up a spare battery.")
+		WorldSound.play(self, CLICK_SOUND, -6.0, 0.8)
 		GameState.mark_done(save_id())
 		picked_up.emit()
 		queue_free()  # remove the battery from the world

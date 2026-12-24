@@ -16,6 +16,8 @@ signal toggled(is_on: bool)
 # Sent when the battery level changes, so the HUD bar can update.
 signal battery_changed(value: float, max_value: float)
 
+const CLICK_SOUND := preload("res://assets/audio/sfx/objects/flashlight_click.ogg")
+
 @export_group("Battery")
 @export var max_battery: float = 100.0
 @export var battery_life_seconds: float = 600.0  # a full battery lasts 10 minutes
@@ -54,6 +56,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flashlight"):
+		WorldSound.play(self, CLICK_SOUND, -12.0)
 		set_on(not is_on)
 
 

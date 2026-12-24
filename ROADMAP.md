@@ -207,7 +207,7 @@ Jumpscares work best when rare and earned, so the plan mixes three kinds:
   - The cat and the bats are creatures, so Claude asks Hetansh for reference images before building them (CLAUDE.md rule).
 
 ## Backlog (noted for later milestones)
-- Doors, item pickups, notes and the flashlight switch have no sound of their own yet: add small CC0 sounds.
+- **DONE 24 Dec**: doors (open, close, locked, unlock), pickups, notes and the flashlight switch have their own sounds (`scripts/audio/world_sound.gd` plays a one-off sound at a spot).
 - **Tutorial (Hetansh, 20 Dec)**: teach the controls inside Chapter 1's opening (outside the gate, before it slams: a safe zone), not as a separate level. Each control prompt shows once, the first time it's needed: move/look, sprint (on the drive), flashlight F, E to pick up/use, examine, crouch + hide at the hedge, J journal after the first objective. Shows keyboard or controller buttons depending on what's being used; can be switched off in Settings. Build it near the end, once the controls are final.
 - Difficulty setting: Easy = unlimited flashlight battery.
 - Darkness target (Hetansh): ~3% visibility outside the flashlight beam. Brightness slider added to Settings (14 Dec); a first-launch calibration screen ("adjust until the symbol is barely visible") is still to do.

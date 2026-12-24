@@ -15,6 +15,7 @@ size = Vector3(0.42, 0.3, 0.03)
 
 [node name="Inscription" type="StaticBody3D"]
 script = ExtResource("1_note")
+is_paper = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("Shape_slab")

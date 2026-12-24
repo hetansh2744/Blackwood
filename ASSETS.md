@@ -68,6 +68,12 @@ The images in `references/` are for visual reference only. They are not used in 
 | Whispers 4-6 ("Ghostly Whispering", cuts) | `assets/audio/sfx/whispers/whisper_4-6.ogg` | https://freesound.org/s/194628/ | qubodup (Freesound) | CC0 | Spatial whispers |
 | Statue turning ("Stone Slab Door Grinding - Heavy Rock Scrape (Mono)", one cut) | `assets/audio/sfx/puzzles/stone_turn.ogg` | https://freesound.org/s/844329/ | NahuelMartinez (Freesound) | CC0 | Fountain puzzle |
 | Loose stone ("Stone Scrape") | `assets/audio/sfx/puzzles/stone_push.ogg` | https://freesound.org/s/667284/ | alegemaate (Freesound) | CC0 | Fountain puzzle |
+| Door opening (one cut) | `assets/audio/sfx/objects/door_open.ogg` | https://freesound.org/s/805974/ | doppido01 (Freesound) | CC0 | Using things |
+| Door closing ("Close Wooden Door") | `assets/audio/sfx/objects/door_close.ogg` | https://freesound.org/s/397917/ | nozefian (Freesound) | CC0 | Using things |
+| Locked door (one cut) | `assets/audio/sfx/objects/door_locked.ogg` | https://freesound.org/s/829092/ | -+Fugu+- (Freesound) | CC0 | Using things |
+| Flashlight click (also fuses and batteries) | `assets/audio/sfx/objects/flashlight_click.ogg` | https://freesound.org/s/770346/ | quetum (Freesound) | CC0 | Using things |
+| Page turn (one cut) | `assets/audio/sfx/objects/paper.ogg` | https://freesound.org/s/814247/ | Mihacappy (Freesound) | CC0 | Using things |
+| Keys ("Key Pickup") | `assets/audio/sfx/objects/keys.ogg` | https://freesound.org/s/788310/ | RealSquink (Freesound) | CC0 | Using things |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

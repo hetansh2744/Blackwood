@@ -4,6 +4,9 @@
 # e.g. item_id = "shed_key", item_name = "Shed Key".
 extends Interactable
 
+const KEY_SOUND := preload("res://assets/audio/sfx/objects/keys.ogg")
+const CLICK_SOUND := preload("res://assets/audio/sfx/objects/flashlight_click.ogg")   # a small clink for fuses and the like
+
 @export var item_id: String = "test_key"
 @export var item_name: String = "Old Brass Key"
 ## The event reported for objectives when picked up. Empty = "picked:<item_id>".
@@ -26,6 +29,10 @@ func get_prompt() -> String:
 
 
 func interact(_player: Node) -> void:
+	if "key" in item_id:
+		WorldSound.play(self, KEY_SOUND, -6.0)
+	else:
+		WorldSound.play(self, CLICK_SOUND, -8.0, 0.7)
 	GameState.add_item(item_id, item_name)
 	GameState.mark_done(save_id())
 	get_tree().call_group("hud", "show_message", "Picked up: " + item_name)

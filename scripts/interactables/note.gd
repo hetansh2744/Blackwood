@@ -4,6 +4,11 @@
 # GameState so the journal (Milestone 5) can show it again later.
 extends Interactable
 
+const PAPER_SOUND := preload("res://assets/audio/sfx/objects/paper.ogg")
+
+## Switch off for words carved in stone and the like.
+@export var is_paper: bool = true
+
 @export var note_id: String = "test_note"   # unique id, used to remember it was read
 @export var title: String = "A Torn Page"
 @export_multiline var body: String = "Write the note's text here."
@@ -15,4 +20,6 @@ func get_prompt() -> String:
 
 func interact(player: Node) -> void:
 	GameState.read_note(note_id, title, body)
+	if is_paper:
+		WorldSound.play(self, PAPER_SOUND, -8.0)
 	player.start_reading(title, body)
