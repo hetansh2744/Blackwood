@@ -2338,6 +2338,30 @@ transform = Transform3D(-0.416147, 0, 0.909297, 0, 1, 0, -0.909297, 0, -0.416147
 item_id = "fuse_3"
 hint_area = "Something glinted on an old tree stump in the tall grass, near the west fence by the gate."
 
+[node name="NoteStaff" parent="Items" instance=ExtResource("45_note")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3.35, 1.5, 55.37)
+note_id = "ch1_notice"
+title = "Notice to the Staff"
+body = "12th November, 1924\n\nAll staff are dismissed as of tonight. Your wages are in the hall.\n\nLeave by the gate, before dark. Do not come back for your things.\n\nThe nursery is to stay exactly as it is. The fire lit, the bed turned down.\n\nAugusta Blackwood"
+
+[node name="NoteNurse" parent="Items" instance=ExtResource("45_note")]
+transform = Transform3D(-0.32329, 0, 0.9463, 0, 1, 0, -0.9463, 0, -0.32329, -23.95, 1.005, -7.35)
+note_id = "ch1_nurse"
+title = "The Nurse's Diary"
+body = "The roses in here died the same week as little Edmund.\n\nMrs Blackwood still comes every evening. She sits by the rocking chair, never in it, and rocks it with one hand.\n\nTonight she asked me to lay his place at supper. I did. God forgive me, I did not know what else to do.\n\nShe thanked me. Then she thanked someone behind me."
+
+[node name="NoteCaretaker" parent="Items" instance=ExtResource("45_note")]
+transform = Transform3D(0.169967, 0, 0.98545, 0, 1, 0, -0.98545, 0, 0.169967, 29.95, 1.005, 14)
+note_id = "ch1_caretaker"
+title = "Caretaker's Log"
+body = "3 Dec. Candles in the attic again, all night long.\n\n9 Dec. Carried the big stone up there for her. She would not say what for.\n\n14 Dec. Every light in the house blew at midnight. Something screamed. It was not her.\n\n15 Dec. Found her by the fountain at first light, in her black dress, facing the house. I called her name.\n\nShe turned her head. Only her head."
+
+[node name="NoteLetter" parent="Items" instance=ExtResource("45_note")]
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, 1.15, 0.612, -39.55)
+note_id = "ch1_letter"
+title = "Letter, Never Sent"
+body = "My dear sister,\n\nDo not come for Christmas. I know what the doctors have told you.\n\nEdmund answers me now. He is at the top of the house, and he is cold, and he only asks that I keep the door open for him.\n\nIt has been open for three nights.\n\nI do not think it is only Edmund who has come through.\n\nAugusta"
+
 [node name="FountainInscription" parent="Items" instance=ExtResource("49_inscription")]
 transform = Transform3D(0.900447, 0, 0.434966, 0, 1, 0, -0.434966, 0, 0.900447, 1.3049, 0.42, -24.2987)
 note_id = "ch1_fountain"

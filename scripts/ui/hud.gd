@@ -182,7 +182,22 @@ func _on_note_opened(title: String, body: String) -> void:
 	note_title.text = title
 	note_body.text = body
 	note_paper.visible = true
+	_fit_note_to_window()
 	crosshair.visible = false
+
+
+# A long letter can be taller than a small window (like the one on itch.io).
+# Shrink the whole sheet just enough that it always fits.
+func _fit_note_to_window() -> void:
+	note_paper.scale = Vector2.ONE
+	note_paper.size = Vector2(520, 600)     # forget the last note's size...
+	await get_tree().process_frame          # ...and wait for the text to be laid out
+	note_paper.size = Vector2(520, 600)     # it stays taller by itself if the text needs it
+	var window := get_viewport().get_visible_rect().size
+	var fit := minf(1.0, (window.y - 24.0) / note_paper.size.y)
+	note_paper.pivot_offset = note_paper.size / 2.0   # shrink towards the middle
+	note_paper.scale = Vector2(fit, fit)
+	note_paper.position = (window - note_paper.size) / 2.0
 
 
 func _on_note_closed() -> void:

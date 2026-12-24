@@ -61,7 +61,7 @@ Your spec gives each chapter its zone, its main timed puzzle and its hiding spot
 
 **Ghost escalation:** Ch1 stalking only (seen far away) → Ch2 first patrols and first hunt on timer fail → Ch3 patrols the long Gallery → Ch4 hunts in tight corridors and water (splashing is loud) → Ch5 aggressive patrols, then a full chase.
 
-**Not in the spec yet (needs your decision later, before Milestone 7):** the ghost's name and backstory, the player character, what the notes say, exactly where the 12 relics are, and what the ritual vs. banishment endings show. I'll propose these when we get there.
+**Not in the spec yet (needs your decision later, before Milestone 7):** the player character, what the notes after Chapter 1 say, exactly where the 12 relics are, and what the ritual vs. banishment endings show. I'll propose these when we get there.
 
 ## 5. Asset sources (free only; every asset logged in ASSETS.md)
 | Need | Source | Licence |
@@ -174,8 +174,13 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 One at a time, each tested:
 1. **Locked box**: the Shed Key is in a code-locked box in the Conservatory; its code comes from clues around the grounds. **DONE 22 Dec**: `scripts/puzzles/lock_box.gd` + `number_dial.gd` + `number_plate.gd` (all reusable). Box on the little table at the back of the Conservatory with a torn page beside it: "the GATE, the FOUNTAIN, the SHED DOOR". Three brass plates: gate pillar (4), fountain side (7), shed wall (2). Read plates are written in the journal. A wrong try rattles (she hears it 8 m away). Two new objectives: find the three numbers, open the box.
 2. **Fountain puzzle**: turn the statue the right way to open a hidden spot with one of the fuses. **DONE 24 Dec**: on the courtyard fountain, going round to the right of the "7" plate: a carved inscription (the riddle), an iron wheel (`statue_wheel.gd`, turns the statue 1/8 circle per press, she hears it 14 m away) and a loose stone (`loose_stone.gd`). Statue facing the gate + push the stone = it slides out with fuse 1. `hidden_item.gd` is a shared helper with the locked box.
-3. **Story notes**: 4-5 letters and diary pages (built to the design doc's story), which also hold the clues for 1 and 2.
+3. **Story notes**: 4-5 letters and diary pages (built to the design doc's story), which also hold the clues for 1 and 2. **DONE 24 Dec**: four notes: outside of the gate pillar (notice to the staff), Conservatory (the nurse), shed workbench (the caretaker), front porch (Augusta's letter). They tell the story; the clues for 1 and 2 stay on their own notes. Long notes now shrink to fit small windows.
 4. **First 2 of the 12 Memory Relics**, well hidden.
+
+### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
+- **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
+- She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.
+- Chapter 1 only hints at this. Still open: who the player is, and what the two endings show (Milestone 7).
 
 ### Milestone 6 plan: audio (proposed 22 Dec)
 Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't change how it plays.
