@@ -2369,21 +2369,23 @@ title = "Carved Inscription"
 body = "I have watched over this house for sixty years,
 and I have seen nothing good come out of it.
 
-Turn my eyes to the road, stranger,
+Turn my eyes to the gate, stranger,
 where the living come in
 and the lucky ones leave.
 
 Then push the stone, and take what I was keeping."
+hint_area = "Words are carved into the side of the fountain. Something may be hidden in it."
 
 [node name="StatueWheel" parent="Items" node_paths=PackedStringArray("statue") instance=ExtResource("47_statue_wheel")]
 transform = Transform3D(0.751806, 0, 0.659385, 0, 1, 0, -0.659385, 0, 0.751806, 1.97815, 0.42, -24.7446)
 statue = NodePath("../../Grounds/Courtyard/StatuePivot")
 hint_area = "There was an iron wheel on the side of the fountain. What does it turn?"
 
-[node name="LooseStone" parent="Items" node_paths=PackedStringArray("wheel", "contents") instance=ExtResource("48_loose_stone")]
+[node name="LooseStone" parent="Items" node_paths=PackedStringArray("wheel", "contents", "clue_note") instance=ExtResource("48_loose_stone")]
 transform = Transform3D(0.540302, 0, 0.841471, 0, 1, 0, -0.841471, 0, 0.540302, 2.52441, 0.42, -25.3791)
 wheel = NodePath("../StatueWheel")
 contents = NodePath("../Fuse1")
+clue_note = NodePath("../FountainInscription")
 
 [node name="MansionEntrance" type="Area3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -40.5)

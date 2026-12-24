@@ -899,7 +899,7 @@ vine_count = 3
 transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 1.95, 1.0, 0.95)
 note_id = "ch1_wiring_diagram"
 title = "Wiring Diagram"
-body = "FUSE BOX - when the power goes again\n\nFuses in first, all three.\nThen the little switches, left to right:\n\n    1  -  UP\n    2  -  DOWN\n    3  -  DOWN\n    4  -  UP\n    5  -  UP\n\nTHEN the main lever. Not before.\nGet them wrong and the box spits sparks and bangs loud enough to wake the dead.\nDon't wake her."
+body = "FUSE BOX - when the power goes again\n\nFuses in first, all three.\n(The spare is in the FOUNTAIN, behind the loose stone. The carving says how.)\nThen the little switches, left to right:\n\n    1  -  UP\n    2  -  DOWN\n    3  -  DOWN\n    4  -  UP\n    5  -  UP\n\nTHEN the main lever. Not before.\nGet them wrong and the box spits sparks and bangs loud enough to wake the dead.\nDon't wake her."
 
 [node name="EchoRoom" type="Area3D" parent="."]
 collision_layer = 0

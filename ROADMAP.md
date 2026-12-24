@@ -170,6 +170,13 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 - Stamina waits 2.5 s (was 1 s) before refilling (friend's suggestion).
 - The playtest log also records "ghost appeared behind you" and "ghost drifts over to you".
 
+**Playtest 24 Dec (Hetansh, Normal, first time with the box and fountain):** 40 min, caught 5 times, not finished; later run knowing the answers 12:41 (was 3:43 before the new puzzles). Fixes:
+- **4-second head start**: when a hunt begins she screams and stares for 4 s before running (`head_start` in ghost_ai.gd, all difficulties). Hiding during it always works. Her first blink ahead comes after 5 s (was 2; Hard 3) and 14 m away (was 11). Test bot sprinting away from 5 m on Normal: caught 6/6 before (1.7 s), 2/6 now.
+- "Behind you" every 2-5 min (was 1-2.5), and she can't start a hunt for 8 s after it.
+- Fountain clues: the carving now says "to the gate" and glints until read, the wiring diagram in the shed mentions the spare fuse, a wrong push hints at the statue.
+- Normal gives an area hint after 3 min without progress (Hard stays 5 min).
+- Hetansh kept the full chapter restart when caught (24 Dec).
+
 ### Grow Chapter 1 to 15-20 min (Hetansh approved 22 Dec; starts after Milestone 6)
 One at a time, each tested:
 1. **Locked box**: the Shed Key is in a code-locked box in the Conservatory; its code comes from clues around the grounds. **DONE 22 Dec**: `scripts/puzzles/lock_box.gd` + `number_dial.gd` + `number_plate.gd` (all reusable). Box on the little table at the back of the Conservatory with a torn page beside it: "the GATE, the FOUNTAIN, the SHED DOOR". Three brass plates: gate pillar (4), fountain side (7), shed wall (2). Read plates are written in the journal. A wrong try rattles (she hears it 8 m away). Two new objectives: find the three numbers, open the box.

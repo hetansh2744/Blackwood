@@ -80,8 +80,10 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var stalk_tension: float = 35.0
 ## If she sees you closer than this, the hunt starts immediately.
 @export var instant_hunt_range: float = 5.0
-## Seconds of screaming before she runs (her warning to you).
-@export var scream_time: float = 0.8
+## Your head start: when a hunt begins she screams and stands staring for this
+## many seconds before she runs. Run or hide! (Hetansh, 24 Dec: 4 seconds.
+## Before, every catch in his playtest came 5-9 seconds after the scream.)
+@export var head_start: float = 4.0
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
 ## scripted events can start one, e.g. for a calmer first chapter.)
 @export var sight_starts_hunt: bool = true
@@ -102,7 +104,7 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## How far in front of your eyes she appears for the kill.
 @export var face_distance: float = 0.85
 ## Seconds into a chase before her first blink ahead of you.
-@export var first_blink_delay: float = 2.0
+@export var first_blink_delay: float = 5.0
 ## After that, chance per second (0-1) that she blinks ahead of you again.
 @export var blink_chance: float = 0.25
 ## She only blinks when you're between these distances...
@@ -111,12 +113,14 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## ...and at least this many seconds apart.
 @export var blink_cooldown: float = 6.0
 ## How far ahead of you she reappears.
-@export var blink_ahead: float = 11.0
+@export var blink_ahead: float = 14.0        # far enough that you can still turn and run
 
 @export_group("Behind you")
 ## Seconds between "behind you" appearances (a random time in this range).
-@export var lurk_min_wait: float = 70.0
-@export var lurk_max_wait: float = 150.0
+@export var lurk_min_wait: float = 120.0
+@export var lurk_max_wait: float = 300.0     # wide range = you can't learn the rhythm
+## After the scare she can't start a hunt for this many seconds.
+@export var lurk_truce: float = 8.0
 ## How far behind you she appears.
 @export var lurk_distance: float = 3.5
 ## If you don't turn round in this many seconds, she leaves anyway.
@@ -201,6 +205,7 @@ func apply_difficulty() -> void:
 	senses.sight_range_dark = GameState.by_difficulty(5.0, 4.0, 5.0, 9.0)
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 	lonely_time *= GameState.by_difficulty(1.0, 1.3, 1.0, 0.7)
+	first_blink_delay = GameState.by_difficulty(first_blink_delay, first_blink_delay, first_blink_delay, 3.0)
 
 
 # Her mood, worked out from what she's doing and how tense she is.
@@ -265,7 +270,9 @@ func _physics_process(delta: float) -> void:
 		State.SCREAM:
 			stop_moving()
 			face(target_position - global_position, delta * 3.0)   # snap round to face you
-			if state_time > scream_time:   # a short shriek, then she bolts
+			if state_time > 2.0:
+				body.play("idle", 0.4)   # the scream is over: she just stares at you
+			if state_time > head_start:   # your head start is over: she bolts
 				change_state(State.CHASE)
 				agent.target_position = target_position
 				body.play("run", 0.2)
@@ -414,7 +421,7 @@ func try_catch_or_blink(delta: float) -> bool:
 	# Mid-chase blink: she vanishes and reappears ahead of you. The first one
 	# comes soon after the chase starts, then more at random.
 	blink_cooldown_left -= delta
-	if blink_cooldown_left <= 0.0 and distance > blink_min_distance and distance < blink_max_distance:
+	if blink_cooldown_left <= 0.0 and not player.is_hidden and distance > blink_min_distance and distance < blink_max_distance:
 		if state_time > first_blink_delay or randf() < blink_chance * delta:
 			start_blink(false)
 	return false
@@ -646,6 +653,7 @@ func update_lurk(delta: float) -> void:
 
 func end_lurk() -> void:
 	voice.stop()   # the whisper stops the moment she's gone
+	cooldown_left = maxf(cooldown_left, lurk_truce)   # a scare, not an ambush
 	body.visible = false
 	global_position = lurk_return_position
 	stand_still()

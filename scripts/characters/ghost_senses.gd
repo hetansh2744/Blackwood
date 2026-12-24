@@ -149,7 +149,9 @@ func _on_player_hiding_changed(is_hidden: bool) -> void:
 	var ghost := get_parent()
 	var close := global_position.distance_to(player.global_position) < saw_hide_range
 	var lurking: bool = ghost.state == ghost.State.LURK
-	saw_player_hide = is_hidden and time_since_seen < 0.6 and close and not lurking
+	# Hiding during your head start (while she screams) always works: it's your chance.
+	var screaming: bool = ghost.state == ghost.State.SCREAM
+	saw_player_hide = is_hidden and time_since_seen < 0.6 and close and not lurking and not screaming
 
 
 ## She lost track of you (a hunt ended): forget that she saw you hide.

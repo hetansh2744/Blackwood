@@ -14,6 +14,17 @@ const PAPER_SOUND := preload("res://assets/audio/sfx/objects/paper.ogg")
 @export_multiline var body: String = "Write the note's text here."
 
 
+## Lets the hint system make it glint like a pickup (see hints.gd).
+var item_id: String = "note"
+## Which objective reading this helps with. Usually empty; a puzzle fills it
+## in when a note is its first clue (see loose_stone.gd).
+var helps_with: Array[String] = []
+
+
+func hint_events() -> Array[String]:
+	return helps_with
+
+
 func get_prompt() -> String:
 	return "Read " + title
 
@@ -22,4 +33,5 @@ func interact(player: Node) -> void:
 	GameState.read_note(note_id, title, body)
 	if is_paper:
 		WorldSound.play(self, PAPER_SOUND, -8.0)
+	helps_with.clear()   # you've read it: stop pointing here
 	player.start_reading(title, body)

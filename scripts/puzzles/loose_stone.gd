@@ -8,9 +8,10 @@ const PUSH := preload("res://assets/audio/sfx/puzzles/stone_push.ogg")
 
 @export var wheel: Node3D                  # the statue_wheel.gd that must be right
 @export var contents: Node3D               # the pickup inside, placed where the drawer ends up
+@export var clue_note: Node3D              # the note that explains the puzzle (can be empty)
 @export var slide_distance: float = 0.27   # metres
 @export var noise_range: float = 8.0
-@export_multiline var stuck_message: String = "It moves a little, then stops. Something behind it is still locked."
+@export_multiline var stuck_message: String = "It moves a little, then stops. Maybe the statue has to face another way."
 
 var is_open: bool = false
 var sound := AudioStreamPlayer3D.new()
@@ -28,6 +29,8 @@ func _ready() -> void:
 	else:
 		HiddenItem.set_reachable(contents, false)
 		wheel.helps_with = contents.hint_events()
+		if clue_note != null:
+			clue_note.helps_with = contents.hint_events()
 
 
 func get_prompt() -> String:
@@ -65,4 +68,6 @@ func set_open_state() -> void:
 	enabled = false
 	set_collision_layer_value(1, false)   # so your look reaches the thing inside
 	wheel.helps_with.clear()
+	if clue_note != null:
+		clue_note.helps_with.clear()
 	HiddenItem.set_reachable(contents, true)

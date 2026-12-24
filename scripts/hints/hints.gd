@@ -3,7 +3,8 @@
 # difficulty chosen on New Game (see game_state.gd):
 #   Explore / Easy - an arrow at the top of the screen points the way, and
 #                    the items glint
-#   Normal         - the items glint, so they're easier to spot in the dark
+#   Normal         - the items glint, so they're easier to spot in the dark, and
+#                    after 3 minutes without progress you get a hint about WHERE
 #   Hard           - no help, unless you're stuck: after 5 minutes without
 #                    progress you get a hint about WHERE to look
 #
@@ -17,6 +18,8 @@ extends Control
 
 ## Seconds without progress before Hard difficulty gives an area hint.
 @export var hard_hint_delay: float = 300.0
+## The same for Normal.
+@export var normal_hint_delay: float = 180.0
 ## The arrow hides when you're this close (metres): you're there.
 @export var arrow_hide_distance: float = 2.5
 
@@ -54,9 +57,9 @@ func _process(delta: float) -> void:
 		refresh_timer = 0.5     # twice a second is plenty
 		find_targets()
 	update_arrow()
-	if GameState.difficulty == GameState.Difficulty.HARD and not targets.is_empty():
+	if not use_arrow() and not targets.is_empty():   # Normal and Hard
 		stuck_time += delta
-		if stuck_time >= hard_hint_delay:
+		if stuck_time >= GameState.by_difficulty(0.0, 0.0, normal_hint_delay, hard_hint_delay):
 			stuck_time = 0.0
 			give_area_hint()
 	queue_redraw()   # ask Godot to call _draw() again this frame
@@ -144,7 +147,7 @@ func _draw() -> void:
 	draw_string(font, centre + Vector2(-width / 2.0, 34), text, HORIZONTAL_ALIGNMENT_CENTER, -1, 14, colour)
 
 
-# Hard difficulty, stuck for a while: say roughly where the nearest one is.
+# Normal and Hard, stuck for a while: say roughly where the nearest one is.
 func give_area_hint() -> void:
 	var target := nearest_target(true)
 	if target != null:
