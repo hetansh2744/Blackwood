@@ -66,6 +66,8 @@ The images in `references/` are for visual reference only. They are not used in 
 | Close call stinger ("Dark Hit 2" + "Dark Suspense Accent", mixed with our own heartbeats and strings) | `assets/audio/sfx/stingers/close_call.ogg` | https://freesound.org/s/684805/ + https://freesound.org/s/869757/ | MathewHenry + mikiko850 (Freesound) | CC0 (both) | Stingers |
 | Whispers 1-3 ("Ghost Whispers", cuts) | `assets/audio/sfx/whispers/whisper_1-3.ogg` | https://freesound.org/s/656439/ | IENBA (Freesound) | CC0 | Spatial whispers |
 | Whispers 4-6 ("Ghostly Whispering", cuts) | `assets/audio/sfx/whispers/whisper_4-6.ogg` | https://freesound.org/s/194628/ | qubodup (Freesound) | CC0 | Spatial whispers |
+| Statue turning ("Stone Slab Door Grinding - Heavy Rock Scrape (Mono)", one cut) | `assets/audio/sfx/puzzles/stone_turn.ogg` | https://freesound.org/s/844329/ | NahuelMartinez (Freesound) | CC0 | Fountain puzzle |
+| Loose stone ("Stone Scrape") | `assets/audio/sfx/puzzles/stone_push.ogg` | https://freesound.org/s/667284/ | alegemaate (Freesound) | CC0 | Fountain puzzle |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

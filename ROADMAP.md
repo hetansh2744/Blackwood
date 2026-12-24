@@ -173,7 +173,7 @@ No CC-NC (non-commercial) assets, so the game can be sold or released anywhere.
 ### Grow Chapter 1 to 15-20 min (Hetansh approved 22 Dec; starts after Milestone 6)
 One at a time, each tested:
 1. **Locked box**: the Shed Key is in a code-locked box in the Conservatory; its code comes from clues around the grounds. **DONE 22 Dec**: `scripts/puzzles/lock_box.gd` + `number_dial.gd` + `number_plate.gd` (all reusable). Box on the little table at the back of the Conservatory with a torn page beside it: "the GATE, the FOUNTAIN, the SHED DOOR". Three brass plates: gate pillar (4), fountain side (7), shed wall (2). Read plates are written in the journal. A wrong try rattles (she hears it 8 m away). Two new objectives: find the three numbers, open the box.
-2. **Fountain puzzle**: turn the statue the right way to open a hidden spot with one of the fuses.
+2. **Fountain puzzle**: turn the statue the right way to open a hidden spot with one of the fuses. **DONE 24 Dec**: on the courtyard fountain, going round to the right of the "7" plate: a carved inscription (the riddle), an iron wheel (`statue_wheel.gd`, turns the statue 1/8 circle per press, she hears it 14 m away) and a loose stone (`loose_stone.gd`). Statue facing the gate + push the stone = it slides out with fuse 1. `hidden_item.gd` is a shared helper with the locked box.
 3. **Story notes**: 4-5 letters and diary pages (built to the design doc's story), which also hold the clues for 1 and 2.
 4. **First 2 of the 12 Memory Relics**, well hidden.
 

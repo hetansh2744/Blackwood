@@ -1,4 +1,4 @@
-[gd_scene load_steps=116 format=3]
+[gd_scene load_steps=119 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/world/cobblestone.tres" id="1_cobblestone"]
 [ext_resource type="Material" path="res://assets/materials/world/castle_stone.tres" id="2_castle_stone"]
@@ -46,30 +46,33 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/number_plate.tscn" id="44_number_plate"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="45_note"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/fuse_pickup.tscn" id="46_fuse_pickup"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="47_objective_ar"]
-[ext_resource type="Script" path="res://scripts/environment/power_lights.gd" id="48_power_lights"]
-[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="49_gate_slam_sc"]
-[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="50_footsteps_sc"]
-[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="51_crow_scare"]
-[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="52_window_scare"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="53_night_ambien"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="54_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="55_stingers"]
-[ext_resource type="Script" path="res://scripts/environment/place_sound.gd" id="56_place_sound"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_1.ogg" id="57_tree_creak_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_2.ogg" id="58_tree_creak_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_3.ogg" id="59_tree_creak_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_1.ogg" id="60_glass_rattle"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_2.ogg" id="61_glass_rattle"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_3.ogg" id="62_glass_rattle"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_1.ogg" id="63_board_bang_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_2.ogg" id="64_board_bang_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_3.ogg" id="65_board_bang_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_1.ogg" id="66_owl_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_2.ogg" id="67_owl_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_3.ogg" id="68_owl_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_1.ogg" id="69_dog_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_2.ogg" id="70_dog_2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/statue_wheel.tscn" id="47_statue_wheel"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/loose_stone.tscn" id="48_loose_stone"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/inscription.tscn" id="49_inscription"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="50_objective_ar"]
+[ext_resource type="Script" path="res://scripts/environment/power_lights.gd" id="51_power_lights"]
+[ext_resource type="Script" path="res://scripts/scares/gate_slam_scare.gd" id="52_gate_slam_sc"]
+[ext_resource type="Script" path="res://scripts/scares/footsteps_scare.gd" id="53_footsteps_sc"]
+[ext_resource type="Script" path="res://scripts/scares/crow_scare.gd" id="54_crow_scare"]
+[ext_resource type="Script" path="res://scripts/scares/window_scare.gd" id="55_window_scare"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="56_night_ambien"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="57_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="58_stingers"]
+[ext_resource type="Script" path="res://scripts/environment/place_sound.gd" id="59_place_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_1.ogg" id="60_tree_creak_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_2.ogg" id="61_tree_creak_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/tree_creak_3.ogg" id="62_tree_creak_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_1.ogg" id="63_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_2.ogg" id="64_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/glass_rattle_3.ogg" id="65_glass_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_1.ogg" id="66_board_bang_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_2.ogg" id="67_board_bang_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/board_bang_3.ogg" id="68_board_bang_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_1.ogg" id="69_owl_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_2.ogg" id="70_owl_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/owl_3.ogg" id="71_owl_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_1.ogg" id="72_dog_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/places/dog_2.ogg" id="73_dog_2"]
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat"]
 panorama = ExtResource("18_kloppenheim_")
@@ -290,8 +293,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 size = Vector3(1.4, 1.2, 1.4)
 material = ExtResource("2_castle_stone")
 
-[node name="Statue" parent="Grounds/Courtyard" instance=ExtResource("21_gothic_statu")]
+[node name="StatuePivot" type="Node3D" parent="Grounds/Courtyard"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.2, -27)
+
+[node name="Statue" parent="Grounds/Courtyard/StatuePivot" instance=ExtResource("21_gothic_statu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.41)
 
 [node name="Fence" type="Node3D" parent="Grounds"]
 
@@ -2318,9 +2324,9 @@ place = "by the shed door"
 hint_area = "There was brass on the wall beside the shed door."
 
 [node name="Fuse1" parent="Items" instance=ExtResource("46_fuse_pickup")]
-transform = Transform3D(0.362358, 0, 0.932039, 0, 1, 0, -0.932039, 0, 0.362358, 2.85, 0.71, -27)
+transform = Transform3D(0.540302, 0, 0.841471, 0, 1, 0, -0.841471, 0, 0.540302, 2.6296, 0.44, -25.3116)
 item_id = "fuse_1"
-hint_area = "Something glinted on the rim of the fountain in the courtyard."
+hint_area = "There was an iron wheel on the side of the fountain. What does it turn?"
 
 [node name="Fuse2" parent="Items" instance=ExtResource("46_fuse_pickup")]
 transform = Transform3D(-0.148651, 0, 0.98889, 0, 1, 0, -0.98889, 0, -0.148651, 24.37, 1.22, 8.47)
@@ -2332,9 +2338,32 @@ transform = Transform3D(-0.416147, 0, 0.909297, 0, 1, 0, -0.909297, 0, -0.416147
 item_id = "fuse_3"
 hint_area = "Something glinted on an old tree stump in the tall grass, near the west fence by the gate."
 
+[node name="FountainInscription" parent="Items" instance=ExtResource("49_inscription")]
+transform = Transform3D(0.900447, 0, 0.434966, 0, 1, 0, -0.434966, 0, 0.900447, 1.3049, 0.42, -24.2987)
+note_id = "ch1_fountain"
+title = "Carved Inscription"
+body = "I have watched over this house for sixty years,
+and I have seen nothing good come out of it.
+
+Turn my eyes to the road, stranger,
+where the living come in
+and the lucky ones leave.
+
+Then push the stone, and take what I was keeping."
+
+[node name="StatueWheel" parent="Items" node_paths=PackedStringArray("statue") instance=ExtResource("47_statue_wheel")]
+transform = Transform3D(0.751806, 0, 0.659385, 0, 1, 0, -0.659385, 0, 0.751806, 1.97815, 0.42, -24.7446)
+statue = NodePath("../../Grounds/Courtyard/StatuePivot")
+hint_area = "There was an iron wheel on the side of the fountain. What does it turn?"
+
+[node name="LooseStone" parent="Items" node_paths=PackedStringArray("wheel", "contents") instance=ExtResource("48_loose_stone")]
+transform = Transform3D(0.540302, 0, 0.841471, 0, 1, 0, -0.841471, 0, 0.540302, 2.52441, 0.42, -25.3791)
+wheel = NodePath("../StatueWheel")
+contents = NodePath("../Fuse1")
+
 [node name="MansionEntrance" type="Area3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -40.5)
-script = ExtResource("47_objective_ar")
+script = ExtResource("50_objective_ar")
 collision_layer = 0
 required_event = "opened:FrontDoor"
 
@@ -2342,7 +2371,7 @@ required_event = "opened:FrontDoor"
 shape = SubResource("Shape_MansionEntrance")
 
 [node name="PorchPower" type="Node3D" parent="Grounds"]
-script = ExtResource("48_power_lights")
+script = ExtResource("51_power_lights")
 
 [node name="PorchLamp1" type="OmniLight3D" parent="Grounds/PorchPower"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.9, -38.6)
@@ -2371,7 +2400,7 @@ transform = Transform3D(-0.504846, 0, 0.863209, 0, 1, 0, -0.863209, 0, -0.504846
 
 [node name="GateSlam" type="Area3D" parent="Scares" node_paths=PackedStringArray("hinge_left", "hinge_right", "blocker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 45.5)
-script = ExtResource("49_gate_slam_sc")
+script = ExtResource("52_gate_slam_sc")
 hinge_left = NodePath("../../Grounds/SouthGate/HingeW")
 hinge_right = NodePath("../../Grounds/SouthGate/HingeE")
 blocker = NodePath("../../Grounds/SouthGate/Shape")
@@ -2381,14 +2410,14 @@ shape = SubResource("Shape_GateSlam")
 
 [node name="FootstepsBehind" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 29)
-script = ExtResource("50_footsteps_sc")
+script = ExtResource("53_footsteps_sc")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/FootstepsBehind"]
 shape = SubResource("Shape_FootstepsBehind")
 
 [node name="CrowBurst" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 5)
-script = ExtResource("51_crow_scare")
+script = ExtResource("54_crow_scare")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/CrowBurst"]
 shape = SubResource("Shape_CrowBurst")
@@ -2405,20 +2434,20 @@ trunk_radius = 0.5
 
 [node name="WatcherWindow" type="Area3D" parent="Scares" node_paths=PackedStringArray("watcher_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
-script = ExtResource("52_window_scare")
+script = ExtResource("55_window_scare")
 watcher_light = NodePath("../../Grounds/Mansion/WatcherLight")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WatcherWindow"]
 shape = SubResource("Shape_WatcherWindow")
 
 [node name="NightAmbience" type="Node" parent="."]
-script = ExtResource("53_night_ambien")
+script = ExtResource("56_night_ambien")
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("54_tension_musi")
+script = ExtResource("57_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("55_stingers")
+script = ExtResource("58_stingers")
 
 [node name="PlaceSounds" type="Node3D" parent="."]
 
@@ -2427,8 +2456,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 6, -44)
 volume_db = -4
 unit_size = 8
 max_distance = 60
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2437,8 +2466,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 6, -43)
 volume_db = -4
 unit_size = 8
 max_distance = 60
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2447,8 +2476,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 6, 30)
 volume_db = -4
 unit_size = 8
 max_distance = 60
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2457,8 +2486,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 6, 48)
 volume_db = -4
 unit_size = 8
 max_distance = 60
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2467,8 +2496,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 6, 50)
 volume_db = -4
 unit_size = 8
 max_distance = 60
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2477,8 +2506,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, 4)
 volume_db = -4
 unit_size = 8
 max_distance = 50
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("57_tree_creak_1"), ExtResource("58_tree_creak_2"), ExtResource("59_tree_creak_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("60_tree_creak_1"), ExtResource("61_tree_creak_2"), ExtResource("62_tree_creak_3")])
 with_gusts = true
 gust_chance = 0.5
 
@@ -2487,8 +2516,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 3, -11)
 volume_db = -12
 unit_size = 6
 max_distance = 40
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("60_glass_rattle"), ExtResource("61_glass_rattle"), ExtResource("62_glass_rattle")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("63_glass_rattle"), ExtResource("64_glass_rattle"), ExtResource("65_glass_rattle")])
 with_gusts = true
 gust_chance = 0.8
 
@@ -2497,8 +2526,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 12)
 volume_db = -8
 unit_size = 6
 max_distance = 45
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("63_board_bang_1"), ExtResource("64_board_bang_2"), ExtResource("65_board_bang_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("66_board_bang_1"), ExtResource("67_board_bang_2"), ExtResource("68_board_bang_3")])
 with_gusts = true
 gust_chance = 0.6
 
@@ -2507,8 +2536,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 9, 18)
 volume_db = -10
 unit_size = 14
 max_distance = 90
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("66_owl_1"), ExtResource("67_owl_2"), ExtResource("68_owl_3")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("69_owl_1"), ExtResource("70_owl_2"), ExtResource("71_owl_3")])
 min_gap = 50.0
 max_gap = 120.0
 silent_in_hunt = true
@@ -2518,8 +2547,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1, 95)
 volume_db = -12
 unit_size = 40
 max_distance = 200
-script = ExtResource("56_place_sound")
-sounds = Array[AudioStream]([ExtResource("69_dog_1"), ExtResource("70_dog_2")])
+script = ExtResource("59_place_sound")
+sounds = Array[AudioStream]([ExtResource("72_dog_1"), ExtResource("73_dog_2")])
 min_gap = 80.0
 max_gap = 180.0
 silent_in_hunt = true

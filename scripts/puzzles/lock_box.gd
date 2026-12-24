@@ -40,7 +40,7 @@ func _ready() -> void:
 		lid.rotation.x = deg_to_rad(-105)
 		remove_dials()
 	else:
-		set_contents_reachable(false)
+		HiddenItem.set_reachable(contents, false)
 
 
 func hint_events() -> Array[String]:
@@ -90,27 +90,15 @@ func open() -> void:
 	# A tween changes a value smoothly over time: here, the lid's angle.
 	var tween := create_tween()
 	tween.tween_property(lid, "rotation:x", deg_to_rad(-105), 1.2).set_trans(Tween.TRANS_SINE)
-	tween.tween_callback(set_contents_reachable.bind(true))
-	set_contents_visible(true)
+	tween.tween_callback(HiddenItem.set_reachable.bind(contents, true))
+	if is_instance_valid(contents):
+		contents.visible = true   # seen through the opening lid, reachable once it is open
 
 
 # The wheels stay where they are, but can't be turned any more.
 func remove_dials() -> void:
 	for dial in dials:
 		dial.enabled = false
-
-
-func set_contents_visible(on: bool) -> void:
-	if contents != null and is_instance_valid(contents):
-		contents.visible = on
-
-
-func set_contents_reachable(on: bool) -> void:
-	set_contents_visible(on)
-	if contents != null and is_instance_valid(contents):
-		contents.enabled = on
-		# Layer 1 is what the player's look-ray sees. No layer = can't be seen.
-		contents.set_collision_layer_value(1, on)
 
 
 # --- Building it from simple boxes ---
