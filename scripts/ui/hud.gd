@@ -169,6 +169,10 @@ func _update_inventory() -> void:
 func _on_examine_started(item_name: String, description: String) -> void:
 	examine_title.text = item_name
 	examine_text.text = description
+	# Some things you keep (Memory Relics), others you put back.
+	var object: Node = get_tree().get_first_node_in_group("player").examining
+	var keep: bool = object != null and object.keeps_it()
+	$ExaminePanel/VBox/Hint.text = "Move the mouse to turn it  •  E to %s" % ("keep it" if keep else "put it back")
 	examine_panel.visible = true
 	crosshair.visible = false
 

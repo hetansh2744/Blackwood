@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="FastNoiseLite" id="Noise_stone"]
+frequency = 0.012
+fractal_octaves = 6
+
+[sub_resource type="Gradient" id="Colours_stone"]
+colors = PackedColorArray(0.17, 0.19, 0.14, 1, 0.34, 0.34, 0.31, 1)
+offsets = PackedFloat32Array(0.3, 0.65)
+
+[sub_resource type="NoiseTexture2D" id="Tex_stone"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Colours_stone")
+noise = SubResource("Noise_stone")
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_texture = SubResource("Tex_stone")
+roughness = 0.95
+uv1_triplanar = true
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="BoxMesh" id="Mesh_stone"]
+material = SubResource("Mat_stone")
+size = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="CylinderMesh" id="Mesh_top"]
+material = SubResource("Mat_stone")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.1
+
+[sub_resource type="BoxMesh" id="Mesh_slab"]
+material = SubResource("Mat_stone")
+size = Vector3(0.62, 0.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_stone"]
+size = Vector3(0.5, 0.75, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_slab"]
+size = Vector3(0.62, 0.1, 0.5)
+
+[node name="EdmundsGrave" type="StaticBody3D"]
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("Mesh_stone")
+
+[node name="RoundTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+mesh = SubResource("Mesh_top")
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.28)
+mesh = SubResource("Mesh_slab")
+
+[node name="Letters" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.052)
+pixel_size = 0.0011
+shaded = true
+modulate = Color(0.02, 0.02, 0.018, 1)
+text = "EDMUND
+1917 - 1924
+
+SLEEP, MY LOVE"
+font_size = 44
+outline_size = 0
+
+[node name="StoneShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("Shape_stone")
+
+[node name="SlabShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.28)
+shape = SubResource("Shape_slab")

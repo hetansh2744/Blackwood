@@ -74,6 +74,9 @@ The images in `references/` are for visual reference only. They are not used in 
 | Flashlight click (also fuses and batteries) | `assets/audio/sfx/objects/flashlight_click.ogg` | https://freesound.org/s/770346/ | quetum (Freesound) | CC0 | Using things |
 | Page turn (one cut) | `assets/audio/sfx/objects/paper.ogg` | https://freesound.org/s/814247/ | Mihacappy (Freesound) | CC0 | Using things |
 | Keys ("Key Pickup") | `assets/audio/sfx/objects/keys.ogg` | https://freesound.org/s/788310/ | RealSquink (Freesound) | CC0 | Using things |
+| Horse Statue 01 (model) | `assets/models/horse_statue_01/` | https://polyhaven.com/a/horse_statue_01 | Poly Haven | CC0 | Memory Relic: Porcelain Horse |
+| Round Spectacles (model) | `assets/models/round_spectacles/` | https://polyhaven.com/a/round_spectacles | Poly Haven | CC0 | Memory Relic: Child's Spectacles |
+| Music box notes | `assets/audio/sfx/relics/` | made for this game | made for this game (synthesised in Python) | ours | Memory Relics |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

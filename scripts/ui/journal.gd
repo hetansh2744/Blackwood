@@ -157,6 +157,11 @@ func progress_text() -> String:
 		chapter_name = tracker.chapter.chapter_title
 	var seconds := int(GameState.play_time_seconds)
 	var time := "%d:%02d:%02d" % [floori(seconds / 3600.0), floori(seconds / 60.0) % 60, seconds % 60]
-	return ("[b]%s[/b]\n\nDifficulty:   %s\n\nMemory Relics:   %d / %d\n\nNotes read:   %d\n\nTime played:   %s" %
-		[chapter_name, GameState.difficulty_name(), GameState.relics_found.size(), GameState.TOTAL_RELICS,
+	# The names of the relics found so far (each one is also on the Notes page).
+	var relic_names := ""
+	for note in GameState.notes_read:
+		if note["id"].begins_with("relic_"):
+			relic_names += "\n      -  " + note["title"]
+	return ("[b]%s[/b]\n\nDifficulty:   %s\n\nMemory Relics:   %d / %d%s\n\nNotes read:   %d\n\nTime played:   %s" %
+		[chapter_name, GameState.difficulty_name(), GameState.relics_found.size(), GameState.TOTAL_RELICS, relic_names,
 		GameState.notes_read.size(), time])

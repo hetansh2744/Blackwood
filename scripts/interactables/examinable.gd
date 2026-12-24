@@ -24,6 +24,11 @@ func interact(player: Node) -> void:
 	player.start_examine(self)
 
 
+# True if you keep it afterwards (the HUD shows "E to keep it").
+func keeps_it() -> bool:
+	return take_after_examine
+
+
 # Called by the player when they finish examining.
 func on_examine_closed(_player: Node) -> void:
 	if take_after_examine and item_id != "":

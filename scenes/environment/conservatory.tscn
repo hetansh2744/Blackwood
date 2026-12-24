@@ -812,7 +812,7 @@ size = Vector3(0.82, 1, 0.01)
 size = Vector3(3.6, 0.5, 0.12)
 
 [sub_resource type="BoxShape3D" id="Shape_solid_RockingChair"]
-size = Vector3(0.71, 1, 0.83)
+size = Vector3(0.71, 0.48, 0.83)
 
 [sub_resource type="BoxShape3D" id="Shape_solid_SmallTable"]
 size = Vector3(0.92, 0.5, 0.44)
@@ -3370,7 +3370,7 @@ transform = Transform3D(0.80131, -0.35784, 0.47943, 0.40776, 0.91309, 0, -0.4377
 shape = SubResource("Shape_solid_Beam")
 
 [node name="RockingChair" type="CollisionShape3D" parent="SolidProps"]
-transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -2.146, 0.6, 6.169)
+transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, -2.146, 0.34, 6.169)
 shape = SubResource("Shape_solid_RockingChair")
 
 [node name="SmallTable" type="CollisionShape3D" parent="SolidProps"]
