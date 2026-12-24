@@ -4,8 +4,8 @@
 # fades to black and shows how the chapter went:
 #   time taken, times she caught you, Memory Relics, notes found.
 # The game is saved as "chapter complete", so Load Game continues from the
-# next chapter. Chapter 2 isn't built yet, so for now it says
-# "To be continued..." with a button back to the main menu.
+# next chapter. A Continue button goes straight there; if the next chapter
+# isn't built yet it says "To be continued..." instead.
 #
 # This node lives in the HUD and builds its screen in code (like
 # caught_overlay.gd), so there's no extra scene file.
@@ -65,7 +65,7 @@ func show_end() -> void:
 		get_tree().paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE)
 	tween.tween_property(box, "modulate:a", 1.0, 1.2)
-	tween.tween_callback(func(): box.get_node("MenuButton").grab_focus())
+	tween.tween_callback(func(): box.get_node("ContinueButton" if box.has_node("ContinueButton") else "MenuButton").grab_focus())
 
 
 func build_screen(number: int, chapter_title: String, stats: String) -> void:
@@ -83,13 +83,20 @@ func build_screen(number: int, chapter_title: String, stats: String) -> void:
 	add_label("Chapter %d Complete" % number, 54, Color(0.82, 0.78, 0.7), HANDWRITING)
 	add_label(chapter_title.trim_prefix("Chapter %d: " % number), 22, Color(0.6, 0.56, 0.5))
 	add_label(stats, 20, Color(0.78, 0.75, 0.7))
-	add_label("To be continued...", 34, Color(0.7, 0.25, 0.2), HANDWRITING)
+	if GameState.CHAPTER_LEVELS.has(GameState.current_chapter):
+		add_button("ContinueButton", "Continue to Chapter %d" % GameState.current_chapter, _on_continue_pressed)
+	else:
+		add_label("To be continued...", 34, Color(0.7, 0.25, 0.2), HANDWRITING)
+	add_button("MenuButton", "Main Menu", _on_menu_pressed)
+
+
+func add_button(button_name: String, text: String, when_pressed: Callable) -> void:
 	var button := Button.new()
-	button.name = "MenuButton"
-	button.text = "Main Menu"
+	button.name = button_name
+	button.text = text
 	button.flat = true
 	button.add_theme_font_size_override("font_size", 22)
-	button.pressed.connect(_on_menu_pressed)
+	button.pressed.connect(when_pressed)
 	box.add_child(button)
 
 
@@ -102,6 +109,12 @@ func add_label(text: String, size: int, colour: Color, font: Font = null) -> voi
 	if font != null:
 		label.add_theme_font_override("font", font)
 	box.add_child(label)
+
+
+# On to the next chapter (complete_chapter() already moved current_chapter on).
+func _on_continue_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[GameState.current_chapter])
 
 
 func _on_menu_pressed() -> void:

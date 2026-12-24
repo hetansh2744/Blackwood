@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door.gd" id="1_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/wooden_panels/wooden_panels_diff_1k.jpg" id="2_wood"]
+
+[sub_resource type="BoxShape3D" id="Shape_door"]
+size = Vector3(0.06, 2.1, 0.98)
+
+[sub_resource type="StandardMaterial3D" id="Mat_oak"]
+albedo_color = Color(0.42, 0.3, 0.22, 1)
+albedo_texture = ExtResource("2_wood")
+roughness = 0.6
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="Mesh_door"]
+material = SubResource("Mat_oak")
+size = Vector3(0.04, 2.1, 0.98)
+
+[sub_resource type="BoxMesh" id="Mesh_side"]
+material = SubResource("Mat_oak")
+size = Vector3(0.07, 2.1, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_rail"]
+material = SubResource("Mat_oak")
+size = Vector3(0.069, 0.16, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_knob"]
+albedo_color = Color(0.5, 0.38, 0.18, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="Mesh_knob"]
+material = SubResource("Mat_knob")
+radius = 0.035
+height = 0.07
+radial_segments = 16
+rings = 8
+
+[node name="Door" type="AnimatableBody3D"]
+script = ExtResource("1_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.49)
+shape = SubResource("Shape_door")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.49)
+mesh = SubResource("Mesh_door")
+
+[node name="SideA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.065)
+mesh = SubResource("Mesh_side")
+
+[node name="SideB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.915)
+mesh = SubResource("Mesh_side")
+
+[node name="RailTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0.49)
+mesh = SubResource("Mesh_rail")
+
+[node name="RailMiddle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.49)
+mesh = SubResource("Mesh_rail")
+
+[node name="RailBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.49)
+mesh = SubResource("Mesh_rail")
+
+[node name="KnobA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 1.0, 0.9)
+mesh = SubResource("Mesh_knob")
+
+[node name="KnobB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.0, 0.9)
+mesh = SubResource("Mesh_knob")

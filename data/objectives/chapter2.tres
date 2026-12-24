@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
+[ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("2_objective")
+text = "Find a way upstairs"
+complete_on = "tried_locked:CrestSeal"
+count = 1
+
+[sub_resource type="Resource" id="Objective_2"]
+script = ExtResource("2_objective")
+text = "Search the East Wing (the puzzles are still being built)"
+complete_on = "chapter2_not_finished_yet"
+count = 1
+
+[resource]
+script = ExtResource("1_chapter")
+chapter_title = "Chapter 2: Grand Foyer & East Wing"
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2")])

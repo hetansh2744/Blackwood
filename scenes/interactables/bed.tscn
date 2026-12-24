@@ -1,17 +1,11 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="Material" path="res://assets/materials/interior/dark_oak.tres" id="9_dark_oak"]
+[ext_resource type="Material" path="res://assets/materials/interior/old_linen.tres" id="9_old_linen"]
 
 [sub_resource type="BoxShape3D" id="Shape_bed"]
 size = Vector3(2.0, 0.35, 1.0)
-
-[sub_resource type="StandardMaterial3D" id="Mat_frame"]
-albedo_color = Color(0.22, 0.13, 0.08, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="Mat_sheet"]
-albedo_color = Color(0.55, 0.52, 0.45, 1)
-roughness = 1.0
 
 [node name="Bed" type="StaticBody3D"]
 script = ExtResource("1_hide")
@@ -28,27 +22,27 @@ shape = SubResource("Shape_bed")
 [node name="Frame" type="CSGBox3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 size = Vector3(2.0, 0.12, 1.0)
-material = SubResource("Mat_frame")
+material = ExtResource("9_dark_oak")
 
 [node name="Mattress" type="CSGBox3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.6, 0)
 size = Vector3(1.9, 0.2, 0.94)
-material = SubResource("Mat_sheet")
+material = ExtResource("9_old_linen")
 
 [node name="Headboard" type="CSGBox3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 0.7, 0)
 size = Vector3(0.08, 1.2, 1.0)
-material = SubResource("Mat_frame")
+material = ExtResource("9_dark_oak")
 
 [node name="LegA" type="CSGBox3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.19, 0.45)
 size = Vector3(0.08, 0.38, 0.08)
-material = SubResource("Mat_frame")
+material = ExtResource("9_dark_oak")
 
 [node name="LegB" type="CSGBox3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.19, -0.45)
 size = Vector3(0.08, 0.38, 0.08)
-material = SubResource("Mat_frame")
+material = ExtResource("9_dark_oak")
 
 [node name="HidePoint" type="Marker3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.17, 0.15)

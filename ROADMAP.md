@@ -184,6 +184,14 @@ One at a time, each tested:
 3. **Story notes**: 4-5 letters and diary pages (built to the design doc's story), which also hold the clues for 1 and 2. **DONE 24 Dec**: four notes: outside of the gate pillar (notice to the staff), Conservatory (the nurse), shed workbench (the caretaker), front porch (Augusta's letter). They tell the story; the clues for 1 and 2 stay on their own notes. Long notes now shrink to fit small windows.
 4. **First 2 of the 12 Memory Relics**, well hidden. **DONE 24 Dec**: `scripts/interactables/memory_relic.gd` (reusable). They never glint; within 9 m you hear a few music-box notes. Hold and turn them, then keep them; listed in the journal (Progress and Notes). **Porcelain Horse** on Edmund's little grave (`scenes/environment/edmunds_grave.tscn`, north-east corner, right of the mansion) and **Child's Spectacles** on the rocking chair in the Conservatory (the nurse's diary points there). Being caught resets them with the chapter.
 
+### Chapter 2 plan: Grand Foyer & East Wing (started 24 Dec)
+Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Continue to Chapter 2". Testing: press **2** in a debug run to jump there (1 = Chapter 1).
+1. **Rooms, look and storm. DONE 24 Dec, waiting for Hetansh's walk-through.** Grand Foyer (two storeys, balconies, staircase behind the 3-crest gate), East Hallway, Dining Room, Kitchen, Pantry, Servants' Passage, Servants' Parlour (grandfather clock), two bedrooms. Added by Claude (Hetansh said to improvise): Laundry, a locked service stair in the kitchen (the design doc's Chapter 4 shortcut), and most portraits cut out of their frames. Hiding spots: dining table, pantry cupboard, wardrobe, three beds. 2 spare batteries. `house_rooms.gd` draws only the rooms you can see through open doors; `storm.gd` = rain, lightning, thunder; `flicker_light.gd` = sconces that die now and then.
+2. The ghost indoors: her map, opening doors, patrols, timer hunts.
+3. Three crests to open the staircase, one behind the timed Grandfather Clock puzzle.
+4. Story notes, 2-3 Memory Relics, scares.
+5. Playtest and tune.
+
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
 - She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.

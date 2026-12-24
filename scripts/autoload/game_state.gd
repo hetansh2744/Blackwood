@@ -16,6 +16,13 @@ signal event_reported(event: String)
 # Sent when an item is added or removed, so the HUD list can update.
 signal inventory_changed
 
+# The level scene of each chapter. Chapters not built yet are missing from
+# this list. (Used by the main menu, the chapter end screen and debug keys.)
+const CHAPTER_LEVELS := {
+	1: "res://scenes/levels/chapter1_grounds.tscn",
+	2: "res://scenes/levels/chapter2_house.tscn",
+}
+
 # Which chapter the player is on (1 to 5, from the design doc).
 var current_chapter: int = 1
 

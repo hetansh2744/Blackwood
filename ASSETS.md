@@ -77,6 +77,35 @@ The images in `references/` are for visual reference only. They are not used in 
 | Horse Statue 01 (model) | `assets/models/horse_statue_01/` | https://polyhaven.com/a/horse_statue_01 | Poly Haven | CC0 | Memory Relic: Porcelain Horse |
 | Round Spectacles (model) | `assets/models/round_spectacles/` | https://polyhaven.com/a/round_spectacles | Poly Haven | CC0 | Memory Relic: Child's Spectacles |
 | Music box notes | `assets/audio/sfx/relics/` | made for this game | made for this game (synthesised in Python) | ours | Memory Relics |
+| floor_tiles_06 (texture) | `assets/textures/floor_tiles_06/` | https://polyhaven.com/a/floor_tiles_06 | Poly Haven | CC0 | Foyer marble, Chapter 2 |
+| dark_paneled_wood (texture) | `assets/textures/dark_paneled_wood/` | https://polyhaven.com/a/dark_paneled_wood | Poly Haven | CC0 | Wall panelling, Chapter 2 |
+| wooden_panels (texture) | `assets/textures/wooden_panels/` | https://polyhaven.com/a/wooden_panels | Poly Haven | CC0 | Dark oak trim, doors, Chapter 2 |
+| herringbone_parquet (texture) | `assets/textures/herringbone_parquet/` | https://polyhaven.com/a/herringbone_parquet | Poly Haven | CC0 | Parquet floors, Chapter 2 |
+| decrepit_wallpaper (texture) | `assets/textures/decrepit_wallpaper/` | https://polyhaven.com/a/decrepit_wallpaper | Poly Haven | CC0 | Wallpaper, old linen, Chapter 2 |
+| worn_tile_floor (texture) | `assets/textures/worn_tile_floor/` | https://polyhaven.com/a/worn_tile_floor | Poly Haven | CC0 | Kitchen floor, Chapter 2 |
+| long_white_tiles (texture) | `assets/textures/long_white_tiles/` | https://polyhaven.com/a/long_white_tiles | Poly Haven | CC0 | Kitchen walls, Chapter 2 |
+| velour_velvet (texture) | `assets/textures/velour_velvet/` | https://polyhaven.com/a/velour_velvet | Poly Haven | CC0 | Carpets, curtains, Chapter 2 |
+| Chandelier_02 (model) | `assets/models/Chandelier_02/` | https://polyhaven.com/a/Chandelier_02 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| painted_wooden_chair_02 (model) | `assets/models/painted_wooden_chair_02/` | https://polyhaven.com/a/painted_wooden_chair_02 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| GothicCommode_01 (model) | `assets/models/GothicCommode_01/` | https://polyhaven.com/a/GothicCommode_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| ClassicConsole_01 (model) | `assets/models/ClassicConsole_01/` | https://polyhaven.com/a/ClassicConsole_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| GothicCabinet_01 (model) | `assets/models/GothicCabinet_01/` | https://polyhaven.com/a/GothicCabinet_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| vintage_grandfather_clock_01 (model) | `assets/models/vintage_grandfather_clock_01/` | https://polyhaven.com/a/vintage_grandfather_clock_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| brass_pan_01 (model) | `assets/models/brass_pan_01/` | https://polyhaven.com/a/brass_pan_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| brass_pot_02 (model) | `assets/models/brass_pot_02/` | https://polyhaven.com/a/brass_pot_02 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| fancy_picture_frame_01 (model) | `assets/models/fancy_picture_frame_01/` | https://polyhaven.com/a/fancy_picture_frame_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| industrial_wall_sconce (model) | `assets/models/industrial_wall_sconce/` | https://polyhaven.com/a/industrial_wall_sconce | Poly Haven | CC0 | Furniture, Chapter 2 |
+| ArmChair_01 (model) | `assets/models/ArmChair_01/` | https://polyhaven.com/a/ArmChair_01 | Poly Haven | CC0 | Furniture, Chapter 2 |
+| painted_wooden_cabinet (model) | `assets/models/painted_wooden_cabinet/` | https://polyhaven.com/a/painted_wooden_cabinet | Poly Haven | CC0 | Furniture, Chapter 2 |
+| painted_wooden_shelves (model) | `assets/models/painted_wooden_shelves/` | https://polyhaven.com/a/painted_wooden_shelves | Poly Haven | CC0 | Furniture, Chapter 2 |
+| painted_wooden_nightstand (model) | `assets/models/painted_wooden_nightstand/` | https://polyhaven.com/a/painted_wooden_nightstand | Poly Haven | CC0 | Furniture, Chapter 2 |
+| Rain on window (loop) | `assets/audio/ambience/house/` (rain_window_loop) | https://freesound.org/s/669486/ | xkeril (Freesound) | CC0 | Inside the mansion |
+| Long rumbling thunder (two cuts) | `assets/audio/ambience/house/` (thunder_1, thunder_2) | https://freesound.org/s/151447/ | billgrip (Freesound) | CC0 | Inside the mansion |
+| Thunder rumble | `assets/audio/ambience/house/` (thunder_3) | https://freesound.org/s/234736/ | FenrirFangs (Freesound) | CC0 | Inside the mansion |
+| Wood creak V3 | `assets/audio/ambience/house/` (house_creak_1) | https://freesound.org/s/502511/ | Rudmer_Rotteveel (Freesound) | CC0 | Inside the mansion |
+| Wood creak V1 | `assets/audio/ambience/house/` (house_creak_2) | https://freesound.org/s/502505/ | Rudmer_Rotteveel (Freesound) | CC0 | Inside the mansion |
+| Wood creak V2 | `assets/audio/ambience/house/` (house_creak_3) | https://freesound.org/s/502504/ | Rudmer_Rotteveel (Freesound) | CC0 | Inside the mansion |
+| Grandfather clock ticking | `assets/audio/ambience/house/` (clock_tick) | https://freesound.org/s/856170/ | brktkrgll (Freesound) | CC0 | Inside the mansion |
 | Pocket watch tick ("front tick.wav", one tick cut out) | `assets/audio/sfx/ui/watch_tick.ogg` | https://freesound.org/s/117280/ | Alexsani (Freesound) | CC0 | Timed-task pocket watch |
 | Short circuit sparks ("Short Circuit") | `assets/audio/sfx/ui/short_circuit.ogg` | https://freesound.org/s/881277/ | Qvantor (Freesound) | CC0 | Fuse Box wrong switches |
 | Whispers | `assets/audio/sfx/scares/whispers.ogg` | https://freesound.org/s/316797/ | dimbark1 (Freesound) | CC0 | Chapter 1 ambient scares |

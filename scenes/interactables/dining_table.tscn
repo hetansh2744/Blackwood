@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="Material" path="res://assets/materials/interior/dark_oak.tres" id="2_oak"]
+[ext_resource type="Material" path="res://assets/materials/interior/old_linen.tres" id="3_linen"]
+
+[sub_resource type="BoxShape3D" id="Shape_table"]
+size = Vector3(6.2, 0.8, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_top"]
+size = Vector3(6.2, 0.06, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_leg"]
+size = Vector3(0.14, 0.74, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_cloth"]
+size = Vector3(5.6, 0.012, 1.34)
+
+[sub_resource type="BoxMesh" id="Mesh_cloth_side"]
+size = Vector3(5.6, 0.36, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_beam"]
+size = Vector3(5.2, 0.1, 0.1)
+
+[node name="DiningTable" type="StaticBody3D"]
+script = ExtResource("1_hide")
+hide_prompt = "Hide under the table"
+look_yaw_limit = 50.0
+look_pitch_limit = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Shape_table")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, 0)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_top")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.807, 0)
+material_override = ExtResource("3_linen")
+mesh = SubResource("Mesh_cloth")
+
+[node name="ClothFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0.67)
+material_override = ExtResource("3_linen")
+mesh = SubResource("Mesh_cloth_side")
+
+[node name="ClothBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, -0.67)
+material_override = ExtResource("3_linen")
+mesh = SubResource("Mesh_cloth_side")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_beam")
+
+[node name="LegA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.37, 0.4)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_leg")
+
+[node name="LegB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.37, -0.4)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_leg")
+
+[node name="LegC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.37, 0.4)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_leg")
+
+[node name="LegD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.37, -0.4)
+material_override = ExtResource("2_oak")
+mesh = SubResource("Mesh_leg")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.4, -0.25)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, -1.7)

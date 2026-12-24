@@ -3,6 +3,7 @@
 # in the editor), never in the exported game, because of OS.is_debug_build().
 #
 #   N = go to the next chapter (pretend we finished one)
+#   1 / 2 = jump straight to the start of Chapter 1 / Chapter 2
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -49,6 +50,16 @@ func log_line(text: String) -> void:
 	file.store_line("%d:%02d  %s" % [floori(seconds / 60.0), seconds % 60, text])
 
 
+# Start a chapter fresh, keeping the difficulty.
+func jump_to_chapter(chapter: int) -> void:
+	var difficulty := GameState.difficulty
+	GameState.reset()
+	GameState.difficulty = difficulty
+	GameState.current_chapter = chapter
+	GameState.remember_chapter_start()
+	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[chapter])
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -61,6 +72,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			GameState.completed_chapters.append(GameState.current_chapter)
 			GameState.current_chapter += 1
 			print("Debug: now on chapter ", GameState.current_chapter)
+		KEY_1, KEY_2:
+			jump_to_chapter(event.physical_keycode - KEY_0)
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

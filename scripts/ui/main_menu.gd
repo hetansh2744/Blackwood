@@ -11,14 +11,8 @@
 # menu) and loads another one (the level) in its place.
 extends Control
 
-# The level to load. For now always Chapter 1; once the chapter system exists
-# (Milestone 5) this will pick the level for GameState.current_chapter.
-# (The old test room is still in scenes/main/main.tscn: open it and press F6.)
-const LEVEL_SCENE := "res://scenes/levels/chapter1_grounds.tscn"
-# Each chapter's level. Chapters not built yet are missing from this list.
-const CHAPTER_LEVELS := {
-	1: "res://scenes/levels/chapter1_grounds.tscn",
-}
+# (Which level belongs to which chapter: see CHAPTER_LEVELS in game_state.gd.
+# The old test room is still in scenes/main/main.tscn: open it and press F6.)
 
 @onready var buttons: Control = $Center/VBox
 @onready var new_game_button: Button = $Center/VBox/NewGameButton
@@ -100,19 +94,19 @@ func _start_new_game(difficulty: GameState.Difficulty) -> void:
 	GameState.reset()
 	GameState.difficulty = difficulty
 	GameState.remember_chapter_start()
-	get_tree().change_scene_to_file(LEVEL_SCENE)
+	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[1])
 
 
 func _on_load_game_pressed() -> void:
 	if not SaveSystem.load_game():
 		return
-	if not CHAPTER_LEVELS.has(GameState.current_chapter):
+	if not GameState.CHAPTER_LEVELS.has(GameState.current_chapter):
 		# The save is at a chapter we haven't built yet (e.g. after finishing Chapter 1).
 		load_game_button.text = "Chapter %d is coming soon" % GameState.current_chapter
 		load_game_button.disabled = true
 		return
 	GameState.remember_chapter_start()
-	get_tree().change_scene_to_file(CHAPTER_LEVELS[GameState.current_chapter])
+	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[GameState.current_chapter])
 
 
 func _on_settings_pressed() -> void:

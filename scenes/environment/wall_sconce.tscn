@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/industrial_wall_sconce/industrial_wall_sconce.gltf" id="1_model"]
+[ext_resource type="Script" path="res://scripts/environment/flicker_light.gd" id="2_flicker"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bulb"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_bulb"]
+material = SubResource("Mat_bulb")
+radius = 0.03
+height = 0.075
+radial_segments = 12
+rings = 6
+
+[node name="WallSconce" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Bulb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.2)
+cast_shadow = 0
+mesh = SubResource("Mesh_bulb")
+
+[node name="Light" type="OmniLight3D" parent="." node_paths=PackedStringArray("bulb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.4)
+light_color = Color(1, 0.6, 0.32, 1)
+light_energy = 0.7
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_shadow = 14.0
+distance_fade_length = 6.0
+omni_range = 5.5
+omni_attenuation = 1.4
+script = ExtResource("2_flicker")
+bulb = NodePath("../Bulb")
