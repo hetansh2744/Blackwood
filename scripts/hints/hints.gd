@@ -13,6 +13,9 @@
 # with (hint_events() in interactable.gd). So the 3 fuses are hinted while
 # the objective is "Find fuses", and new chapters work without extra code.
 #
+# Inside the mansion the arrow leads you from door to door (route() in
+# house_rooms.gd). Outside, where nothing is in the way, it points straight.
+#
 # This node lives in the HUD. It draws the arrow itself in _draw().
 extends Control
 
@@ -75,13 +78,26 @@ func find_targets() -> void:
 		if objective != null:
 			wanted = objective.complete_on
 	targets.clear()
-	for thing in get_tree().get_nodes_in_group("interactable"):
-		var helps: bool = wanted != "" and thing.is_visible_in_tree() and thing.enabled and wanted in thing.hint_events()
+	# Usable objects, plus places to go (explore_area.gd).
+	for thing in get_tree().get_nodes_in_group("interactable") + get_tree().get_nodes_in_group("hint_target"):
+		var helps: bool = wanted != "" and thing.enabled and is_shown(thing) and wanted in thing.hint_events()
 		if helps:
 			targets.append(thing)
 		# Only small pickups glint (doors and the fuse box are easy to see).
 		if "item_id" in thing:
 			set_glint(thing, helps and use_glint())
+
+
+# Is this thing switched on? Something locked in a box is hidden, so we don't
+# point at it yet. But a whole ROOM may be hidden just because nobody can see
+# into it right now (house_rooms.gd), and that doesn't count.
+func is_shown(thing: Node) -> bool:
+	var node := thing
+	while node is Node3D and not node.has_meta("bounds"):
+		if not node.visible:
+			return false
+		node = node.get_parent()
+	return true
 
 
 func set_glint(thing: Node3D, on: bool) -> void:
@@ -101,16 +117,35 @@ func nearest_target(only_with_area: bool = false) -> Node3D:
 	if player == null:
 		return null
 	var best: Node3D = null
+	var best_metres := 0.0
 	for thing in targets:
 		if not is_instance_valid(thing) or (only_with_area and thing.hint_area == ""):
 			continue
-		if best == null or player.global_position.distance_to(thing.global_position) < player.global_position.distance_to(best.global_position):
+		var metres := length_of(find_route(player.global_position, thing.global_position))
+		if best == null or metres < best_metres:
 			best = thing
+			best_metres = metres
 	return best
 
 
+# The points to walk to, one after another; the last one is the goal.
+func find_route(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var finder := get_tree().get_first_node_in_group("route_finder")
+	var points: PackedVector3Array = finder.route(from, to) if finder != null else PackedVector3Array([to])
+	points.insert(0, from)
+	return points
+
+
+func length_of(points: PackedVector3Array) -> float:
+	var metres := 0.0
+	for i in range(1, points.size()):
+		metres += Vector2(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z).length()
+	return metres
+
+
 # Work out which way the arrow points: the angle between where the camera
-# looks and where the nearest target is, seen from above.
+# looks and where to walk next (the next doorway, or the target itself),
+# seen from above. The number under it is the whole walk, doors and all.
 func update_arrow() -> void:
 	arrow_distance = -1.0
 	if not use_arrow():
@@ -119,7 +154,12 @@ func update_arrow() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if target == null or camera == null:
 		return
-	var to_target := target.global_position - camera.global_position
+	var points := find_route(camera.global_position, target.global_position)
+	# Already standing in the next doorway? Then look past it to the one after.
+	var next := 1
+	if points.size() > 2 and Vector2(points[1].x - points[0].x, points[1].z - points[0].z).length() < 0.8:
+		next = 2
+	var to_target := points[next] - camera.global_position
 	var forward := -camera.global_transform.basis.z
 	# Flatten both onto the ground, then measure the turn from one to the other.
 	var flat_to := Vector2(to_target.x, to_target.z)
@@ -127,7 +167,7 @@ func update_arrow() -> void:
 	if flat_to.length() < 0.01 or flat_forward.length() < 0.01:
 		return
 	arrow_angle = flat_forward.angle_to(flat_to)
-	arrow_distance = flat_to.length()
+	arrow_distance = length_of(points)
 
 
 # _draw() is where a Control draws simple shapes itself.

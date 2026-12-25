@@ -99,6 +99,8 @@ The images in `references/` are for visual reference only. They are not used in 
 | painted_wooden_cabinet (model) | `assets/models/painted_wooden_cabinet/` | https://polyhaven.com/a/painted_wooden_cabinet | Poly Haven | CC0 | Furniture, Chapter 2 |
 | painted_wooden_shelves (model) | `assets/models/painted_wooden_shelves/` | https://polyhaven.com/a/painted_wooden_shelves | Poly Haven | CC0 | Furniture, Chapter 2 |
 | painted_wooden_nightstand (model) | `assets/models/painted_wooden_nightstand/` | https://polyhaven.com/a/painted_wooden_nightstand | Poly Haven | CC0 | Furniture, Chapter 2 |
+| Picture crash | `assets/audio/sfx/scares/picture_crash.ogg` | Mixed from `board_bang_*` and `glass_rattle_*` (already in this list) | see those rows | same as those rows | Falling picture scare |
+| Rocking chair | `assets/audio/sfx/scares/rocking_chair.ogg` | Mixed from `house_creak_1` and `house_creak_2` (in this list) | see those rows | same as those rows | Rocking chair scare |
 | Rain on window (loop) | `assets/audio/ambience/house/` (rain_window_loop) | https://freesound.org/s/669486/ | xkeril (Freesound) | CC0 | Inside the mansion |
 | Long rumbling thunder (two cuts) | `assets/audio/ambience/house/` (thunder_1, thunder_2) | https://freesound.org/s/151447/ | billgrip (Freesound) | CC0 | Inside the mansion |
 | Thunder rumble | `assets/audio/ambience/house/` (thunder_3) | https://freesound.org/s/234736/ | FenrirFangs (Freesound) | CC0 | Inside the mansion |
