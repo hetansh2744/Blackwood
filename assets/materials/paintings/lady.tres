@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lady_painting.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/paintings/lady_calm.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/paintings/lady_bad.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/paintings/lady_shape.png" id="4"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/calm_picture = ExtResource("2")
+shader_parameter/horror_picture = ExtResource("3")
+shader_parameter/shape_map = ExtResource("4")
+shader_parameter/push = Vector3(0, 0, 0)
+shader_parameter/horror = 0.0
+shader_parameter/canvas_size = Vector2(0.74, 1.02)
+shader_parameter/face_depth = 0.2
