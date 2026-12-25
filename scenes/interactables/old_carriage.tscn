@@ -314,92 +314,92 @@ material_override = ExtResource("rusty_iron")
 mesh = SubResource("BoxMesh_25")
 
 [node name="Rim" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("TorusMesh_26")
 
 [node name="Tyre" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.53663, -0.8)
 material_override = ExtResource("rusty_iron")
 mesh = SubResource("TorusMesh_27")
 
 [node name="Hub" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("CylinderMesh_28")
 
 [node name="Spoke" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke3" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke4" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke5" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke6" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.72, 0.6, -0.8)
+transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.72, 0.53663, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Rim2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, 0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("TorusMesh_26")
 
 [node name="Tyre2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, 0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.61677, 0.8)
 material_override = ExtResource("rusty_iron")
 mesh = SubResource("TorusMesh_27")
 
 [node name="Hub2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.6, 0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("CylinderMesh_28")
 
 [node name="Spoke7" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke8" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke9" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke10" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke11" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
 [node name="Spoke12" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.72, 0.6, 0.8)
+transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, -0.72, 0.61677, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_29")
 
@@ -414,87 +414,92 @@ material_override = ExtResource("rusty_iron")
 mesh = SubResource("BoxMesh_30")
 
 [node name="Rim3" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.45, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("TorusMesh_31")
 
 [node name="Tyre3" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.45, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.48104, -0.8)
 material_override = ExtResource("rusty_iron")
 mesh = SubResource("TorusMesh_32")
 
 [node name="Hub3" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.45, -0.8)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("CylinderMesh_28")
 
 [node name="Spoke13" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Spoke14" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(0.86603, -0.5, 0, 0.5, 0.86603, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Spoke15" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Spoke16" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Spoke17" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(-0.5, -0.86603, 0, 0.86603, -0.5, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Spoke18" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, 1.38, 0.45, -0.8)
+transform = Transform3D(-0.86603, -0.5, 0, 0.5, -0.86603, 0, 0, 0, 1, 1.38, 0.48104, -0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="LostRim" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.96891, 0.2324, 0.084834, 0, 0.3429, -0.93937, -0.2474, 0.91017, 0.33224, 1.75, 0.42, 0.95)
+transform = Transform3D(0.96891, 0.2324, 0.084834, 0, 0.3429, -0.93937, -0.2474, 0.91017, 0.33224, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("TorusMesh_31")
 
 [node name="LostHub" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.96891, 0.2324, 0.084834, 0, 0.3429, -0.93937, -0.2474, 0.91017, 0.33224, 1.75, 0.42, 0.95)
+transform = Transform3D(0.96891, 0.2324, 0.084834, 0, 0.3429, -0.93937, -0.2474, 0.91017, 0.33224, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("CylinderMesh_34")
 
 [node name="LostSpoke" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.96891, -0.084834, 0.2324, 0, 0.93937, 0.3429, -0.2474, -0.33224, 0.91017, 1.75, 0.42, 0.95)
+transform = Transform3D(0.96891, -0.084834, 0.2324, 0, 0.93937, 0.3429, -0.2474, -0.33224, 0.91017, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="LostSpoke2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.79669, -0.55792, 0.2324, 0.46969, 0.81352, 0.3429, -0.38038, -0.16402, 0.91017, 1.75, 0.42, 0.95)
+transform = Transform3D(0.79669, -0.55792, 0.2324, 0.46969, 0.81352, 0.3429, -0.38038, -0.16402, 0.91017, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="LostSpoke3" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.41099, -0.88152, 0.2324, 0.81352, 0.46969, 0.3429, -0.41143, 0.048139, 0.91017, 1.75, 0.42, 0.95)
+transform = Transform3D(0.41099, -0.88152, 0.2324, 0.81352, 0.46969, 0.3429, -0.41143, 0.048139, 0.91017, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="LostSpoke4" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.084834, -0.96891, 0.2324, 0.93937, 0, 0.3429, -0.33224, 0.2474, 0.91017, 1.75, 0.42, 0.95)
+transform = Transform3D(-0.084834, -0.96891, 0.2324, 0.93937, 0, 0.3429, -0.33224, 0.2474, 0.91017, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="LostSpoke5" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(-0.55792, -0.79669, 0.2324, 0.81352, -0.46969, 0.3429, -0.16402, 0.38038, 0.91017, 1.75, 0.42, 0.95)
+transform = Transform3D(-0.55792, -0.79669, 0.2324, 0.81352, -0.46969, 0.3429, -0.16402, 0.38038, 0.91017, 1.75, 0.541, 0.8)
+material_override = ExtResource("old_wood")
+mesh = SubResource("BoxMesh_33")
+
+[node name="LostSpoke6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(-0.88152, -0.41099, 0.2324, 0.46969, -0.81352, 0.3429, 0.048139, 0.41143, 0.91017, 1.75, 0.541, 0.8)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_33")
 
 [node name="Shaft" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.95534, 0.29552, 0, -0.29552, 0.95534, 0, 0, 0, 1, 2.85, 0.4, -0.38)
+transform = Transform3D(0.96891, 0.2474, 0, -0.2474, 0.96891, 0, 0, 0, 1, 2.85, 0.52, -0.38)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_35")
 
@@ -509,7 +514,7 @@ material_override = ExtResource("soot")
 mesh = SubResource("BoxMesh_37")
 
 [node name="Shaft2" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(0.95534, 0.29552, 0, -0.29552, 0.95534, 0, 0, 0, 1, 2.85, 0.4, 0.38)
+transform = Transform3D(0.96891, 0.2474, 0, -0.2474, 0.96891, 0, 0, 0, 1, 2.85, 0.52, 0.38)
 material_override = ExtResource("old_wood")
 mesh = SubResource("BoxMesh_35")
 
