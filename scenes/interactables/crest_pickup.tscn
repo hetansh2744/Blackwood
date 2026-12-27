@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/item_pickup.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/puzzles/crest.gd" id="2_crest"]
+
+[sub_resource type="SphereShape3D" id="Shape_crest"]
+radius = 0.14
+
+[node name="CrestPickup" type="Area3D"]
+script = ExtResource("1_item")
+item_id = "crest_moon"
+item_name = "Moon Crest"
+objective_event = "picked:crest"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_crest")
+
+[node name="Look" type="Node3D" parent="."]
+script = ExtResource("2_crest")

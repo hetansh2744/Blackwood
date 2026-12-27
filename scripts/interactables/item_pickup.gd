@@ -12,6 +12,9 @@ const CLICK_SOUND := preload("res://assets/audio/sfx/objects/flashlight_click.og
 ## The event reported for objectives when picked up. Empty = "picked:<item_id>".
 ## (The 3 fuses have item_id fuse_1/2/3 but all report "picked:fuse".)
 @export var objective_event: String = ""
+## Another event this helps with, so the hints point here then too, e.g. the
+## clock key helps with "picked:crest". Usually empty.
+@export var also_helps: String = ""
 
 
 func _ready() -> void:
@@ -21,7 +24,10 @@ func _ready() -> void:
 
 
 func hint_events() -> Array[String]:
-	return [objective_event if objective_event != "" else "picked:" + item_id]
+	var events: Array[String] = [objective_event if objective_event != "" else "picked:" + item_id]
+	if also_helps != "":
+		events.append(also_helps)
+	return events
 
 
 func get_prompt() -> String:

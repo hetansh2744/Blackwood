@@ -200,6 +200,13 @@ func read_note(id: String, title: String, body: String) -> void:
 	notes_read.append({"id": id, "title": title, "body": body})
 
 
+func has_read(id: String) -> bool:
+	for note in notes_read:
+		if note["id"] == id:
+			return true
+	return false
+
+
 # --- Chapter restart (when the ghost catches you) ---
 
 # A copy of the progress at the moment the chapter (level) started.

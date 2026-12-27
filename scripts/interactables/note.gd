@@ -4,6 +4,9 @@
 # GameState so the journal (Milestone 5) can show it again later.
 extends Interactable
 
+## Sent when the player reads it (a puzzle may be waiting for that).
+signal was_read
+
 const PAPER_SOUND := preload("res://assets/audio/sfx/objects/paper.ogg")
 
 ## Switch off for words carved in stone and the like.
@@ -34,4 +37,5 @@ func interact(player: Node) -> void:
 	if is_paper:
 		WorldSound.play(self, PAPER_SOUND, -8.0)
 	helps_with.clear()   # you've read it: stop pointing here
+	was_read.emit()
 	player.start_reading(title, body)

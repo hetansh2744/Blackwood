@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
@@ -17,11 +17,23 @@ count = 7
 
 [sub_resource type="Resource" id="Objective_2"]
 script = ExtResource("2_objective")
-text = "Find the three crests (this part is still being built)"
-complete_on = "chapter2_not_finished_yet"
+text = "Find the three crests"
+complete_on = "picked:crest"
+count = 3
+
+[sub_resource type="Resource" id="Objective_3"]
+script = ExtResource("2_objective")
+text = "Put the crests in the staircase gate"
+complete_on = "placed:crest"
+count = 3
+
+[sub_resource type="Resource" id="Objective_4"]
+script = ExtResource("2_objective")
+text = "Go up the Central Staircase"
+complete_on = "reached:Landing"
 count = 1
 
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 2: Grand Foyer & East Wing"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_1b"), SubResource("Objective_2")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_1b"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4")])
