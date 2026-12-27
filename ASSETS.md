@@ -152,3 +152,8 @@ The images in `references/` are for visual reference only. They are not used in 
 | Dry leafy branch texture | `assets/textures/generated/dry_leaf_branch.png` | Made for this project (drawn by script) | Project | Own work | Overgrown hedge hiding spot |
 | Clock strike, clock clang, servants' bell, serving cover lift and clatter | `assets/audio/sfx/puzzles/` (clock_strike, clock_clang, service_bell, cover_lift, cover_clatter) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 puzzles |
 | Three family crests, serving covers, bell board | `scripts/puzzles/` (crest.gd, serving_covers.gd, service_bells.gd) | Made for this project (built in code) | Project | Own work | Chapter 2 puzzles |
+| Baseball 01 (3D model, tinted brown) | `assets/models/baseball_01/` | https://polyhaven.com/a/baseball_01 | Poly Haven | CC0 | Leather Ball relic, Chapter 2 |
+| Vintage Pocket Watch (3D model) | `assets/models/vintage_pocket_watch/` | https://polyhaven.com/a/vintage_pocket_watch | Poly Haven | CC0 | Father's Watch relic, Chapter 2 |
+| Three slow knocks (one knock cut from "Knock on door #2") | `assets/audio/sfx/scares/three_knocks.ogg` | https://freesound.org/s/399665/ | SoundsForHim (Freesound) | CC0 | Chapter 2 scare |
+| Ball bounce, ball roll, sheet drop | `assets/audio/sfx/scares/` (ball_bounce, ball_roll, sheet_drop) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 scares |
+| Letter blocks, sheet figure | `letter_blocks.gd`, `sheet_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 2 |

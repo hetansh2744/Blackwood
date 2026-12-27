@@ -57,6 +57,8 @@ Your spec gives each chapter its zone, its main timed puzzle and its hiding spot
 | 4 | Flooded Basement | Descend to the Wine Cellar → find the valve handles (Wine Cellar + corridor) → ★ **Boiler Pressure Valves** drain the Flooded Hall → cross to the Old Chapel → find the ritual item → unlock the dumbwaiter shortcut to the Kitchen | 40–45 min |
 | 5 | Attic & Reckoning | Lower the attic stair from the West Wing → search the Nursery for the altar pieces → ★ **Altar Seal** in the Ritual Room (ghost patrols) → **Finale sprint** to the Front Gate | 30–35 min |
 
+**Playtime so far (27 Dec, for a first-time player):** Chapter 1 ~15-20 min (guess), Chapter 2 ~22-26 min (Hetansh's estimate; his 14:00 was a speed run, and in Chapter 1 a new player needed twice his time: 7:06 against 3:43). Together ~40-45 min of the 180. Goal: Chapter 2 ~30 min, Chapters 3-5 ~45 min each. Needs a first-time playtester to check.
+
 **Total:** about 3 h 00 – 3 h 20 first playthrough (deaths restart the chapter, which adds time for most players). **12 Memory Relics** hidden across all zones add 20–40 min for completionists. A completion timer runs all game and shows on the end screen.
 
 **Ghost escalation:** Ch1 stalking only (seen far away) → Ch2 first patrols and first hunt on timer fail → Ch3 patrols the long Gallery → Ch4 hunts in tight corridors and water (splashing is loud) → Ch5 aggressive patrols, then a full chase.
@@ -200,7 +202,10 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
    - **Rose crest** (Servants' Passage, `service_bells.gd`): ring Dining Room, Library, Nursery in that order (the Maid's Diary). Every ring can lure her there.
    - **Eye crest** (★ timed, Servants' Parlour, `grandfather_clock.gd`): clock key from the pantry shelf, then set three hours in 100 s (Easy 140, Hard 70): 5:20 (Birth Announcement), 6:30 (Cook's Book), 3:45 (Doctor's Certificate). Wrong = clang, she hears, -10 s. The ticking speeds up. Time out = she hunts, start again.
    - `crest_seal.gd`: put the crests in one by one, the gate sinks into the floor (loud). `puzzle_part.gd` = small reusable "press here" part. The 5 clue notes also tell Edmund's story, so step 4 only needs a few more.
-4. Story notes, 2-3 Memory Relics, scares.
+4. **Story notes, Memory Relics, scares. DONE 27 Dec, waiting for Hetansh's test.**
+   - **Relics 3, 4, 5 of 12:** Father's Watch (Laundry, window sill), Letter Blocks (Cook's Bedroom, floor by the wardrobe), Leather Ball (comes down the staircase by itself).
+   - **3 more notes** (9 in the chapter now): House Rules for the Night (hides tips on her footsteps), The Laundry List, A Letter from Vienna (why there are TWELVE relics: they let him, and it, find the way home).
+   - **3 new scares:** `ball_scare.gd` (foyer, after the first crest), `sheet_scare.gd` (somebody under a sheet in the Laundry), `knock_scare.gd` (three slow knocks behind the locked service stair door in the Kitchen).
 5. Playtest and tune.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)

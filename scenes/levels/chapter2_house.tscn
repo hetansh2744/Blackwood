@@ -1,4 +1,4 @@
-[gd_scene load_steps=628 format=3]
+[gd_scene load_steps=637 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -76,38 +76,44 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/crest_pickup.tscn" id="74_crest_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="75_note"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="76_item_pickup"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="77_echo_room"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter2_navmesh.res" id="78_chapter2_nav"]
-[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="79_nav_region"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="80_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="81_explore_area"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="82_objective_ar"]
-[ext_resource type="Script" path="res://scripts/scares/falling_picture_scare.gd" id="83_falling_pict"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_1.ogg" id="84_wood_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_2.ogg" id="85_wood_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_3.ogg" id="86_wood_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_4.ogg" id="87_wood_4"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_5.ogg" id="88_wood_5"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_6.ogg" id="89_wood_6"]
-[ext_resource type="Script" path="res://scripts/scares/balcony_steps_scare.gd" id="90_balcony_step"]
-[ext_resource type="Script" path="res://scripts/scares/rocking_chair_scare.gd" id="91_rocking_chai"]
-[ext_resource type="Script" path="res://scripts/scares/bat_swarm_scare.gd" id="92_bat_swarm_sc"]
-[ext_resource type="Script" path="res://scripts/scares/lady_painting_scare.gd" id="93_lady_paintin"]
-[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="94_storm"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="95_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="96_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="97_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="98_creak"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="99_night_ambien"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="100_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="101_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="102_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="103_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="104_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="105_hud"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="106_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter2.tres" id="107_chapter2"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="108_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relic_watch.tscn" id="77_relic_watch"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relic_blocks.tscn" id="78_relic_blocks"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relic_ball.tscn" id="79_relic_ball"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="80_echo_room"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter2_navmesh.res" id="81_chapter2_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="82_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="83_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="84_explore_area"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_area.gd" id="85_objective_ar"]
+[ext_resource type="Script" path="res://scripts/scares/falling_picture_scare.gd" id="86_falling_pict"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_1.ogg" id="87_wood_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_2.ogg" id="88_wood_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_3.ogg" id="89_wood_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_4.ogg" id="90_wood_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_5.ogg" id="91_wood_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wood_6.ogg" id="92_wood_6"]
+[ext_resource type="Script" path="res://scripts/scares/balcony_steps_scare.gd" id="93_balcony_step"]
+[ext_resource type="Script" path="res://scripts/scares/rocking_chair_scare.gd" id="94_rocking_chai"]
+[ext_resource type="Script" path="res://scripts/scares/bat_swarm_scare.gd" id="95_bat_swarm_sc"]
+[ext_resource type="Script" path="res://scripts/scares/lady_painting_scare.gd" id="96_lady_paintin"]
+[ext_resource type="Script" path="res://scripts/scares/knock_scare.gd" id="97_knock_scare"]
+[ext_resource type="Script" path="res://scripts/scares/ball_scare.gd" id="98_ball_scare"]
+[ext_resource type="Script" path="res://scripts/scares/sheet_scare.gd" id="99_sheet_scare"]
+[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="100_storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="101_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="102_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="103_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="104_creak"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="105_night_ambien"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="106_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="107_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="108_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="109_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="110_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="111_hud"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="112_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter2.tres" id="113_chapter2"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="114_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_16_0p1_20"]
 size = Vector3(16, 0.1, 20)
@@ -1786,6 +1792,15 @@ size = Vector3(3.2, 2, 3.4)
 [sub_resource type="BoxShape3D" id="S_3p4_2_2p6"]
 size = Vector3(3.4, 2, 2.6)
 
+[sub_resource type="BoxShape3D" id="S_2p4_2_2p6"]
+size = Vector3(2.4, 2, 2.6)
+
+[sub_resource type="BoxShape3D" id="S_15_2_11"]
+size = Vector3(15, 2, 11)
+
+[sub_resource type="BoxShape3D" id="S_2p6_2_2p4"]
+size = Vector3(2.6, 2, 2.4)
+
 [sub_resource type="Environment" id="Environment_ch2"]
 background_mode = 1
 background_color = Color(0.002, 0.002, 0.003, 1)
@@ -1817,7 +1832,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch2")
-script = ExtResource("108_world_qualit")
+script = ExtResource("114_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -9074,10 +9089,49 @@ title = "The Maid's Diary"
 body = "She still rings for us, though there is nobody left to come.\n\nEvery night, the same three bells, always in the same order. First the DINING ROOM. Then the LIBRARY. And last of all the NURSERY.\n\nAnd then the little cupboard under the bells opens, all by itself.\n\nI have looked up the stairs when the last one rings. The nursery door is shut. The cord is still moving."
 hint_area = "The maid's diary is still beside her bed."
 
+[node name="NoteRules" parent="Items" instance=ExtResource("75_note")]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 18.1, 0.638, -22.55)
+note_id = "ch2_rules"
+title = "House Rules for the Night"
+body = "For those of us who are still here.\n\nIf you hear her dress on the floor, do not run. HIDE, and stay hidden until it is quiet.\n\nIf the sound is dull, there is a wall between you. If it is clear, there is not.\n\nShe comes when things break, and when the bells ring. You can use that.\n\nNever answer her."
+hint_area = "The staff left rules on the parlour table."
+
+[node name="NoteLaundry" parent="Items" instance=ExtResource("75_note")]
+transform = Transform3D(-0.14944, 0, 0.98877, 0, 1, 0, -0.98877, 0, -0.14944, 8.5, 1.302, -23.6)
+note_id = "ch2_laundry"
+title = "The Laundry List"
+body = "3rd December, 1924\n\n    4 sheets\n    2 black dresses, wax on both sleeves\n    1 child's nightshirt\n\n4th December\n\n    1 child's nightshirt, mud on the hem\n\n5th December\n\n    1 child's nightshirt, mud on the hem\n\nI was at that boy's funeral. I do not know who is wearing it."
+hint_area = "There is a list in the laundry."
+
+[node name="NoteMedium" parent="Items" instance=ExtResource("75_note")]
+transform = Transform3D(-0.2474, 0, -0.96891, 0, 1, 0, 0.96891, 0, -0.2474, 10.5, 1.213, -10.75)
+note_id = "ch2_medium"
+title = "A Letter from Vienna"
+body = "Madam,\n\nYou ask if a door can be opened for one soul only. It cannot. A door does not know who is knocking.\n\nIf you must do it, take twelve things the boy loved, and keep them close to you. While they stay in the house, he can find his way home.\n\nBut so can whatever is wearing his voice.\n\nBurn this letter."
+hint_area = "A letter from abroad lies in the east hallway."
+
+[node name="RelicWatch" parent="Items" instance=ExtResource("77_relic_watch")]
+transform = Transform3D(0.95534, -0.29552, 0, 0, 0, 1, -0.29552, -0.95534, 0, 11.25, 1.2, -26.8)
+relic_id = "watch"
+item_name = "Father's Watch"
+description = "Scratched inside the lid: 'For Edmund, when he is old enough to tell the time.' It stopped at a quarter to four."
+
+[node name="RelicBlocks" parent="Items" instance=ExtResource("78_relic_blocks")]
+transform = Transform3D(-0.98007, 0, -0.19867, 0, 1, 0, 0.19867, 0, -0.98007, 25.3, 0, -22.85)
+relic_id = "blocks"
+item_name = "Letter Blocks"
+description = "Three wooden blocks: E, D, M. The paint is worn off where small fingers held them."
+
+[node name="RelicBall" parent="Items" instance=ExtResource("79_relic_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.055, -10.2)
+relic_id = "ball"
+item_name = "Leather Ball"
+description = "It is still warm, as if somebody was holding it a moment ago."
+
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="FoyerEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("77_echo_room")
+script = ExtResource("80_echo_room")
 echo_amount = 0.35
 room_size = 0.7
 softness = 0.35
@@ -9087,7 +9141,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -10)
 shape = SubResource("S_15p7_8_19p7")
 
 [node name="DiningEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("77_echo_room")
+script = ExtResource("80_echo_room")
 echo_amount = 0.18
 room_size = 0.4
 softness = 0.6
@@ -9097,7 +9151,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, -4.5)
 shape = SubResource("S_9p7_4_8p7")
 
 [node name="KitchenEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("77_echo_room")
+script = ExtResource("80_echo_room")
 echo_amount = 0.22
 room_size = 0.35
 softness = 0.3
@@ -9107,7 +9161,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1.6, -13.5)
 shape = SubResource("S_9p7_3p2_8p7")
 
 [node name="LaundryEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("77_echo_room")
+script = ExtResource("80_echo_room")
 echo_amount = 0.2
 room_size = 0.3
 softness = 0.3
@@ -9117,8 +9171,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, -24)
 shape = SubResource("S_5p7_2p8_5p7")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("78_chapter2_nav")
-script = ExtResource("79_nav_region")
+navigation_mesh = ExtResource("81_chapter2_nav")
+script = ExtResource("82_nav_region")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -9170,7 +9224,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -20.2)
 [node name="Point16" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -24.7)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("80_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("83_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -24.7)
 first_wait = 40.0
 patrol_points = NodePath("../GhostPatrol")
@@ -9180,7 +9234,7 @@ indoors = true
 
 [node name="DiningRoom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -4.5)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/DiningRoom"]
@@ -9188,7 +9242,7 @@ shape = SubResource("S_8p6_2_7p6")
 
 [node name="Kitchen" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, -13.5)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/Kitchen"]
@@ -9196,7 +9250,7 @@ shape = SubResource("S_8p6_2_7p6")
 
 [node name="Pantry" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1, -13.5)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/Pantry"]
@@ -9204,7 +9258,7 @@ shape = SubResource("S_1p6_2_7p6")
 
 [node name="Laundry" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, -24)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/Laundry"]
@@ -9212,7 +9266,7 @@ shape = SubResource("S_4p6_2_4p6")
 
 [node name="ServantsParlour" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, -22.5)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/ServantsParlour"]
@@ -9220,7 +9274,7 @@ shape = SubResource("S_6p6_2_7p6")
 
 [node name="BedroomOne" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 1, -20.25)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/BedroomOne"]
@@ -9228,7 +9282,7 @@ shape = SubResource("S_3p6_2_3p1")
 
 [node name="BedroomTwo" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 1, -24.75)
-script = ExtResource("81_explore_area")
+script = ExtResource("84_explore_area")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/BedroomTwo"]
@@ -9236,7 +9290,7 @@ shape = SubResource("S_3p6_2_3p1")
 
 [node name="Landing" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -18.3)
-script = ExtResource("82_objective_ar")
+script = ExtResource("85_objective_ar")
 collision_layer = 0
 required_event = "unlocked:CrestSeal"
 
@@ -9247,7 +9301,7 @@ shape = SubResource("S_5_2_2p6")
 
 [node name="FallingPicture" type="Area3D" parent="Scares" node_paths=PackedStringArray("picture")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, -9.9)
-script = ExtResource("83_falling_pict")
+script = ExtResource("86_falling_pict")
 collision_layer = 0
 picture = NodePath("../../House/EastHallway/LoosePicture")
 floor_y = 0.4
@@ -9257,9 +9311,9 @@ shape = SubResource("S_3_2_0p6")
 
 [node name="BalconySteps" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9)
-script = ExtResource("90_balcony_step")
+script = ExtResource("93_balcony_step")
 collision_layer = 0
-step_sounds = Array[AudioStream]([ExtResource("84_wood_1"), ExtResource("85_wood_2"), ExtResource("86_wood_3"), ExtResource("87_wood_4"), ExtResource("88_wood_5"), ExtResource("89_wood_6")])
+step_sounds = Array[AudioStream]([ExtResource("87_wood_1"), ExtResource("88_wood_2"), ExtResource("89_wood_3"), ExtResource("90_wood_4"), ExtResource("91_wood_5"), ExtResource("92_wood_6")])
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/BalconySteps"]
 shape = SubResource("S_11_2_1")
@@ -9272,7 +9326,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.4, -8)
 
 [node name="RockingChair" type="Area3D" parent="Scares" node_paths=PackedStringArray("chair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 1, -25)
-script = ExtResource("91_rocking_chai")
+script = ExtResource("94_rocking_chai")
 collision_layer = 0
 chair = NodePath("../../House/BedroomTwo/Rockingchair_01")
 
@@ -9281,7 +9335,7 @@ shape = SubResource("S_1p2_2_1p6")
 
 [node name="BatsChimney" type="Area3D" parent="Scares"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 1, -6.8)
-script = ExtResource("92_bat_swarm_sc")
+script = ExtResource("95_bat_swarm_sc")
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/BatsChimney"]
@@ -9292,7 +9346,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, -0.45, 2.4)
 
 [node name="LadyPainting" type="Area3D" parent="Scares" node_paths=PackedStringArray("painting", "face_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1, -19.6)
-script = ExtResource("93_lady_paintin")
+script = ExtResource("96_lady_paintin")
 collision_layer = 0
 play_once = false
 painting = NodePath("../../House/ServantsPassage/LadyPainting/Canvas")
@@ -9301,34 +9355,65 @@ face_light = NodePath("../../House/ServantsPassage/LadyPainting/FaceLight")
 [node name="Shape" type="CollisionShape3D" parent="Scares/LadyPainting"]
 shape = SubResource("S_3p4_2_2p6")
 
+[node name="KnockKnock" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 1, -16.4)
+script = ExtResource("97_knock_scare")
+collision_layer = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/KnockKnock"]
+shape = SubResource("S_2p4_2_2p6")
+
+[node name="From" type="Marker3D" parent="Scares/KnockKnock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.3, -0.3)
+
+[node name="BallOnStairs" type="Area3D" parent="Scares" node_paths=PackedStringArray("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
+script = ExtResource("98_ball_scare")
+collision_layer = 0
+ball = NodePath("../../Items/RelicBall")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/BallOnStairs"]
+shape = SubResource("S_15_2_11")
+
+[node name="SheetFigure" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -25)
+script = ExtResource("99_sheet_scare")
+collision_layer = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/SheetFigure"]
+shape = SubResource("S_2p6_2_2p4")
+
+[node name="Figure" type="MeshInstance3D" parent="Scares/SheetFigure"]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 0.9, -1, 0.05)
+
 [node name="Storm" type="Node" parent="."]
-script = ExtResource("94_storm")
+script = ExtResource("100_storm")
 window_material = ExtResource("11_window_night")
 
 [node name="HouseAmbience" type="Node" parent="."]
-script = ExtResource("99_night_ambien")
+script = ExtResource("105_night_ambien")
 wind_volume_db = -24.0
-random_sounds = Array[AudioStream]([ExtResource("95_house_creak_"), ExtResource("96_house_creak_"), ExtResource("97_house_creak_"), ExtResource("98_creak")])
+random_sounds = Array[AudioStream]([ExtResource("101_house_creak_"), ExtResource("102_house_creak_"), ExtResource("103_house_creak_"), ExtResource("104_creak")])
 min_gap = 14.0
 max_gap = 35.0
 gust_volume_db = -18.0
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("100_tension_musi")
+script = ExtResource("106_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("101_stingers")
+script = ExtResource("107_stingers")
 
-[node name="Player" parent="." instance=ExtResource("102_player")]
+[node name="Player" parent="." instance=ExtResource("108_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -1.6)
 
-[node name="PauseMenu" parent="." instance=ExtResource("103_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("109_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("104_debug_keys")
+script = ExtResource("110_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("105_hud")]
+[node name="HUD" parent="." instance=ExtResource("111_hud")]
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("106_objective_tr")
-chapter = ExtResource("107_chapter2")
+script = ExtResource("112_objective_tr")
+chapter = ExtResource("113_chapter2")
