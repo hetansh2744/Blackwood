@@ -139,6 +139,18 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## She heads for a spot about this far from you.
 @export var visit_distance: float = 9.0
 
+@export_group("Fair teleports")
+# She sometimes moves unseen. It would be unfair if she popped up next to you
+# and hunted you on the spot (Hetansh, 27 Dec), so every place she appears is
+# checked by is_fair_spot(). The only exceptions are the "behind you" scare,
+# which can't hurt you, and the kill itself, after a hunt's 4-second warning.
+## Outside she never appears closer to you than this (metres)...
+@export var teleport_distance: float = 15.0
+## ...and inside never closer than this, always with a wall between you.
+@export var teleport_distance_indoors: float = 10.0
+## After she has moved, she can't start a hunt for this many seconds.
+@export var teleport_truce: float = 8.0
+
 @export_group("Indoors")
 ## Tick this in a level inside the mansion. She opens doors (and closes them
 ## behind her), doesn't blink ahead of you, and because rooms are small, all
@@ -146,6 +158,10 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var indoors: bool = false
 ## How much they shrink: 0.6 = to 60%.
 @export var indoor_scale: float = 0.6
+## The farthest she can see you inside: flashlight on / off (metres). Easy
+## (9 / 4) and Normal (9 / 5) are already shorter, so this is for Hard.
+@export var indoor_max_sight: float = 11.0
+@export var indoor_max_sight_dark: float = 6.5
 @export_group("")
 
 const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
@@ -226,6 +242,10 @@ func move_indoors() -> void:
 	instant_hunt_range *= indoor_scale
 	near_distance *= indoor_scale
 	visit_distance *= indoor_scale
+	# On Hard she sees 16 m outside, which is every corner of every room in here.
+	# Inside, no difficulty gets more than this:
+	senses.sight_range_flashlight = minf(senses.sight_range_flashlight, indoor_max_sight)
+	senses.sight_range_dark = minf(senses.sight_range_dark, indoor_max_sight_dark)
 	senses.sprint_noise *= indoor_scale
 	senses.walk_noise *= indoor_scale
 	senses.crouch_noise *= indoor_scale
@@ -520,8 +540,12 @@ func reappear_ahead() -> void:
 			ahead = -player.global_transform.basis.z
 			ahead.y = 0.0
 		var wanted := player.global_position + ahead.normalized() * blink_ahead
-		global_position = NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
-		global_position.y = player.global_position.y
+		var spot := NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
+		# A fence or wall can push that spot back towards you. Then she just
+		# reappears where she vanished instead of right on top of you.
+		if spot.distance_to(player.global_position) > blink_ahead * 0.75:
+			global_position = spot
+			global_position.y = player.global_position.y
 		var to_player := player.global_position - global_position
 		rotation.y = atan2(to_player.x, to_player.z)
 		target_position = player.global_position
@@ -676,7 +700,7 @@ func start_lurk(player: Node3D = null) -> bool:
 	behind.y = 0.0
 	var wanted: Vector3 = player.global_position + behind.normalized() * lurk_distance
 	var spot := NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
-	if spot.distance_to(wanted) > 1.5 or wall_between(player, spot):
+	if spot.distance_to(wanted) > 1.5 or wall_between(player.global_position, spot):
 		lurk_wait_left = 5.0
 		return false   # no room behind you (a wall?): try again in a moment
 	lurk_return_position = global_position
@@ -694,11 +718,49 @@ func start_lurk(player: Node3D = null) -> bool:
 	return true
 
 
-# Is there a wall (or closed door) between the player and this spot?
-func wall_between(player: Node3D, spot: Vector3) -> bool:
+# --- Fair teleports ---
+
+## Is this a fair place for her to appear? Far enough from you, beyond where
+## she could see you, and inside: behind a wall and a real walk away.
+func is_fair_spot(player: Node3D, spot: Vector3) -> bool:
+	var distance := spot.distance_to(player.global_position)
+	if not indoors:
+		return distance >= maxf(teleport_distance, senses.sight_range_flashlight + 2.0)
+	if distance < teleport_distance_indoors or not wall_between(player.global_position, spot):
+		return false
+	# Just behind a wall can still be one step away through a door: measure the walk.
+	var path := NavigationServer3D.map_get_path(agent.get_navigation_map(), spot, player.global_position, true)
+	var walk := 0.0
+	for i in range(1, path.size()):
+		walk += path[i].distance_to(path[i - 1])
+	return walk >= teleport_distance_indoors * 1.3
+
+
+# A fair place to go back to after the "behind you" scare: where she was
+# before, or else one of her patrol points.
+func fair_return_spot(player: Node3D) -> Vector3:
+	if player == null or is_fair_spot(player, lurk_return_position):
+		return lurk_return_position
+	var points := patrol_points.get_children() if patrol_points != null else []
+	points.shuffle()
+	for point in points:
+		if is_fair_spot(player, point.global_position):
+			return point.global_position
+	# (Hardly ever: nowhere is fair. Then take the farthest one.)
+	var best := lurk_return_position
+	for point in points:
+		if point.global_position.distance_to(player.global_position) > best.distance_to(player.global_position):
+			best = point.global_position
+	return best
+
+
+# Is there a wall (or closed door) between these two places?
+func wall_between(from: Vector3, to: Vector3) -> bool:
 	var up := Vector3(0, 1.2, 0)
-	var query := PhysicsRayQueryParameters3D.create(player.global_position + up, spot + up, 1)
-	query.exclude = [player.get_rid()]
+	var query := PhysicsRayQueryParameters3D.create(from + up, to + up, 1)
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null:
+		query.exclude = [player.get_rid()]
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
@@ -719,9 +781,9 @@ func update_lurk(delta: float) -> void:
 
 func end_lurk() -> void:
 	voice.stop()   # the whisper stops the moment she's gone
-	cooldown_left = maxf(cooldown_left, lurk_truce)   # a scare, not an ambush
+	cooldown_left = maxf(cooldown_left, maxf(lurk_truce, teleport_truce))   # a scare, not an ambush
 	body.visible = false
-	global_position = lurk_return_position
+	global_position = fair_return_spot(get_tree().get_first_node_in_group("player"))
 	stand_still()
 	# Reappear back where she was, a moment later.
 	get_tree().create_timer(0.5).timeout.connect(func():
@@ -764,7 +826,10 @@ func visit_player(player: Node3D) -> void:
 			var looking: Vector3 = -player.global_transform.basis.z
 			if looking.dot(direction) > 0.3:
 				continue   # you're looking that way: she'd pop up in view
+			if not is_fair_spot(player, start):
+				continue   # too close to you
 			global_position = start
+			cooldown_left = maxf(cooldown_left, teleport_truce)
 		lonely_seconds = 0.0
 		agent.target_position = goal
 		change_state(State.WALK)
