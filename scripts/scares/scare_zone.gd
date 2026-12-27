@@ -49,17 +49,8 @@ func already_done() -> void:
 	pass
 
 
-# Helper: play a sound at a point in the world, then clean up.
+# Helper: play a sound at a point in the world.
 # AudioStreamPlayer3D makes the sound come from that place (left/right,
 # near/far), which is what makes footsteps behind you so creepy.
 func play_sound_at(stream: AudioStream, where: Vector3, volume_db: float = 0.0, max_distance: float = 60.0) -> AudioStreamPlayer3D:
-	var player_3d := AudioStreamPlayer3D.new()
-	player_3d.stream = stream
-	player_3d.volume_db = volume_db
-	player_3d.max_distance = max_distance
-	player_3d.bus = "World"
-	get_parent().add_child(player_3d)   # parent = the "Scares" node in the level
-	player_3d.global_position = where
-	player_3d.finished.connect(player_3d.queue_free)
-	player_3d.play()
-	return player_3d
+	return WorldSound.play_at(get_tree(), stream, where, volume_db, 1.0, 10.0, max_distance)

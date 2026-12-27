@@ -31,6 +31,5 @@ func _process(delta: float) -> void:
 	if watching.global_position.distance_to(chair.global_position) < stop_distance:
 		watching = null
 		chair.transform.basis = start_basis
-		if is_instance_valid(creak):
+		if WorldSound.still_playing(creak, creak_sound):
 			creak.stop()
-			creak.queue_free()

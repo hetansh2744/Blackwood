@@ -82,9 +82,11 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## If she sees you closer than this, the hunt starts immediately.
 @export var instant_hunt_range: float = 5.0
 ## Your head start: when a hunt begins she screams and stands staring for this
-## many seconds before she runs. Run or hide! (Hetansh, 24 Dec: 4 seconds.
-## Before, every catch in his playtest came 5-9 seconds after the scream.)
-@export var head_start: float = 4.0
+## many seconds before she runs. Run or hide! (Hetansh, 27 Dec: 4 seconds was
+## too easy, with a hiding spot in nearly every room.)
+@export var head_start: float = 3.0
+## The same inside the mansion, where a hiding spot is only a few steps away.
+@export var head_start_indoors: float = 1.5
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
 ## scripted events can start one, e.g. for a calmer first chapter.)
 @export var sight_starts_hunt: bool = true
@@ -143,7 +145,7 @@ enum Mood { DORMANT, STALKING, HUNTING }
 # She sometimes moves unseen. It would be unfair if she popped up next to you
 # and hunted you on the spot (Hetansh, 27 Dec), so every place she appears is
 # checked by is_fair_spot(). The only exceptions are the "behind you" scare,
-# which can't hurt you, and the kill itself, after a hunt's 4-second warning.
+# which can't hurt you, and the kill itself, after a hunt's warning.
 ## Outside she never appears closer to you than this (metres)...
 @export var teleport_distance: float = 15.0
 ## ...and inside never closer than this, always with a wall between you.
@@ -238,6 +240,7 @@ func apply_difficulty() -> void:
 
 
 func move_indoors() -> void:
+	head_start = head_start_indoors
 	kill_range *= indoor_scale
 	instant_hunt_range *= indoor_scale
 	near_distance *= indoor_scale

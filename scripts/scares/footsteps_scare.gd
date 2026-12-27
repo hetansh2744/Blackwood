@@ -16,7 +16,10 @@ func scare(player: Node) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if steps == null or not is_instance_valid(steps):
+	if steps == null:
+		return
+	if not WorldSound.still_playing(steps, steps_sound):
+		steps = null   # finished: that speaker is not ours any more
 		return
 	steps.global_position = behind_player()
 	# Turned round to look? The footsteps stop instantly.
@@ -24,7 +27,6 @@ func _physics_process(_delta: float) -> void:
 	var looking: Vector3 = -player_ref.get_node("Head/Camera3D").global_transform.basis.z
 	if looking.dot(to_sound) > 0.3:
 		steps.stop()
-		steps.queue_free()
 		steps = null
 
 

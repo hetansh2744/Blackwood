@@ -64,11 +64,4 @@ func random_sound_loop() -> void:
 		# Somewhere 12-25 m away, in a random direction.
 		var angle := randf_range(0, TAU)
 		var where := player.global_position + Vector3(cos(angle), 0, sin(angle)) * randf_range(12, 25) + Vector3(0, 3, 0)
-		var sound := AudioStreamPlayer3D.new()
-		sound.stream = random_sounds.pick_random()
-		sound.volume_db = -4.0
-		sound.bus = "World"
-		add_child(sound)
-		sound.global_position = where
-		sound.finished.connect(sound.queue_free)
-		sound.play()
+		WorldSound.play_at(get_tree(), random_sounds.pick_random(), where, -4.0)
