@@ -22,7 +22,8 @@ const GAP := 0.3                      # metres between two bells
 
 var bells: Array[Node3D] = []
 var parts: Array[PuzzlePart] = []
-var rung: Array[int] = []             # what you've rung so far
+var rung: Array[int] = []             # the last three bells you rang
+var rings_without_luck := 0
 var is_open := false
 var cupboard_door := Node3D.new()     # sits on the hinge
 
@@ -58,15 +59,19 @@ func ring(i: int) -> void:
 	get_tree().call_group("ghost", "hear_noise", global_position, noise_range)
 	if is_open:
 		return
+	# Only the LAST three rings count, so a bell you tried earlier can never
+	# spoil the right order. (Bug found by Hetansh, 27 Dec: they used to be
+	# counted in groups of three, and one extra ring put you out of step.)
 	rung.append(i)
-	if rung.size() < right_order.size():
-		return
-	# Three bells rung: was that the right order?
+	if rung.size() > right_order.size():
+		rung.pop_front()          # forget the oldest one
 	if rung == right_order:
 		open_cupboard()
-	else:
+		return
+	# Every third ring without luck, a reminder.
+	rings_without_luck += 1
+	if rings_without_luck % right_order.size() == 0:
 		get_tree().call_group("hud", "show_message", "The bells go quiet. Nobody answers. (Three bells, in the right order.)", 4.0)
-	rung.clear()
 
 
 func swing(i: int) -> void:
