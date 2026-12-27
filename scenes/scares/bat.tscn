@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/scares/bat.gd" id="1_bat"]
+[ext_resource type="PackedScene" path="res://assets/models/bat/bat.glb" id="2_model"]
+
+[node name="Bat" type="Node3D"]
+script = ExtResource("1_bat")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

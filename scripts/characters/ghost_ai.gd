@@ -65,6 +65,7 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var turn_speed: float = 4.0          # how fast she turns to face where she's going
 @export var min_pause: float = 3.0           # seconds she stands still at a point
 @export var max_pause: float = 8.0
+@export var first_wait: float = 2.0          # seconds before she starts wandering at all
 @export var investigate_speed: float = 1.7    # a bit faster when she's curious
 @export var stare_time: float = 0.6           # seconds she stares before coming for you
 @export var look_around_time: float = 6.0     # seconds she searches where the sound was
@@ -137,6 +138,14 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var near_distance: float = 18.0
 ## She heads for a spot about this far from you.
 @export var visit_distance: float = 9.0
+
+@export_group("Indoors")
+## Tick this in a level inside the mansion. She opens doors (and closes them
+## behind her), doesn't blink ahead of you, and because rooms are small, all
+## her distances (how far she hears, how close she kills...) shrink.
+@export var indoors: bool = false
+## How much they shrink: 0.6 = to 60%.
+@export var indoor_scale: float = 0.6
 @export_group("")
 
 const KILL_SCREAM := preload("res://assets/audio/sfx/ghost/kill_scream.ogg")
@@ -167,6 +176,7 @@ var lurk_wait_left: float = 60.0  # countdown to her next "behind you"
 var lurk_return_position: Vector3 = Vector3.ZERO
 var lurk_seen_time: float = 0.0
 var lonely_seconds: float = 0.0   # how long since she was last near you
+var opened_doors: Array[Node3D] = []   # doors she opened and still has to close
 
 
 func _ready() -> void:
@@ -181,8 +191,11 @@ func _ready() -> void:
 	voice.max_db = 6.0
 	voice.bus = "World"
 	add_child(voice)
+	pause_left = first_wait
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
+	if indoors:
+		move_indoors()
 
 
 # Tune her for the difficulty chosen on New Game (see game_state.gd).
@@ -206,6 +219,22 @@ func apply_difficulty() -> void:
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 	lonely_time *= GameState.by_difficulty(1.0, 1.3, 1.0, 0.7)
 	first_blink_delay = GameState.by_difficulty(first_blink_delay, first_blink_delay, first_blink_delay, 3.0)
+
+
+func move_indoors() -> void:
+	kill_range *= indoor_scale
+	instant_hunt_range *= indoor_scale
+	near_distance *= indoor_scale
+	visit_distance *= indoor_scale
+	senses.sprint_noise *= indoor_scale
+	senses.walk_noise *= indoor_scale
+	senses.crouch_noise *= indoor_scale
+	senses.saw_hide_range *= indoor_scale
+	senses.hidden_find_range *= indoor_scale
+	agent.path_desired_distance = 0.35   # follow the path closely round corners
+	# An open door leaf never blocks her (she'd get stuck on it).
+	for door in get_tree().get_nodes_in_group("doors"):
+		add_collision_exception_with(door)
 
 
 # Her mood, worked out from what she's doing and how tense she is.
@@ -323,6 +352,8 @@ func _physics_process(delta: float) -> void:
 				walk_along_path(search_speed, delta)
 	update_debug_label()
 
+	if indoors:
+		use_doors()
 	var before := global_position
 	move_and_slide()
 	# Safety net: if something blocks her for 2 seconds, pick somewhere
@@ -421,7 +452,7 @@ func try_catch_or_blink(delta: float) -> bool:
 	# Mid-chase blink: she vanishes and reappears ahead of you. The first one
 	# comes soon after the chase starts, then more at random.
 	blink_cooldown_left -= delta
-	if blink_cooldown_left <= 0.0 and not player.is_hidden and distance > blink_min_distance and distance < blink_max_distance:
+	if not indoors and blink_cooldown_left <= 0.0 and not player.is_hidden and distance > blink_min_distance and distance < blink_max_distance:
 		if state_time > first_blink_delay or randf() < blink_chance * delta:
 			start_blink(false)
 	return false
@@ -517,6 +548,33 @@ func walk_along_path(speed: float, delta: float) -> void:
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	face(direction, delta)
+
+
+# Indoors: open a closed door just before she walks through it, and (unless
+# she's hunting) close it again once she's through. Listen for it!
+func use_doors() -> void:
+	var hunting := get_mood() == Mood.HUNTING
+	if Vector2(velocity.x, velocity.z).length() > 0.3:
+		# The next bit of her path: from where she is to the next two corners.
+		var path := agent.get_current_navigation_path()
+		var from := global_position
+		for i in range(agent.get_current_navigation_path_index(), mini(agent.get_current_navigation_path_index() + 2, path.size())):
+			for door in get_tree().get_nodes_in_group("doors"):
+				if door.is_open or door.locked:
+					continue
+				var doorway: Vector3 = door.doorway()
+				var on_path := Geometry3D.get_closest_point_to_segment(doorway, from, path[i])
+				if on_path.distance_to(doorway) < 0.45 and global_position.distance_to(doorway) < (2.2 if hunting else 1.3):
+					door.ghost_opens(global_position, hunting)
+					opened_doors.append(door)
+			from = path[i]
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	for door in opened_doors.duplicate():
+		if not door.is_open or hunting:
+			opened_doors.erase(door)      # you closed it, or she left it hanging open
+		elif global_position.distance_to(door.doorway()) > 1.5 and (player == null or player.global_position.distance_to(door.doorway()) > 1.4):
+			door.ghost_closes()
+			opened_doors.erase(door)
 
 
 func stop_moving() -> void:
@@ -618,7 +676,7 @@ func start_lurk(player: Node3D = null) -> bool:
 	behind.y = 0.0
 	var wanted: Vector3 = player.global_position + behind.normalized() * lurk_distance
 	var spot := NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), wanted)
-	if spot.distance_to(wanted) > 1.5:
+	if spot.distance_to(wanted) > 1.5 or wall_between(player, spot):
 		lurk_wait_left = 5.0
 		return false   # no room behind you (a wall?): try again in a moment
 	lurk_return_position = global_position
@@ -634,6 +692,14 @@ func start_lurk(player: Node3D = null) -> bool:
 	play_voice(LURK_WHISPER, -8.0)   # quiet: she's right behind you
 	lurk_started.emit()
 	return true
+
+
+# Is there a wall (or closed door) between the player and this spot?
+func wall_between(player: Node3D, spot: Vector3) -> bool:
+	var up := Vector3(0, 1.2, 0)
+	var query := PhysicsRayQueryParameters3D.create(player.global_position + up, spot + up, 1)
+	query.exclude = [player.get_rid()]
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func update_lurk(delta: float) -> void:

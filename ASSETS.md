@@ -117,6 +117,8 @@ The images in `references/` are for visual reference only. They are not used in 
 | Painting of a lady (Corot, "Sibylle") | `assets/textures/paintings/lady_calm.jpg`, `lady_bad.jpg`, `lady_shape.png` | https://www.metmuseum.org/art/collection/search/435984 | The Met Open Access (public Google Cloud copy) | CC0 | The lady in the painting scare. `lady_bad` and `lady_shape` were made from it in this project |
 | Cut canvases | `assets/textures/paintings/cut_1.jpg`, `cut_2.jpg` | Made in this project from Met paintings 437506 and 437546 | The Met Open Access | CC0 | Paintings cut out of their frames |
 | Lady's shriek | `assets/audio/sfx/scares/lady_shriek.ogg` | Mixed from `kill_scream`, `hunt_shriek`, `sting_piano` and `board_bang_1` (in this list) | see those rows | same as those rows | The lady in the painting scare |
+| Bat (model) | `assets/models/bat/bat.glb`, `assets/materials/creatures/bat_skin.tres` | Made for this game (sculpted with a script) | Blackwood Estate | Ours | Bat swarm scare |
+| Bat screech | `assets/audio/sfx/scares/bat_screech.ogg` | https://freesound.org/s/667579/ (Yoyodaman234) and https://freesound.org/s/788212/ (Phorgador), mixed | Freesound | CC0 | Bat swarm scare |
 | Picture crash | `assets/audio/sfx/scares/picture_crash.ogg` | Mixed from `board_bang_*` and `glass_rattle_*` (already in this list) | see those rows | same as those rows | Falling picture scare |
 | Rocking chair | `assets/audio/sfx/scares/rocking_chair.ogg` | Mixed from `house_creak_1` and `house_creak_2` (in this list) | see those rows | same as those rows | Rocking chair scare |
 | Rain on window (loop) | `assets/audio/ambience/house/` (rain_window_loop) | https://freesound.org/s/669486/ | xkeril (Freesound) | CC0 | Inside the mansion |

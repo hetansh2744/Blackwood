@@ -32,6 +32,7 @@ var tween: Tween
 
 
 func _ready() -> void:
+	add_to_group("doors")          # the ghost looks for doors through this group
 	closed_rotation = rotation.y
 	# Unlocked in this save already? Then it stays unlocked.
 	if GameState.is_done(save_id()):
@@ -67,16 +68,39 @@ func interact(player: Node) -> void:
 		is_open = false
 	else:
 		WorldSound.play(self, OPEN_SOUND, -4.0)
-		# Swing AWAY from the player, so the door doesn't hit them.
-		# to_local() gives the player's position as seen from the door;
-		# its x tells us which side of the door the player is standing on,
-		# and we swing towards the other side (hence the minus).
-		var side := -signf(to_local(player.global_position).x)
-		if side == 0.0:
-			side = 1.0
-		swing_to(closed_rotation + deg_to_rad(open_angle) * side)
+		swing_to(angle_away_from(player.global_position))
 		is_open = true
 		GameState.report("opened:" + name)   # e.g. opened:FrontDoor (Chapter 1's ending)
+
+
+# Swing AWAY from whoever opens it, so the door doesn't hit them.
+# to_local() gives their position as seen from the door; its x tells us which
+# side of the door they are on, and we swing to the other side (hence the minus).
+func angle_away_from(who: Vector3) -> float:
+	var side := -signf(to_local(who).x)
+	if side == 0.0:
+		side = 1.0
+	return closed_rotation + deg_to_rad(open_angle) * side
+
+
+## The middle of the closed doorway (the door's own origin is its hinge).
+func doorway() -> Vector3:
+	var width := 0.98 * global_transform.basis.get_scale().z
+	return global_position + Vector3(sin(closed_rotation), 0, cos(closed_rotation)) * width / 2.0
+
+
+## The ghost opens doors too. While hunting she throws them open.
+func ghost_opens(who: Vector3, hunting: bool) -> void:
+	WorldSound.play(self, OPEN_SOUND, 4.0 if hunting else 0.0, 1.25 if hunting else 0.85)
+	swing_to(angle_away_from(who), 0.22 if hunting else 0.9, false)
+	is_open = true
+
+
+## ...and closes them behind her when she's only wandering.
+func ghost_closes() -> void:
+	WorldSound.play(self, CLOSE_SOUND, -1.0, 0.9)
+	swing_to(closed_rotation, 0.9, false)
+	is_open = false
 
 
 func try_unlock() -> void:
@@ -104,12 +128,13 @@ func _on_event_reported(event: String) -> void:
 		GameState.mark_done(save_id())
 
 
-func swing_to(angle: float) -> void:
+func swing_to(angle: float, seconds: float = open_time, ghost_hears: bool = true) -> void:
 	# Doors creak: tell every ghost where the noise came from.
-	get_tree().call_group("ghost", "hear_noise", global_position, noise_range)
+	if ghost_hears:
+		get_tree().call_group("ghost", "hear_noise", global_position, noise_range)
 	# Stop any swing already happening, then start a new smooth one.
 	if tween:
 		tween.kill()
 	tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(self, "rotation:y", angle, open_time)
+	tween.tween_property(self, "rotation:y", angle, seconds)

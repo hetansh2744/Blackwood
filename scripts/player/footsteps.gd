@@ -60,13 +60,19 @@ func _on_footstep() -> void:
 	audio.play()
 
 
-# Looks straight down from the player's feet to see what we're standing on.
 func find_surface() -> String:
+	return surface_under(player)
+
+
+## Looks straight down from someone's feet to see what they're standing on.
+## New concept: a STATIC function belongs to the script itself, not to one
+## node, so the ghost's sounds can use it too (ghost_sounds.gd).
+static func surface_under(walker: CollisionObject3D) -> String:
 	# A ray query asks the physics engine "what does this line hit first?"
-	var from := player.global_position + Vector3.UP * 0.3
+	var from := walker.global_position + Vector3.UP * 0.3
 	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 1.0)
-	query.exclude = [player.get_rid()]
-	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
+	query.exclude = [walker.get_rid()]
+	var hit := walker.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return "grass"
 
@@ -83,7 +89,7 @@ func find_surface() -> String:
 
 	# 2) Otherwise ask the level's SurfaceMap (driveway gravel, courtyard
 	#    stone). Anything else outdoors is grass and leaves.
-	var surface_map := get_tree().get_first_node_in_group("surface_map")
+	var surface_map := walker.get_tree().get_first_node_in_group("surface_map")
 	if surface_map:
 		return surface_map.surface_at(hit.position)
 	return "grass"
