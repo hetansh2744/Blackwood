@@ -5,6 +5,8 @@
 #   N = go to the next chapter (pretend we finished one)
 #   1 / 2 / 3 = jump straight to the start of that chapter
 #   4 = Chapter 3 with the Library already solved (you hold the Bedroom key)
+#   5 = the same, with the Bedroom and Study solved too (read the paper in the
+#       desk drawer, then turn the portraits)
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -79,6 +81,17 @@ func jump_past_library() -> void:
 	GameState.remember_chapter_start()      # being caught brings you back to here
 
 
+# Everything up to the open drawer in the Study.
+func skip_bedroom_and_study() -> void:
+	GameState.remove_item("bedroom_key")
+	for thing in ["Doors/BedroomDoor", "Doors/BedroomBalconyDoor", "Doors/StudyDoor", "Items/StudyKey",
+			"House/MasterBedroom/FlowerLock", "House/PrivateStudy/LetterDrawer"]:
+		GameState.mark_done("/root/Chapter3/" + thing)
+	for event in ["unlocked:BedroomDoor", "picked:study_key", "unlocked:StudyDoor", "unlocked:LetterDrawer"]:
+		GameState.report(event)
+	GameState.remember_chapter_start()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -95,6 +108,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_to_chapter(event.physical_keycode - KEY_0)
 		KEY_4:
 			jump_past_library()
+		KEY_5:
+			jump_past_library()
+			skip_bedroom_and_study()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

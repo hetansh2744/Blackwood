@@ -246,9 +246,15 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Hetansh's test, 28 Dec:** Library puzzle done on Easy, first try, about 19 minutes, caught twice. **Fixed: caught while hidden.** A glimpse half a second before you hid counted as "she saw you", even from the next room, and she could then grab you through the wall. Now she must be looking at you, in the same room, at the moment you hide. Tested on 22 hiding spots in Chapters 2 and 3.
 
-**Step 4 DONE 28 Dec, waiting for Hetansh's test: Master Bedroom and Private Study.** Bedroom: three stone flowers above the fire can be turned; two notes (her sister's letter, an order for the stone carver) say which flowers and in what order, then you pull the brass handle. Wrong = soot and noise, right = the Study key. Study (locked for her too until you open it): a desk drawer with four letter wheels; the word is hidden in the first letters of his four letters from the war. Inside is the family tree, which says who each portrait should look at (the clue for step 5). Scripts: `flower_lock.gd`, `stone_flower.gd`, `letter_drawer.gd`, `letter_wheel.gd`. She now starts in the Schoolroom.
+**Step 4 DONE 28 Dec, Hetansh: "everything worked just fine", 14 minutes, caught once: Master Bedroom and Private Study.** Bedroom: three stone flowers above the fire can be turned; two notes (her sister's letter, an order for the stone carver) say which flowers and in what order, then you pull the brass handle. Wrong = soot and noise, right = the Study key. Study (locked for her too until you open it): a desk drawer with four letter wheels; the word is hidden in the first letters of his four letters from the war. Inside is the family tree, which says who each portrait should look at (the clue for step 5). Scripts: `flower_lock.gd`, `stone_flower.gd`, `letter_drawer.gd`, `letter_wheel.gd`. She now starts in the Schoolroom.
 
 **Speed, 28 Dec:** the Schoolroom shows 49 FPS on Medium (was 33). Medium now draws the 3D picture at 77% size instead of 85%. Waiting for his new number.
+
+**Speed after the change:** 59 FPS in the Study on Medium (Hetansh, 28 Dec).
+
+**Step 5 DONE 28 Dec, waiting for Hetansh's test: Portrait Alignment and the end of the chapter.** After reading the Family Tree, each of the five portraits can be turned to look at one of the other four. Signs under them tell you who they are (ring, soldier's cap, horse, daisy, walking stick). The first turn starts the watch: 150 s on Normal, 210 on Easy, 105 on Hard. A candle lights under each right one. Too late: they swing back and she hunts. Solved: a bookcase in the Study rolls aside, and stairs lead down. Walking down them ends the chapter ("To be continued" until Chapter 4 exists). Scripts: `portrait_puzzle.gd`, `bookcase_door.gd`. Test key 5 starts right before it.
+
+**Length so far:** Hetansh took about 19 min (Library) + 14 min (Bedroom and Study) on a first try, before step 5, the east side, notes, relics and scares.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
