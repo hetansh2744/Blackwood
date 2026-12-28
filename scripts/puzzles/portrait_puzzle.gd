@@ -5,9 +5,12 @@
 # whom. Who is who? Under each portrait is a small sign (a ring, a soldier's
 # cap, a horse, a daisy, a walking stick), and the letters tell the rest.
 #
-# The first turn starts the pocket watch. A candle lights under every portrait
-# that looks the right way. All five in time: the bookcase in the Study opens.
-# Too late: they all swing back, and she hunts you.
+# The first turn starts the pocket watch. All five right in time: the bookcase
+# in the Study opens. Too late: they all swing back, and she hunts you.
+#
+# A candle can light under every portrait that looks the right way. That is a
+# big help, so it depends on the difficulty (Hetansh, 28 Dec): always on
+# Explore and Easy, on Normal only after you ran out of time once, never on Hard.
 extends Node3D
 
 const CREAK := preload("res://assets/audio/sfx/scares/creak.ogg")
@@ -37,6 +40,7 @@ var parts: Array[PuzzlePart] = []
 var flames: Array[Node3D] = []
 var home: Array[Transform3D] = []         # how each portrait hangs flat on the wall
 var solved := false
+var failed_once := false                  # ran out of time at least once
 var turning: Array[bool] = [false, false, false, false, false]
 
 
@@ -71,6 +75,11 @@ func knows_how() -> bool:
 	return GameState.has_read("ch3_family_tree")
 
 
+# Do the candles give the right ones away? (Explore, Easy, Normal, Hard)
+func candles_help() -> bool:
+	return GameState.by_difficulty(true, true, failed_once, false)
+
+
 func is_right(i: int) -> bool:
 	return way[i] == right_way[i]
 
@@ -85,7 +94,7 @@ func update_parts() -> void:
 		parts[i].hints.clear()
 		if not solved and knows_how() and not is_right(i):
 			parts[i].hints.append("portraits_right")
-		flames[i].visible = solved or (is_right(i) and knows_how())
+		flames[i].visible = solved or (is_right(i) and knows_how() and candles_help())
 
 
 func turn(i: int) -> void:
@@ -106,7 +115,7 @@ func turn(i: int) -> void:
 	get_tree().call_group("ghost", "hear_noise", portraits[i].global_position, noise_range)
 	await swing(i, 0.45)
 	update_parts()
-	if is_right(i) and not solved:
+	if is_right(i) and not solved and candles_help():
 		WorldSound.play(parts[i], LIGHT_UP, -10.0, 1.5)
 	for other in portraits.size():
 		if not is_right(other) or turning[other]:
@@ -146,6 +155,7 @@ func solve() -> void:
 func _on_time_ran_out(_task_name: String) -> void:
 	if solved or way == start_way:
 		return
+	failed_once = true
 	way.assign(start_way)
 	WorldSound.play(self, FALL_BACK, -4.0, 0.8)
 	for i in portraits.size():

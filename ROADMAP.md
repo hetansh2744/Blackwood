@@ -4,8 +4,12 @@
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
-**About 7–10 min of 180 min target** (22 Dec, measured: a first-time player took 7:06 on Easy). (Updated after every milestone, honestly.)
-Chapter 1 is playable from start to end (objectives, fuses, timed Fuse Box, ghost, ending), but it's well short of its 30–35 min target and needs more to do.
+**About 80 min of the 180 min target** (28 Dec, honest guess for a first-time player on Easy):
+- Chapter 1: 15-20 min (not measured with a new player since it grew)
+- Chapter 2: 22-26 min (Hetansh's estimate)
+- Chapter 3: about 40 min (Hetansh's own tests added up: 19 + 14 + 7, including three times being caught or hunted)
+
+Chapters 4 and 5 are not built yet.
 
 ---
 
@@ -254,7 +258,15 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Step 5 DONE 28 Dec, waiting for Hetansh's test: Portrait Alignment and the end of the chapter.** After reading the Family Tree, each of the five portraits can be turned to look at one of the other four. Signs under them tell you who they are (ring, soldier's cap, horse, daisy, walking stick). The first turn starts the watch: 150 s on Normal, 210 on Easy, 105 on Hard. A candle lights under each right one. Too late: they swing back and she hunts. Solved: a bookcase in the Study rolls aside, and stairs lead down. Walking down them ends the chapter ("To be continued" until Chapter 4 exists). Scripts: `portrait_puzzle.gd`, `bookcase_door.gd`. Test key 5 starts right before it.
 
-**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once). A run without being caught is shorter; not measured yet.
+**Hetansh's test, 28 Dec: portraits done on Easy in about 7 minutes, she hunted him once.** The candles made it a lot easier. Now they only help on Explore and Easy; on Normal they stay dark until you have run out of time once, and on Hard they never help. The watch and the ghost run at the same time: she can still find and hunt you during the puzzle.
+
+**Step 6 DONE 28 Dec, waiting for Hetansh's test: notes, relics, scares, the guide.**
+- **Relics 6, 7, 8 of 12** (built in code by `relic_model.gd`): Paper Boat (Library, upstairs, the corner with the blanket), Spinning Top (Schoolroom, on the desk that faces the wall), Tin Whistle (Guest Room, in the open suitcase).
+- **4 more notes:** The Captain's Book (Library, beside the boat), A Letter, Not Posted (Guest Room desk: Augusta's sister was going to take Edmund away on 10 November, the day after he died), The Governess's Last Report (Schoolroom desk), The Piano Tuner's Bill (Music Room).
+- **6 scares:** the piano plays by itself and stops with a bang when you come close; a book flies across the Library aisle; new words on the blackboard after the governess's letter; the bedroom mirror cracks after the letter on the dressing table; three knocks from inside the Guest Room wardrobe; and once you have the Bedroom key, the marble heads in the Gallery turn to face you while you look away.
+- **The guide:** 17 new lines (9 for the story, 3 for the relics, 5 when you are stuck). His last one, on the stairs, points to Chapter 4: "You'll find me, if you look."
+
+**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 7 min for the portraits. Together about 40 min on Easy. A run without being caught is shorter; not measured yet.
 
 **Decided by Hetansh, 28 Dec: being caught restarts the WHOLE chapter, on every difficulty, no checkpoints.** Keeping progress would take away the reason to hide, and a second try is much faster anyway because you know the answers. Saving can't be used to get round it: the save goes back to the start of the chapter too.
 

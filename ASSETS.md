@@ -157,7 +157,7 @@ The images in `references/` are for visual reference only. They are not used in 
 | Three slow knocks (one knock cut from "Knock on door #2") | `assets/audio/sfx/scares/three_knocks.ogg` | https://freesound.org/s/399665/ | SoundsForHim (Freesound) | CC0 | Chapter 2 scare |
 | Ball bounce, ball roll, sheet drop | `assets/audio/sfx/scares/` (ball_bounce, ball_roll, sheet_drop) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 scares |
 | Letter blocks, sheet figure | `letter_blocks.gd`, `sheet_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 2 |
-| Guide's voice, 38 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |
+| Guide's voice, 55 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |
 | GothicBed_01 (model) | `assets/models/GothicBed_01/` | https://polyhaven.com/a/GothicBed_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
 | ornate_mirror_01 (model) | `assets/models/ornate_mirror_01/` | https://polyhaven.com/a/ornate_mirror_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
 | marble_bust_01 (model) | `assets/models/marble_bust_01/` | https://polyhaven.com/a/marble_bust_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
@@ -181,3 +181,8 @@ The images in `references/` are for visual reference only. They are not used in 
 | Bookcases and books, four-poster bed frame, library ladder, Augusta's diaries, alcove bench, stone flowers, letter drawer | `bookcase.gd`, `four_poster_bed.tscn`, `diary_book.gd`, `alcove_bench.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |
 | standing_chalkboard_01 (model) | `assets/models/standing_chalkboard_01/` | https://polyhaven.com/a/standing_chalkboard_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
 | Grand piano, writing desk, school desks, suitcases, music stands | `grand_piano.gd`, `writing_desk.tscn`, `chapter3_westwing.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |
+| Paper boat, spinning top, tin whistle, cracks in the mirror | `relic_model.gd`, `mirror_crack_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 3 |
+| Lullaby on the piano, piano bang | `assets/audio/sfx/scares/piano_lullaby.ogg`, `piano_slam.ogg` | One note of https://freesound.org/s/868544/, played at other pitches; the tune is our own | Sadiquecat (Freesound) | CC0 | Music Room scare, Chapter 3 |
+| Chalk on a blackboard | `assets/audio/sfx/scares/chalk_write.ogg` | https://freesound.org/s/232420/ and https://freesound.org/s/447925/ | lezaarth, Breviceps (Freesound) | CC0 | Blackboard scare, Chapter 3 |
+| Glass cracking | `assets/audio/sfx/scares/mirror_crack.ogg` | https://freesound.org/s/806423/ | Sanderboah (Freesound) | CC0 | Mirror scare, Chapter 3 |
+| Book hitting the floor | `assets/audio/sfx/scares/book_slam.ogg` | https://freesound.org/s/484906/ | SpaceJoe (Freesound) | CC0 | Flying book scare, Chapter 3 |
