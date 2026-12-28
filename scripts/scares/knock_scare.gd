@@ -16,18 +16,25 @@ const KNOCK_GAP := 1.5                   # seconds between two knocks in the sou
 @export var shaking: Node3D              # may stay empty
 
 
-func scare(_player: Node) -> void:
+func scare(player: Node) -> void:
 	await get_tree().create_timer(wait_first, false).timeout
 	play_sound_at(KNOCKS, $From.global_position, volume_db, 30.0)
 	for i in 3:
 		jolt(1.0)
 		await get_tree().create_timer(KNOCK_GAP, false).timeout
-	# A long pause, just enough to think it's over. Then the handle.
-	await get_tree().create_timer(2.5, false).timeout
+	await after_knocks(player)
+	if not is_inside_tree():
+		return
 	play_sound_at(LOCKED, $From.global_position, volume_db - 6.0, 20.0)
 	for i in 4:
 		jolt(0.4)
 		await get_tree().create_timer(0.13, false).timeout
+
+
+# A long pause, just enough to think it's over. Then the handle.
+# (wardrobe_eye_scare.gd does something else here.)
+func after_knocks(_player: Node) -> void:
+	await get_tree().create_timer(2.5, false).timeout
 
 
 # One bump: it leans towards you very fast, and rocks back to where it was.

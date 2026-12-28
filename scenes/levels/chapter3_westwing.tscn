@@ -1,4 +1,4 @@
-[gd_scene load_steps=746 format=3]
+[gd_scene load_steps=747 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -111,21 +111,22 @@
 [ext_resource type="Script" path="res://scripts/scares/flying_book_scare.gd" id="109_flying_book_"]
 [ext_resource type="Script" path="res://scripts/scares/chalk_scare.gd" id="110_chalk_scare"]
 [ext_resource type="Script" path="res://scripts/scares/mirror_crack_scare.gd" id="111_mirror_crack"]
-[ext_resource type="Script" path="res://scripts/scares/knock_scare.gd" id="112_knock_scare"]
-[ext_resource type="Script" path="res://scripts/scares/turning_busts_scare.gd" id="113_turning_bust"]
-[ext_resource type="Script" path="res://scripts/puzzles/music_page.gd" id="114_music_page"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="115_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="116_door_link"]
-[ext_resource type="Script" path="res://scripts/interactables/iron_gate.gd" id="117_iron_gate"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="118_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="119_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="120_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="121_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="122_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="123_hud"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="124_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="125_chapter3"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="126_world_qualit"]
+[ext_resource type="Script" path="res://scripts/scares/watching_eye.gd" id="112_watching_eye"]
+[ext_resource type="Script" path="res://scripts/scares/wardrobe_eye_scare.gd" id="113_wardrobe_eye"]
+[ext_resource type="Script" path="res://scripts/scares/turning_busts_scare.gd" id="114_turning_bust"]
+[ext_resource type="Script" path="res://scripts/puzzles/music_page.gd" id="115_music_page"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="116_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="117_door_link"]
+[ext_resource type="Script" path="res://scripts/interactables/iron_gate.gd" id="118_iron_gate"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="119_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="120_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="121_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="122_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="123_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="124_hud"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="125_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="126_chapter3"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="127_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_16_0p1_20"]
 size = Vector3(16, 0.1, 20)
@@ -2160,7 +2161,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch3")
-script = ExtResource("126_world_qualit")
+script = ExtResource("127_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("27_house_rooms")
@@ -13894,12 +13895,18 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.5, 1.91, -1.2)
 script = ExtResource("111_mirror_crack")
 collision_layer = 0
 
-[node name="WardrobeKnock" type="Area3D" parent="Scares" node_paths=PackedStringArray("shaking")]
+[node name="WardrobeEye" type="Node3D" parent="House/GuestRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 1.12, -10.215)
+script = ExtResource("112_watching_eye")
+
+[node name="WardrobeKnock" type="Area3D" parent="Scares" node_paths=PackedStringArray("shaking", "gap", "eye")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1, -8.2)
-script = ExtResource("112_knock_scare")
+script = ExtResource("113_wardrobe_eye")
 collision_layer = 0
 volume_db = 7.0
 shaking = NodePath("../../House/GuestRoom/GuestWardrobe/Model")
+gap = NodePath("../../House/GuestRoom/GuestWardrobe/Model/DoorGap")
+eye = NodePath("../../House/GuestRoom/WardrobeEye")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WardrobeKnock"]
 shape = SubResource("S_3p2_2_3")
@@ -13909,7 +13916,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.2, -2.3)
 
 [node name="BustsTurn" type="Area3D" parent="Scares" node_paths=PackedStringArray("busts_in")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 1, -13)
-script = ExtResource("113_turning_bust")
+script = ExtResource("114_turning_bust")
 collision_layer = 0
 play_once = false
 busts_in = NodePath("../../House/PortraitGallery")
@@ -13919,7 +13926,7 @@ shape = SubResource("S_18p6_2_3p6")
 
 [node name="MusicPage1" type="Area3D" parent="Items"]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, 10.75, 0.004, -9.85)
-script = ExtResource("114_music_page")
+script = ExtResource("115_music_page")
 number = 1
 title = "Torn Music, a Tall Candle"
 hint_area = "Something is lying on the floor of the Guest Room, by the wardrobe."
@@ -13931,7 +13938,7 @@ shape = SubResource("Shape_page")
 
 [node name="MusicPage2" type="Area3D" parent="Items"]
 transform = Transform3D(-0.95534, 0, -0.29552, 0, 1, 0, 0.29552, 0, -0.95534, 22.35, 0.972, -6.4)
-script = ExtResource("114_music_page")
+script = ExtResource("115_music_page")
 number = 2
 title = "Torn Music, Half a Candle"
 hint_area = "Somebody left a page on top of the toy cupboard in the Schoolroom."
@@ -13943,7 +13950,7 @@ shape = SubResource("Shape_page")
 
 [node name="MusicPage3" type="Area3D" parent="Items"]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 12, 0.018, -13.9)
-script = ExtResource("114_music_page")
+script = ExtResource("115_music_page")
 number = 3
 title = "Torn Music, a Candle Stub"
 hint_area = "There are loose pages on the floor of the Music Room. One of them is torn."
@@ -14025,7 +14032,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, -10.6)
 [node name="Point21" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -13.2)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("115_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("116_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -12.6)
 first_wait = 60.0
 patrol_points = NodePath("../GhostPatrol")
@@ -14034,21 +14041,21 @@ indoors = true
 [node name="DoorLinks" type="Node3D" parent="."]
 
 [node name="BedroomDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
-script = ExtResource("116_door_link")
+script = ExtResource("117_door_link")
 start_position = Vector3(-15, 0, -11.75)
 end_position = Vector3(-15, 0, -10.25)
 door = NodePath("../../Doors/BedroomDoor")
 patrol_points = [NodePath("../../GhostPatrol/Point9"), NodePath("../../GhostPatrol/Point10"), NodePath("../../GhostPatrol/Point11")]
 
 [node name="BedroomBalconyDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door")]
-script = ExtResource("116_door_link")
+script = ExtResource("117_door_link")
 start_position = Vector3(-8.75, 0, -6)
 end_position = Vector3(-7.25, 0, -6)
 door = NodePath("../../Doors/BedroomBalconyDoor")
 patrol_points = []
 
 [node name="StudyDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
-script = ExtResource("116_door_link")
+script = ExtResource("117_door_link")
 start_position = Vector3(-26.25, 0, -13)
 end_position = Vector3(-27.75, 0, -13)
 door = NodePath("../../Doors/StudyDoor")
@@ -14056,7 +14063,7 @@ patrol_points = [NodePath("../../GhostPatrol/Point12"), NodePath("../../GhostPat
 
 [node name="EastGate" type="StaticBody3D" parent="Doors" groups=["see_through"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.84, 0.02, -17)
-script = ExtResource("117_iron_gate")
+script = ExtResource("118_iron_gate")
 locked = true
 key_id = "gate_key"
 use_up_key = true
@@ -14064,28 +14071,28 @@ locked_message = "Locked. A brass plate says: The boy's rooms. Not after dark."
 hint_area = "There is an iron gate on the far side of the stairs."
 
 [node name="EastGateLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
-script = ExtResource("116_door_link")
+script = ExtResource("117_door_link")
 start_position = Vector3(7, 0, -17.75)
 end_position = Vector3(7, 0, -16.25)
 door = NodePath("../../Doors/EastGate")
 patrol_points = [NodePath("../../GhostPatrol/Point15"), NodePath("../../GhostPatrol/Point16"), NodePath("../../GhostPatrol/Point17"), NodePath("../../GhostPatrol/Point18"), NodePath("../../GhostPatrol/Point19"), NodePath("../../GhostPatrol/Point20"), NodePath("../../GhostPatrol/Point21")]
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("118_tension_musi")
+script = ExtResource("119_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("119_stingers")
+script = ExtResource("120_stingers")
 
-[node name="Player" parent="." instance=ExtResource("120_player")]
+[node name="Player" parent="." instance=ExtResource("121_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.04, -16.2)
 
-[node name="PauseMenu" parent="." instance=ExtResource("121_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("122_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("122_debug_keys")
+script = ExtResource("123_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("123_hud")]
+[node name="HUD" parent="." instance=ExtResource("124_hud")]
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("124_objective_tr")
-chapter = ExtResource("125_chapter3")
+script = ExtResource("125_objective_tr")
+chapter = ExtResource("126_chapter3")
