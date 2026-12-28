@@ -4,10 +4,10 @@
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
-**About 80 min of the 180 min target** (28 Dec, honest guess for a first-time player on Easy):
+**About 90 min of the 180 min target** (28 Dec, honest guess for a first-time player on Easy):
 - Chapter 1: 15-20 min (not measured with a new player since it grew)
 - Chapter 2: 22-26 min (Hetansh's estimate)
-- Chapter 3: about 40 min (Hetansh's own tests added up: 19 + 14 + 7, including three times being caught or hunted), without the lullaby puzzle, which came later and isn't timed yet
+- Chapter 3: about 52 min (Hetansh's own tests on Easy added up: 19 + 14 + 12 + 7, including the times he was caught or hunted). The 12 is the lullaby puzzle: about 7 min for the puzzle, the rest from being caught on the way to the Study
 
 Chapters 4 and 5 are not built yet.
 
@@ -268,7 +268,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Lullaby puzzle DONE 28 Dec (Hetansh chose "Yes, Edmund's lullaby"), waiting for his test.** The east side is shut by an iron gate at first. The fireplace in the Master Bedroom now gives the Iron Gate Key instead of the Study key. Each of the three east rooms has a torn page with three letters and a candle drawn on it; the candle burns down, which gives the order (tall, half, stub): A C E, D C B, C A E. Seven piano keys have paper letters. A wrong note after three right ones growls, and you start again. She hears every note within 9 m. After the last note the piano plays on by itself, a drawer under the keys opens (Study key), and she comes from wherever she is: about 25 s in our test, and the curtain in the Music Room is safe. Augusta starts behind the gate and slips out to your side after 50 to 65 s. She now only jumps to places she can really walk from. New order: Library, Bedroom, gate, lullaby, Study, portraits. Scripts: `iron_gate.gd`, `music_page.gd`, `lullaby_piano.gd`. Test key 6 starts with the gate key in your bag. Found while testing: she could get wedged on a door frame or a railing for many seconds (all chapters). Fixed: she steers to the middle of a doorway and steps away from corners. The 4 guide lines for it make 59 in total.
 
-**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 7 min for the portraits. Together about 40 min on Easy. A run without being caught is shorter; not measured yet.
+**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 12 min for the lullaby (caught once), 7 min for the portraits. Together about 52 min on Easy. A run without being caught is shorter; not measured yet.
 
 **Decided by Hetansh, 28 Dec: being caught restarts the WHOLE chapter, on every difficulty, no checkpoints.** Keeping progress would take away the reason to hide, and a second try is much faster anyway because you know the answers. Saving can't be used to get round it: the save goes back to the start of the chapter too.
 
