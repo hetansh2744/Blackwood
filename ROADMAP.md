@@ -195,7 +195,7 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
    - **DONE 27 Dec: bats** (Hetansh: "make it yourself, scary, not cute"). `bat.tscn` + `bat_swarm_scare.gd`: a swarm bursts from the Dining Room fireplace, and a smaller one from the back of the Conservatory in Chapter 1. Idea offered: three slow knocks from inside a room, nobody there.
 2. **The ghost indoors. DONE 27 Dec, waiting for Hetansh's test.** `indoors` switch in `ghost_ai.gd`: she patrols all 10 rooms, opens doors and closes them behind her (throws them open in a hunt), and her distances are 60% of outside (she kills from 5.4 m on Normal, 3.6 m on Easy). No blinking ahead of you indoors. She starts in the Cook's Bedroom and waits 40 s. Her map: `tools/bake_chapter2_navmesh.gd` (run again after moving walls or furniture). **Footsteps you can hear coming** (both chapters): a heavy foot on wood/stone/gravel plus her dress dragging, muffled when a wall is between you, clear when she's in your room. Timer hunts come with the clock puzzle.
    - **Fairness, 27 Dec (Hetansh: Easy felt right; worried about Normal/Hard sight and teleports). DONE:** inside, nobody is seen from farther than 11 m with the flashlight on / 6.5 m off (`indoor_max_sight`; before, Hard used the outdoor 16 / 9 m). Easy 9 / 4 and Normal 9 / 5 stay. Teleports go through `is_fair_spot()`: at least 15 m away outside; inside at least 10 m, behind a wall, and a real 13 m walk. After one she can't start a hunt for 8 s. Exceptions: the harmless "behind you" scare, and the chase itself (after the 4-second warning).
-3. **Three crests open the staircase. DONE 27 Dec, waiting for Hetansh's test.** The chapter can now be played to its end (go up the stairs = chapter complete; Chapter 3 isn't built).
+3. **Three crests open the staircase. DONE 27 Dec, waiting for Hetansh's test.** The chapter can now be played to its end (go up the stairs = chapter complete; Chapter 3 only has its rooms so far).
    - **Playtest 27 Dec (Hetansh's log):** first full run on Explore ~14 min (stopped by the bell bug), speed run on Normal 14:00 with 5 hunts survived. Chapter 2 is really ~15-20 min for a new player so far.
    - **Rare crash fixed 27 Dec:** Godot could crash in its audio mixer when one-shot sounds made and deleted speakers. `world_sound.gd` now reuses 24 speakers; use it for every short sound.
    - **Moon crest** (Dining Room, `serving_covers.gd`): three silver covers; "How to Lay Her Table" says hers is by the fire. A wrong one clatters and she hears it.
@@ -208,7 +208,7 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
    - **3 new scares:** `ball_scare.gd` (foyer, after the first crest), `sheet_scare.gd` (somebody under a sheet in the Laundry), `knock_scare.gd` (three slow knocks behind the locked service stair door in the Kitchen).
 5. Playtest and tune.
 
-### Chapter 3 plan: West Wing & Library (proposed 27 Dec, waiting for Hetansh's OK)
+### Chapter 3 plan: West Wing & Library (Hetansh, 27 Dec: "plan looks okay")
 Goal: ~45 min for a first-time player. The five rooms of the design doc, no extra ones: Upper Balcony, Portrait Gallery, Two-Storey Library, Master Bedroom, Private Study.
 
 **The way through**
@@ -218,11 +218,19 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc, no extr
 4. **Private Study:** her husband's desk, a combination drawer, and the second half: who stood next to whom.
 5. **★ Portrait Alignment (timed, ~2.5 min):** turn every portrait so it looks at the person it loved. Right: the Study bookcase swings open on the stairs down to the basement (end of the chapter). Out of time: she hunts.
 
+**The tasks in detail (described to Hetansh 27 Dec; NOT built yet, he can still change them)**
+- Library (~12 min): the ladder squeaks (she can hear it) and reaches the upper floor in one place. Four diaries have pictures on their spines: ring, cradle, soldier's cap, candle. In the order of her life they open the alcove (Bedroom key).
+- Bedroom (~8 min): three carved flowers on the fireplace, set from a letter about her wedding bouquet. Wrong = soot and noise. Right = the Study key.
+- Study (~8 min): a desk drawer with a 4-letter lock; the word is in her husband's war letters. Inside: a family tree with the names burned out.
+- Gallery (2.5 min, timed): know the five portraits by the ring, the cap and the toy horse. Turn each to face the person it loved; a candle lights under each right one.
+
 **Hiding (design doc):** under the four-poster bed, the bedroom wardrobe, the library alcove. Plus one more in the Gallery (behind a curtain), because it is one long corridor.
 
 **Story: who Augusta was.** Proposed: her husband went to the war in 1917, the year Edmund was born, and never came home. Edmund was all she had left. One portrait shows two sisters, and the other sister is the player's family.
 
 **Relics:** 3 (makes 8 of 12). Then 2 in Chapter 4 and 2 in Chapter 5.
+
+**Step 1 DONE 28 Dec, waiting for Hetansh's test:** all five rooms can be walked through (debug key 3). No ghost, locks or puzzles yet. The upper walkway of the Library can be seen but not reached until the ladder works (step 3). The balcony looks down on the same foyer as Chapter 2. Rooms are made by `chapter3_westwing.tscn`, books by `bookcase.gd`, her future map by `tools/bake_chapter3_navmesh.gd`.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 

@@ -158,3 +158,24 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ball bounce, ball roll, sheet drop | `assets/audio/sfx/scares/` (ball_bounce, ball_roll, sheet_drop) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 scares |
 | Letter blocks, sheet figure | `letter_blocks.gd`, `sheet_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 2 |
 | Guide's voice, 38 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |
+| GothicBed_01 (model) | `assets/models/GothicBed_01/` | https://polyhaven.com/a/GothicBed_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| ornate_mirror_01 (model) | `assets/models/ornate_mirror_01/` | https://polyhaven.com/a/ornate_mirror_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| marble_bust_01 (model) | `assets/models/marble_bust_01/` | https://polyhaven.com/a/marble_bust_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| Ottoman_01 (model) | `assets/models/Ottoman_01/` | https://polyhaven.com/a/Ottoman_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| Sofa_01 (model) | `assets/models/Sofa_01/` | https://polyhaven.com/a/Sofa_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| ClassicNightstand_01 (model) | `assets/models/ClassicNightstand_01/` | https://polyhaven.com/a/ClassicNightstand_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| GreenChair_01 (model) | `assets/models/GreenChair_01/` | https://polyhaven.com/a/GreenChair_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| brass_vase_01 (model) | `assets/models/brass_vase_01/` | https://polyhaven.com/a/brass_vase_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| antique_ceramic_vase_01 (model) | `assets/models/antique_ceramic_vase_01/` | https://polyhaven.com/a/antique_ceramic_vase_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| standing_picture_frame_01 (model) | `assets/models/standing_picture_frame_01/` | https://polyhaven.com/a/standing_picture_frame_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| fancy_picture_frame_02 (model) | `assets/models/fancy_picture_frame_02/` | https://polyhaven.com/a/fancy_picture_frame_02 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| vintage_oil_lamp (model) | `assets/models/vintage_oil_lamp/` | https://polyhaven.com/a/vintage_oil_lamp | Poly Haven | CC0 | Furniture, Chapter 3 |
+| round_wooden_table_01 (model) | `assets/models/round_wooden_table_01/` | https://polyhaven.com/a/round_wooden_table_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| Portrait "mother" | `assets/textures/paintings/portrait_mother.jpg` | https://www.metmuseum.org/art/collection/search/436000 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "soldier" | `assets/textures/paintings/portrait_soldier.jpg` | https://www.metmuseum.org/art/collection/search/435631 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "boy" | `assets/textures/paintings/portrait_boy.jpg` | https://www.metmuseum.org/art/collection/search/436546 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "sister" | `assets/textures/paintings/portrait_sister.jpg` | https://www.metmuseum.org/art/collection/search/436703 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "grandfather" | `assets/textures/paintings/portrait_grandfather.jpg` | https://www.metmuseum.org/art/collection/search/436852 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "old_man" | `assets/textures/paintings/portrait_old_man.jpg` | https://www.metmuseum.org/art/collection/search/437504 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
+| Portrait "bonnet" | `assets/textures/paintings/portrait_bonnet.jpg` | https://www.metmuseum.org/art/collection/search/437503 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened) |
+| Bookcases and books, four-poster bed frame, library ladder | `bookcase.gd`, `four_poster_bed.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |

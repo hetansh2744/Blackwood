@@ -74,7 +74,7 @@ func point_on_sheet(ring: int, side: int) -> Vector3:
 	radius *= 1.0 + depth * (sin(angle * 9.0) + 0.5 * sin(angle * 5.0 + 1.3))
 	if is_heap:
 		radius = OUTLINE[ring].y * (1.0 + 0.16 * sin(angle * 2.0 + 0.7) + 0.1 * sin(angle * 3.0 + height * 4.0) + 0.05 * sin(angle * 7.0))
-		height *= 1.0 + 0.5 * sin(angle * 4.0 + height * 9.0)      # crumpled
+		height *= 1.0 + 0.2 * sin(angle * 3.0 + 1.0)      # crumpled (small, so no fold cuts through another)
 	# Shoulders are wider than they are deep.
 	var wide := 1.35 if height > 0.9 and height < 1.45 else (1.15 if height < 0.9 else 1.0)
 	return Vector3(cos(angle) * radius * wide, height, sin(angle) * radius)

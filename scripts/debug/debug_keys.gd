@@ -72,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			GameState.completed_chapters.append(GameState.current_chapter)
 			GameState.current_chapter += 1
 			print("Debug: now on chapter ", GameState.current_chapter)
-		KEY_1, KEY_2:
+		KEY_1, KEY_2, KEY_3:
 			jump_to_chapter(event.physical_keycode - KEY_0)
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))

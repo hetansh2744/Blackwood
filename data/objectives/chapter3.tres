@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
+[ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("2_objective")
+text = "Search the West Wing"
+complete_on = "explored:west_wing"
+count = 4
+
+[sub_resource type="Resource" id="Objective_9"]
+script = ExtResource("2_objective")
+text = "Find the way down to the basement"
+complete_on = "reached:BasementStairs"
+count = 1
+
+[resource]
+script = ExtResource("1_chapter")
+chapter_title = "Chapter 3: West Wing & Library"
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_9")])

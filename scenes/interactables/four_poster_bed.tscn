@@ -1,0 +1,338 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/red_velvet.tres" id="red_velvet"]
+[ext_resource type="Material" path="res://assets/materials/interior/old_linen.tres" id="old_linen"]
+[ext_resource type="Material" path="res://assets/materials/interior/dark_oak.tres" id="dark_oak"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="bed"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 2.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.13, 0.08, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.08, 0.1, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.03, 0.26, 2.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(1.9, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(1.86, 0.26, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(1.9, 0.03, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.05, 2, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.115, 2.1, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(1.95, 0.5, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(0.12, 2.4, 0.12)
+
+[node name="FourPosterBed" type="StaticBody3D"]
+script = ExtResource("hide")
+prompt_text = "Hide under the bed"
+hide_prompt = "Hide under the bed"
+look_yaw_limit = 35
+look_pitch_limit = 8
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("merge")
+
+[node name="Post" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.2, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("CylinderMesh_1")
+
+[node name="PostFoot" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.35, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_2")
+
+[node name="PostTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.42, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Post2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.2, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("CylinderMesh_1")
+
+[node name="PostFoot2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.35, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_2")
+
+[node name="PostTop2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.42, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Post3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.2, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("CylinderMesh_1")
+
+[node name="PostFoot3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.35, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_2")
+
+[node name="PostTop3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.42, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Post4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.2, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("CylinderMesh_1")
+
+[node name="PostFoot4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.35, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_2")
+
+[node name="PostTop4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.42, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Tester" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.36, 0)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Valance" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 2.2, 0)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Tester2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.36, 0)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Valance2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 2.2, 0)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_5")
+
+[node name="TesterEnd" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.36, -1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_6")
+
+[node name="ValanceEnd" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_7")
+
+[node name="TesterEnd2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.36, 1.2)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_6")
+
+[node name="ValanceEnd2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_7")
+
+[node name="Canopy" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.43, 0)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Drape" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 1.25, -1.11)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.25, -1.01)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 1.25, -0.91)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.25, -0.81)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 1.25, 1.11)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.25, 1.01)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape7" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 1.25, -1.11)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape8" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, -1.01)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape9" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 1.25, -0.91)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape10" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, -0.81)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape11" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 1.25, 1.11)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Drape12" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, 1.01)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_9")
+
+[node name="HeadDrape" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.753, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.646, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.539, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.432, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.325, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape7" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.218, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape8" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.111, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape9" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape10" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape11" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape12" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.317, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape13" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.424, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape14" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.531, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape15" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.638, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape16" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745, 1.25, -1.25)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="HeadDrape17" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.852, 1.25, -1.22)
+material_override = ExtResource("red_velvet")
+mesh = SubResource("BoxMesh_10")
+
+[node name="Bed" parent="." instance=ExtResource("bed")]
+transform = Transform3D(1.18, 0, 0, 0, 1.0, 0, 0, 0, 1.12, -0.04, 0, 0.03)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.2, -1.2)
+shape = SubResource("BoxShape3D_12")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.2, 1.2)
+shape = SubResource("BoxShape3D_12")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.2, -1.2)
+shape = SubResource("BoxShape3D_12")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.2, 1.2)
+shape = SubResource("BoxShape3D_12")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.3, 0.2, 0.2)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.55, 0, 0.3)

@@ -21,6 +21,7 @@ signal inventory_changed
 const CHAPTER_LEVELS := {
 	1: "res://scenes/levels/chapter1_grounds.tscn",
 	2: "res://scenes/levels/chapter2_house.tscn",
+	3: "res://scenes/levels/chapter3_westwing.tscn",
 }
 
 # Which chapter the player is on (1 to 5, from the design doc).
