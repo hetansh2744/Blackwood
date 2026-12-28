@@ -3,7 +3,7 @@
 # in the editor), never in the exported game, because of OS.is_debug_build().
 #
 #   N = go to the next chapter (pretend we finished one)
-#   1 / 2 = jump straight to the start of Chapter 1 / Chapter 2
+#   1 / 2 / 3 = jump straight to the start of that chapter
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -13,6 +13,7 @@
 #   G = make the ghost appear behind you ("behind you" scare)
 #       (was J, which now opens the journal)
 #   X = switch the ghost OFF / back ON (for testing objectives in peace)
+#   B = speed test: what makes the game slow here? (speed_test.gd)
 #   T = start a 20-second test timer (pocket watch); press again to stop it
 #
 # PLAYTEST LOG: in debug runs, every game event (picking things up, doors,
@@ -26,6 +27,7 @@ const LOG_PATH := "user://playtest_log.txt"
 func _ready() -> void:
 	if not OS.is_debug_build():
 		return
+	add_child(preload("res://scripts/debug/speed_test.gd").new())
 	log_line("--- level loaded: chapter %d, %s, caught %d times so far" % [
 		GameState.current_chapter, GameState.difficulty_name(), GameState.times_caught])
 	GameState.event_reported.connect(log_line)

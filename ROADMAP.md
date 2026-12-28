@@ -234,7 +234,9 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Hetansh's walk-through, 28 Dec:** likes the design, sounds and lighting. Fixed: wall trim through the bedroom mirror; more hiding spots (Study desk, curtains in the Library, the Gallery and on the Balcony); Medium quality made lighter (he had 44 FPS in the Bedroom).
 
-**The east side (Hetansh chose "yes, three new rooms", 28 Dec). Rooms DONE, waiting for his walk-through:** Music Room (grand piano from `grand_piano.gd`), Guest Room and Edmund's Schoolroom. The three rooms form a loop, so you can circle round her. Each has a hiding spot. Later the iron gates on the stairs keep this side shut until about halfway through the chapter. The new puzzle for it is still to be proposed to Hetansh. Aim: 10 to 15 more minutes (not tested).
+**The east side (Hetansh chose "yes, three new rooms", 28 Dec). Rooms DONE, waiting for his walk-through:** Music Room (grand piano from `grand_piano.gd`), Guest Room and Edmund's Schoolroom. The three rooms form a loop, so you can circle round her. Each has a hiding spot. Later the iron gates on the stairs keep this side shut until about halfway through the chapter. The new puzzle for it is still to be proposed to Hetansh. Aim: 10 to 15 more minutes (not tested). 28 Dec: Hetansh likes the rooms; the height chart now looks like one and can be read, and the fireplaces have grates, logs and coals.
+
+**Speed (open):** 44 FPS in the Bedroom, then 34 in the Schoolroom, on Medium. Press **B** in the game for a speed test (`speed_test.gd`, debug only) that shows which effect costs most on his laptop. Tune Medium after his result; the target is 60.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
