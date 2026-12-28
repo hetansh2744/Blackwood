@@ -236,7 +236,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **The east side (Hetansh chose "yes, three new rooms", 28 Dec). Rooms DONE, waiting for his walk-through:** Music Room (grand piano from `grand_piano.gd`), Guest Room and Edmund's Schoolroom. The three rooms form a loop, so you can circle round her. Each has a hiding spot. Later the iron gates on the stairs keep this side shut until about halfway through the chapter. The new puzzle for it is still to be proposed to Hetansh. Aim: 10 to 15 more minutes (not tested). 28 Dec: Hetansh likes the rooms; the height chart now looks like one and can be read, and the fireplaces have grates, logs and coals.
 
-**Speed (open):** 44 FPS in the Bedroom, then 34 in the Schoolroom, on Medium. Press **B** in the game for a speed test (`speed_test.gd`, debug only) that shows which effect costs most on his laptop. Tune Medium after his result; the target is 60.
+**Speed:** 33 FPS in the Schoolroom on Medium (Hetansh's speed test, 28 Dec). SSAO alone cost 9 of 29 ms, fog/glow/lamp shadows under 1.5 ms each. Changed: SSAO only on High now; walls and floors use a cheaper material that looks the same (`flat_uv.gd`, all chapters); rooms further than next door are only drawn when their doorway is on screen. Waiting for his new numbers (key **B**). If it's still under 60, next: lower the Medium picture size from 85% to about 77%.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 

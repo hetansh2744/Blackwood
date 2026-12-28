@@ -2,8 +2,9 @@
 # Put this on a level's WorldEnvironment node. It switches the expensive
 # lighting effects on or off to match Settings > Graphics quality:
 #   Low    - fog and glow only
-#   Medium - + SSAO (soft contact shadows in corners) + volumetric fog
-#   High   - + SSIL (light bouncing off nearby surfaces) + SDFGI (global
+#   Medium - + volumetric fog
+#   High   - + SSAO (soft contact shadows in corners; it cost a third of every
+#            frame on Hetansh's laptop) + SSIL (light bouncing off nearby surfaces) + SDFGI (global
 #            illumination: light bouncing around the whole scene)
 #            + moonlight shadows (the moon is so dim they're subtle, but
 #            they cost a lot: every tree is drawn again into the shadow map)
@@ -24,16 +25,14 @@ func _ready() -> void:
 func apply() -> void:
 	var q: int = Settings.quality
 	var desktop := not OS.has_feature("web")
-	environment.ssao_enabled = desktop and q >= 1
+	environment.ssao_enabled = desktop and q >= 2
 	environment.volumetric_fog_enabled = desktop and q >= 1
 	environment.ssil_enabled = desktop and q >= 2
 	environment.sdfgi_enabled = desktop and q >= 2
 	environment.glow_enabled = true
-	# On Medium the shadows in corners and the fog are worked out more coarsely.
-	# You hardly see it in a house this dark, and a laptop gets more fps.
+	# On Medium the fog is worked out more coarsely. You hardly see it in a
+	# house this dark, and a laptop gets more fps.
 	if desktop:
-		var ssao := RenderingServer.ENV_SSAO_QUALITY_MEDIUM if q >= 2 else RenderingServer.ENV_SSAO_QUALITY_VERY_LOW
-		RenderingServer.environment_set_ssao_quality(ssao, true, 0.5, 2 if q >= 2 else 1, 50.0, 300.0)
 		var fog_cells := 64 if q >= 2 else 40
 		RenderingServer.environment_set_volumetric_fog_volume_size(fog_cells, fog_cells)
 	environment.tonemap_exposure = base_exposure * Settings.brightness

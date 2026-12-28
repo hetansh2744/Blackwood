@@ -33,13 +33,13 @@ static var paper: StandardMaterial3D
 func _ready() -> void:
 	var key := "%s %s %s %s %s %s" % [width, height, depth, shelves, variant, fullness]
 	if not made.has(key):
-		made[key] = [build_case(), build_books()]
+		made[key] = [FlatUV.flatten(build_case(), Transform3D.IDENTITY, WOOD), build_books()]
 	if paper == null:
 		paper = StandardMaterial3D.new()
 		paper.vertex_color_use_as_albedo = true   # use the corner colours
 		paper.vertex_color_is_srgb = false
 		paper.roughness = 0.75
-	add_mesh(made[key][0], WOOD)
+	add_mesh(made[key][0], FlatUV.cheap_material(WOOD))
 	add_mesh(made[key][1], paper)
 
 

@@ -75,6 +75,10 @@ func show_rooms() -> void:
 		for link in links:
 			if not is_link_open(link):
 				continue
+			# The rooms next door are always shown, because their light falls in
+			# here. Rooms behind THOSE only when their doorway is on screen.
+			if i > 0 and not is_on_screen(link):
+				continue
 			if link.a == visible_rooms[i] and not link.b in visible_rooms:
 				visible_rooms.append(link.b)
 			elif link.b == visible_rooms[i] and not link.a in visible_rooms:
@@ -83,6 +87,24 @@ func show_rooms() -> void:
 	for room in get_children():
 		if room.has_meta("bounds"):
 			room.visible = room in visible_rooms
+
+
+# Can the camera see any part of this doorway? A little slow to say no (half a
+# second), so nothing pops in and out when you turn your head quickly.
+func is_on_screen(link: Dictionary) -> bool:
+	var camera := get_viewport().get_camera_3d()
+	var middle: Vector3 = link.middle
+	var close := camera.global_position.distance_to(middle) < 2.5
+	# The frustum is the pyramid of space the camera sees: six planes. Something
+	# is outside when it's more than its own size beyond one of them.
+	var seen := true
+	for plane in camera.get_frustum():
+		if plane.distance_to(middle) > 1.8:
+			seen = false
+			break
+	if close or seen:
+		link["seen_until"] = now + 0.5
+	return now < link.get("seen_until", 0.0)
 
 
 func is_link_open(link: Dictionary) -> bool:

@@ -6,6 +6,8 @@
 # so that's hundreds of draw calls. Merged, all bars that share a material
 # become ONE mesh, so ONE draw call, and it looks exactly the same.
 #
+# It also swaps in cheaper materials that look the same (see flat_uv.gd).
+#
 # How to use: attach this script to a Node3D. When the level starts, every
 # MeshInstance3D below it is merged by material. The originals stay in the
 # scene file, so you can still see and edit them in the Godot editor.
@@ -46,8 +48,14 @@ func merge() -> void:
 	#    where it sits relative to this node, then make one new MeshInstance3D.
 	for material in by_material:
 		var list: Array = by_material[material]
+		var cheaper := FlatUV.can_flatten(material)     # see flat_uv.gd
 		if list.size() < 2:
-			continue   # nothing to gain
+			# Nothing to merge, but it can still get the cheaper material.
+			if cheaper:
+				var alone: MeshInstance3D = list[0]
+				alone.mesh = FlatUV.flatten(alone.mesh, alone.global_transform, material)
+				alone.material_override = FlatUV.cheap_material(material)
+			continue
 		var tool := SurfaceTool.new()
 		var casts_shadow := false
 		for mi in list:
@@ -61,6 +69,9 @@ func merge() -> void:
 		merged.name = "Merged"
 		merged.mesh = tool.commit()
 		merged.material_override = material
+		if cheaper:
+			merged.mesh = FlatUV.flatten(merged.mesh, global_transform, material)
+			merged.material_override = FlatUV.cheap_material(material)
 		if not casts_shadow:
 			merged.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(merged)

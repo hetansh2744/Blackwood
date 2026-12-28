@@ -65,8 +65,8 @@ func run() -> void:
 	env.volumetric_fog_enabled = fog
 
 	var ssao := env.ssao_enabled
-	env.ssao_enabled = false
-	lines.append(await measure("No corner shadows (SSAO)"))
+	env.ssao_enabled = not ssao        # Medium has it off, so there we try it ON
+	lines.append(await measure("No corner shadows (SSAO)" if ssao else "WITH corner shadows (SSAO)"))
 	env.ssao_enabled = ssao
 
 	var glow := env.glow_enabled
@@ -78,6 +78,10 @@ func run() -> void:
 		light.shadow_enabled = false
 	lines.append(await measure("No lamp shadows (%d lamps)" % lamps.size()))
 	for light in lamps:
+		light.visible = false
+	lines.append(await measure("None of those lamps at all"))
+	for light in lamps:
+		light.visible = true
 		light.shadow_enabled = true
 
 	var scale_now := screen.scaling_3d_scale
