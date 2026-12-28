@@ -76,8 +76,8 @@ func _physics_process(delta: float) -> void:
 func check_sight() -> bool:
 	if player.is_hidden:
 		# Hidden players are invisible... unless she watched them get in,
-		# and then only once she's near the hiding spot.
-		return saw_player_hide and global_position.distance_to(player.global_position) < hidden_find_range
+		# and then only once she's near the hiding spot, in the same room.
+		return saw_player_hide and global_position.distance_to(player.global_position) < hidden_find_range and is_watching_spot()
 
 	var eyes := global_position
 	var target: Vector3 = player.camera.global_position
@@ -144,14 +144,40 @@ func hear_noise(noise_position: Vector3, loudness: float) -> bool:
 
 
 func _on_player_hiding_changed(is_hidden: bool) -> void:
-	# If she saw you a moment ago (and was close and really looking, not just
-	# doing her "behind you" scare), she saw you climb in.
+	# She only knows where you hid if she was looking at you at that very
+	# moment, close by and in the same room (and not just doing her "behind
+	# you" scare). (Fix 28 Dec, Hetansh was caught while hidden: a glimpse half
+	# a second earlier used to count, even from the next room, and then she
+	# could grab you straight through the wall.)
 	var ghost := get_parent()
 	var close := global_position.distance_to(player.global_position) < saw_hide_range
 	var lurking: bool = ghost.state == ghost.State.LURK
 	# Hiding during your head start (while she screams) always works: it's your chance.
 	var screaming: bool = ghost.state == ghost.State.SCREAM
-	saw_player_hide = is_hidden and time_since_seen < 0.6 and close and not lurking and not screaming
+	saw_player_hide = is_hidden and can_see_player and close and not lurking and not screaming and is_watching_spot()
+	if is_hidden and not saw_player_hide:
+		can_see_player = false   # out of sight from this moment on
+
+
+# Is she in the same room as your hiding spot, with nothing between her eyes
+# and the open floor in front of it?
+func is_watching_spot() -> bool:
+	var front: Vector3 = player.hiding_spot.exit_point.global_position
+	# Inside the mansion: which room is she in, and which room are you in?
+	var house := get_tree().get_first_node_in_group("route_finder")
+	if house != null and house.room_at(global_position) != house.room_at(front + Vector3(0, 1.0, 0)):
+		return false
+	var query := PhysicsRayQueryParameters3D.create(global_position, front + Vector3(0, 1.3, 0))
+	query.collision_mask = 1
+	query.exclude = [player.get_rid()]
+	for attempt in 4:
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			return true
+		if not hit.collider.is_in_group("see_through"):
+			return false
+		query.exclude = query.exclude + [hit.rid]
+	return false
 
 
 ## She lost track of you (a hunt ended): forget that she saw you hide.
