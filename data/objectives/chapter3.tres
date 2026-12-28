@@ -1,15 +1,39 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
 
 [sub_resource type="Resource" id="Objective_1"]
 script = ExtResource("2_objective")
-text = "Search the upper floor"
+text = "Look around the upper floor"
 complete_on = "explored:upper_floor"
-count = 7
+count = 3
 
-[sub_resource type="Resource" id="Objective_9"]
+[sub_resource type="Resource" id="Objective_2"]
+script = ExtResource("2_objective")
+text = "Find Augusta's four diaries"
+complete_on = "picked:diary"
+count = 4
+
+[sub_resource type="Resource" id="Objective_3"]
+script = ExtResource("2_objective")
+text = "Put the diaries on the shelf, in the right order"
+complete_on = "alcove_open"
+count = 1
+
+[sub_resource type="Resource" id="Objective_4"]
+script = ExtResource("2_objective")
+text = "Search the secret alcove"
+complete_on = "picked:bedroom_key"
+count = 1
+
+[sub_resource type="Resource" id="Objective_5"]
+script = ExtResource("2_objective")
+text = "Unlock the Master Bedroom"
+complete_on = "unlocked:BedroomDoor"
+count = 1
+
+[sub_resource type="Resource" id="Objective_6"]
 script = ExtResource("2_objective")
 text = "Find the way down to the basement"
 complete_on = "reached:BasementStairs"
@@ -18,4 +42,4 @@ count = 1
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 3: West Wing & Library"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_9")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6")])

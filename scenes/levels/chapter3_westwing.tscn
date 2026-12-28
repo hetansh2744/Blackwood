@@ -1,4 +1,4 @@
-[gd_scene load_steps=661 format=3]
+[gd_scene load_steps=707 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -54,52 +54,60 @@
 [ext_resource type="Material" path="res://assets/materials/paintings/portrait_soldier.tres" id="52_portrait_sol"]
 [ext_resource type="Material" path="res://assets/materials/paintings/portrait_sister.tres" id="53_portrait_sis"]
 [ext_resource type="PackedScene" path="res://assets/models/marble_bust_01/marble_bust_01.gltf" id="54_marble_bust_"]
-[ext_resource type="PackedScene" path="res://assets/models/round_wooden_table_01/round_wooden_table_01.gltf" id="55_round_wooden"]
-[ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="56_vintage_oil_"]
-[ext_resource type="Material" path="res://assets/materials/paintings/portrait_old_man.tres" id="57_portrait_old"]
-[ext_resource type="PackedScene" path="res://assets/models/brass_vase_01/brass_vase_01.gltf" id="58_brass_vase_0"]
-[ext_resource type="Material" path="res://assets/materials/paintings/storm_coming.tres" id="59_storm_coming"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/four_poster_bed.tscn" id="60_four_poster_"]
-[ext_resource type="PackedScene" path="res://assets/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="61_ClassicNight"]
-[ext_resource type="PackedScene" path="res://assets/models/standing_picture_frame_01/standing_picture_frame_01.gltf" id="62_standing_pic"]
-[ext_resource type="PackedScene" path="res://assets/models/Sofa_01/Sofa_01.gltf" id="63_Sofa_01"]
-[ext_resource type="PackedScene" path="res://assets/models/Ottoman_01/Ottoman_01.gltf" id="64_Ottoman_01"]
-[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="65_ornate_mirro"]
-[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="66_painted_wood"]
-[ext_resource type="Material" path="res://assets/materials/paintings/portrait_bonnet.tres" id="67_portrait_bon"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/writing_desk.tscn" id="68_writing_desk"]
-[ext_resource type="PackedScene" path="res://assets/models/GothicCabinet_01/GothicCabinet_01.gltf" id="69_GothicCabine"]
-[ext_resource type="Script" path="res://scripts/environment/grand_piano.gd" id="70_grand_piano"]
-[ext_resource type="Material" path="res://assets/materials/paintings/rocky_coast.tres" id="71_rocky_coast"]
-[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="72_GothicBed_01"]
-[ext_resource type="Material" path="res://assets/materials/paintings/cottages.tres" id="73_cottages"]
-[ext_resource type="PackedScene" path="res://assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf" id="74_standing_cha"]
-[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="75_LaBelleAuror"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="76_low_cupboard"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="77_wooden_bucke"]
-[ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="78_Rockingchair"]
-[ext_resource type="Script" path="res://scripts/interactables/note.gd" id="79_note"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="80_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="81_echo_room"]
-[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="82_explore_area"]
-[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="83_storm"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="84_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="85_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="86_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="87_creak"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="88_night_ambien"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter3_navmesh.res" id="89_chapter3_nav"]
-[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="90_nav_region"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="91_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="92_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="93_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="94_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="95_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="96_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="97_hud"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="98_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="99_chapter3"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="100_world_qualit"]
+[ext_resource type="Script" path="res://scripts/puzzles/rolling_ladder.gd" id="55_rolling_ladd"]
+[ext_resource type="Script" path="res://scripts/puzzles/puzzle_part.gd" id="56_puzzle_part"]
+[ext_resource type="PackedScene" path="res://assets/models/round_wooden_table_01/round_wooden_table_01.gltf" id="57_round_wooden"]
+[ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="58_vintage_oil_"]
+[ext_resource type="Script" path="res://scripts/interactables/old_book.gd" id="59_old_book"]
+[ext_resource type="Material" path="res://assets/materials/paintings/portrait_old_man.tres" id="60_portrait_old"]
+[ext_resource type="PackedScene" path="res://assets/models/brass_vase_01/brass_vase_01.gltf" id="61_brass_vase_0"]
+[ext_resource type="Material" path="res://assets/materials/paintings/storm_coming.tres" id="62_storm_coming"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/alcove_bench.tscn" id="63_alcove_bench"]
+[ext_resource type="Script" path="res://scripts/puzzles/diary_shelf.gd" id="64_diary_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/four_poster_bed.tscn" id="65_four_poster_"]
+[ext_resource type="PackedScene" path="res://assets/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="66_ClassicNight"]
+[ext_resource type="PackedScene" path="res://assets/models/standing_picture_frame_01/standing_picture_frame_01.gltf" id="67_standing_pic"]
+[ext_resource type="PackedScene" path="res://assets/models/Sofa_01/Sofa_01.gltf" id="68_Sofa_01"]
+[ext_resource type="PackedScene" path="res://assets/models/Ottoman_01/Ottoman_01.gltf" id="69_Ottoman_01"]
+[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="70_ornate_mirro"]
+[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="71_painted_wood"]
+[ext_resource type="Material" path="res://assets/materials/paintings/portrait_bonnet.tres" id="72_portrait_bon"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/writing_desk.tscn" id="73_writing_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicCabinet_01/GothicCabinet_01.gltf" id="74_GothicCabine"]
+[ext_resource type="Script" path="res://scripts/environment/grand_piano.gd" id="75_grand_piano"]
+[ext_resource type="Material" path="res://assets/materials/paintings/rocky_coast.tres" id="76_rocky_coast"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="77_GothicBed_01"]
+[ext_resource type="Material" path="res://assets/materials/paintings/cottages.tres" id="78_cottages"]
+[ext_resource type="PackedScene" path="res://assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf" id="79_standing_cha"]
+[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="80_LaBelleAuror"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="81_low_cupboard"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="82_wooden_bucke"]
+[ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="83_Rockingchair"]
+[ext_resource type="Script" path="res://scripts/interactables/note.gd" id="84_note"]
+[ext_resource type="Script" path="res://scripts/puzzles/diary_pickup.gd" id="85_diary_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="86_item_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="87_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="88_echo_room"]
+[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="89_explore_area"]
+[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="90_storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="91_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="92_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="93_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="94_creak"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="95_night_ambien"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter3_navmesh.res" id="96_chapter3_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="97_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="98_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="99_door_link"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="100_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="101_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="102_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="103_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="104_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="105_hud"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="106_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="107_chapter3"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="108_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_16_0p1_20"]
 size = Vector3(16, 0.1, 20)
@@ -715,6 +723,45 @@ size = Vector3(6.96, 6, 0.1)
 [sub_resource type="BoxShape3D" id="S_6p96_7p2_0p1"]
 size = Vector3(6.96, 7.2, 0.1)
 
+[sub_resource type="BoxMesh" id="M_0p1_1p2_6p45"]
+size = Vector3(0.1, 1.2, 6.45)
+
+[sub_resource type="BoxMesh" id="M_0p1_6_6p45"]
+size = Vector3(0.1, 6, 6.45)
+
+[sub_resource type="BoxShape3D" id="S_0p1_7p2_6p45"]
+size = Vector3(0.1, 7.2, 6.45)
+
+[sub_resource type="BoxMesh" id="M_0p03_0p16_6p45"]
+size = Vector3(0.03, 0.16, 6.45)
+
+[sub_resource type="BoxMesh" id="M_0p04_0p08_6p45"]
+size = Vector3(0.04, 0.08, 6.45)
+
+[sub_resource type="BoxMesh" id="M_0p1_4p16_1p46"]
+size = Vector3(0.1, 4.16, 1.46)
+
+[sub_resource type="BoxShape3D" id="S_0p1_4p16_1p46"]
+size = Vector3(0.1, 4.16, 1.46)
+
+[sub_resource type="BoxMesh" id="M_0p1_1p2_4p09"]
+size = Vector3(0.1, 1.2, 4.09)
+
+[sub_resource type="BoxMesh" id="M_0p1_6_4p09"]
+size = Vector3(0.1, 6, 4.09)
+
+[sub_resource type="BoxShape3D" id="S_0p1_7p2_4p09"]
+size = Vector3(0.1, 7.2, 4.09)
+
+[sub_resource type="BoxMesh" id="M_0p03_0p16_4p09"]
+size = Vector3(0.03, 0.16, 4.09)
+
+[sub_resource type="BoxMesh" id="M_0p04_0p08_4p09"]
+size = Vector3(0.04, 0.08, 4.09)
+
+[sub_resource type="BoxMesh" id="M_0p09_0p14_12"]
+size = Vector3(0.09, 0.14, 12)
+
 [sub_resource type="BoxMesh" id="M_0p1_1p2_12"]
 size = Vector3(0.1, 1.2, 12)
 
@@ -729,9 +776,6 @@ size = Vector3(0.03, 0.16, 12)
 
 [sub_resource type="BoxMesh" id="M_0p04_0p08_12"]
 size = Vector3(0.04, 0.08, 12)
-
-[sub_resource type="BoxMesh" id="M_0p09_0p14_12"]
-size = Vector3(0.09, 0.14, 12)
 
 [sub_resource type="BoxMesh" id="M_1p7_2p5_0p02"]
 size = Vector3(1.7, 2.5, 0.02)
@@ -781,6 +825,36 @@ size = Vector3(10.8, 0.16, 1.6)
 [sub_resource type="BoxShape3D" id="S_10p8_0p16_1p6"]
 size = Vector3(10.8, 0.16, 1.6)
 
+[sub_resource type="BoxMesh" id="M_0p08_0p07_1p4"]
+size = Vector3(0.08, 0.07, 1.4)
+
+[sub_resource type="BoxMesh" id="M_0p04_0p04_1p4"]
+size = Vector3(0.04, 0.04, 1.4)
+
+[sub_resource type="BoxShape3D" id="S_0p08_1p05_1p4"]
+size = Vector3(0.08, 1.05, 1.4)
+
+[sub_resource type="BoxMesh" id="M_0p05_0p26_1p4"]
+size = Vector3(0.05, 0.26, 1.4)
+
+[sub_resource type="BoxMesh" id="M_0p02_0p92_0p02"]
+size = Vector3(0.02, 0.92, 0.02)
+
+[sub_resource type="BoxMesh" id="M_0p08_0p07_8"]
+size = Vector3(0.08, 0.07, 8)
+
+[sub_resource type="BoxMesh" id="M_0p04_0p04_8"]
+size = Vector3(0.04, 0.04, 8)
+
+[sub_resource type="BoxShape3D" id="S_0p08_1p05_8"]
+size = Vector3(0.08, 1.05, 8)
+
+[sub_resource type="BoxMesh" id="M_0p05_0p26_8"]
+size = Vector3(0.05, 0.26, 8)
+
+[sub_resource type="BoxMesh" id="M_0p05_0p26_0p9"]
+size = Vector3(0.05, 0.26, 0.9)
+
 [sub_resource type="BoxMesh" id="M_0p08_0p07_10p3"]
 size = Vector3(0.08, 0.07, 10.3)
 
@@ -792,9 +866,6 @@ size = Vector3(0.08, 1.05, 10.3)
 
 [sub_resource type="BoxMesh" id="M_0p05_0p26_10p3"]
 size = Vector3(0.05, 0.26, 10.3)
-
-[sub_resource type="BoxMesh" id="M_0p02_0p92_0p02"]
-size = Vector3(0.02, 0.92, 0.02)
 
 [sub_resource type="BoxMesh" id="M_10p8_0p07_0p08"]
 size = Vector3(10.8, 0.07, 0.08)
@@ -830,6 +901,12 @@ size = Vector3(1.4, 2.3, 0.44)
 [sub_resource type="BoxMesh" id="M_0p03_0p03_10p2"]
 size = Vector3(0.03, 0.03, 10.2)
 
+[sub_resource type="BoxShape3D" id="S_0p52_3p4_0p5"]
+size = Vector3(0.52, 3.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="S_0p92_1p05_0p1"]
+size = Vector3(0.92, 1.05, 0.1)
+
 [sub_resource type="BoxMesh" id="M_0p05_3p5_0p08"]
 size = Vector3(0.05, 3.5, 0.08)
 
@@ -839,20 +916,17 @@ size = Vector3(0.04, 0.12, 0.12)
 [sub_resource type="BoxMesh" id="M_0p42_0p035_0p07"]
 size = Vector3(0.42, 0.035, 0.07)
 
-[sub_resource type="BoxShape3D" id="S_0p5_3p4_0p52"]
-size = Vector3(0.5, 3.4, 0.52)
-
 [sub_resource type="BoxMesh" id="M_3p6_0p012_5"]
 size = Vector3(3.6, 0.012, 5)
 
 [sub_resource type="BoxShape3D" id="S_1p064_0p7638_1p064"]
 size = Vector3(1.064, 0.7638, 1.064)
 
-[sub_resource type="BoxMesh" id="M_0p17_0p035_0p24"]
-size = Vector3(0.17, 0.035, 0.24)
+[sub_resource type="BoxShape3D" id="S_0p22_0p1_0p28"]
+size = Vector3(0.22, 0.1, 0.28)
 
-[sub_resource type="BoxMesh" id="M_0p17_0p04_0p24"]
-size = Vector3(0.17, 0.04, 0.24)
+[sub_resource type="BoxMesh" id="M_0p17_0p036_0p24"]
+size = Vector3(0.17, 0.036, 0.24)
 
 [sub_resource type="QuadMesh" id="QP_2p2"]
 size = Vector2(0.8712, 1.1088)
@@ -873,6 +947,67 @@ rings = 1
 
 [sub_resource type="QuadMesh" id="Q_3"]
 size = Vector2(1.53, 1.11)
+
+[sub_resource type="BoxMesh" id="M_0p08_3p1_2p95"]
+size = Vector3(0.08, 3.1, 2.95)
+
+[sub_resource type="BoxShape3D" id="S_0p08_3p1_2p95"]
+size = Vector3(0.08, 3.1, 2.95)
+
+[sub_resource type="BoxMesh" id="M_0p94_3p1_0p08"]
+size = Vector3(0.94, 3.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="S_0p94_3p1_0p08"]
+size = Vector3(0.94, 3.1, 0.08)
+
+[sub_resource type="BoxMesh" id="M_0p98_0p1_3"]
+size = Vector3(0.98, 0.1, 3)
+
+[sub_resource type="BoxShape3D" id="S_0p98_0p1_3"]
+size = Vector3(0.98, 0.1, 3)
+
+[sub_resource type="BoxMesh" id="M_0p98_0p06_3"]
+size = Vector3(0.98, 0.06, 3)
+
+[sub_resource type="BoxMesh" id="M_0p18_0p03_0p7"]
+size = Vector3(0.18, 0.03, 0.7)
+
+[sub_resource type="CylinderMesh" id="C_0p013_0p013_0p1_8"]
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="C_0p013_0p013_0p06_8"]
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.06
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="M_0p36_0p48_0p36"]
+size = Vector3(0.36, 0.48, 0.36)
+
+[sub_resource type="BoxShape3D" id="S_0p36_0p48_0p36"]
+size = Vector3(0.36, 0.48, 0.36)
+
+[sub_resource type="BoxMesh" id="M_0p42_0p035_0p42"]
+size = Vector3(0.42, 0.035, 0.42)
+
+[sub_resource type="CylinderMesh" id="C_0p013_0p013_0p07_8"]
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.07
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="C_0p02_0p02_0p05_8"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.05
+radial_segments = 8
+rings = 1
 
 [sub_resource type="BoxMesh" id="M_11_0p1_10"]
 size = Vector3(11, 0.1, 10)
@@ -1869,6 +2004,9 @@ rings = 1
 [sub_resource type="BoxMesh" id="M_0p015_0p5_0p015"]
 size = Vector3(0.015, 0.5, 0.015)
 
+[sub_resource type="SphereShape3D" id="Shape_diary"]
+radius = 0.2
+
 [sub_resource type="BoxShape3D" id="S_15p7_4_19p7"]
 size = Vector3(15.7, 4, 19.7)
 
@@ -1933,7 +2071,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch3")
-script = ExtResource("100_world_qualit")
+script = ExtResource("108_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("27_house_rooms")
@@ -5476,6 +5614,11 @@ mesh = SubResource("M_1p38_0p16_0p3")
 
 [node name="BedroomDoor" parent="Doors" instance=ExtResource("25_house_door")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.49, 0.005, -11)
+locked = true
+key_id = "bedroom_key"
+use_up_key = true
+locked_message = "Locked. Somebody has scratched HERS above the keyhole."
+hint_area = "The only locked door off the gallery is hers."
 
 [node name="Trim13" type="MeshInstance3D" parent="House/PortraitGallery"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 1.06, -13.57)
@@ -6100,28 +6243,61 @@ material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_14_0p14_0p09")
 
 [node name="WallE" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 0.6, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 0.6, -23.775)
 material_override = ExtResource("2_wainscot")
-mesh = SubResource("M_0p1_1p2_12")
+mesh = SubResource("M_0p1_1p2_6p45")
 
 [node name="UpperE" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 4.2, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 4.2, -23.775)
 material_override = ExtResource("6_wallpaper_gr")
-mesh = SubResource("M_0p1_6_12")
+mesh = SubResource("M_0p1_6_6p45")
 
 [node name="WallE" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 3.6, -21)
-shape = SubResource("S_0p1_7p2_12")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 3.6, -23.775)
+shape = SubResource("S_0p1_7p2_6p45")
 
 [node name="SkirtE" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.115, 0.08, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.115, 0.08, -23.775)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p03_0p16_12")
+mesh = SubResource("M_0p03_0p16_6p45")
 
 [node name="RailE" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12, 1.2, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12, 1.2, -23.775)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p04_0p08_12")
+mesh = SubResource("M_0p04_0p08_6p45")
+
+[node name="LintelE" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 5.12, -19.82)
+material_override = ExtResource("6_wallpaper_gr")
+mesh = SubResource("M_0p1_4p16_1p46")
+
+[node name="LintelE" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 5.12, -19.82)
+shape = SubResource("S_0p1_4p16_1p46")
+
+[node name="WallE2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 0.6, -17.045)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p1_1p2_4p09")
+
+[node name="UpperE2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 4.2, -17.045)
+material_override = ExtResource("6_wallpaper_gr")
+mesh = SubResource("M_0p1_6_4p09")
+
+[node name="WallE2" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 3.6, -17.045)
+shape = SubResource("S_0p1_7p2_4p09")
+
+[node name="SkirtE2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.115, 0.08, -17.045)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p03_0p16_4p09")
+
+[node name="RailE2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12, 1.2, -17.045)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p04_0p08_4p09")
 
 [node name="CorniceE" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.145, 7.13, -21)
@@ -6522,7 +6698,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 1.5, -19.82)
 shape = SubResource("S_1p4_3_0p44")
 
 [node name="Bookcase18" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -19.82)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 0, -18.4)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3
@@ -6531,11 +6707,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase18" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 1.5, -19.82)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 1.5, -18.4)
 shape = SubResource("S_1p4_3_0p44")
 
 [node name="Bookcase19" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 0, -18.4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -18.4)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3
@@ -6544,11 +6720,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase19" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 1.5, -18.4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 1.5, -18.4)
 shape = SubResource("S_1p4_3_0p44")
 
 [node name="Bookcase20" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -18.4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 0, -16.98)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3
@@ -6557,11 +6733,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase20" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 1.5, -18.4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 1.5, -16.98)
 shape = SubResource("S_1p4_3_0p44")
 
 [node name="Bookcase21" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 0, -16.98)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -16.98)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3
@@ -6570,19 +6746,6 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase21" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 1.5, -16.98)
-shape = SubResource("S_1p4_3_0p44")
-
-[node name="Bookcase22" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -16.98)
-script = ExtResource("47_bookcase")
-width = 1.4
-height = 3
-depth = 0.4
-shelves = 7
-variant = 2
-
-[node name="Bookcase22" type="CollisionShape3D" parent="House/Library/Solid"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 1.5, -16.98)
 shape = SubResource("S_1p4_3_0p44")
 
@@ -6614,23 +6777,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.17, -26.2)
 shape = SubResource("S_10p8_0p16_1p6")
 
 [node name="WalkRail" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 4.25, -20.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 4.25, -24.7)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p08_0p07_10p3")
+mesh = SubResource("M_0p08_0p07_1p4")
 
 [node name="WalkFoot" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.31, -20.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.31, -24.7)
 material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p04_0p04_10p3")
+mesh = SubResource("M_0p04_0p04_1p4")
 
 [node name="WalkRail" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.75, -20.25)
-shape = SubResource("S_0p08_1p05_10p3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.75, -24.7)
+shape = SubResource("S_0p08_1p05_1p4")
 
 [node name="WalkEdge" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.15, -20.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.15, -24.7)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p05_0p26_10p3")
+mesh = SubResource("M_0p05_0p26_1p4")
 
 [node name="WalkBaluster" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -25.4)
@@ -6638,964 +6801,968 @@ material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster2" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -25.228)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -25.225)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster3" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -25.057)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -25.05)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster4" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.885)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.875)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster5" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.713)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.7)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster6" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.542)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.525)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster7" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.37)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.35)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster8" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.198)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.175)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkBaluster9" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24.027)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster10" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.855)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster11" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.683)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster12" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.512)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster13" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.34)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster14" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.168)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster15" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.997)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster16" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.825)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster17" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.653)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster18" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.482)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster19" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.31)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster20" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.138)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster21" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.967)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster22" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.795)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster23" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.623)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster24" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.452)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster25" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.28)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster26" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.108)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster27" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.937)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster28" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.765)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster29" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.593)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster30" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.422)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster31" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.25)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster32" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.078)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster33" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.907)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster34" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.735)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster35" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.563)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster36" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.392)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster37" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.22)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster38" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.048)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster39" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.877)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster40" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.705)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster41" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.533)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster42" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.362)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster43" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.19)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster44" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.018)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster45" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.847)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster46" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.675)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster47" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.503)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster48" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.332)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster49" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.16)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster50" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.988)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster51" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.817)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster52" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.645)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster53" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.473)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster54" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.302)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster55" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.13)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster56" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.958)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster57" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.787)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster58" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.615)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster59" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.443)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster60" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.272)
-material_override = ExtResource("18_black_iron")
-mesh = SubResource("M_0p02_0p92_0p02")
-
-[node name="WalkBaluster61" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.1)
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -24)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
 [node name="WalkRail2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 4.25, -19.1)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p08_0p07_8")
+
+[node name="WalkFoot2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.31, -19.1)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p04_0p04_8")
+
+[node name="WalkRail2" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.75, -19.1)
+shape = SubResource("S_0p08_1p05_8")
+
+[node name="WalkEdge2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.15, -19.1)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p05_0p26_8")
+
+[node name="WalkBaluster10" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -23.1)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster11" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.93)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster12" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.76)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster13" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.589)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster14" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.419)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster15" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.249)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster16" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -22.079)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster17" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.909)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster18" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.738)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster19" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.568)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster20" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.398)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster21" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.228)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster22" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -21.057)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster23" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.887)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster24" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.717)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster25" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.547)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster26" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.377)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster27" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.206)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster28" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -20.036)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster29" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.866)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster30" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.696)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster31" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.526)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster32" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.355)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster33" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.185)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster34" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -19.015)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster35" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.845)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster36" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.674)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster37" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.504)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster38" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.334)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster39" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -18.164)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster40" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.994)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster41" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.823)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster42" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.653)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster43" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.483)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster44" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.313)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster45" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -17.143)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster46" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.972)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster47" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.802)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster48" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.632)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster49" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.462)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster50" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.291)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster51" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -16.121)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster52" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.951)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster53" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.781)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster54" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.611)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster55" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.44)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster56" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.27)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkBaluster57" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.42, 3.78, -15.1)
+material_override = ExtResource("18_black_iron")
+mesh = SubResource("M_0p02_0p92_0p02")
+
+[node name="WalkEdge3" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.42, 3.15, -23.55)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p05_0p26_0p9")
+
+[node name="WalkRail3" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 4.25, -20.25)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p08_0p07_10p3")
 
-[node name="WalkFoot2" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkFoot3" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 3.31, -20.25)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p04_0p04_10p3")
 
-[node name="WalkRail2" type="CollisionShape3D" parent="House/Library/Solid"]
+[node name="WalkRail3" type="CollisionShape3D" parent="House/Library/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 3.75, -20.25)
 shape = SubResource("S_0p08_1p05_10p3")
 
-[node name="WalkEdge2" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkEdge4" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 3.15, -20.25)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p05_0p26_10p3")
 
-[node name="WalkBaluster62" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster58" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -25.4)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster63" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster59" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -25.228)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster64" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster60" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -25.057)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster65" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster61" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.885)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster66" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster62" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.713)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster67" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster63" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.542)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster68" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster64" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.37)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster69" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster65" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.198)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster70" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster66" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -24.027)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster71" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster67" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -23.855)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster72" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster68" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -23.683)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster73" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster69" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -23.512)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster74" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster70" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -23.34)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster75" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster71" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -23.168)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster76" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster72" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.997)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster77" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster73" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.825)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster78" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster74" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.653)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster79" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster75" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.482)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster80" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster76" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.31)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster81" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster77" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -22.138)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster82" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster78" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.967)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster83" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster79" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.795)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster84" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster80" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.623)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster85" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster81" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.452)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster86" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster82" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.28)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster87" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster83" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -21.108)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster88" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster84" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.937)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster89" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster85" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.765)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster90" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster86" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.593)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster91" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster87" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.422)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster92" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster88" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.25)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster93" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster89" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -20.078)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster94" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster90" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.907)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster95" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster91" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.735)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster96" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster92" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.563)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster97" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster93" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.392)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster98" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster94" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.22)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster99" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster95" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -19.048)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster100" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster96" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.877)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster101" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster97" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.705)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster102" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster98" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.533)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster103" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster99" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.362)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster104" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster100" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.19)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster105" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster101" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -18.018)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster106" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster102" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -17.847)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster107" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster103" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -17.675)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster108" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster104" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -17.503)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster109" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster105" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -17.332)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster110" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster106" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -17.16)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster111" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster107" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.988)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster112" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster108" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.817)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster113" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster109" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.645)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster114" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster110" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.473)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster115" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster111" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.302)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster116" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster112" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -16.13)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster117" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster113" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.958)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster118" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster114" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.787)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster119" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster115" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.615)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster120" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster116" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.443)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster121" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster117" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.272)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster122" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster118" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.58, 3.78, -15.1)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkRail3" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkRail4" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.25, -25.42)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_10p8_0p07_0p08")
 
-[node name="WalkFoot3" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkFoot4" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.31, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_10p8_0p04_0p04")
 
-[node name="WalkRail3" type="CollisionShape3D" parent="House/Library/Solid"]
+[node name="WalkRail4" type="CollisionShape3D" parent="House/Library/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.75, -25.42)
 shape = SubResource("S_10p8_1p05_0p08")
 
-[node name="WalkEdge3" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkEdge5" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.15, -25.42)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_10p8_0p26_0p05")
 
-[node name="WalkBaluster123" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster119" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.4, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster124" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster120" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.229, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster125" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster121" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -21.057, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster126" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster122" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.886, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster127" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster123" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.714, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster128" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster124" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.543, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster129" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster125" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.371, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster130" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster126" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.2, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster131" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster127" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -20.029, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster132" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster128" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19.857, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster133" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster129" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19.686, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster134" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster130" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19.514, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster135" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster131" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19.343, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster136" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster132" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19.171, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster137" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster133" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -19, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster138" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster134" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -18.829, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster139" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster135" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -18.657, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster140" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster136" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -18.486, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster141" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster137" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -18.314, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster142" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster138" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -18.143, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster143" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster139" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.971, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster144" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster140" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.8, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster145" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster141" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.629, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster146" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster142" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.457, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster147" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster143" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.286, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster148" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster144" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -17.114, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster149" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster145" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.943, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster150" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster146" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.771, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster151" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster147" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.6, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster152" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster148" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.429, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster153" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster149" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.257, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster154" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster150" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -16.086, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster155" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster151" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.914, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster156" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster152" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.743, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster157" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster153" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.571, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster158" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster154" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.4, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster159" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster155" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.229, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster160" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster156" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -15.057, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster161" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster157" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.886, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster162" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster158" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.714, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster163" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster159" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.543, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster164" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster160" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.371, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster165" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster161" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.2, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster166" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster162" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -14.029, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster167" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster163" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13.857, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster168" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster164" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13.686, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster169" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster165" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13.514, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster170" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster166" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13.343, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster171" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster167" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13.171, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster172" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster168" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -13, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster173" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster169" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -12.829, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster174" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster170" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -12.657, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster175" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster171" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -12.486, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster176" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster172" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -12.314, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster177" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster173" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -12.143, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster178" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster174" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.971, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster179" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster175" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.8, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster180" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster176" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.629, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster181" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster177" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.457, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster182" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster178" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.286, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster183" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster179" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -11.114, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster184" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster180" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.943, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster185" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster181" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.771, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
 
-[node name="WalkBaluster186" type="MeshInstance3D" parent="House/Library"]
+[node name="WalkBaluster182" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(0.71091, 0, 0.70328, 0, 1, 0, -0.70328, 0, 0.71091, -10.6, 3.78, -25.42)
 material_override = ExtResource("18_black_iron")
 mesh = SubResource("M_0p02_0p92_0p02")
@@ -7712,8 +7879,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 3, -25.42)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p24_0p12_0p24")
 
-[node name="Bookcase23" type="Node3D" parent="House/Library"]
+[node name="Bookcase22" type="Node3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.05, 3.25, -26.9)
+script = ExtResource("47_bookcase")
+width = 1.4
+height = 3.2
+depth = 0.4
+shelves = 7
+variant = 2
+
+[node name="Bookcase22" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.05, 4.85, -26.7)
+shape = SubResource("S_1p4_3p2_0p44")
+
+[node name="Bookcase23" type="Node3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7722,11 +7902,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase23" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.05, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase24" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7735,11 +7915,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase24" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase25" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.78, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7748,11 +7928,11 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase25" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.78, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase26" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.78, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.21, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7761,11 +7941,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase26" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.78, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.21, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase27" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.21, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.36, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7774,11 +7954,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase27" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.21, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.36, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase28" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.36, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.79, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7787,11 +7967,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase28" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.36, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.79, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase29" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.79, 3.25, -26.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.94, 3.25, -26.9)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7800,11 +7980,11 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase29" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.79, 4.85, -26.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.94, 4.85, -26.7)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase30" type="Node3D" parent="House/Library"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.94, 3.25, -26.9)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -25.5)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7813,11 +7993,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase30" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.94, 4.85, -26.7)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -25.5)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase31" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -25.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -25.5)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7826,11 +8006,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase31" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -25.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -25.5)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase32" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -25.5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -24.08)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7839,11 +8019,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase32" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -25.5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -24.08)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase33" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -24.08)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -24.08)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7852,11 +8032,11 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase33" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -24.08)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -24.08)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase34" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -24.08)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -22.66)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7865,11 +8045,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase34" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -24.08)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -22.66)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase35" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -22.66)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -22.66)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7878,11 +8058,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase35" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -22.66)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -22.66)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase36" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -22.66)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -21.24)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7891,11 +8071,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase36" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -22.66)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -21.24)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase37" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -21.24)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -21.24)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7904,11 +8084,11 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase37" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -21.24)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -21.24)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase38" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -21.24)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -19.82)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7917,11 +8097,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase38" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -21.24)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -19.82)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase39" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -19.82)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -19.82)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7930,11 +8110,11 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase39" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -19.82)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -19.82)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase40" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -19.82)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -18.4)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7943,11 +8123,11 @@ shelves = 7
 variant = 0
 
 [node name="Bookcase40" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -19.82)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -18.4)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase41" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -18.4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -18.4)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7956,11 +8136,11 @@ shelves = 7
 variant = 1
 
 [node name="Bookcase41" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -18.4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -18.4)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase42" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -18.4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -16.98)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7969,11 +8149,11 @@ shelves = 7
 variant = 2
 
 [node name="Bookcase42" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -18.4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -16.98)
 shape = SubResource("S_1p4_3p2_0p44")
 
 [node name="Bookcase43" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.9, 3.25, -16.98)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -16.98)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 3.2
@@ -7982,24 +8162,24 @@ shelves = 7
 variant = 3
 
 [node name="Bookcase43" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.7, 4.85, -16.98)
-shape = SubResource("S_1p4_3p2_0p44")
-
-[node name="Bookcase44" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 3.25, -16.98)
-script = ExtResource("47_bookcase")
-width = 1.4
-height = 3.2
-depth = 0.4
-shelves = 7
-variant = 0
-
-[node name="Bookcase44" type="CollisionShape3D" parent="House/Library/Solid"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.3, 4.85, -16.98)
 shape = SubResource("S_1p4_3p2_0p44")
 
-[node name="Bookcase45" type="Node3D" parent="House/Library"]
+[node name="Bookcase44" type="Node3D" parent="House/Library"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.7, 0, -23.2)
+script = ExtResource("47_bookcase")
+width = 1.4
+height = 2.3
+depth = 0.4
+shelves = 5
+variant = 0
+
+[node name="Bookcase44" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -23.2)
+shape = SubResource("S_1p4_2p3_0p44")
+
+[node name="Bookcase45" type="Node3D" parent="House/Library"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -23.2)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8008,11 +8188,11 @@ shelves = 5
 variant = 1
 
 [node name="Bookcase45" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -23.2)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -23.2)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase46" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -23.2)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.7, 0, -21.78)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8021,11 +8201,11 @@ shelves = 5
 variant = 2
 
 [node name="Bookcase46" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -23.2)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -21.78)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase47" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.7, 0, -21.78)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -21.78)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8034,11 +8214,11 @@ shelves = 5
 variant = 3
 
 [node name="Bookcase47" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -21.78)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -21.78)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase48" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -21.78)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.7, 0, -20.36)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8047,11 +8227,11 @@ shelves = 5
 variant = 0
 
 [node name="Bookcase48" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -21.78)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -20.36)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase49" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.7, 0, -20.36)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -20.36)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8060,11 +8240,11 @@ shelves = 5
 variant = 1
 
 [node name="Bookcase49" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.5, 1.15, -20.36)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -20.36)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase50" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.7, 0, -20.36)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -23.2)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8073,11 +8253,11 @@ shelves = 5
 variant = 2
 
 [node name="Bookcase50" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18.9, 1.15, -20.36)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -23.2)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase51" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -23.2)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -23.2)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8086,11 +8266,11 @@ shelves = 5
 variant = 3
 
 [node name="Bookcase51" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -23.2)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.5, 1.15, -23.2)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase52" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -23.2)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -21.78)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8099,11 +8279,11 @@ shelves = 5
 variant = 0
 
 [node name="Bookcase52" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.5, 1.15, -23.2)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -21.78)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase53" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -21.78)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -21.78)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8112,11 +8292,11 @@ shelves = 5
 variant = 1
 
 [node name="Bookcase53" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -21.78)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.5, 1.15, -21.78)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase54" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -21.78)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -20.36)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8125,11 +8305,11 @@ shelves = 5
 variant = 2
 
 [node name="Bookcase54" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.5, 1.15, -21.78)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -20.36)
 shape = SubResource("S_1p4_2p3_0p44")
 
 [node name="Bookcase55" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.3, 0, -20.36)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -20.36)
 script = ExtResource("47_bookcase")
 width = 1.4
 height = 2.3
@@ -8138,19 +8318,6 @@ shelves = 5
 variant = 3
 
 [node name="Bookcase55" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.1, 1.15, -20.36)
-shape = SubResource("S_1p4_2p3_0p44")
-
-[node name="Bookcase56" type="Node3D" parent="House/Library"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.3, 0, -20.36)
-script = ExtResource("47_bookcase")
-width = 1.4
-height = 2.3
-depth = 0.4
-shelves = 5
-variant = 0
-
-[node name="Bookcase56" type="CollisionShape3D" parent="House/Library/Solid"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.5, 1.15, -20.36)
 shape = SubResource("S_1p4_2p3_0p44")
 
@@ -8159,8 +8326,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.36, 3.02, -20.2)
 material_override = ExtResource("20_brass_old")
 mesh = SubResource("M_0p03_0p03_10p2")
 
-[node name="Ladder" type="Node3D" parent="House/Library" groups=["moving"]]
+[node name="Ladder" type="StaticBody3D" parent="House/Library" node_paths=PackedStringArray("top_part")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -21, 0, -17.6)
+script = ExtResource("55_rolling_ladd")
+top_part = NodePath("Top")
+hint_area = "The library ladder rolls. Somewhere the railing upstairs is open."
+
+[node name="Shape" type="CollisionShape3D" parent="House/Library/Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("S_0p52_3p4_0p5")
+
+[node name="Top" type="StaticBody3D" parent="House/Library/Ladder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.78, -0.5)
+script = ExtResource("56_puzzle_part")
+prompt_text = "Climb down the ladder"
+
+[node name="Shape" type="CollisionShape3D" parent="House/Library/Ladder/Top"]
+shape = SubResource("S_0p92_1p05_0p1")
 
 [node name="LadderSide" type="MeshInstance3D" parent="House/Library/Ladder" groups=["moving"]]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.23, 1.72, 0)
@@ -8237,16 +8419,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -0.19052)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p42_0p035_0p07")
 
-[node name="Ladder" type="CollisionShape3D" parent="House/Library/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 1.7, -17.6)
-shape = SubResource("S_0p5_3p4_0p52")
-
 [node name="Rug" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.006, -20.4)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_3p6_0p012_5")
 
-[node name="round_wooden_table_01" parent="House/Library" instance=ExtResource("55_round_wooden")]
+[node name="round_wooden_table_01" parent="House/Library" instance=ExtResource("57_round_wooden")]
 transform = Transform3D(0.72606, 0, 0.2246, 0, 0.76, 0, -0.2246, 0, 0.72606, -16, 0, -20.4)
 
 [node name="round_wooden_table_01" type="CollisionShape3D" parent="House/Library/Solid"]
@@ -8280,7 +8458,7 @@ tint = Color(0.4, 0.36, 0.3, 1)
 transform = Transform3D(-0.98007, 0, -0.19867, 0, 1, 0, 0.19867, 0, -0.98007, -16.19, 0.5285, -18.655)
 shape = SubResource("S_0p673_1p059_0p664")
 
-[node name="vintage_oil_lamp" parent="House/Library" instance=ExtResource("56_vintage_oil_")]
+[node name="vintage_oil_lamp" parent="House/Library" instance=ExtResource("58_vintage_oil_")]
 transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, -15.8, 0.763, -20.5)
 
 [node name="ReadingLamp" type="OmniLight3D" parent="House/Library"]
@@ -8296,50 +8474,122 @@ tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
 
-[node name="LooseBook" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -16.35, 0.785, -20.2)
+[node name="OldBook" type="StaticBody3D" parent="House/Library"]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -16.35, 0.785, -20.3)
+script = ExtResource("59_old_book")
+message = "Water has ruined the pages."
+
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("14_red_velvet")
-mesh = SubResource("M_0p17_0p035_0p24")
+mesh = SubResource("M_0p17_0p036_0p24")
 
-[node name="LooseBook2" type="MeshInstance3D" parent="House/Library"]
-transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -16.3, 0.82, -20.22)
-material_override = ExtResource("19_soot")
-mesh = SubResource("M_0p17_0p035_0p24")
+[node name="OldBook2" type="StaticBody3D" parent="House/Library"]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -16.3, 0.822, -20.32)
+script = ExtResource("59_old_book")
+message = "A book of birds. Somebody has cut out all the crows."
 
-[node name="LooseBook3" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook2"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("11_leather")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook3" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(0.5403, 0, 0.84147, 0, 1, 0, -0.84147, 0, 0.5403, -16.2, 0.785, -20.75)
-material_override = ExtResource("23_old_wood")
-mesh = SubResource("M_0p17_0p035_0p24")
+script = ExtResource("59_old_book")
+message = "Every page is about sleep, and how to stay awake."
 
-[node name="LooseBook4" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook3"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("19_soot")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook4" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(-0.41615, 0, 0.9093, 0, 1, 0, -0.9093, 0, -0.41615, -16.1, 0.785, -19.95)
-material_override = ExtResource("2_wainscot")
-mesh = SubResource("M_0p17_0p035_0p24")
+script = ExtResource("59_old_book")
+message = "A list of trains to London. None of them were taken."
 
-[node name="FallenBook" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook4"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_wallpaper_gr")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook5" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -17.7, 0.02, -19)
-material_override = ExtResource("19_soot")
-mesh = SubResource("M_0p17_0p04_0p24")
+script = ExtResource("59_old_book")
+message = "Fairy tales. The last page is worn thin from reading."
 
-[node name="FallenBook2" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook5"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("14_red_velvet")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook6" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(0.2675, 0, 0.96356, 0, 1, 0, -0.96356, 0, 0.2675, -17.3, 0.02, -18.6)
-material_override = ExtResource("14_red_velvet")
-mesh = SubResource("M_0p17_0p04_0p24")
+script = ExtResource("59_old_book")
+message = "The spine is broken. It was thrown."
 
-[node name="FallenBook3" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook6"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("11_leather")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook7" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(0.62161, 0, 0.78333, 0, 1, 0, -0.78333, 0, 0.62161, -14.6, 0.02, -24.6)
+script = ExtResource("59_old_book")
+message = "French poems, with a pressed white rose between the pages."
+
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook7"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("19_soot")
-mesh = SubResource("M_0p17_0p04_0p24")
+mesh = SubResource("M_0p17_0p036_0p24")
 
-[node name="FallenBook4" type="MeshInstance3D" parent="House/Library"]
+[node name="OldBook8" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(-0.50485, 0, 0.86321, 0, 1, 0, -0.86321, 0, -0.50485, -20, 0.02, -23.9)
-material_override = ExtResource("23_old_wood")
-mesh = SubResource("M_0p17_0p04_0p24")
+script = ExtResource("59_old_book")
+message = "A book about the sea. It smells of smoke."
 
-[node name="FallenBook5" type="MeshInstance3D" parent="House/Library"]
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook8"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_wallpaper_gr")
+mesh = SubResource("M_0p17_0p036_0p24")
+
+[node name="OldBook9" type="StaticBody3D" parent="House/Library"]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -11.9, 0.02, -20)
+script = ExtResource("59_old_book")
+message = "The name on the first page has been scratched out."
+
+[node name="Shape" type="CollisionShape3D" parent="House/Library/OldBook9"]
+shape = SubResource("S_0p22_0p1_0p28")
+
+[node name="Book" type="MeshInstance3D" parent="House/Library/OldBook9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("14_red_velvet")
-mesh = SubResource("M_0p17_0p04_0p24")
+mesh = SubResource("M_0p17_0p036_0p24")
 
 [node name="Chandelier" parent="House/Library" instance=ExtResource("35_Chandelier_0")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -16, 4, -20.4)
@@ -8364,10 +8614,10 @@ transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 1.1, 0, 0, 0)
 
 [node name="Canvas" type="MeshInstance3D" parent="House/Library/OldMan"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0088, 0.0163)
-material_override = ExtResource("57_portrait_old")
+material_override = ExtResource("60_portrait_old")
 mesh = SubResource("QP_2p2")
 
-[node name="brass_vase_01" parent="House/Library" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_01" parent="House/Library" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -16.55, 0.995, -15.33)
 
 [node name="CandleDish" type="MeshInstance3D" parent="House/Library"]
@@ -8393,7 +8643,7 @@ transform = Transform3D(-3, 0, 0, 0, 3, 0, 0, 0, -3, -13.9, 4.9, -15.12)
 
 [node name="Painting2" type="MeshInstance3D" parent="House/Library"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.9, 4.9, -15.191)
-material_override = ExtResource("59_storm_coming")
+material_override = ExtResource("62_storm_coming")
 mesh = SubResource("Q_3")
 
 [node name="Pedestal" type="MeshInstance3D" parent="House/Library"]
@@ -8452,6 +8702,125 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.2, 2, -15.1)
 
 [node name="LibraryCurtain" parent="House/Library" instance=ExtResource("30_hiding_curta")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21.75, 0, -15.1)
+
+[node name="AlcoveBack" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.06, 1.55, -20.55)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p08_3p1_2p95")
+
+[node name="AlcoveBack" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.06, 1.55, -20.55)
+shape = SubResource("S_0p08_3p1_2p95")
+
+[node name="AlcoveS" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, 1.55, -19.05)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p94_3p1_0p08")
+
+[node name="AlcoveS" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, 1.55, -19.05)
+shape = SubResource("S_0p94_3p1_0p08")
+
+[node name="AlcoveN" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, 1.55, -22.06)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p94_3p1_0p08")
+
+[node name="AlcoveN" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, 1.55, -22.06)
+shape = SubResource("S_0p94_3p1_0p08")
+
+[node name="AlcoveFloor" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, -0.05, -20.55)
+material_override = ExtResource("23_old_wood")
+mesh = SubResource("M_0p98_0p1_3")
+
+[node name="AlcoveFloor" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, -0.05, -20.55)
+shape = SubResource("S_0p98_0p1_3")
+
+[node name="AlcoveTop" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53, 3.1, -20.55)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p98_0p06_3")
+
+[node name="AlcoveShelf" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.18, 1.2, -19.95)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p18_0p03_0p7")
+
+[node name="CandleDish2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.17, 1.223, -20.2)
+material_override = ExtResource("20_brass_old")
+mesh = SubResource("C_0p05_0p05_0p016_14")
+
+[node name="Candle2" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.17, 1.277, -20.2)
+material_override = ExtResource("17_china")
+mesh = SubResource("C_0p013_0p013_0p1_8")
+
+[node name="CandleDish3" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.223, -20.27)
+material_override = ExtResource("20_brass_old")
+mesh = SubResource("C_0p05_0p05_0p016_14")
+
+[node name="Candle3" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.257, -20.27)
+material_override = ExtResource("17_china")
+mesh = SubResource("C_0p013_0p013_0p06_8")
+
+[node name="AlcoveGlow" type="OmniLight3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 1.62, -20.05)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.4
+omni_range = 2.2
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 16.0
+script = ExtResource("49_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="AlcoveBench" parent="House/Library" instance=ExtResource("63_alcove_bench")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8.12, 0, -19.75)
+hide_prompt = "Hide in the secret alcove"
+hidden_brightness = 0.12
+
+[node name="DiaryShelf" type="Node3D" parent="House/Library" node_paths=PackedStringArray("contents", "hide_spot")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.1, 0, -19.82)
+script = ExtResource("64_diary_shelf")
+contents = NodePath("../../../Items/BedroomKey")
+hide_spot = NodePath("../AlcoveBench")
+
+[node name="DiaryStool" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, 3.49, -15.62)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p36_0p48_0p36")
+
+[node name="DiaryStool" type="CollisionShape3D" parent="House/Library/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, 3.49, -15.62)
+shape = SubResource("S_0p36_0p48_0p36")
+
+[node name="StoolTop" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, 3.75, -15.62)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p42_0p035_0p42")
+
+[node name="CandleDish4" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.72, 3.776, -15.5)
+material_override = ExtResource("20_brass_old")
+mesh = SubResource("C_0p05_0p05_0p016_14")
+
+[node name="Candle4" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.72, 3.815, -15.5)
+material_override = ExtResource("17_china")
+mesh = SubResource("C_0p013_0p013_0p07_8")
+
+[node name="CandleStub" type="MeshInstance3D" parent="House/Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.72, 0.03, -23.62)
+material_override = ExtResource("17_china")
+mesh = SubResource("C_0p02_0p02_0p05_8")
 
 [node name="MasterBedroom" type="Node3D" parent="House"]
 script = ExtResource("24_merge_meshes")
@@ -8680,6 +9049,9 @@ mesh = SubResource("M_0p3_0p16_1p38")
 
 [node name="BedroomBalconyDoor" parent="Doors" instance=ExtResource("25_house_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.005, -6.49)
+locked = true
+unlock_event = "opened:BedroomDoor"
+locked_message = "It is bolted from the other side."
 
 [node name="Pane" type="MeshInstance3D" parent="House/MasterBedroom"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15.8, 1.95, -1.11)
@@ -8882,11 +9254,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0.006, -6)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_4p6_0p012_4p4")
 
-[node name="FourPoster" parent="House/MasterBedroom" instance=ExtResource("60_four_poster_")]
+[node name="FourPoster" parent="House/MasterBedroom" instance=ExtResource("65_four_poster_")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -17.6, 0, -6)
 hide_prompt = "Hide under the bed"
 
-[node name="ClassicNightstand_01" parent="House/MasterBedroom" instance=ExtResource("61_ClassicNight")]
+[node name="ClassicNightstand_01" parent="House/MasterBedroom" instance=ExtResource("66_ClassicNight")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.6, 0, -7.55)
 script = ExtResource("28_tint_model")
 tint = Color(0.5, 0.42, 0.36, 1)
@@ -8895,7 +9267,7 @@ tint = Color(0.5, 0.42, 0.36, 1)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.6, 0.35, -7.55)
 shape = SubResource("S_0p568_0p7_0p424")
 
-[node name="ClassicNightstand_012" parent="House/MasterBedroom" instance=ExtResource("61_ClassicNight")]
+[node name="ClassicNightstand_012" parent="House/MasterBedroom" instance=ExtResource("66_ClassicNight")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.6, 0, -4.45)
 script = ExtResource("28_tint_model")
 tint = Color(0.5, 0.42, 0.36, 1)
@@ -8904,7 +9276,7 @@ tint = Color(0.5, 0.42, 0.36, 1)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.6, 0.35, -4.45)
 shape = SubResource("S_0p568_0p7_0p424")
 
-[node name="standing_picture_frame_01" parent="House/MasterBedroom" instance=ExtResource("62_standing_pic")]
+[node name="standing_picture_frame_01" parent="House/MasterBedroom" instance=ExtResource("67_standing_pic")]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -18.6, 0.7, -4.5)
 
 [node name="CandleDish" type="MeshInstance3D" parent="House/MasterBedroom"]
@@ -9162,7 +9534,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.19, 1.917, -10.58)
 material_override = ExtResource("17_china")
 mesh = SubResource("C_0p013_0p013_0p11_8")
 
-[node name="brass_vase_01" parent="House/MasterBedroom" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_01" parent="House/MasterBedroom" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -10.3, 1.85, -10.58)
 
 [node name="ChimneyBreast" type="MeshInstance3D" parent="House/MasterBedroom"]
@@ -9195,7 +9567,7 @@ tremble = 0.8
 min_gap = 9000.0
 max_gap = 9999.0
 
-[node name="Sofa_01" parent="House/MasterBedroom" instance=ExtResource("63_Sofa_01")]
+[node name="Sofa_01" parent="House/MasterBedroom" instance=ExtResource("68_Sofa_01")]
 transform = Transform3D(-1.15, 0, 0, 0, 1.15, 0, 0, 0, -1.15, -11.3, 0, -7.6)
 script = ExtResource("28_tint_model")
 tint = Color(0.42, 0.33, 0.33, 1)
@@ -9204,7 +9576,7 @@ tint = Color(0.42, 0.33, 0.33, 1)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11.309, 0.45713, -7.5632)
 shape = SubResource("S_1p8067_0p91655_0p7567")
 
-[node name="Ottoman_01" parent="House/MasterBedroom" instance=ExtResource("64_Ottoman_01")]
+[node name="Ottoman_01" parent="House/MasterBedroom" instance=ExtResource("69_Ottoman_01")]
 transform = Transform3D(0.49729, 0, 0.62666, 0, 0.8, 0, -0.62666, 0, 0.49729, -12.9, 0, -8.9)
 script = ExtResource("28_tint_model")
 tint = Color(0.42, 0.33, 0.33, 1)
@@ -9266,10 +9638,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.08, 0.63, -1.645)
 material_override = ExtResource("20_brass_old")
 mesh = SubResource("M_0p03_0p03_0p03")
 
-[node name="Mirror" parent="House/MasterBedroom" instance=ExtResource("65_ornate_mirro")]
+[node name="Mirror" parent="House/MasterBedroom" instance=ExtResource("70_ornate_mirro")]
 transform = Transform3D(-1.6, 0, 0, 0, 1.6, 0, 0, 0, -1.6, -13.5, 1.98, -1.15)
 
-[node name="painted_wooden_chair_02" parent="House/MasterBedroom" instance=ExtResource("66_painted_wood")]
+[node name="painted_wooden_chair_02" parent="House/MasterBedroom" instance=ExtResource("71_painted_wood")]
 transform = Transform3D(0.98877, 0, 0.14944, 0, 1, 0, -0.14944, 0, 0.98877, -13.4, 0, -2.3)
 script = ExtResource("28_tint_model")
 tint = Color(0.34, 0.23, 0.17, 1)
@@ -9288,7 +9660,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0.862, -1.35)
 material_override = ExtResource("17_china")
 mesh = SubResource("C_0p013_0p013_0p16_8")
 
-[node name="brass_vase_012" parent="House/MasterBedroom" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_012" parent="House/MasterBedroom" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -13.05, 0.77, -1.35)
 
 [node name="GothicCommode_01" parent="House/MasterBedroom" instance=ExtResource("34_GothicCommod")]
@@ -9308,7 +9680,7 @@ transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 0.9, 0, 0, 0)
 
 [node name="Canvas" type="MeshInstance3D" parent="House/MasterBedroom/Bonnet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0072, 0.0137)
-material_override = ExtResource("67_portrait_bon")
+material_override = ExtResource("72_portrait_bon")
 mesh = SubResource("QP_1p8")
 
 [node name="GreenChair_01" parent="House/MasterBedroom" instance=ExtResource("45_GreenChair_0")]
@@ -9616,7 +9988,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 1
+variant = 0
 
 [node name="Bookcase" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -33.7, 1.4, -15.6)
@@ -9629,7 +10001,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 2
+variant = 1
 
 [node name="Bookcase2" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -33.7, 1.4, -14.18)
@@ -9642,7 +10014,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 3
+variant = 2
 
 [node name="Bookcase3" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -33.7, 1.4, -11.82)
@@ -9655,7 +10027,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 0
+variant = 3
 
 [node name="Bookcase4" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -33.7, 1.4, -10.4)
@@ -9668,7 +10040,7 @@ width = 0.94
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 1
+variant = 0
 
 [node name="Bookcase5" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -33.7, 1.4, -13)
@@ -9681,7 +10053,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 2
+variant = 1
 
 [node name="Bookcase6" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.8, 1.4, -16.7)
@@ -9694,7 +10066,7 @@ width = 1.4
 height = 2.8
 depth = 0.4
 shelves = 6
-variant = 3
+variant = 2
 
 [node name="Bookcase7" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.38, 1.4, -16.7)
@@ -9705,7 +10077,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.6, 0.006, -13)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_3p6_0p012_3")
 
-[node name="WritingDesk" parent="House/PrivateStudy" instance=ExtResource("68_writing_desk")]
+[node name="WritingDesk" parent="House/PrivateStudy" instance=ExtResource("73_writing_desk")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.6, 0, -13)
 hide_prompt = "Hide under the desk"
 
@@ -9718,7 +10090,7 @@ tint = Color(0.3, 0.12, 0.11, 1)
 transform = Transform3D(0.56464, 0, 0.82534, 0, 1, 0, -0.82534, 0, 0.56464, -31.928, 0.5325, -11.769)
 shape = SubResource("S_0p848_1p065_0p765")
 
-[node name="painted_wooden_chair_02" parent="House/PrivateStudy" instance=ExtResource("66_painted_wood")]
+[node name="painted_wooden_chair_02" parent="House/PrivateStudy" instance=ExtResource("71_painted_wood")]
 transform = Transform3D(0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, 0.29552, -28.9, 0, -12.4)
 script = ExtResource("28_tint_model")
 tint = Color(0.34, 0.23, 0.17, 1)
@@ -9727,7 +10099,7 @@ tint = Color(0.34, 0.23, 0.17, 1)
 transform = Transform3D(0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, 0.29552, -28.874, 0.632, -12.424)
 shape = SubResource("S_0p64_1p264_0p662")
 
-[node name="vintage_oil_lamp" parent="House/PrivateStudy" instance=ExtResource("56_vintage_oil_")]
+[node name="vintage_oil_lamp" parent="House/PrivateStudy" instance=ExtResource("58_vintage_oil_")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -30.65, 0.795, -13.7)
 
 [node name="DeskLamp" type="OmniLight3D" parent="House/PrivateStudy"]
@@ -9999,7 +10371,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.59, 1.917, -16.58)
 material_override = ExtResource("17_china")
 mesh = SubResource("C_0p013_0p013_0p11_8")
 
-[node name="brass_vase_01" parent="House/PrivateStudy" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_01" parent="House/PrivateStudy" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -28.3, 1.85, -16.58)
 
 [node name="DeskPicture" type="Node3D" parent="House/PrivateStudy"]
@@ -10013,7 +10385,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.01175)
 material_override = ExtResource("52_portrait_sol")
 mesh = SubResource("QP_1p5")
 
-[node name="GothicCabinet_01" parent="House/PrivateStudy" instance=ExtResource("69_GothicCabine")]
+[node name="GothicCabinet_01" parent="House/PrivateStudy" instance=ExtResource("74_GothicCabine")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.45, 0, -10.2)
 
 [node name="GothicCabinet_01" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
@@ -10485,7 +10857,7 @@ mesh = SubResource("M_4p6_0p012_4")
 
 [node name="GrandPiano" type="Node3D" parent="House/MusicRoom"]
 transform = Transform3D(0.85252, 0, 0.52269, 0, 1, 0, -0.52269, 0, 0.85252, 13.2, 0, -15.9)
-script = ExtResource("70_grand_piano")
+script = ExtResource("75_grand_piano")
 
 [node name="Piano" type="CollisionShape3D" parent="House/MusicRoom/Solid"]
 transform = Transform3D(0.85252, 0, 0.52269, 0, 1, 0, -0.52269, 0, 0.85252, 12.939, 0.55, -16.326)
@@ -10524,7 +10896,7 @@ transform = Transform3D(0.85252, 0, 0.52269, 0, 1, 0, -0.52269, 0, 0.85252, 13.8
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p05_0p42_0p05")
 
-[node name="vintage_oil_lamp" parent="House/MusicRoom" instance=ExtResource("56_vintage_oil_")]
+[node name="vintage_oil_lamp" parent="House/MusicRoom" instance=ExtResource("58_vintage_oil_")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 9, 0.95, -19.3)
 
 [node name="ClassicConsole_01" parent="House/MusicRoom" instance=ExtResource("32_ClassicConso")]
@@ -10583,7 +10955,7 @@ tint = Color(0.4, 0.36, 0.3, 1)
 transform = Transform3D(-0.995, 0, -0.099833, 0, 1, 0, 0.099833, 0, -0.995, 10.905, 0.5285, -12.154)
 shape = SubResource("S_0p673_1p059_0p664")
 
-[node name="Sofa_01" parent="House/MusicRoom" instance=ExtResource("63_Sofa_01")]
+[node name="Sofa_01" parent="House/MusicRoom" instance=ExtResource("68_Sofa_01")]
 transform = Transform3D(-1.1, 0, 0, 0, 1.1, 0, 0, 0, -1.1, 15.6, 0, -11.6)
 script = ExtResource("28_tint_model")
 tint = Color(0.42, 0.33, 0.33, 1)
@@ -10913,7 +11285,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.58, 1.917, -16.94)
 material_override = ExtResource("17_china")
 mesh = SubResource("C_0p013_0p013_0p11_8")
 
-[node name="brass_vase_01" parent="House/MusicRoom" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_01" parent="House/MusicRoom" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 17.58, 1.85, -15.35)
 
 [node name="Coals" type="OmniLight3D" parent="House/MusicRoom"]
@@ -10942,7 +11314,7 @@ transform = Transform3D(-2.6, 0, 0, 0, 2.6, 0, 0, 0, -2.6, 12.9, 2.4, -11.12)
 
 [node name="Painting2" type="MeshInstance3D" parent="House/MusicRoom"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.9, 2.4, -11.181)
-material_override = ExtResource("71_rocky_coast")
+material_override = ExtResource("76_rocky_coast")
 mesh = SubResource("Q_2p6")
 
 [node name="Pedestal" type="MeshInstance3D" parent="House/MusicRoom"]
@@ -10969,7 +11341,7 @@ transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 17.5, 1.145, -19.4)
 script = ExtResource("28_tint_model")
 tint = Color(0.62, 0.6, 0.56, 1)
 
-[node name="GothicCabinet_01" parent="House/MusicRoom" instance=ExtResource("69_GothicCabine")]
+[node name="GothicCabinet_01" parent="House/MusicRoom" instance=ExtResource("74_GothicCabine")]
 transform = Transform3D(0, 0, -0.95, 0, 0.95, 0, 0.95, 0, 0, 17.4, 0, -13.9)
 
 [node name="GothicCabinet_01" type="CollisionShape3D" parent="House/MusicRoom/Solid"]
@@ -11414,7 +11786,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0.006, -5.6)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_3p4_0p012_3")
 
-[node name="GothicBed_01" parent="House/GuestRoom" instance=ExtResource("72_GothicBed_01")]
+[node name="GothicBed_01" parent="House/GuestRoom" instance=ExtResource("77_GothicBed_01")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.9, 0, -4.6)
 script = ExtResource("28_tint_model")
 tint = Color(0.5, 0.4, 0.33, 1)
@@ -11423,7 +11795,7 @@ tint = Color(0.5, 0.4, 0.33, 1)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.933, 0.767, -4.5645)
 shape = SubResource("S_1p493_1p534_2p04")
 
-[node name="ClassicNightstand_01" parent="House/GuestRoom" instance=ExtResource("61_ClassicNight")]
+[node name="ClassicNightstand_01" parent="House/GuestRoom" instance=ExtResource("66_ClassicNight")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.6, 0, -6.1)
 script = ExtResource("28_tint_model")
 tint = Color(0.5, 0.42, 0.36, 1)
@@ -11432,7 +11804,7 @@ tint = Color(0.5, 0.42, 0.36, 1)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.6, 0.35, -6.1)
 shape = SubResource("S_0p568_0p7_0p424")
 
-[node name="vintage_oil_lamp" parent="House/GuestRoom" instance=ExtResource("56_vintage_oil_")]
+[node name="vintage_oil_lamp" parent="House/GuestRoom" instance=ExtResource("58_vintage_oil_")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 17.6, 0.7, -6.1)
 
 [node name="BedLamp" type="OmniLight3D" parent="House/GuestRoom"]
@@ -11820,7 +12192,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.71, 1.917, -10.58)
 material_override = ExtResource("17_china")
 mesh = SubResource("C_0p013_0p013_0p11_8")
 
-[node name="brass_vase_01" parent="House/GuestRoom" instance=ExtResource("58_brass_vase_0")]
+[node name="brass_vase_01" parent="House/GuestRoom" instance=ExtResource("61_brass_vase_0")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 14.2, 1.85, -10.58)
 
 [node name="Coals" type="OmniLight3D" parent="House/GuestRoom"]
@@ -11919,7 +12291,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.79, 0.36, -2.06)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p05_0p72_0p05")
 
-[node name="painted_wooden_chair_02" parent="House/GuestRoom" instance=ExtResource("66_painted_wood")]
+[node name="painted_wooden_chair_02" parent="House/GuestRoom" instance=ExtResource("71_painted_wood")]
 transform = Transform3D(-0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, -0.29552, 9.5, 0, -2.5)
 script = ExtResource("28_tint_model")
 tint = Color(0.34, 0.23, 0.17, 1)
@@ -11958,7 +12330,7 @@ transform = Transform3D(0, 0, 2.2, 0, 2.2, 0, -2.2, 0, 0, 8.12, 2.2, -2.9)
 
 [node name="Painting" type="MeshInstance3D" parent="House/GuestRoom"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.1717, 2.2, -2.9)
-material_override = ExtResource("73_cottages")
+material_override = ExtResource("78_cottages")
 mesh = SubResource("Q_2p2")
 
 [node name="fancy_picture_frame_012" parent="House/GuestRoom" instance=ExtResource("36_fancy_pictur")]
@@ -12414,7 +12786,7 @@ light_energy = 0.0
 shadow_enabled = true
 omni_range = 11.0
 
-[node name="standing_chalkboard_01" parent="House/Schoolroom" instance=ExtResource("74_standing_cha")]
+[node name="standing_chalkboard_01" parent="House/Schoolroom" instance=ExtResource("79_standing_cha")]
 transform = Transform3D(1.241, 0, 0.14964, 0, 1.25, 0, -0.14964, 0, 1.241, 22.6, 0, -14.9)
 script = ExtResource("28_tint_model")
 tint = Color(0.4, 0.34, 0.3, 1)
@@ -12431,7 +12803,7 @@ I will not leave the house.
 I will not leave the house.
 I will not leave the ho
 I will not"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 40
 pixel_size = 0.0020
 modulate = Color(0.62, 0.62, 0.58, 0.85)
@@ -12599,13 +12971,13 @@ width = 1.4
 height = 2.2
 depth = 0.4
 shelves = 5
-variant = 0
+variant = 3
 
 [node name="Bookcase" type="CollisionShape3D" parent="House/Schoolroom/Solid"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.3, 1.1, -6.3)
 shape = SubResource("S_1p4_2p2_0p44")
 
-[node name="ToyCupboard" parent="House/Schoolroom" instance=ExtResource("76_low_cupboard")]
+[node name="ToyCupboard" parent="House/Schoolroom" instance=ExtResource("81_low_cupboard")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22.6, 0, -6.45)
 hide_prompt = "Hide in the toy cupboard"
 
@@ -12614,14 +12986,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0.94, -6.45)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p25_0p06_0p75")
 
-[node name="wooden_bucket_01" parent="House/Schoolroom" instance=ExtResource("77_wooden_bucke")]
+[node name="wooden_bucket_01" parent="House/Schoolroom" instance=ExtResource("82_wooden_bucke")]
 transform = Transform3D(0.64474, 0, 0.27259, 0, 0.7, 0, -0.27259, 0, 0.64474, 26.2, 0, -15.4)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/Schoolroom/Solid"]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 26.2, 0.1925, -15.399)
 shape = SubResource("S_0p2569_0p385_0p2394")
 
-[node name="Rockingchair_01" parent="House/Schoolroom" instance=ExtResource("78_Rockingchair")]
+[node name="Rockingchair_01" parent="House/Schoolroom" instance=ExtResource("83_Rockingchair")]
 transform = Transform3D(-0.87758, 0, -0.47943, 0, 1, 0, 0.47943, 0, -0.87758, 24.6, 0, -7.2)
 
 [node name="Rockingchair_01" type="CollisionShape3D" parent="House/Schoolroom/Solid"]
@@ -12635,7 +13007,7 @@ mesh = SubResource("M_3p4_0p012_3p2")
 
 [node name="HeightChart" type="StaticBody3D" parent="House/Schoolroom"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.1, 0, -10.5)
-script = ExtResource("79_note")
+script = ExtResource("84_note")
 prompt_text = "Look at the height chart"
 is_paper = false
 note_id = "ch3_height_chart"
@@ -12829,7 +13201,7 @@ mesh = SubResource("M_0p074_0p005_0p002")
 [node name="Name" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 2.16, 0.049)
 text = "Edmund"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.0014
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12844,7 +13216,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.796, 0.049)
 text = "1919"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12859,7 +13231,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year2" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.906, 0.049)
 text = "1920"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12874,7 +13246,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year3" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.996, 0.049)
 text = "1921"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12889,7 +13261,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year4" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.086, 0.049)
 text = "1922"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12904,7 +13276,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year5" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.166, 0.049)
 text = "1923"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12919,7 +13291,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year6" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.246, 0.049)
 text = "1924"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -12934,7 +13306,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year7" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 2.016, 0.049)
 text = "1925"
-font = ExtResource("75_LaBelleAuror")
+font = ExtResource("80_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.3, 0.02, 0.015, 1)
@@ -12969,16 +13341,71 @@ mesh = SubResource("M_0p015_0p5_0p015")
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("80_battery_pick")]
+[node name="DiaryRing" type="Area3D" parent="Items"]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -15.7, 0.765, -20.05)
+script = ExtResource("85_diary_pickup")
+kind = "ring"
+title = "The Diary with a Ring"
+body = "He says a house this big needs a woman who is not afraid of the dark. I said I was not.\n\nI have never told a lie in a church before.\n\nMy sister cried all through the service. He carried me over the step, and the clocks all struck at once.\n\nThis is the happiest I shall ever be. I should like to write that down."
+hint_area = "She left a diary where she liked to read."
+
+[node name="Shape" type="CollisionShape3D" parent="Items/DiaryRing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("Shape_diary")
+
+[node name="DiaryCradle" type="Area3D" parent="Items"]
+transform = Transform3D(0.36236, 0, -0.93204, 0, 1, 0, 0.93204, 0, 0.36236, -9.85, 3.77, -15.62)
+script = ExtResource("85_diary_pickup")
+kind = "cradle"
+title = "The Diary with a Cradle"
+body = "He has my husband's chin and my sister's eyes, and he screams at the dark. I leave a candle burning.\n\nMy husband stood over the cradle in his good coat and laughed. He says a boy with lungs like that will never need the bell.\n\nNobody has slept for a week. I would not change one hour of it."
+hint_area = "One of her diaries is upstairs in the library, as far from the ladder as you can go."
+
+[node name="Shape" type="CollisionShape3D" parent="Items/DiaryCradle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("Shape_diary")
+
+[node name="DiaryCap" type="Area3D" parent="Items"]
+transform = Transform3D(0.995, 0, 0.099833, 0, 1, 0, -0.099833, 0, 0.995, -16.1, 3.945, -26.81)
+script = ExtResource("85_diary_pickup")
+kind = "cap"
+title = "The Diary with a Soldier's Cap"
+body = "They sent me his cap in a box, and a letter from a man who spelled our name wrong.\n\nI sat with the boy on my knee and told him his father was at sea. I do not know why I said the sea.\n\nHe took the cap and put it on. It fell over his eyes, and he laughed.\n\nHe is all I have now. I will not let him out of my sight."
+hint_area = "One of her diaries lies on a window sill upstairs in the library."
+
+[node name="Shape" type="CollisionShape3D" parent="Items/DiaryCap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("Shape_diary")
+
+[node name="DiaryCandle" type="Area3D" parent="Items"]
+transform = Transform3D(-0.5885, 0, 0.8085, 0, 1, 0, -0.8085, 0, -0.5885, -9.95, 0.012, -23.4)
+script = ExtResource("85_diary_pickup")
+kind = "candle"
+title = "The Diary with a Candle"
+body = "I keep twelve candles now. I keep his nursery warm. I keep his place at the table.\n\nThey say I should wear the black for a year and then put it away. I shall not put it away.\n\nTonight I went up to the attic with his things and said his name until I had no voice left.\n\nAnd he answered."
+hint_area = "One of her diaries fell between the shelves, on the side of the room with no door."
+
+[node name="Shape" type="CollisionShape3D" parent="Items/DiaryCandle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("Shape_diary")
+
+[node name="BedroomKey" parent="Items" instance=ExtResource("86_item_pickup")]
+transform = Transform3D(0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, 0.29552, -8.24, 1.225, -19.8)
+item_id = "bedroom_key"
+item_name = "Bedroom Key"
+also_helps = "unlocked:BedroomDoor"
+hint_area = "There is something on the little shelf in the alcove."
+
+[node name="SpareBattery1" parent="Items" instance=ExtResource("87_battery_pick")]
 transform = Transform3D(0.36236, 0, 0.93204, 0, 1, 0, -0.93204, 0, 0.36236, -12.95, 0.8, -1.5)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("80_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("87_battery_pick")]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -22, 0.03, -25.6)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="BalconyEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("81_echo_room")
+script = ExtResource("88_echo_room")
 echo_amount = 0.35
 room_size = 0.7
 softness = 0.35
@@ -12988,7 +13415,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 shape = SubResource("S_15p7_4_19p7")
 
 [node name="GalleryEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("81_echo_room")
+script = ExtResource("88_echo_room")
 echo_amount = 0.24
 room_size = 0.5
 softness = 0.45
@@ -12998,7 +13425,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 2, -13)
 shape = SubResource("S_18p7_4_3p7")
 
 [node name="MusicEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("81_echo_room")
+script = ExtResource("88_echo_room")
 echo_amount = 0.26
 room_size = 0.5
 softness = 0.5
@@ -13008,7 +13435,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, -15.5)
 shape = SubResource("S_9p7_4_8p7")
 
 [node name="LibraryEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("81_echo_room")
+script = ExtResource("88_echo_room")
 echo_amount = 0.16
 room_size = 0.55
 softness = 0.8
@@ -13021,7 +13448,7 @@ shape = SubResource("S_13p7_7_11p7")
 
 [node name="PortraitGallery" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 1, -13)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13030,7 +13457,7 @@ shape = SubResource("S_17p6_2_2p6")
 
 [node name="Library" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -21)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13039,7 +13466,7 @@ shape = SubResource("S_12p6_2_10p6")
 
 [node name="MasterBedroom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 1, -6)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13048,7 +13475,7 @@ shape = SubResource("S_9p6_2_8p6")
 
 [node name="PrivateStudy" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 1, -13)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13057,7 +13484,7 @@ shape = SubResource("S_5p6_2_6p6")
 
 [node name="MusicRoom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, -15.5)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13066,7 +13493,7 @@ shape = SubResource("S_8p6_2_7p6")
 
 [node name="GuestRoom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, -6)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13075,7 +13502,7 @@ shape = SubResource("S_8p6_2_8p6")
 
 [node name="Schoolroom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 1, -11)
-script = ExtResource("82_explore_area")
+script = ExtResource("89_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13083,20 +13510,20 @@ collision_layer = 0
 shape = SubResource("S_7p6_2_8p6")
 
 [node name="Storm" type="Node" parent="."]
-script = ExtResource("83_storm")
+script = ExtResource("90_storm")
 window_material = ExtResource("15_window_night")
 
 [node name="HouseAmbience" type="Node" parent="."]
-script = ExtResource("88_night_ambien")
+script = ExtResource("95_night_ambien")
 wind_volume_db = -22.0
-random_sounds = Array[AudioStream]([ExtResource("84_house_creak_"), ExtResource("85_house_creak_"), ExtResource("86_house_creak_"), ExtResource("87_creak")])
+random_sounds = Array[AudioStream]([ExtResource("91_house_creak_"), ExtResource("92_house_creak_"), ExtResource("93_house_creak_"), ExtResource("94_creak")])
 min_gap = 14.0
 max_gap = 35.0
 gust_volume_db = -16.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("89_chapter3_nav")
-script = ExtResource("90_nav_region")
+navigation_mesh = ExtResource("96_chapter3_nav")
+script = ExtResource("97_nav_region")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -13163,28 +13590,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, -10.6)
 [node name="Point21" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -13.2)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("91_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("98_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7, 0, -10.6)
 first_wait = 60.0
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
 
+[node name="DoorLinks" type="Node3D" parent="."]
+
+[node name="BedroomDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
+script = ExtResource("99_door_link")
+start_position = Vector3(-15, 0, -11.75)
+end_position = Vector3(-15, 0, -10.25)
+door = NodePath("../../Doors/BedroomDoor")
+patrol_points = [NodePath("../../GhostPatrol/Point9"), NodePath("../../GhostPatrol/Point10"), NodePath("../../GhostPatrol/Point11")]
+
+[node name="BedroomBalconyDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door")]
+script = ExtResource("99_door_link")
+start_position = Vector3(-8.75, 0, -6)
+end_position = Vector3(-7.25, 0, -6)
+door = NodePath("../../Doors/BedroomBalconyDoor")
+patrol_points = []
+
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("92_tension_musi")
+script = ExtResource("100_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("93_stingers")
+script = ExtResource("101_stingers")
 
-[node name="Player" parent="." instance=ExtResource("94_player")]
+[node name="Player" parent="." instance=ExtResource("102_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.04, -16.2)
 
-[node name="PauseMenu" parent="." instance=ExtResource("95_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("103_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("96_debug_keys")
+script = ExtResource("104_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("97_hud")]
+[node name="HUD" parent="." instance=ExtResource("105_hud")]
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("98_objective_tr")
-chapter = ExtResource("99_chapter3")
+script = ExtResource("106_objective_tr")
+chapter = ExtResource("107_chapter3")

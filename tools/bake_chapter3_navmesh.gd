@@ -5,7 +5,8 @@
 #   Godot_v4.7.2-stable_win64.exe --headless --script res://tools/bake_chapter3_navmesh.gd
 #
 # Doors that can be opened are taken away first, so her paths go through them
-# (she opens them herself). Locked ones stay, so she never tries those.
+# (she opens them herself). Locked ones stay. A room behind a locked door gets
+# its own separate piece of map, and door_link.gd joins it on when you unlock it.
 extends SceneTree
 
 const FILE := "res://assets/navigation/chapter3_navmesh.res"
@@ -17,6 +18,7 @@ func _init() -> void:
 	root.add_child(level)
 	for i in 5: await physics_frame
 	level.get_node("Player").free()
+	level.get_node("House/Library/Ladder").free()     # it moves, and she walks past it
 	for door in level.get_node("Doors").get_children():
 		if not door.locked:
 			door.free()
@@ -33,20 +35,26 @@ func _init() -> void:
 	var source := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(nm, source, level)
 	NavigationServer3D.bake_from_source_geometry_data(nm, source)
-	keep_biggest_piece(nm)
+	# The spots on both sides of every locked door (see door_link.gd).
+	var link_ends: Array[Vector3] = []
+	for link in level.get_node("DoorLinks").get_children():
+		link_ends.append(link.start_position)
+		link_ends.append(link.end_position)
+	keep_real_floor(nm, link_ends)
 	print("polygons ", nm.get_polygon_count(), ", saved: ", ResourceSaver.save(nm, FILE) == OK)
 	quit()
 
 
 # Baking also finds floor she can't get to (table tops, shelves).
-# Join all polygons that share a corner into pieces, and keep only the biggest.
-func keep_biggest_piece(nm: NavigationMesh) -> void:
+# Join all polygons that share a corner into pieces. Keep the biggest one, and
+# the pieces that a door link leads to.
+func keep_real_floor(nm: NavigationMesh, link_ends: Array[Vector3]) -> void:
 	var by_corner := {}
 	for i in nm.get_polygon_count():
 		for corner in nm.get_polygon(i):
 			by_corner.get_or_add(corner, []).append(i)
 	var seen := {}
-	var biggest: Array = []
+	var pieces: Array[Array] = []
 	for start in nm.get_polygon_count():
 		if seen.has(start):
 			continue
@@ -60,9 +68,27 @@ func keep_biggest_piece(nm: NavigationMesh) -> void:
 						seen[other] = true
 						piece.append(other)
 			next += 1
-		if piece.size() > biggest.size():
-			biggest = piece
-	var keep := biggest.map(func(i): return nm.get_polygon(i))
+		pieces.append(piece)
+	pieces.sort_custom(func(a, b): return a.size() > b.size())
+	var corners := nm.get_vertices()
+	var keep := []
+	for piece in pieces:
+		if piece == pieces[0] or touches(nm, piece, corners, link_ends):
+			for i in piece:
+				keep.append(nm.get_polygon(i))
 	nm.clear_polygons()
 	for polygon in keep:
 		nm.add_polygon(polygon)
+
+
+# Is one of the spots on this piece (or within 40 cm of it)?
+func touches(nm: NavigationMesh, piece: Array, corners: PackedVector3Array, spots: Array[Vector3]) -> bool:
+	for i in piece:
+		var polygon := nm.get_polygon(i)
+		var area := AABB(corners[polygon[0]], Vector3.ZERO)
+		for corner in polygon:
+			area = area.expand(corners[corner])
+		for spot in spots:
+			if area.grow(0.4).has_point(spot):
+				return true
+	return false

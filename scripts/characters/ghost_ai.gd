@@ -89,14 +89,21 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var head_start: float = 3.0
 ## The same inside the mansion, where a hiding spot is only a few steps away.
 @export var head_start_indoors: float = 1.5
+## ...but when she catches you in the same small room, almost on top of you,
+## 1.5 seconds isn't enough to reach the door. So up close (4 m or less) you
+## get this long instead. From 9 m away it's the normal head start again.
+@export var head_start_close: float = 2.5
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
 ## scripted events can start one, e.g. for a calmer first chapter.)
 @export var sight_starts_hunt: bool = true
 @export var stalk_speed: float = 1.4
 @export var hunt_speed: float = 3.6           # faster than your walk (2.5), slower than your sprint (4.5)
 @export var search_speed: float = 2.0
-## Seconds she keeps searching after losing you before she gives up.
-@export var search_time: float = 20.0
+## Seconds she keeps searching after losing you before she gives up: a random
+## time between these two, so you can never count along. (Normal; Easy is
+## shorter and Hard goes up to 35, see apply_difficulty.)
+@export var search_time_min: float = 14.0
+@export var search_time_max: float = 28.0
 ## After a hunt she can't start another one from tension for this long.
 @export var hunt_cooldown: float = 25.0
 
@@ -187,6 +194,7 @@ var stuck_time: float = 0.0   # how long she's been walking without getting anyw
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var target_position: Vector3 = Vector3.ZERO   # where she last saw or heard you
 var state_time: float = 0.0   # seconds spent in the current state
+var hunt_head_start: float = 0.0   # your head start in this hunt
 var search_left: float = 0.0  # seconds of searching left in this hunt
 var blink_cooldown_left: float = 0.0
 var voice: AudioStreamPlayer3D   # her shrieks come from where she is
@@ -236,6 +244,8 @@ func apply_difficulty() -> void:
 	# How far she can see you (Hetansh, 22 Dec): flashlight on / off.
 	senses.sight_range_flashlight = GameState.by_difficulty(9.0, 9.0, 9.0, 16.0)
 	senses.sight_range_dark = GameState.by_difficulty(5.0, 4.0, 5.0, 9.0)
+	search_time_min = GameState.by_difficulty(search_time_min, 12.0, search_time_min, search_time_min)
+	search_time_max = GameState.by_difficulty(search_time_max, 20.0, search_time_max, 35.0)
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 	lonely_time *= GameState.by_difficulty(1.0, 1.3, 1.0, 0.7)
 	first_blink_delay = GameState.by_difficulty(first_blink_delay, first_blink_delay, first_blink_delay, 3.0)
@@ -326,7 +336,7 @@ func _physics_process(delta: float) -> void:
 			face(target_position - global_position, delta * 3.0)   # snap round to face you
 			if state_time > 2.0:
 				body.play("idle", 0.4)   # the scream is over: she just stares at you
-			if state_time > head_start:   # your head start is over: she bolts
+			if state_time > hunt_head_start:   # your head start is over: she bolts
 				change_state(State.CHASE)
 				agent.target_position = target_position
 				body.play("run", 0.2)
@@ -431,6 +441,10 @@ func start_hunt() -> void:
 		if player.is_hidden and not senses.saw_player_hide:
 			var angle := randf() * TAU
 			target_position += Vector3(cos(angle), 0.0, sin(angle)) * randf_range(4.0, 7.0)
+	hunt_head_start = head_start
+	if indoors and player != null:
+		var closeness := clampf(inverse_lerp(9.0, 4.0, global_position.distance_to(player.global_position)), 0.0, 1.0)
+		hunt_head_start = lerpf(head_start, head_start_close, closeness)
 	change_state(State.SCREAM)
 	body.play("scream", 0.2)
 	play_voice(HUNT_SHRIEK)
@@ -439,7 +453,7 @@ func start_hunt() -> void:
 
 func start_search() -> void:
 	change_state(State.SEARCH)
-	search_left = search_time
+	search_left = randf_range(search_time_min, search_time_max)
 	body.play("walk", 0.3)
 	search_next_spot()
 

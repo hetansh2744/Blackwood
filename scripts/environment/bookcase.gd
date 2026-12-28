@@ -18,6 +18,8 @@ extends Node3D
 @export var variant: int = 0
 ## Part of the shelves that has books (the rest is gaps), 0 to 1.
 @export var fullness: float = 0.88
+## This shelf stays empty (counted from the bottom, 0 = the lowest). -1 = none.
+@export var empty_shelf: int = -1
 
 const WOOD := preload("res://assets/materials/interior/dark_oak.tres")
 const COLOURS: Array[Color] = [
@@ -31,7 +33,7 @@ static var paper: StandardMaterial3D
 
 
 func _ready() -> void:
-	var key := "%s %s %s %s %s %s" % [width, height, depth, shelves, variant, fullness]
+	var key := "%s %s %s %s %s %s %s" % [width, height, depth, shelves, variant, fullness, empty_shelf]
 	if not made.has(key):
 		made[key] = [FlatUV.flatten(build_case(), Transform3D.IDENTITY, WOOD), build_books()]
 	if paper == null:
@@ -79,6 +81,8 @@ func build_books() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for shelf in shelves:
+		if shelf == empty_shelf:
+			continue
 		var floor_y := 0.12 + shelf * shelf_gap()
 		var x := -width / 2.0 + 0.07
 		var end := width / 2.0 - 0.07
