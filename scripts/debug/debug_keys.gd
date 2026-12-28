@@ -68,7 +68,7 @@ func jump_to_chapter(chapter: int) -> void:
 # Chapter 3, but with everything up to the Bedroom key done already.
 func jump_past_library() -> void:
 	jump_to_chapter(3)      # (the level itself loads a moment later)
-	for i in 3:
+	for i in 2:
 		GameState.report("explored:upper_floor")
 	for diary in ["Ring", "Cradle", "Cap", "Candle"]:
 		GameState.mark_done("/root/Chapter3/Items/Diary" + diary)
@@ -81,13 +81,25 @@ func jump_past_library() -> void:
 	GameState.remember_chapter_start()      # being caught brings you back to here
 
 
-# Everything up to the open drawer in the Study.
-func skip_bedroom_and_study() -> void:
+# The Bedroom is done too, and you hold the key to the iron gate.
+func skip_bedroom() -> void:
 	GameState.remove_item("bedroom_key")
-	for thing in ["Doors/BedroomDoor", "Doors/BedroomBalconyDoor", "Doors/StudyDoor", "Items/StudyKey",
-			"House/MasterBedroom/FlowerLock", "House/PrivateStudy/LetterDrawer"]:
+	for thing in ["Doors/BedroomDoor", "Doors/BedroomBalconyDoor", "Items/GateKey", "House/MasterBedroom/FlowerLock"]:
 		GameState.mark_done("/root/Chapter3/" + thing)
-	for event in ["unlocked:BedroomDoor", "picked:study_key", "unlocked:StudyDoor", "unlocked:LetterDrawer"]:
+	GameState.add_item("gate_key", "Iron Gate Key")
+	for event in ["unlocked:BedroomDoor", "picked:gate_key"]:
+		GameState.report(event)
+	GameState.remember_chapter_start()
+
+
+# Everything up to the open drawer in the Study.
+func skip_lullaby_and_study() -> void:
+	GameState.remove_item("gate_key")
+	for thing in ["Doors/EastGate", "Doors/StudyDoor", "Items/MusicPage1", "Items/MusicPage2", "Items/MusicPage3",
+			"Items/StudyKey", "House/MusicRoom/LullabyPiano", "House/PrivateStudy/LetterDrawer"]:
+		GameState.mark_done("/root/Chapter3/" + thing)
+	for event in ["unlocked:EastGate", "picked:music_page", "picked:music_page", "picked:music_page", "lullaby_played",
+			"picked:study_key", "unlocked:StudyDoor", "unlocked:LetterDrawer"]:
 		GameState.report(event)
 	GameState.remember_chapter_start()
 
@@ -110,7 +122,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_past_library()
 		KEY_5:
 			jump_past_library()
-			skip_bedroom_and_study()
+			skip_bedroom()
+			skip_lullaby_and_study()
+		KEY_6:
+			jump_past_library()
+			skip_bedroom()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

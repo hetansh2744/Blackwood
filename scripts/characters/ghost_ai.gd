@@ -190,6 +190,8 @@ var tension: float = 0.0
 var cooldown_left: float = 0.0
 var pause_left: float = 2.0
 var last_point: Node3D = null
+var step_away := Vector3.ZERO      # off a corner she's caught on
+var step_away_left: float = 0.0   # seconds
 var stuck_time: float = 0.0   # how long she's been walking without getting anywhere
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var target_position: Vector3 = Vector3.ZERO   # where she last saw or heard you
@@ -589,9 +591,38 @@ func walk_along_path(speed: float, delta: float) -> void:
 	var direction := next - global_position
 	direction.y = 0.0
 	direction = direction.normalized()
+	if indoors:
+		direction = (direction + pull_to_doorway()).normalized()
+	# Caught on a corner (a railing, a door frame)? Then for a moment she also
+	# steps away from it. get_wall_normal() points straight away from a wall.
+	if stuck_time > 0.15 and is_on_wall():
+		step_away = get_wall_normal() * Vector3(1, 0, 1)
+		step_away_left = 0.3
+	if step_away_left > 0.0:
+		step_away_left -= delta
+		direction = (direction * 0.6 + step_away).normalized()
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	face(direction, delta)
+
+
+# In a doorway she is pulled towards the middle of it. Without this she could
+# cut the corner too sharply and get wedged against the door frame.
+func pull_to_doorway() -> Vector3:
+	for door in get_tree().get_nodes_in_group("doors"):
+		if door.locked:
+			continue
+		var to_middle: Vector3 = door.doorway() - global_position
+		if absf(to_middle.y) > 1.0 or Vector2(to_middle.x, to_middle.z).length() > 0.75:
+			continue
+		# "sideways" runs along the closed door, from one post to the other.
+		var sideways := Vector3(sin(door.closed_rotation), 0, cos(door.closed_rotation))
+		var off_centre := to_middle.dot(sideways)
+		# Only when she stands IN the doorway, not when she walks past it.
+		var through := Vector2(to_middle.x, to_middle.z) - Vector2(sideways.x, sideways.z) * off_centre
+		if through.length() < 0.4:
+			return sideways * off_centre * 5.0
+	return Vector3.ZERO
 
 
 # Indoors: open a closed door just before she walks through it, and (unless
@@ -774,6 +805,15 @@ func fair_return_spot(player: Node3D) -> Vector3:
 	return best
 
 
+# Is there a way to walk from here to there? The map gives the best path it
+# can; if there's no way through, that path stops too early.
+func can_walk(from: Vector3, to: Vector3) -> bool:
+	var map := agent.get_navigation_map()
+	var goal := NavigationServer3D.map_get_closest_point(map, to)
+	var path := NavigationServer3D.map_get_path(map, from, goal, true)
+	return path.size() > 0 and path[-1].distance_to(goal) < 0.5
+
+
 # Is there a wall (or closed door) between these two places?
 func wall_between(from: Vector3, to: Vector3) -> bool:
 	var up := Vector3(0, 1.2, 0)
@@ -842,6 +882,8 @@ func visit_player(player: Node3D) -> void:
 		var start := NavigationServer3D.map_get_closest_point(map, far_wanted)
 		if goal.distance_to(wanted) > 2.0 or start.distance_to(far_wanted) > 4.0:
 			continue   # that's outside the fence or inside a building
+		if indoors and not can_walk(start, player.global_position):
+			continue   # that's behind a door you haven't unlocked yet
 		if global_position.distance_to(player.global_position) > near_distance * 2.0:
 			var looking: Vector3 = -player.global_transform.basis.z
 			if looking.dot(direction) > 0.3:

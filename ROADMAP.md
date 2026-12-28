@@ -7,7 +7,7 @@
 **About 80 min of the 180 min target** (28 Dec, honest guess for a first-time player on Easy):
 - Chapter 1: 15-20 min (not measured with a new player since it grew)
 - Chapter 2: 22-26 min (Hetansh's estimate)
-- Chapter 3: about 40 min (Hetansh's own tests added up: 19 + 14 + 7, including three times being caught or hunted)
+- Chapter 3: about 40 min (Hetansh's own tests added up: 19 + 14 + 7, including three times being caught or hunted), without the lullaby puzzle, which came later and isn't timed yet
 
 Chapters 4 and 5 are not built yet.
 
@@ -265,6 +265,8 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **4 more notes:** The Captain's Book (Library, beside the boat), A Letter, Not Posted (Guest Room desk: Augusta's sister was going to take Edmund away on 10 November, the day after he died), The Governess's Last Report (Schoolroom desk), The Piano Tuner's Bill (Music Room).
 - **6 scares:** the piano plays by itself and stops with a bang when you come close; a book flies across the Library aisle; new words on the blackboard after the governess's letter; the bedroom mirror cracks after the letter on the dressing table; three knocks from inside the Guest Room wardrobe; and once you have the Bedroom key, the marble heads in the Gallery turn to face you while you look away.
 - **The guide:** 17 new lines (9 for the story, 3 for the relics, 5 when you are stuck). His last one, on the stairs, points to Chapter 4: "You'll find me, if you look."
+
+**Lullaby puzzle DONE 28 Dec (Hetansh chose "Yes, Edmund's lullaby"), waiting for his test.** The east side is shut by an iron gate at first. The fireplace in the Master Bedroom now gives the Iron Gate Key instead of the Study key. Each of the three east rooms has a torn page with three letters and a candle drawn on it; the candle burns down, which gives the order (tall, half, stub): A C E, D C B, C A E. Seven piano keys have paper letters. A wrong note after three right ones growls, and you start again. She hears every note within 9 m. After the last note the piano plays on by itself, a drawer under the keys opens (Study key), and she comes from wherever she is: about 25 s in our test, and the curtain in the Music Room is safe. Augusta starts behind the gate and slips out to your side after 50 to 65 s. She now only jumps to places she can really walk from. New order: Library, Bedroom, gate, lullaby, Study, portraits. Scripts: `iron_gate.gd`, `music_page.gd`, `lullaby_piano.gd`. Test key 6 starts with the gate key in your bag. Found while testing: she could get wedged on a door frame or a railing for many seconds (all chapters). Fixed: she steers to the middle of a doorway and steps away from corners. The 4 guide lines for it make 59 in total.
 
 **Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 7 min for the portraits. Together about 40 min on Easy. A run without being caught is shorter; not measured yet.
 

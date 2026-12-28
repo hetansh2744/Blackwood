@@ -2,7 +2,7 @@
 # The fireplace in Augusta's bedroom. Three stone plates above the fire each
 # show a flower. Press E on a plate to turn it to the next flower, then pull
 # the brass handle on the left. Right flowers: a stone block slides out of the
-# right side, with the Study key on it. Wrong: soot crashes down the chimney,
+# right side, with the key to the iron gate on it. Wrong: soot crashes down the chimney,
 # and she hears it.
 #
 # Two notes tell you which flowers and in which order.
@@ -67,7 +67,7 @@ func update_hints() -> void:
 	for part in plates + [handle]:
 		part.hints.clear()
 		if ready_to_solve:
-			part.hints.assign(["picked:study_key"])
+			part.hints.assign(["picked:gate_key"])
 
 
 func turn_plate(i: int) -> void:
