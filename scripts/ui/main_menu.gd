@@ -105,7 +105,6 @@ func _on_load_game_pressed() -> void:
 		load_game_button.text = "Chapter %d is coming soon" % GameState.current_chapter
 		load_game_button.disabled = true
 		return
-	GameState.remember_chapter_start()
 	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[GameState.current_chapter])
 
 

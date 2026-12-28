@@ -254,7 +254,9 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Step 5 DONE 28 Dec, waiting for Hetansh's test: Portrait Alignment and the end of the chapter.** After reading the Family Tree, each of the five portraits can be turned to look at one of the other four. Signs under them tell you who they are (ring, soldier's cap, horse, daisy, walking stick). The first turn starts the watch: 150 s on Normal, 210 on Easy, 105 on Hard. A candle lights under each right one. Too late: they swing back and she hunts. Solved: a bookcase in the Study rolls aside, and stairs lead down. Walking down them ends the chapter ("To be continued" until Chapter 4 exists). Scripts: `portrait_puzzle.gd`, `bookcase_door.gd`. Test key 5 starts right before it.
 
-**Length so far:** Hetansh took about 19 min (Library) + 14 min (Bedroom and Study) on a first try, before step 5, the east side, notes, relics and scares.
+**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once). A run without being caught is shorter; not measured yet.
+
+**Decided by Hetansh, 28 Dec: being caught restarts the WHOLE chapter, on every difficulty, no checkpoints.** Keeping progress would take away the reason to hide, and a second try is much faster anyway because you know the answers. Saving can't be used to get round it: the save goes back to the start of the chapter too.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 

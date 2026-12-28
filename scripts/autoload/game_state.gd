@@ -245,6 +245,8 @@ func remember_chapter_start() -> void:
 
 # The ghost caught you: put progress back to the chapter start and reload
 # the level. The completion timer keeps counting (deaths cost time!).
+# (Hetansh, 28 Dec: the WHOLE chapter restarts, on every difficulty. No
+# checkpoints, or being caught wouldn't be scary any more.)
 func restart_chapter() -> void:
 	var time := play_time_seconds
 	var caught := times_caught + 1
@@ -254,6 +256,10 @@ func restart_chapter() -> void:
 	play_time_seconds = time
 	times_caught = caught
 	lines_heard = heard
+	# A save made in this chapter restarts too. Otherwise you could save after
+	# every puzzle and just load again when she catches you.
+	if SaveSystem.saved_chapter() == current_chapter:
+		SaveSystem.save_game()
 	just_caught = true
 	get_tree().reload_current_scene()
 	chapter_started.emit(current_chapter)

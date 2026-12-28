@@ -19,6 +19,9 @@ func has_save() -> bool:
 func save_game() -> bool:
 	var data := GameState.to_dict()
 	data["save_version"] = SAVE_VERSION
+	# Also remember how this chapter began. If she catches you after loading,
+	# you go back to THAT, not to the moment you saved.
+	data["chapter_start"] = GameState.chapter_start_state
 
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -44,8 +47,21 @@ func load_game() -> bool:
 		return false
 
 	GameState.from_dict(data)
+	var start = data.get("chapter_start", {})
+	if typeof(start) == TYPE_DICTIONARY and not start.is_empty():
+		GameState.chapter_start_state = start
+	else:
+		GameState.remember_chapter_start()    # a save from before 28 Dec
 	print("Game loaded: ", GameState.to_dict())
 	return true
+
+
+## The chapter the save file is in (0 = no save).
+func saved_chapter() -> int:
+	if not has_save():
+		return 0
+	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	return int(data.get("current_chapter", 0)) if typeof(data) == TYPE_DICTIONARY else 0
 
 
 func delete_save() -> void:
