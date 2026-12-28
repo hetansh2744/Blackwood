@@ -1,0 +1,156 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/dark_oak.tres" id="dark_oak"]
+[ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="wainscot"]
+[ext_resource type="Material" path="res://assets/materials/interior/brass_old.tres" id="brass_old"]
+[ext_resource type="Material" path="res://assets/materials/interior/wallpaper_green.tres" id="wallpaper_green"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.9, 0.05, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.75, 0.006, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.42, 0.74, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.36, 0.19, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.06, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.98, 0.18, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.98, 0.38, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.035, 0.2, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(1.9, 0.8, 0.95)
+
+[node name="WritingDesk" type="StaticBody3D"]
+script = ExtResource("hide")
+prompt_text = "Hide under the desk"
+hide_prompt = "Hide under the desk"
+look_yaw_limit = 45
+look_pitch_limit = 12
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("merge")
+
+[node name="Top" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, 0)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_1")
+
+[node name="Pad" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.798, -0.1)
+material_override = ExtResource("wallpaper_green")
+mesh = SubResource("BoxMesh_2")
+
+[node name="Side" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.37, 0)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Drawer" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.62, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.62, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.39, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.39, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.16, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.16, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Side2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.37, 0)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Drawer4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.62, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.62, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Drawer5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.39, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.39, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Drawer6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.16, -0.43)
+material_override = ExtResource("wainscot")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.16, -0.45)
+material_override = ExtResource("brass_old")
+mesh = SubResource("BoxMesh_5")
+
+[node name="FrontTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.4)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_6")
+
+[node name="FrontBottom" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.4)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_7")
+
+[node name="FrontBar" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.47, 0.4)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_8")
+
+[node name="FrontBar2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.47, 0.4)
+material_override = ExtResource("dark_oak")
+mesh = SubResource("BoxMesh_8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_9")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.47, 0.12)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -1)

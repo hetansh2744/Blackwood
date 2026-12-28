@@ -29,6 +29,13 @@ func apply() -> void:
 	environment.ssil_enabled = desktop and q >= 2
 	environment.sdfgi_enabled = desktop and q >= 2
 	environment.glow_enabled = true
+	# On Medium the shadows in corners and the fog are worked out more coarsely.
+	# You hardly see it in a house this dark, and a laptop gets more fps.
+	if desktop:
+		var ssao := RenderingServer.ENV_SSAO_QUALITY_MEDIUM if q >= 2 else RenderingServer.ENV_SSAO_QUALITY_VERY_LOW
+		RenderingServer.environment_set_ssao_quality(ssao, true, 0.5, 2 if q >= 2 else 1, 50.0, 300.0)
+		var fog_cells := 64 if q >= 2 else 40
+		RenderingServer.environment_set_volumetric_fog_volume_size(fog_cells, fog_cells)
 	environment.tonemap_exposure = base_exposure * Settings.brightness
 	# Moon (any DirectionalLight3D in the level): shadows only on High,
 	# and then only 2 shadow "cascades" up to 40 m away instead of 4.
