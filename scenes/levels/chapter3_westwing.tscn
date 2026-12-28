@@ -13894,10 +13894,12 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.5, 1.91, -1.2)
 script = ExtResource("111_mirror_crack")
 collision_layer = 0
 
-[node name="WardrobeKnock" type="Area3D" parent="Scares"]
+[node name="WardrobeKnock" type="Area3D" parent="Scares" node_paths=PackedStringArray("shaking")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1, -8.2)
 script = ExtResource("112_knock_scare")
 collision_layer = 0
+volume_db = 7.0
+shaking = NodePath("../../House/GuestRoom/GuestWardrobe/Model")
 
 [node name="Shape" type="CollisionShape3D" parent="Scares/WardrobeKnock"]
 shape = SubResource("S_3p2_2_3")
