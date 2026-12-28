@@ -70,8 +70,8 @@ func _apply_quality() -> void:
 			viewport.scaling_3d_scale = 0.6
 			viewport.msaa_3d = Viewport.MSAA_DISABLED
 			viewport.positional_shadow_atlas_size = 0  # 0 = shadows off
-		1:  # Medium: 85% size, smaller (softer, cheaper) shadows
-			viewport.scaling_3d_scale = 0.85
+		1:  # Medium: 77% size, smaller (softer, cheaper) shadows
+			viewport.scaling_3d_scale = 0.77
 			viewport.msaa_3d = Viewport.MSAA_DISABLED
 			viewport.positional_shadow_atlas_size = 2048
 		2:  # High: full resolution, 2x anti-aliasing (smoother edges), sharp shadows

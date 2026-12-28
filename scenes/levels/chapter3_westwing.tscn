@@ -72,42 +72,45 @@
 [ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="70_ornate_mirro"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="71_painted_wood"]
 [ext_resource type="Material" path="res://assets/materials/paintings/portrait_bonnet.tres" id="72_portrait_bon"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/writing_desk.tscn" id="73_writing_desk"]
-[ext_resource type="PackedScene" path="res://assets/models/GothicCabinet_01/GothicCabinet_01.gltf" id="74_GothicCabine"]
-[ext_resource type="Script" path="res://scripts/environment/grand_piano.gd" id="75_grand_piano"]
-[ext_resource type="Material" path="res://assets/materials/paintings/rocky_coast.tres" id="76_rocky_coast"]
-[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="77_GothicBed_01"]
-[ext_resource type="Material" path="res://assets/materials/paintings/cottages.tres" id="78_cottages"]
-[ext_resource type="PackedScene" path="res://assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf" id="79_standing_cha"]
-[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="80_LaBelleAuror"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="81_low_cupboard"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="82_wooden_bucke"]
-[ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="83_Rockingchair"]
-[ext_resource type="Script" path="res://scripts/interactables/note.gd" id="84_note"]
-[ext_resource type="Script" path="res://scripts/puzzles/diary_pickup.gd" id="85_diary_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="86_item_pickup"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="87_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="88_echo_room"]
-[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="89_explore_area"]
-[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="90_storm"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="91_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="92_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="93_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="94_creak"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="95_night_ambien"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter3_navmesh.res" id="96_chapter3_nav"]
-[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="97_nav_region"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="98_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="99_door_link"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="100_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="101_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="102_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="103_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="104_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="105_hud"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="106_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="107_chapter3"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="108_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="73_note"]
+[ext_resource type="Script" path="res://scripts/puzzles/flower_lock.gd" id="74_flower_lock"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/writing_desk.tscn" id="75_writing_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicCabinet_01/GothicCabinet_01.gltf" id="76_GothicCabine"]
+[ext_resource type="Script" path="res://scripts/puzzles/letter_drawer.gd" id="77_letter_drawe"]
+[ext_resource type="Script" path="res://scripts/environment/grand_piano.gd" id="78_grand_piano"]
+[ext_resource type="Material" path="res://assets/materials/paintings/rocky_coast.tres" id="79_rocky_coast"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="80_GothicBed_01"]
+[ext_resource type="Material" path="res://assets/materials/paintings/cottages.tres" id="81_cottages"]
+[ext_resource type="PackedScene" path="res://assets/models/standing_chalkboard_01/standing_chalkboard_01.gltf" id="82_standing_cha"]
+[ext_resource type="FontFile" path="res://assets/fonts/LaBelleAurore.ttf" id="83_LaBelleAuror"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="84_low_cupboard"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="85_wooden_bucke"]
+[ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="86_Rockingchair"]
+[ext_resource type="Script" path="res://scripts/interactables/note.gd" id="87_note"]
+[ext_resource type="Script" path="res://scripts/puzzles/diary_pickup.gd" id="88_diary_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="89_item_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="90_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="91_echo_room"]
+[ext_resource type="Script" path="res://scripts/objectives/explore_area.gd" id="92_explore_area"]
+[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="93_storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="94_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="95_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="96_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="97_creak"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="98_night_ambien"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter3_navmesh.res" id="99_chapter3_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="100_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="101_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="102_door_link"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="103_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="104_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="105_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="106_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="107_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="108_hud"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="109_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="110_chapter3"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="111_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_16_0p1_20"]
 size = Vector3(16, 0.1, 20)
@@ -1369,9 +1372,6 @@ size = Vector3(0.94, 2.8, 0.44)
 [sub_resource type="BoxMesh" id="M_3p6_0p012_3"]
 size = Vector3(3.6, 0.012, 3)
 
-[sub_resource type="BoxMesh" id="M_0p15_0p002_0p21"]
-size = Vector3(0.15, 0.002, 0.21)
-
 [sub_resource type="BoxMesh" id="M_1p7_0p4_0p5"]
 size = Vector3(1.7, 0.4, 0.5)
 
@@ -2025,12 +2025,6 @@ size = Vector3(17.6, 2, 2.6)
 [sub_resource type="BoxShape3D" id="S_12p6_2_10p6"]
 size = Vector3(12.6, 2, 10.6)
 
-[sub_resource type="BoxShape3D" id="S_9p6_2_8p6"]
-size = Vector3(9.6, 2, 8.6)
-
-[sub_resource type="BoxShape3D" id="S_5p6_2_6p6"]
-size = Vector3(5.6, 2, 6.6)
-
 [sub_resource type="BoxShape3D" id="S_8p6_2_7p6"]
 size = Vector3(8.6, 2, 7.6)
 
@@ -2071,7 +2065,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch3")
-script = ExtResource("108_world_qualit")
+script = ExtResource("111_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("27_house_rooms")
@@ -5637,6 +5631,11 @@ mesh = SubResource("M_0p3_0p16_1p38")
 
 [node name="StudyDoor" parent="Doors" instance=ExtResource("25_house_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.005, -13.49)
+locked = true
+key_id = "study_key"
+use_up_key = true
+locked_message = "Locked. HIS is carved beside the keyhole, very neatly."
+hint_area = "His study is at the far west end of the gallery."
 
 [node name="Runner" type="MeshInstance3D" parent="House/PortraitGallery"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.006, -13)
@@ -9706,6 +9705,12 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18.9, 2, -9)
 [node name="Sconce2" parent="House/MasterBedroom" instance=ExtResource("29_wall_sconce")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8.1, 2, -7.9)
 
+[node name="FlowerLock" type="Node3D" parent="House/MasterBedroom" node_paths=PackedStringArray("contents", "clue_notes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, -10.9)
+script = ExtResource("74_flower_lock")
+contents = NodePath("../../../Items/StudyKey")
+clue_notes = [NodePath("../../../Items/NoteBouquet"), NodePath("../../../Items/NoteCarver")]
+
 [node name="PrivateStudy" type="Node3D" parent="House"]
 script = ExtResource("24_merge_meshes")
 metadata/bounds = AABB(-34, -1, -17, 7, 4.9, 8)
@@ -10077,7 +10082,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.6, 0.006, -13)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_3p6_0p012_3")
 
-[node name="WritingDesk" parent="House/PrivateStudy" instance=ExtResource("73_writing_desk")]
+[node name="WritingDesk" parent="House/PrivateStudy" instance=ExtResource("75_writing_desk")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.6, 0, -13)
 hide_prompt = "Hide under the desk"
 
@@ -10114,21 +10119,6 @@ script = ExtResource("49_flicker_ligh")
 tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
-
-[node name="Letter" type="MeshInstance3D" parent="House/PrivateStudy"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.45, 0.803, -12.55)
-material_override = ExtResource("16_old_linen")
-mesh = SubResource("M_0p15_0p002_0p21")
-
-[node name="Letter2" type="MeshInstance3D" parent="House/PrivateStudy"]
-transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, -30.39, 0.805, -12.5)
-material_override = ExtResource("16_old_linen")
-mesh = SubResource("M_0p15_0p002_0p21")
-
-[node name="Letter3" type="MeshInstance3D" parent="House/PrivateStudy"]
-transform = Transform3D(0.82534, 0, 0.56464, 0, 1, 0, -0.56464, 0, 0.82534, -30.5, 0.807, -12.43)
-material_override = ExtResource("16_old_linen")
-mesh = SubResource("M_0p15_0p002_0p21")
 
 [node name="FireSide" type="MeshInstance3D" parent="House/PrivateStudy"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.65, 0.75, -16.65)
@@ -10385,7 +10375,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.01175)
 material_override = ExtResource("52_portrait_sol")
 mesh = SubResource("QP_1p5")
 
-[node name="GothicCabinet_01" parent="House/PrivateStudy" instance=ExtResource("74_GothicCabine")]
+[node name="GothicCabinet_01" parent="House/PrivateStudy" instance=ExtResource("76_GothicCabine")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.45, 0, -10.2)
 
 [node name="GothicCabinet_01" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
@@ -10425,6 +10415,22 @@ shape = SubResource("S_1p543_0p949_0p589")
 
 [node name="Sconce" parent="House/PrivateStudy" instance=ExtResource("29_wall_sconce")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.1, 2, -14.6)
+
+[node name="ClassicNightstand_01" parent="House/PrivateStudy" instance=ExtResource("66_ClassicNight")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.25, 0, -14.4)
+script = ExtResource("28_tint_model")
+tint = Color(0.5, 0.42, 0.36, 1)
+
+[node name="ClassicNightstand_01" type="CollisionShape3D" parent="House/PrivateStudy/Solid"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27.25, 0.35, -14.4)
+shape = SubResource("S_0p568_0p7_0p424")
+
+[node name="LetterDrawer" type="StaticBody3D" parent="House/PrivateStudy" node_paths=PackedStringArray("contents", "clue_notes")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.09, 0.655, -13)
+script = ExtResource("77_letter_drawe")
+contents = NodePath("../../../Items/NoteTree")
+clue_notes = [NodePath("../../../Items/NoteCard"), NodePath("../../../Items/NoteFrontJune"), NodePath("../../../Items/NoteFrontAugust"), NodePath("../../../Items/NoteFrontOctober"), NodePath("../../../Items/NoteFrontJanuary")]
+hint_area = "The drawer in the middle of his desk is held shut by four letters."
 
 [node name="MusicRoom" type="Node3D" parent="House"]
 script = ExtResource("24_merge_meshes")
@@ -10857,7 +10863,7 @@ mesh = SubResource("M_4p6_0p012_4")
 
 [node name="GrandPiano" type="Node3D" parent="House/MusicRoom"]
 transform = Transform3D(0.85252, 0, 0.52269, 0, 1, 0, -0.52269, 0, 0.85252, 13.2, 0, -15.9)
-script = ExtResource("75_grand_piano")
+script = ExtResource("78_grand_piano")
 
 [node name="Piano" type="CollisionShape3D" parent="House/MusicRoom/Solid"]
 transform = Transform3D(0.85252, 0, 0.52269, 0, 1, 0, -0.52269, 0, 0.85252, 12.939, 0.55, -16.326)
@@ -11314,7 +11320,7 @@ transform = Transform3D(-2.6, 0, 0, 0, 2.6, 0, 0, 0, -2.6, 12.9, 2.4, -11.12)
 
 [node name="Painting2" type="MeshInstance3D" parent="House/MusicRoom"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.9, 2.4, -11.181)
-material_override = ExtResource("76_rocky_coast")
+material_override = ExtResource("79_rocky_coast")
 mesh = SubResource("Q_2p6")
 
 [node name="Pedestal" type="MeshInstance3D" parent="House/MusicRoom"]
@@ -11341,7 +11347,7 @@ transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 17.5, 1.145, -19.4)
 script = ExtResource("28_tint_model")
 tint = Color(0.62, 0.6, 0.56, 1)
 
-[node name="GothicCabinet_01" parent="House/MusicRoom" instance=ExtResource("74_GothicCabine")]
+[node name="GothicCabinet_01" parent="House/MusicRoom" instance=ExtResource("76_GothicCabine")]
 transform = Transform3D(0, 0, -0.95, 0, 0.95, 0, 0.95, 0, 0, 17.4, 0, -13.9)
 
 [node name="GothicCabinet_01" type="CollisionShape3D" parent="House/MusicRoom/Solid"]
@@ -11786,7 +11792,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0.006, -5.6)
 material_override = ExtResource("14_red_velvet")
 mesh = SubResource("M_3p4_0p012_3")
 
-[node name="GothicBed_01" parent="House/GuestRoom" instance=ExtResource("77_GothicBed_01")]
+[node name="GothicBed_01" parent="House/GuestRoom" instance=ExtResource("80_GothicBed_01")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.9, 0, -4.6)
 script = ExtResource("28_tint_model")
 tint = Color(0.5, 0.4, 0.33, 1)
@@ -12330,7 +12336,7 @@ transform = Transform3D(0, 0, 2.2, 0, 2.2, 0, -2.2, 0, 0, 8.12, 2.2, -2.9)
 
 [node name="Painting" type="MeshInstance3D" parent="House/GuestRoom"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.1717, 2.2, -2.9)
-material_override = ExtResource("78_cottages")
+material_override = ExtResource("81_cottages")
 mesh = SubResource("Q_2p2")
 
 [node name="fancy_picture_frame_012" parent="House/GuestRoom" instance=ExtResource("36_fancy_pictur")]
@@ -12786,7 +12792,7 @@ light_energy = 0.0
 shadow_enabled = true
 omni_range = 11.0
 
-[node name="standing_chalkboard_01" parent="House/Schoolroom" instance=ExtResource("79_standing_cha")]
+[node name="standing_chalkboard_01" parent="House/Schoolroom" instance=ExtResource("82_standing_cha")]
 transform = Transform3D(1.241, 0, 0.14964, 0, 1.25, 0, -0.14964, 0, 1.241, 22.6, 0, -14.9)
 script = ExtResource("28_tint_model")
 tint = Color(0.4, 0.34, 0.3, 1)
@@ -12803,7 +12809,7 @@ I will not leave the house.
 I will not leave the house.
 I will not leave the ho
 I will not"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 40
 pixel_size = 0.0020
 modulate = Color(0.62, 0.62, 0.58, 0.85)
@@ -12977,7 +12983,7 @@ variant = 3
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.3, 1.1, -6.3)
 shape = SubResource("S_1p4_2p2_0p44")
 
-[node name="ToyCupboard" parent="House/Schoolroom" instance=ExtResource("81_low_cupboard")]
+[node name="ToyCupboard" parent="House/Schoolroom" instance=ExtResource("84_low_cupboard")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22.6, 0, -6.45)
 hide_prompt = "Hide in the toy cupboard"
 
@@ -12986,14 +12992,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, 0.94, -6.45)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p25_0p06_0p75")
 
-[node name="wooden_bucket_01" parent="House/Schoolroom" instance=ExtResource("82_wooden_bucke")]
+[node name="wooden_bucket_01" parent="House/Schoolroom" instance=ExtResource("85_wooden_bucke")]
 transform = Transform3D(0.64474, 0, 0.27259, 0, 0.7, 0, -0.27259, 0, 0.64474, 26.2, 0, -15.4)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/Schoolroom/Solid"]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 26.2, 0.1925, -15.399)
 shape = SubResource("S_0p2569_0p385_0p2394")
 
-[node name="Rockingchair_01" parent="House/Schoolroom" instance=ExtResource("83_Rockingchair")]
+[node name="Rockingchair_01" parent="House/Schoolroom" instance=ExtResource("86_Rockingchair")]
 transform = Transform3D(-0.87758, 0, -0.47943, 0, 1, 0, 0.47943, 0, -0.87758, 24.6, 0, -7.2)
 
 [node name="Rockingchair_01" type="CollisionShape3D" parent="House/Schoolroom/Solid"]
@@ -13007,7 +13013,7 @@ mesh = SubResource("M_3p4_0p012_3p2")
 
 [node name="HeightChart" type="StaticBody3D" parent="House/Schoolroom"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.1, 0, -10.5)
-script = ExtResource("84_note")
+script = ExtResource("87_note")
 prompt_text = "Look at the height chart"
 is_paper = false
 note_id = "ch3_height_chart"
@@ -13201,7 +13207,7 @@ mesh = SubResource("M_0p074_0p005_0p002")
 [node name="Name" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 2.16, 0.049)
 text = "Edmund"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.0014
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13216,7 +13222,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.796, 0.049)
 text = "1919"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13231,7 +13237,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year2" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.906, 0.049)
 text = "1920"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13246,7 +13252,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year3" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.996, 0.049)
 text = "1921"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13261,7 +13267,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year4" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.086, 0.049)
 text = "1922"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13276,7 +13282,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year5" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.166, 0.049)
 text = "1923"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13291,7 +13297,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year6" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.246, 0.049)
 text = "1924"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.04, 0.03, 0.025, 1)
@@ -13306,7 +13312,7 @@ mesh = SubResource("M_0p2_0p007_0p002")
 [node name="Year7" type="Label3D" parent="House/Schoolroom/HeightChart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 2.016, 0.049)
 text = "1925"
-font = ExtResource("80_LaBelleAuror")
+font = ExtResource("83_LaBelleAuror")
 font_size = 64
 pixel_size = 0.001
 modulate = Color(0.3, 0.02, 0.015, 1)
@@ -13343,7 +13349,7 @@ mesh = SubResource("M_0p015_0p5_0p015")
 
 [node name="DiaryRing" type="Area3D" parent="Items"]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -15.7, 0.765, -20.05)
-script = ExtResource("85_diary_pickup")
+script = ExtResource("88_diary_pickup")
 kind = "ring"
 title = "The Diary with a Ring"
 body = "He says a house this big needs a woman who is not afraid of the dark. I said I was not.\n\nI have never told a lie in a church before.\n\nMy sister cried all through the service. He carried me over the step, and the clocks all struck at once.\n\nThis is the happiest I shall ever be. I should like to write that down."
@@ -13355,7 +13361,7 @@ shape = SubResource("Shape_diary")
 
 [node name="DiaryCradle" type="Area3D" parent="Items"]
 transform = Transform3D(0.36236, 0, -0.93204, 0, 1, 0, 0.93204, 0, 0.36236, -9.85, 3.77, -15.62)
-script = ExtResource("85_diary_pickup")
+script = ExtResource("88_diary_pickup")
 kind = "cradle"
 title = "The Diary with a Cradle"
 body = "He has my husband's chin and my sister's eyes, and he screams at the dark. I leave a candle burning.\n\nMy husband stood over the cradle in his good coat and laughed. He says a boy with lungs like that will never need the bell.\n\nNobody has slept for a week. I would not change one hour of it."
@@ -13367,7 +13373,7 @@ shape = SubResource("Shape_diary")
 
 [node name="DiaryCap" type="Area3D" parent="Items"]
 transform = Transform3D(0.995, 0, 0.099833, 0, 1, 0, -0.099833, 0, 0.995, -16.1, 3.945, -26.81)
-script = ExtResource("85_diary_pickup")
+script = ExtResource("88_diary_pickup")
 kind = "cap"
 title = "The Diary with a Soldier's Cap"
 body = "They sent me his cap in a box, and a letter from a man who spelled our name wrong.\n\nI sat with the boy on my knee and told him his father was at sea. I do not know why I said the sea.\n\nHe took the cap and put it on. It fell over his eyes, and he laughed.\n\nHe is all I have now. I will not let him out of my sight."
@@ -13379,7 +13385,7 @@ shape = SubResource("Shape_diary")
 
 [node name="DiaryCandle" type="Area3D" parent="Items"]
 transform = Transform3D(-0.5885, 0, 0.8085, 0, 1, 0, -0.8085, 0, -0.5885, -9.95, 0.012, -23.4)
-script = ExtResource("85_diary_pickup")
+script = ExtResource("88_diary_pickup")
 kind = "candle"
 title = "The Diary with a Candle"
 body = "I keep twelve candles now. I keep his nursery warm. I keep his place at the table.\n\nThey say I should wear the black for a year and then put it away. I shall not put it away.\n\nTonight I went up to the attic with his things and said his name until I had no voice left.\n\nAnd he answered."
@@ -13389,23 +13395,86 @@ hint_area = "One of her diaries fell between the shelves, on the side of the roo
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("Shape_diary")
 
-[node name="BedroomKey" parent="Items" instance=ExtResource("86_item_pickup")]
+[node name="BedroomKey" parent="Items" instance=ExtResource("89_item_pickup")]
 transform = Transform3D(0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, 0.29552, -8.24, 1.225, -19.8)
 item_id = "bedroom_key"
 item_name = "Bedroom Key"
 also_helps = "unlocked:BedroomDoor"
 hint_area = "There is something on the little shelf in the alcove."
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("87_battery_pick")]
+[node name="StudyKey" parent="Items" instance=ExtResource("89_item_pickup")]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -10.35, 1.115, -10.26)
+item_id = "study_key"
+item_name = "Study Key"
+also_helps = "unlocked:StudyDoor"
+hint_area = "A stone has slid out beside the fire in her bedroom."
+
+[node name="NoteBouquet" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(-0.98007, 0, -0.19867, 0, 1, 0, 0.19867, 0, -0.98007, -13.62, 0.777, -1.5)
+note_id = "ch3_bouquet"
+title = "A Letter from her Sister"
+body = "Dearest Augusta,\n\nI still have your three flowers, pressed in my Bible.\n\nThe red rose was from him. The white lily was for Mother, who should have been there. And the daisy was mine. I picked it by the road that morning, because I had no money for anything better.\n\nYou put it in with the others, and you never said a word about it. I loved you for that.\n\nYour sister"
+hint_area = "There is a letter on her dressing table, under the mirror."
+
+[node name="NoteCarver" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(0.29552, 0, 0.95534, 0, 1, 0, -0.95534, 0, 0.29552, -18.55, 0.7, -7.62)
+note_id = "ch3_carver"
+title = "An Order for the Stone Carver"
+body = "Three flowers, to go above the fire in my wife's room. They must turn, and only she and I are to know why.\n\nMine goes on the side where we sleep.\nHer sister's goes on the side of the wardrobe, where the dress hangs.\nHer mother's goes between them, so that she is never alone.\n\nI trust you to say nothing."
+hint_area = "Somebody left a paper on the little table beside her bed."
+
+[node name="NoteCard" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(0.099833, 0, -0.995, 0, 1, 0, 0.995, 0, 0.099833, -30.62, 0.806, -12.95)
+note_id = "ch3_card"
+title = "A Card on the Desk"
+body = "Augusta,\n\nIf I do not come back, open the drawer.\n\nYou have the word already. It is in the four letters I sent you from France. Take only the very first letter of the very first word of each one, in the order I wrote them.\n\nIt is when our boy was born."
+hint_area = "A card with her name on it lies in the middle of his desk."
+
+[node name="NoteFrontAugust" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(0.14944, 0, -0.98877, 0, 1, 0, 0.98877, 0, 0.14944, -27.26, 0.705, -14.42)
+note_id = "ch3_front_august"
+title = "A Letter from France, August 1917"
+body = "21st August 1917\n\nAll quiet today. I have your photograph in my cap, the one with the ring held up to the light, so that everybody can see it.\n\nIs he smiling yet? Tell him his father can whistle like a blackbird.\n\nYours, always"
+hint_area = "One of his letters is on a little table by the wall in the Study."
+
+[node name="NoteFrontJune" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(-0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, -0.98007, -32.35, 0.957, -9.36)
+note_id = "ch3_front_june"
+title = "A Letter from France, June 1917"
+body = "3rd June 1917\n\nDry socks, at last. You would laugh at what makes a man happy here.\n\nI think of him every morning at twenty past five. I told the others that I have a son who shouts louder than the guns.\n\nYours, always"
+hint_area = "One of his letters lies on the side table under the Study window."
+
+[node name="NoteFrontJanuary" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(0.76484, 0, 0.64422, 0, 1, 0, -0.64422, 0, 0.76484, -29, 0.02, -10.3)
+note_id = "ch3_front_january"
+title = "A Letter from France, January 1918"
+body = "1st January 1918\n\nNo candles left, so I am writing this in the dark. Forgive my hand.\n\nI have carved a horse for him, out of a piece of an ammunition box. Give it to him when he can hold it.\n\nIf your father says I should have stayed at home, tell him he is right.\n\nYours, always"
+hint_area = "One of his letters has fallen on the floor of the Study."
+
+[node name="NoteFrontOctober" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(-0.38942, 0, 0.92106, 0, 1, 0, -0.92106, 0, -0.38942, -30.38, 0.803, -12.33)
+note_id = "ch3_front_october"
+title = "A Letter from France, October 1917"
+body = "9th October 1917\n\nWe go up the line again tonight. I left my good watch at home for the boy, so now I only know the time by the guns.\n\nDo not let your sister worry you. She is only afraid that you will forget her, now that you have us.\n\nYours, always"
+hint_area = "One of his letters lies on the corner of his desk."
+
+[node name="NoteTree" parent="Items" instance=ExtResource("73_note")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.27, 0.6, -13)
+note_id = "ch3_family_tree"
+title = "The Family Tree"
+body = "Every name has been burned out with a hot needle. Only Augusta's handwriting is left, on the back:\n\nI will hang them so that each one looks at the person they loved the most.\n\nMy father had eyes only for the boy.\nMy husband looked at nobody but me.\nI looked at my son.\nMy sister always looked at me.\nAnd Edmund looks at his father, whom he cannot remember.\n\nIf they hang wrong, the house will not let anyone go down."
+hint_area = "The drawer in his desk is open, and there is a paper in it."
+
+[node name="SpareBattery1" parent="Items" instance=ExtResource("90_battery_pick")]
 transform = Transform3D(0.36236, 0, 0.93204, 0, 1, 0, -0.93204, 0, 0.36236, -12.95, 0.8, -1.5)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("87_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("90_battery_pick")]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -22, 0.03, -25.6)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="BalconyEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("88_echo_room")
+script = ExtResource("91_echo_room")
 echo_amount = 0.35
 room_size = 0.7
 softness = 0.35
@@ -13415,7 +13484,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 shape = SubResource("S_15p7_4_19p7")
 
 [node name="GalleryEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("88_echo_room")
+script = ExtResource("91_echo_room")
 echo_amount = 0.24
 room_size = 0.5
 softness = 0.45
@@ -13425,7 +13494,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 2, -13)
 shape = SubResource("S_18p7_4_3p7")
 
 [node name="MusicEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("88_echo_room")
+script = ExtResource("91_echo_room")
 echo_amount = 0.26
 room_size = 0.5
 softness = 0.5
@@ -13435,7 +13504,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, -15.5)
 shape = SubResource("S_9p7_4_8p7")
 
 [node name="LibraryEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("88_echo_room")
+script = ExtResource("91_echo_room")
 echo_amount = 0.16
 room_size = 0.55
 softness = 0.8
@@ -13448,7 +13517,7 @@ shape = SubResource("S_13p7_7_11p7")
 
 [node name="PortraitGallery" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 1, -13)
-script = ExtResource("89_explore_area")
+script = ExtResource("92_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13457,34 +13526,16 @@ shape = SubResource("S_17p6_2_2p6")
 
 [node name="Library" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -21)
-script = ExtResource("89_explore_area")
+script = ExtResource("92_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/Library"]
 shape = SubResource("S_12p6_2_10p6")
 
-[node name="MasterBedroom" type="Area3D" parent="RoomsToSearch"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 1, -6)
-script = ExtResource("89_explore_area")
-event = "explored:upper_floor"
-collision_layer = 0
-
-[node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/MasterBedroom"]
-shape = SubResource("S_9p6_2_8p6")
-
-[node name="PrivateStudy" type="Area3D" parent="RoomsToSearch"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 1, -13)
-script = ExtResource("89_explore_area")
-event = "explored:upper_floor"
-collision_layer = 0
-
-[node name="Shape" type="CollisionShape3D" parent="RoomsToSearch/PrivateStudy"]
-shape = SubResource("S_5p6_2_6p6")
-
 [node name="MusicRoom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, -15.5)
-script = ExtResource("89_explore_area")
+script = ExtResource("92_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13493,7 +13544,7 @@ shape = SubResource("S_8p6_2_7p6")
 
 [node name="GuestRoom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, -6)
-script = ExtResource("89_explore_area")
+script = ExtResource("92_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13502,7 +13553,7 @@ shape = SubResource("S_8p6_2_8p6")
 
 [node name="Schoolroom" type="Area3D" parent="RoomsToSearch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 1, -11)
-script = ExtResource("89_explore_area")
+script = ExtResource("92_explore_area")
 event = "explored:upper_floor"
 collision_layer = 0
 
@@ -13510,20 +13561,20 @@ collision_layer = 0
 shape = SubResource("S_7p6_2_8p6")
 
 [node name="Storm" type="Node" parent="."]
-script = ExtResource("90_storm")
+script = ExtResource("93_storm")
 window_material = ExtResource("15_window_night")
 
 [node name="HouseAmbience" type="Node" parent="."]
-script = ExtResource("95_night_ambien")
+script = ExtResource("98_night_ambien")
 wind_volume_db = -22.0
-random_sounds = Array[AudioStream]([ExtResource("91_house_creak_"), ExtResource("92_house_creak_"), ExtResource("93_house_creak_"), ExtResource("94_creak")])
+random_sounds = Array[AudioStream]([ExtResource("94_house_creak_"), ExtResource("95_house_creak_"), ExtResource("96_house_creak_"), ExtResource("97_creak")])
 min_gap = 14.0
 max_gap = 35.0
 gust_volume_db = -16.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("96_chapter3_nav")
-script = ExtResource("97_nav_region")
+navigation_mesh = ExtResource("99_chapter3_nav")
+script = ExtResource("100_nav_region")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -13590,8 +13641,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, -10.6)
 [node name="Point21" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -13.2)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("98_ghost_ai")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7, 0, -10.6)
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("101_ghost_ai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -12.6)
 first_wait = 60.0
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
@@ -13599,35 +13650,42 @@ indoors = true
 [node name="DoorLinks" type="Node3D" parent="."]
 
 [node name="BedroomDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
-script = ExtResource("99_door_link")
+script = ExtResource("102_door_link")
 start_position = Vector3(-15, 0, -11.75)
 end_position = Vector3(-15, 0, -10.25)
 door = NodePath("../../Doors/BedroomDoor")
 patrol_points = [NodePath("../../GhostPatrol/Point9"), NodePath("../../GhostPatrol/Point10"), NodePath("../../GhostPatrol/Point11")]
 
 [node name="BedroomBalconyDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door")]
-script = ExtResource("99_door_link")
+script = ExtResource("102_door_link")
 start_position = Vector3(-8.75, 0, -6)
 end_position = Vector3(-7.25, 0, -6)
 door = NodePath("../../Doors/BedroomBalconyDoor")
 patrol_points = []
 
+[node name="StudyDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
+script = ExtResource("102_door_link")
+start_position = Vector3(-26.25, 0, -13)
+end_position = Vector3(-27.75, 0, -13)
+door = NodePath("../../Doors/StudyDoor")
+patrol_points = [NodePath("../../GhostPatrol/Point12"), NodePath("../../GhostPatrol/Point13")]
+
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("100_tension_musi")
+script = ExtResource("103_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("101_stingers")
+script = ExtResource("104_stingers")
 
-[node name="Player" parent="." instance=ExtResource("102_player")]
+[node name="Player" parent="." instance=ExtResource("105_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.04, -16.2)
 
-[node name="PauseMenu" parent="." instance=ExtResource("103_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("106_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("104_debug_keys")
+script = ExtResource("107_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("105_hud")]
+[node name="HUD" parent="." instance=ExtResource("108_hud")]
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("106_objective_tr")
-chapter = ExtResource("107_chapter3")
+script = ExtResource("109_objective_tr")
+chapter = ExtResource("110_chapter3")

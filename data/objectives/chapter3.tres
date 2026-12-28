@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
@@ -35,6 +35,30 @@ count = 1
 
 [sub_resource type="Resource" id="Objective_6"]
 script = ExtResource("2_objective")
+text = "Find the key to the Private Study in her bedroom"
+complete_on = "picked:study_key"
+count = 1
+
+[sub_resource type="Resource" id="Objective_7"]
+script = ExtResource("2_objective")
+text = "Unlock the Private Study"
+complete_on = "unlocked:StudyDoor"
+count = 1
+
+[sub_resource type="Resource" id="Objective_8"]
+script = ExtResource("2_objective")
+text = "Open the locked drawer in his desk"
+complete_on = "unlocked:LetterDrawer"
+count = 1
+
+[sub_resource type="Resource" id="Objective_9"]
+script = ExtResource("2_objective")
+text = "Read what is in the drawer"
+complete_on = "read:ch3_family_tree"
+count = 1
+
+[sub_resource type="Resource" id="Objective_10"]
+script = ExtResource("2_objective")
 text = "Find the way down to the basement"
 complete_on = "reached:BasementStairs"
 count = 1
@@ -42,4 +66,4 @@ count = 1
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 3: West Wing & Library"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7"), SubResource("Objective_8"), SubResource("Objective_9"), SubResource("Objective_10")])
