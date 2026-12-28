@@ -211,7 +211,15 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
 - She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.
-- Chapter 1 only hints at this. Still open: who the player is, and what the two endings show (Milestone 7).
+- **Full story, approved by Hetansh 27 Dec:**
+  - 1917: Edmund is born (5:20 in the morning). 9 Nov 1924: he dies at 3:45, aged 7. Augusta sends most staff away and keeps his nursery and his place at supper ready.
+  - A letter from Vienna tells her to keep twelve things he loved in the house, so he can find his way home; but such a door never opens for one soul only. Dec 1924: she holds the ritual in the attic, and something answers in Edmund's voice. 14 Dec: every light blows at midnight. 15 Dec: the caretaker finds her at the fountain.
+  - Augusta still guards the door she opened. The thing that wore Edmund's voice is still in the house.
+  - **The player** is a descendant of Augusta's sister (the unsent letter in Chapter 1) and has inherited the house.
+  - Chapter 3: who Augusta was (portraits, her bedroom). Chapter 4: what the ritual really was (the old chapel). Chapter 5: the nursery and the attic, where the door is still open.
+  - **Normal ending:** you seal the door and run for the gate. Augusta and Edmund stay trapped; the nursery light comes on as you look back.
+  - **Banishment ending (all 12 relics):** you give Edmund's things back, so nothing holds him. He leaves, Augusta goes with him, and the thing is shut out for good.
+- **Proposed 27 Dec, NOT approved yet:** a calm guide voice (Hetansh's idea). Claude suggests he is the caretaker, talks rarely, and that the thing copies his voice once, late in the game.
 
 ### Milestone 6 plan: audio (proposed 22 Dec)
 Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't change how it plays.
