@@ -157,3 +157,4 @@ The images in `references/` are for visual reference only. They are not used in 
 | Three slow knocks (one knock cut from "Knock on door #2") | `assets/audio/sfx/scares/three_knocks.ogg` | https://freesound.org/s/399665/ | SoundsForHim (Freesound) | CC0 | Chapter 2 scare |
 | Ball bounce, ball roll, sheet drop | `assets/audio/sfx/scares/` (ball_bounce, ball_roll, sheet_drop) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 scares |
 | Letter blocks, sheet figure | `letter_blocks.gd`, `sheet_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 2 |
+| Guide's voice, 38 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |

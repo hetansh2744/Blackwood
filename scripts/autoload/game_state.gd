@@ -55,6 +55,12 @@ var chapter_start_time: float = 0.0
 # How many times she has caught you in this playthrough (never reset by death).
 var times_caught: int = 0
 
+# The guide's lines you've already heard (guide_voice.gd). Being caught doesn't
+# clear these: he isn't a parrot.
+var lines_heard: Array[String] = []
+# True right after she caught you, until the guide has seen it.
+var just_caught: bool = false
+
 # Difficulty, chosen on New Game and kept in the save file.
 # New concept: an "enum" is a list of named numbers. Difficulty.EASY is 1, etc.
 #   EXPLORE - no ghost, unlimited flashlight, hints point the way
@@ -97,6 +103,7 @@ func to_dict() -> Dictionary:
 		"difficulty": difficulty,
 		"chapter_start_time": chapter_start_time,
 		"times_caught": times_caught,
+		"lines_heard": lines_heard,
 	}
 
 
@@ -129,6 +136,10 @@ func from_dict(data: Dictionary) -> void:
 		event_counts[str(event)] = int(counts[event])
 	chapter_start_time = float(data.get("chapter_start_time", 0.0))
 	times_caught = int(data.get("times_caught", 0))
+	lines_heard.clear()
+	for id in data.get("lines_heard", []):
+		lines_heard.append(str(id))
+	just_caught = false
 	difficulty = clampi(int(data.get("difficulty", Difficulty.NORMAL)), 0, 3) as Difficulty
 
 
@@ -154,6 +165,17 @@ func report(event: String) -> void:
 
 func event_count(event: String) -> int:
 	return int(event_counts.get(event, 0))
+
+
+# --- The guide's voice (guide_voice.gd) ---
+
+func remember_line(id: String) -> void:
+	if not heard_line(id):
+		lines_heard.append(id)
+
+
+func heard_line(id: String) -> bool:
+	return id in lines_heard
 
 
 # --- World objects (picked up / unlocked) ---
@@ -225,10 +247,13 @@ func remember_chapter_start() -> void:
 func restart_chapter() -> void:
 	var time := play_time_seconds
 	var caught := times_caught + 1
+	var heard := lines_heard.duplicate()
 	if not chapter_start_state.is_empty():
 		from_dict(chapter_start_state.duplicate(true))
 	play_time_seconds = time
 	times_caught = caught
+	lines_heard = heard
+	just_caught = true
 	get_tree().reload_current_scene()
 	chapter_started.emit(current_chapter)
 

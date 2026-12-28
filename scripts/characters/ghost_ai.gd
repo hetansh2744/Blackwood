@@ -51,6 +51,8 @@ enum State {
 }
 ## Sent when a hunt begins (ghost_sounds.gd plays the sting).
 signal hunt_started
+## She gave up and is walking away (guide_voice.gd).
+signal hunt_ended
 ## Sent when she appears behind you, and when she drifts over to your area
 ## (only the playtest log listens to these).
 signal lurk_started
@@ -458,6 +460,7 @@ func end_hunt() -> void:
 	tension = stalk_tension * 0.5
 	cooldown_left = hunt_cooldown
 	go_to_far_point()
+	hunt_ended.emit()
 
 
 # --- Catch and blink ---

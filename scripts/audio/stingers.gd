@@ -83,6 +83,7 @@ func check_first_sight(player: Node3D, ghost: GhostAI, delta: float) -> void:
 	var has_own_sound := ghost.get_mood() == GhostAI.Mood.HUNTING or ghost.state == GhostAI.State.LURK
 	if time_unseen >= unseen_time and not player.is_hidden and not has_own_sound:
 		play_sound(scare_player, FIRST_SIGHT, first_sight_db)
+		GameState.report("ghost:seen")
 	time_unseen = 0.0
 
 

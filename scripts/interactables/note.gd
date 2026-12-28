@@ -38,4 +38,5 @@ func interact(player: Node) -> void:
 		WorldSound.play(self, PAPER_SOUND, -8.0)
 	helps_with.clear()   # you've read it: stop pointing here
 	was_read.emit()
+	GameState.report("read:" + note_id)
 	player.start_reading(title, body)

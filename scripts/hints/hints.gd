@@ -8,6 +8,9 @@
 #   Hard           - no help, unless you're stuck: after 5 minutes without
 #                    progress you get a hint about WHERE to look
 #
+# Stuck for 3 minutes on anything but Hard, the guide's voice helps you first
+# (guide_voice.gd).
+#
 # How it knows what to point at: the current objective waits for an event
 # (e.g. "picked:fuse"), and every usable object can list the events it helps
 # with (hint_events() in interactable.gd). So the 3 fuses are hinted while
@@ -60,11 +63,11 @@ func _process(delta: float) -> void:
 		refresh_timer = 0.5     # twice a second is plenty
 		find_targets()
 	update_arrow()
-	if not use_arrow() and not targets.is_empty():   # Normal and Hard
+	if not targets.is_empty():
 		stuck_time += delta
-		if stuck_time >= GameState.by_difficulty(0.0, 0.0, normal_hint_delay, hard_hint_delay):
+		if stuck_time >= GameState.by_difficulty(normal_hint_delay, normal_hint_delay, normal_hint_delay, hard_hint_delay):
 			stuck_time = 0.0
-			give_area_hint()
+			help_the_player()
 	queue_redraw()   # ask Godot to call _draw() again this frame
 
 
@@ -187,7 +190,19 @@ func _draw() -> void:
 	draw_string(font, centre + Vector2(-width / 2.0, 34), text, HORIZONTAL_ALIGNMENT_CENTER, -1, 14, colour)
 
 
-# Normal and Hard, stuck for a while: say roughly where the nearest one is.
+# Stuck for a while. The guide's voice helps first (never on Hard). When he has
+# nothing new to say, or he's switched off, Normal and Hard show a text hint.
+func help_the_player() -> void:
+	var tracker := get_tree().get_first_node_in_group("objectives")
+	var guide := get_tree().get_first_node_in_group("guide_voice")
+	if guide != null and tracker != null and tracker.get_current_objective() != null:
+		if guide.help_when_stuck(tracker.get_current_objective().complete_on, nearest_target()):
+			return
+	if not use_arrow():
+		give_area_hint()
+
+
+# Normal and Hard: say roughly where the nearest one is.
 func give_area_hint() -> void:
 	var target := nearest_target(true)
 	if target != null:

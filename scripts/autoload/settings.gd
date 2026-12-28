@@ -17,6 +17,10 @@ const SAVE_PATH := "user://settings.cfg"
 var master_volume: float = 1.0
 var music_volume: float = 0.8
 var sfx_volume: float = 1.0
+var voice_volume: float = 1.0
+
+# The guide who talks to you (guide_voice.gd): on or off.
+var guide_voice: bool = true
 
 # How fast the camera turns when you move the mouse.
 var mouse_sensitivity: float = 0.002
@@ -40,6 +44,7 @@ func apply_settings() -> void:
 	_set_bus_volume("Master", master_volume)
 	_set_bus_volume("Music", music_volume)
 	_set_bus_volume("SFX", sfx_volume)
+	_set_bus_volume("Voice", voice_volume)
 	_apply_quality()
 	settings_changed.emit()
 
@@ -82,6 +87,8 @@ func save_settings() -> void:
 	config.set_value("audio", "master_volume", master_volume)
 	config.set_value("audio", "music_volume", music_volume)
 	config.set_value("audio", "sfx_volume", sfx_volume)
+	config.set_value("audio", "voice_volume", voice_volume)
+	config.set_value("audio", "guide_voice", guide_voice)
 	config.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
 	config.set_value("graphics", "quality", quality)
 	config.set_value("graphics", "brightness", brightness)
@@ -96,6 +103,8 @@ func load_settings() -> void:
 	master_volume = config.get_value("audio", "master_volume", master_volume)
 	music_volume = config.get_value("audio", "music_volume", music_volume)
 	sfx_volume = config.get_value("audio", "sfx_volume", sfx_volume)
+	voice_volume = config.get_value("audio", "voice_volume", voice_volume)
+	guide_voice = config.get_value("audio", "guide_voice", guide_voice)
 	mouse_sensitivity = config.get_value("controls", "mouse_sensitivity", mouse_sensitivity)
 	quality = config.get_value("graphics", "quality", quality)
 	brightness = config.get_value("graphics", "brightness", brightness)

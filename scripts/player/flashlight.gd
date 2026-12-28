@@ -98,7 +98,10 @@ func update_battery(delta: float) -> void:
 	# Explore and Easy difficulty: the battery never runs down.
 	if GameState.by_difficulty(true, true, false, false):
 		return
+	var before := battery
 	battery -= (max_battery / battery_life_seconds) * delta
+	if before >= low_battery_level and battery < low_battery_level:
+		GameState.report("battery:low")   # just dropped below 20%
 	if battery <= 0.0:
 		battery = 0.0
 		light.visible = true
