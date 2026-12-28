@@ -179,3 +179,5 @@ The images in `references/` are for visual reference only. They are not used in 
 | Portrait "old_man" | `assets/textures/paintings/portrait_old_man.jpg` | https://www.metmuseum.org/art/collection/search/437504 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened, face scratched out by us) |
 | Portrait "bonnet" | `assets/textures/paintings/portrait_bonnet.jpg` | https://www.metmuseum.org/art/collection/search/437503 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened) |
 | Bookcases and books, four-poster bed frame, library ladder | `bookcase.gd`, `four_poster_bed.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |
+| standing_chalkboard_01 (model) | `assets/models/standing_chalkboard_01/` | https://polyhaven.com/a/standing_chalkboard_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| Grand piano, writing desk, school desks, suitcases, music stands | `grand_piano.gd`, `writing_desk.tscn`, `chapter3_westwing.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |

@@ -29,7 +29,7 @@ func _init() -> void:
 	nm.agent_radius = 0.4
 	nm.agent_height = 1.9
 	nm.agent_max_climb = 0.1
-	nm.filter_baking_aabb = AABB(Vector3(-35, -1, -28), Vector3(30, 2.6, 28.5))
+	nm.filter_baking_aabb = AABB(Vector3(-35, -2.2, -28), Vector3(63, 3.8, 28.5))
 	var source := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(nm, source, level)
 	NavigationServer3D.bake_from_source_geometry_data(nm, source)

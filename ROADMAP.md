@@ -209,7 +209,7 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
 5. Playtest and tune.
 
 ### Chapter 3 plan: West Wing & Library (Hetansh, 27 Dec: "plan looks okay")
-Goal: ~45 min for a first-time player. The five rooms of the design doc, no extra ones: Upper Balcony, Portrait Gallery, Two-Storey Library, Master Bedroom, Private Study.
+Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper Balcony, Portrait Gallery, Two-Storey Library, Master Bedroom, Private Study) plus three on the east side.
 
 **The way through**
 1. **Balcony and Gallery** are open. The big portraits have scratched-out faces, and they turn on their hooks, but you can't know yet how they should hang. The Bedroom and the Study are locked.
@@ -231,6 +231,10 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc, no extr
 **Relics:** 3 (makes 8 of 12). Then 2 in Chapter 4 and 2 in Chapter 5.
 
 **Step 1 DONE 28 Dec, waiting for Hetansh's test:** all five rooms can be walked through (debug key 3). No ghost, locks or puzzles yet. The upper walkway of the Library can be seen but not reached until the ladder works (step 3). The balcony looks down on the same foyer as Chapter 2. Rooms are made by `chapter3_westwing.tscn`, books by `bookcase.gd`, her future map by `tools/bake_chapter3_navmesh.gd`.
+
+**Hetansh's walk-through, 28 Dec:** likes the design, sounds and lighting. Fixed: wall trim through the bedroom mirror; more hiding spots (Study desk, curtains in the Library, the Gallery and on the Balcony); Medium quality made lighter (he had 44 FPS in the Bedroom).
+
+**The east side (Hetansh chose "yes, three new rooms", 28 Dec). Rooms DONE, waiting for his walk-through:** Music Room (grand piano from `grand_piano.gd`), Guest Room and Edmund's Schoolroom. The three rooms form a loop, so you can circle round her. Each has a hiding spot. Later the iron gates on the stairs keep this side shut until about halfway through the chapter. The new puzzle for it is still to be proposed to Hetansh. Aim: 10 to 15 more minutes (not tested).
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 

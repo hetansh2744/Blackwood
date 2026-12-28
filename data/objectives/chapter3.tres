@@ -5,9 +5,9 @@
 
 [sub_resource type="Resource" id="Objective_1"]
 script = ExtResource("2_objective")
-text = "Search the West Wing"
-complete_on = "explored:west_wing"
-count = 4
+text = "Search the upper floor"
+complete_on = "explored:upper_floor"
+count = 7
 
 [sub_resource type="Resource" id="Objective_9"]
 script = ExtResource("2_objective")

@@ -60,6 +60,7 @@ One connected 3D map stacked across vertical layers, with locked shortcuts that 
 - **Upper Balcony** overlooking the Foyer. West: **Portrait Gallery** (long corridor) branching to the **Two-Storey Library** (north), **Master Bedroom** (south), **Private Study** (west).
 - Towering dark-oak bookshelves, rolling library ladders, oil portraits with scratched-out faces, four-poster bed, fireplace with a hidden lever.
 - **Puzzle:** Portrait Alignment in the Gallery (opens the hidden Study bookcase to the Basement stairwell).
+- **East side (added by Hetansh, 28 Dec 2026):** the landing leads across to the East Balcony, with the **Music Room**, the **Guest Room** and **Edmund's Schoolroom** in a loop. It opens halfway through the chapter.
 - **Hiding:** Under the Four-Poster Bed, Master Bedroom Wardrobe, Secret Bookcase Alcove in the Library.
 
 ### Chapter 4 — The Flooded Basement (Sub-Level)
