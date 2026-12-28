@@ -238,6 +238,8 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Speed:** 33 FPS in the Schoolroom on Medium (Hetansh's speed test, 28 Dec). SSAO alone cost 9 of 29 ms, fog/glow/lamp shadows under 1.5 ms each. Changed: SSAO only on High now; walls and floors use a cheaper material that looks the same (`flat_uv.gd`, all chapters); rooms further than next door are only drawn when their doorway is on screen. Waiting for his new numbers (key **B**). If it's still under 60, next: lower the Medium picture size from 85% to about 77%.
 
+**Step 2 DONE 28 Dec, waiting for Hetansh's test: Augusta moves in.** She visits 21 places in all 8 rooms, starts in the Private Study and waits 60 s. In our tests she reached every place without getting stuck, crossed the stairs, and all 9 hiding spots kept the player safe during a hunt. Still to come for the hiding spots: the secret Library alcove (step 3).
+
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)

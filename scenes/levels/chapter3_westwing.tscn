@@ -1,4 +1,4 @@
-[gd_scene load_steps=660 format=3]
+[gd_scene load_steps=661 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -90,15 +90,16 @@
 [ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="88_night_ambien"]
 [ext_resource type="NavigationMesh" path="res://assets/navigation/chapter3_navmesh.res" id="89_chapter3_nav"]
 [ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="90_nav_region"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="91_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="92_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="93_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="94_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="95_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="96_hud"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="97_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="98_chapter3"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="99_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="91_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="92_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="93_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="94_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="95_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="96_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="97_hud"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="98_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter3.tres" id="99_chapter3"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="100_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_16_0p1_20"]
 size = Vector3(16, 0.1, 20)
@@ -1932,7 +1933,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch3")
-script = ExtResource("99_world_qualit")
+script = ExtResource("100_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("27_house_rooms")
@@ -13097,22 +13098,93 @@ gust_volume_db = -16.0
 navigation_mesh = ExtResource("89_chapter3_nav")
 script = ExtResource("90_nav_region")
 
+[node name="GhostPatrol" type="Node3D" parent="."]
+
+[node name="Point1" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3)
+
+[node name="Point2" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -14.5)
+
+[node name="Point3" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -13)
+
+[node name="Point4" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, 0, -13)
+
+[node name="Point5" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -16.6)
+
+[node name="Point6" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 0, -22)
+
+[node name="Point7" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -24.8)
+
+[node name="Point8" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -21.5)
+
+[node name="Point9" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0, -8.8)
+
+[node name="Point10" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, -3)
+
+[node name="Point11" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0, -8.6)
+
+[node name="Point12" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.6, 0, -13.6)
+
+[node name="Point13" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7, 0, -14.6)
+
+[node name="Point14" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, -18.4)
+
+[node name="Point15" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -9)
+
+[node name="Point16" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -13.4)
+
+[node name="Point17" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -18.9)
+
+[node name="Point18" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0, -8.4)
+
+[node name="Point19" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -3.4)
+
+[node name="Point20" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, -10.6)
+
+[node name="Point21" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -13.2)
+
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("91_ghost_ai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7, 0, -10.6)
+first_wait = 60.0
+patrol_points = NodePath("../GhostPatrol")
+indoors = true
+
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("91_tension_musi")
+script = ExtResource("92_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("92_stingers")
+script = ExtResource("93_stingers")
 
-[node name="Player" parent="." instance=ExtResource("93_player")]
+[node name="Player" parent="." instance=ExtResource("94_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.04, -16.2)
 
-[node name="PauseMenu" parent="." instance=ExtResource("94_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("95_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("95_debug_keys")
+script = ExtResource("96_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("96_hud")]
+[node name="HUD" parent="." instance=ExtResource("97_hud")]
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("97_objective_tr")
-chapter = ExtResource("98_chapter3")
+script = ExtResource("98_objective_tr")
+chapter = ExtResource("99_chapter3")
