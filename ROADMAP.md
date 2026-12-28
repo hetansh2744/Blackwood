@@ -208,6 +208,24 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
    - **3 new scares:** `ball_scare.gd` (foyer, after the first crest), `sheet_scare.gd` (somebody under a sheet in the Laundry), `knock_scare.gd` (three slow knocks behind the locked service stair door in the Kitchen).
 5. Playtest and tune.
 
+### Chapter 3 plan: West Wing & Library (proposed 27 Dec, waiting for Hetansh's OK)
+Goal: ~45 min for a first-time player. The five rooms of the design doc, no extra ones: Upper Balcony, Portrait Gallery, Two-Storey Library, Master Bedroom, Private Study.
+
+**The way through**
+1. **Balcony and Gallery** are open. The big portraits have scratched-out faces, and they turn on their hooks, but you can't know yet how they should hang. The Bedroom and the Study are locked.
+2. **Library: the rolling ladder.** Roll it along the shelves to reach the upper floor. Augusta's diaries are scattered around the room; put them back in the right order and the secret bookcase alcove opens (a hiding spot from then on). Inside: the Bedroom key.
+3. **Master Bedroom: the fireplace lever.** A small riddle about her wedding day finds the hidden lever. It gives the Study key and the first half of the family story.
+4. **Private Study:** her husband's desk, a combination drawer, and the second half: who stood next to whom.
+5. **★ Portrait Alignment (timed, ~2.5 min):** turn every portrait so it looks at the person it loved. Right: the Study bookcase swings open on the stairs down to the basement (end of the chapter). Out of time: she hunts.
+
+**Hiding (design doc):** under the four-poster bed, the bedroom wardrobe, the library alcove. Plus one more in the Gallery (behind a curtain), because it is one long corridor.
+
+**Story: who Augusta was.** Proposed: her husband went to the war in 1917, the year Edmund was born, and never came home. Edmund was all she had left. One portrait shows two sisters, and the other sister is the player's family.
+
+**Relics:** 3 (makes 8 of 12). Then 2 in Chapter 4 and 2 in Chapter 5.
+
+**Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
+
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
 - She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.
