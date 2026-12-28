@@ -4,6 +4,7 @@
 #
 #   N = go to the next chapter (pretend we finished one)
 #   1 / 2 / 3 = jump straight to the start of that chapter
+#   4 = Chapter 3 with the Library already solved (you hold the Bedroom key)
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -62,6 +63,22 @@ func jump_to_chapter(chapter: int) -> void:
 	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[chapter])
 
 
+# Chapter 3, but with everything up to the Bedroom key done already.
+func jump_past_library() -> void:
+	jump_to_chapter(3)      # (the level itself loads a moment later)
+	for i in 3:
+		GameState.report("explored:upper_floor")
+	for diary in ["Ring", "Cradle", "Cap", "Candle"]:
+		GameState.mark_done("/root/Chapter3/Items/Diary" + diary)
+		GameState.report("picked:diary")
+	GameState.mark_done("/root/Chapter3/House/Library/DiaryShelf")
+	GameState.report("alcove_open")
+	GameState.mark_done("/root/Chapter3/Items/BedroomKey")
+	GameState.add_item("bedroom_key", "Bedroom Key")
+	GameState.report("picked:bedroom_key")
+	GameState.remember_chapter_start()      # being caught brings you back to here
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -76,6 +93,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			print("Debug: now on chapter ", GameState.current_chapter)
 		KEY_1, KEY_2, KEY_3:
 			jump_to_chapter(event.physical_keycode - KEY_0)
+		KEY_4:
+			jump_past_library()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)
