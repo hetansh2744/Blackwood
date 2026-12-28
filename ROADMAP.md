@@ -219,7 +219,7 @@ Level: `scenes/levels/chapter2_house.tscn`. Chapter 1's end screen now has "Cont
   - Chapter 3: who Augusta was (portraits, her bedroom). Chapter 4: what the ritual really was (the old chapel). Chapter 5: the nursery and the attic, where the door is still open.
   - **Normal ending:** you seal the door and run for the gate. Augusta and Edmund stay trapped; the nursery light comes on as you look back.
   - **Banishment ending (all 12 relics):** you give Edmund's things back, so nothing holds him. He leaves, Augusta goes with him, and the thing is shut out for good.
-- **Proposed 27 Dec, NOT approved yet:** a calm guide voice (Hetansh's idea). Claude suggests he is the caretaker, talks rarely, and that the thing copies his voice once, late in the game.
+- **The guide voice, approved by Hetansh 27 Dec:** a calm, deep voice. He is the caretaker, who died in December 1924 (revealed in Chapter 4). He talks rarely: after chapters and puzzles, a memory of Edmund for each relic, and hints when you are stuck. "She's gone back up" only on Explore and Easy; on Hard only story lines. Subtitles and an off switch for everyone. Late in the game the thing copies his voice once. **Not built yet:** waiting for Hetansh to pick a voice and approve the lines.
 
 ### Milestone 6 plan: audio (proposed 22 Dec)
 Chapter 1 isn't changed while we wait for the friend's playtest; audio doesn't change how it plays.
