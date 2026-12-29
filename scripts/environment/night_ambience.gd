@@ -21,6 +21,9 @@ extends Node
 @export var min_gust_gap: float = 25.0   # seconds between gusts
 @export var max_gust_gap: float = 60.0
 
+# True = no random sounds for now (the chapel in Chapter 4 wants silence).
+var quiet: bool = false
+
 var wind: AudioStreamPlayer
 var gust: AudioStreamPlayer
 
@@ -59,7 +62,7 @@ func random_sound_loop() -> void:
 	while is_inside_tree():
 		await get_tree().create_timer(randf_range(min_gap, max_gap)).timeout
 		var player := get_tree().get_first_node_in_group("player") as Node3D
-		if player == null or random_sounds.is_empty():
+		if player == null or random_sounds.is_empty() or quiet:
 			continue
 		# Somewhere 12-25 m away, in a random direction.
 		var angle := randf_range(0, TAU)

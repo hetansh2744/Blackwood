@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ritual/sewn_boy.gd" id="s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_head.res" id="boy_head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_face.res" id="boy_face"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_face_torn.res" id="boy_face_torn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_stitches.res" id="boy_stitches"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_cap.res" id="boy_cap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_hair.res" id="boy_hair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_body.res" id="boy_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_hips.res" id="boy_hips"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_thigh.res" id="boy_thigh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_shin.res" id="boy_shin"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_upper_arm.res" id="boy_upper_arm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_forearm.res" id="boy_forearm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/boy_straw.res" id="boy_straw"]
+[ext_resource type="Material" path="res://assets/materials/ritual/sacking.tres" id="sacking"]
+[ext_resource type="Material" path="res://assets/materials/ritual/wax_skin.tres" id="wax_skin"]
+[ext_resource type="Material" path="res://assets/materials/ritual/hair.tres" id="hair"]
+[ext_resource type="Material" path="res://assets/materials/ritual/straw.tres" id="straw"]
+
+[node name="SewnBoy" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Hips" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Trousers" type="MeshInstance3D" parent="Hips" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_hips")
+
+[node name="Jacket" type="MeshInstance3D" parent="Hips" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_body")
+
+[node name="NeckStraw" type="MeshInstance3D" parent="Hips" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0)
+material_override = ExtResource("straw")
+mesh = ExtResource("boy_straw")
+
+[node name="Neck" type="Node3D" parent="Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.395, 0)
+
+[node name="Sack" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_head")
+
+[node name="Face" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("wax_skin")
+mesh = ExtResource("boy_face")
+
+[node name="Stitches" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("hair")
+mesh = ExtResource("boy_stitches")
+
+[node name="FaceTorn" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("wax_skin")
+mesh = ExtResource("boy_face_torn")
+visible = false
+
+[node name="Hair" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("hair")
+mesh = ExtResource("boy_hair")
+
+[node name="Cap" type="MeshInstance3D" parent="Hips/Neck" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_cap")
+
+[node name="ShoulderL" type="Node3D" parent="Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.122, 0.325, 0)
+
+[node name="UpperArm" type="MeshInstance3D" parent="Hips/ShoulderL" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_upper_arm")
+
+[node name="ElbowL" type="Node3D" parent="Hips/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
+
+[node name="Forearm" type="MeshInstance3D" parent="Hips/ShoulderL/ElbowL" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_forearm")
+
+[node name="HipL" type="Node3D" parent="Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, -0.012, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Hips/HipL" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_thigh")
+
+[node name="KneeL" type="Node3D" parent="Hips/HipL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.262, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Hips/HipL/KneeL" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_shin")
+
+[node name="ShoulderR" type="Node3D" parent="Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.122, 0.325, 0)
+
+[node name="UpperArm" type="MeshInstance3D" parent="Hips/ShoulderR" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_upper_arm")
+
+[node name="ElbowR" type="Node3D" parent="Hips/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
+
+[node name="Forearm" type="MeshInstance3D" parent="Hips/ShoulderR/ElbowR" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_forearm")
+
+[node name="HipR" type="Node3D" parent="Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, -0.012, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Hips/HipR" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_thigh")
+
+[node name="KneeR" type="Node3D" parent="Hips/HipR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.262, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Hips/HipR/KneeR" groups=["moving"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("sacking")
+mesh = ExtResource("boy_shin")

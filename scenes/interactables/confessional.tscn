@@ -1,0 +1,362 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="2_merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/dark_oak.tres" id="oak"]
+[ext_resource type="Material" path="res://assets/materials/ritual/dark_curtain.tres" id="velvet"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.95, 2.4, 0.98)
+
+[sub_resource type="BoxMesh" id="M_Floor"]
+size = Vector3(1.9, 0.1, 0.94)
+
+[sub_resource type="BoxMesh" id="M_Back"]
+size = Vector3(1.9, 2.3, 0.05)
+
+[sub_resource type="BoxMesh" id="M_Roof"]
+size = Vector3(2, 0.08, 1.02)
+
+[sub_resource type="BoxMesh" id="M_Cornice"]
+size = Vector3(2.1, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="M_Wall0"]
+size = Vector3(0.06, 2.3, 0.92)
+
+[sub_resource type="BoxMesh" id="M_Post0"]
+size = Vector3(0.09, 2.3, 0.06)
+
+[sub_resource type="BoxMesh" id="M_Wall1"]
+size = Vector3(0.06, 2.3, 0.92)
+
+[sub_resource type="BoxMesh" id="M_Post1"]
+size = Vector3(0.09, 2.3, 0.06)
+
+[sub_resource type="BoxMesh" id="M_Wall2"]
+size = Vector3(0.06, 2.3, 0.92)
+
+[sub_resource type="BoxMesh" id="M_Post2"]
+size = Vector3(0.09, 2.3, 0.06)
+
+[sub_resource type="BoxMesh" id="M_GableL"]
+size = Vector3(1.12, 0.09, 0.09)
+
+[sub_resource type="BoxMesh" id="M_GableR"]
+size = Vector3(1.12, 0.09, 0.09)
+
+[sub_resource type="BoxMesh" id="M_GableBoard"]
+size = Vector3(1.3, 0.22, 0.03)
+
+[sub_resource type="BoxMesh" id="M_GableBoardTop"]
+size = Vector3(0.6, 0.18, 0.03)
+
+[sub_resource type="BoxMesh" id="M_DoorPanel"]
+size = Vector3(0.82, 1.1, 0.04)
+
+[sub_resource type="BoxMesh" id="M_DoorPanelIn"]
+size = Vector3(0.56, 0.8, 0.015)
+
+[sub_resource type="BoxMesh" id="M_DoorRail"]
+size = Vector3(0.84, 0.08, 0.05)
+
+[sub_resource type="BoxMesh" id="M_DoorTop"]
+size = Vector3(0.84, 0.16, 0.05)
+
+[sub_resource type="BoxMesh" id="M_Bar0"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar1"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar2"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar3"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar4"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar5"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar6"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Bar7"]
+size = Vector3(0.016, 0.84, 0.016)
+
+[sub_resource type="BoxMesh" id="M_Cross0"]
+size = Vector3(0.82, 0.014, 0.012)
+
+[sub_resource type="BoxMesh" id="M_Cross1"]
+size = Vector3(0.82, 0.014, 0.012)
+
+[sub_resource type="BoxMesh" id="M_Cross2"]
+size = Vector3(0.82, 0.014, 0.012)
+
+[sub_resource type="BoxMesh" id="M_OtherLintel"]
+size = Vector3(0.84, 0.16, 0.05)
+
+[sub_resource type="BoxMesh" id="M_Curtain0"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain1"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain2"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain3"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain4"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain5"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain6"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain7"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain8"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain9"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Curtain10"]
+size = Vector3(0.08, 2, 0.028)
+
+[sub_resource type="BoxMesh" id="M_Seat"]
+size = Vector3(0.84, 0.05, 0.34)
+
+[node name="Confessional" type="StaticBody3D"]
+script = ExtResource("1_hide")
+hide_prompt = "Hide in the confessional"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("2_merge")
+
+[node name="Floor" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Floor")
+
+[node name="Back" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.44)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Back")
+
+[node name="Roof" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Roof")
+
+[node name="Cornice" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0.02)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Cornice")
+
+[node name="Wall0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.15, 0)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Wall0")
+
+[node name="Post0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.15, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Post0")
+
+[node name="Wall1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Wall1")
+
+[node name="Post1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Post1")
+
+[node name="Wall2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.15, 0)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Wall2")
+
+[node name="Post2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.15, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Post2")
+
+[node name="GableL" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.9131, -0.4078, 0, 0.4078, 0.9131, 0, 0, 0, 1, -0.52, 2.62, 0.42)
+material_override = ExtResource("oak")
+mesh = SubResource("M_GableL")
+
+[node name="GableR" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.9131, 0.4078, 0, -0.4078, 0.9131, 0, 0, 0, 1, 0.52, 2.62, 0.42)
+material_override = ExtResource("oak")
+mesh = SubResource("M_GableR")
+
+[node name="GableBoard" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 0.4)
+material_override = ExtResource("oak")
+mesh = SubResource("M_GableBoard")
+
+[node name="GableBoardTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.4)
+material_override = ExtResource("oak")
+mesh = SubResource("M_GableBoardTop")
+
+[node name="DoorPanel" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0.66, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_DoorPanel")
+
+[node name="DoorPanelIn" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0.66, 0.487)
+material_override = ExtResource("oak")
+mesh = SubResource("M_DoorPanelIn")
+
+[node name="DoorRail" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.24, 0.465)
+material_override = ExtResource("oak")
+mesh = SubResource("M_DoorRail")
+
+[node name="DoorTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 2.16, 0.465)
+material_override = ExtResource("oak")
+mesh = SubResource("M_DoorTop")
+
+[node name="Bar0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.825, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar0")
+
+[node name="Bar1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.722, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar1")
+
+[node name="Bar2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.619, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar2")
+
+[node name="Bar3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.516, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar3")
+
+[node name="Bar4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.413, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar4")
+
+[node name="Bar5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar5")
+
+[node name="Bar6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.207, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar6")
+
+[node name="Bar7" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.104, 1.68, 0.46)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Bar7")
+
+[node name="Cross0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.48, 0.455)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Cross0")
+
+[node name="Cross1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.68, 0.455)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Cross1")
+
+[node name="Cross2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.88, 0.455)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Cross2")
+
+[node name="OtherLintel" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.465, 2.16, 0.465)
+material_override = ExtResource("oak")
+mesh = SubResource("M_OtherLintel")
+
+[node name="Curtain0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.085, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain0")
+
+[node name="Curtain1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.161, 1.1, 0.452)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain1")
+
+[node name="Curtain2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.237, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain2")
+
+[node name="Curtain3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.313, 1.1, 0.452)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain3")
+
+[node name="Curtain4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.389, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain4")
+
+[node name="Curtain5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.465, 1.1, 0.452)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain5")
+
+[node name="Curtain6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.541, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain6")
+
+[node name="Curtain7" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.617, 1.1, 0.452)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain7")
+
+[node name="Curtain8" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.693, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain8")
+
+[node name="Curtain9" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.769, 1.1, 0.452)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain9")
+
+[node name="Curtain10" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, 0.845, 1.1, 0.43)
+material_override = ExtResource("velvet")
+mesh = SubResource("M_Curtain10")
+
+[node name="Seat" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, 0, 0, 1, -0.465, 0.5, -0.25)
+material_override = ExtResource("oak")
+mesh = SubResource("M_Seat")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.465, 1.6, 0.2)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.465, 0, 1.0)
