@@ -310,6 +310,12 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Step 2 DONE 29 Dec, waiting for Hetansh's test (debug key 7): the ghost in the basement.** She starts far away in the catacombs, waits a minute, then visits 25 places in all eight rooms, including the feet of her own body. Every step in water (hall, puddles, cistern) can be heard about twice as far as on stone, so walk around it or crouch; this counts for puddles in the other chapters too. Hiding: an empty giant cask in the Wine Cellar (`hollow_cask.tscn`), a cupboard by the Service Stairs, the locker in the Boiler Room, the confessional, two empty burial shelves in the Catacombs where you lie among the dead (`burial_shelf.tscn`) and the keeper's locker in the Cistern. **None in the Flooded Hall.** Our tests: she reached all 25 places, and gave up after a hunt at all seven hiding spots. Her map: `tools/bake_chapter4_navmesh.gd`.
 
+**Step 3 DONE 29 Dec, waiting for Hetansh's test (debug key 7): the three valve wheels.** A note by the boiler tells you to find them.
+- **Three spokes, the hollow cask:** twelve small casks have chalk numbers. The Cellar Book says 2, 4, 5, 6, 9 and 11 are empty. Knock on the others: one rings instead of thudding. Then knock out its peg with the wooden mallet (Boiler Room bench). Wrong peg: wine all over the floor, and she hears it. Which cask it is changes every try. Explore and Easy also say "full" or "hollow" in words; Normal and Hard only have the sound.
+- **Four spokes, the coal heap:** take the shovel from the Service Stairs and dig five times. Every dig makes noise.
+- **Five spokes, the little lift** (changed from "in the metal locker", which was too easy): pull the rope and a bell rings. Pull back exactly as many times. 2 rounds on Explore and Easy, 3 on Normal, 4 on Hard. Wrong: the lift crashes and she hears it. The lift comes down with small wet handprints in it.
+- Scripts: `cask_puzzle.gd`, `coal_heap.gd`, `dumbwaiter.gd`, `valve_wheel.gd`, `tool_pickup.gd`. Six new guide lines, 12 own sounds. **Fixed (found by Hetansh):** the casks were see-through from the side.
+
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds (done), (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)

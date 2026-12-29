@@ -52,7 +52,8 @@ func radius_at(z: float) -> float:
 func ring(tool: SurfaceTool, z0: float, z1: float, thicker: float, repeat: float) -> void:
 	for i in sides:
 		var corners: Array[Vector3] = []
-		for corner: Array in [[i, z0], [i + 1, z0], [i + 1, z1], [i, z0], [i + 1, z1], [i, z1]]:
+		# The order of the corners decides which side you can see: the outside.
+		for corner: Array in [[i, z0], [i + 1, z1], [i + 1, z0], [i, z0], [i, z1], [i + 1, z1]]:
 			var angle: float = TAU * corner[0] / sides
 			var r: float = radius_at(corner[1]) + thicker
 			var out := Vector3(cos(angle), sin(angle), 0)

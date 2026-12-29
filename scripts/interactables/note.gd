@@ -25,7 +25,10 @@ var helps_with: Array[String] = []
 
 
 func hint_events() -> Array[String]:
-	return helps_with
+	# Plus the objective "read this very note", if there is one.
+	var events := helps_with.duplicate()
+	events.append("read:" + note_id)
+	return events
 
 
 func get_prompt() -> String:

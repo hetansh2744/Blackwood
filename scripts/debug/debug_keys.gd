@@ -65,7 +65,14 @@ func jump_to_chapter(chapter: int) -> void:
 	GameState.difficulty = difficulty
 	GameState.current_chapter = chapter
 	GameState.remember_chapter_start()
-	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS.get(chapter, UNFINISHED))
+	# Say which difficulty this is, because on Explore there is no ghost.
+	# (This node goes away with the old level, so the tree waits for us.)
+	var tree := get_tree()
+	tree.change_scene_to_file(GameState.CHAPTER_LEVELS.get(chapter, UNFINISHED))
+	var text := "Test: Chapter %d on %s" % [chapter, GameState.difficulty_name()]
+	if difficulty == GameState.Difficulty.EXPLORE:
+		text += ". There is NO ghost on Explore! Start a New Game on another difficulty first."
+	tree.create_timer(1.0).timeout.connect(func(): tree.call_group("hud", "show_message", text, 6.0))
 
 
 # Chapter 3, but with everything up to the Bedroom key done already.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=666 format=3]
+[gd_scene load_steps=687 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -93,27 +93,35 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/ritual/wax_pool.res" id="91_wax_pool"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/confessional.tscn" id="92_confessional"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/burial_shelf.tscn" id="93_burial_shelf"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="94_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="95_echo_room"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="96_drip_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="97_drip_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="98_drip_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="99_drip_4"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="100_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="101_house_creak_"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="102_night_ambien"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="103_dripping_loo"]
-[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="104_chapel_hush"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter4_navmesh.res" id="105_chapter4_nav"]
-[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="106_nav_region"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="107_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="108_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="109_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="110_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="111_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="112_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="113_hud"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="114_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="94_note"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/valve_wheel.tscn" id="95_valve_wheel"]
+[ext_resource type="Script" path="res://scripts/interactables/tool_pickup.gd" id="96_tool_pickup"]
+[ext_resource type="Script" path="res://scripts/puzzles/cask_puzzle.gd" id="97_cask_puzzle"]
+[ext_resource type="Script" path="res://scripts/puzzles/coal_heap.gd" id="98_coal_heap"]
+[ext_resource type="Script" path="res://scripts/puzzles/dumbwaiter.gd" id="99_dumbwaiter"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="100_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="101_echo_room"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="102_drip_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="103_drip_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="104_drip_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="105_drip_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="106_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="107_house_creak_"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="108_night_ambien"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="109_dripping_loo"]
+[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="110_chapel_hush"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter4_navmesh.res" id="111_chapter4_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="112_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="113_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="114_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="115_chapter4"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="116_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="117_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="118_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="119_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="120_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="121_hud"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="122_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_10_0p3_20"]
 size = Vector3(10, 0.3, 20)
@@ -769,8 +777,11 @@ size = Vector3(1.7, 0.4, 1.5)
 [sub_resource type="BoxMesh" id="M_0p9_0p5_0p9"]
 size = Vector3(0.9, 0.5, 0.9)
 
-[sub_resource type="BoxShape3D" id="S_2_0p7_1p9"]
-size = Vector3(2, 0.7, 1.9)
+[sub_resource type="BoxShape3D" id="S_1_0p7_1p9"]
+size = Vector3(1, 0.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="S_1p2_0p2_1p9"]
+size = Vector3(1.2, 0.2, 1.9)
 
 [sub_resource type="BoxMesh" id="M_0p07_0p6_1p7"]
 size = Vector3(0.07, 0.6, 1.7)
@@ -898,27 +909,44 @@ size = Vector3(0.08, 0.2, 0.14)
 [sub_resource type="BoxMesh" id="M_3p6_0p06_0p06"]
 size = Vector3(3.6, 0.06, 0.06)
 
-[sub_resource type="BoxMesh" id="M_0p5_3p4_1p3"]
-size = Vector3(0.5, 3.4, 1.3)
+[sub_resource type="BoxMesh" id="M_0p04_0p8_1p6"]
+size = Vector3(0.04, 0.8, 1.6)
 
-[sub_resource type="BoxShape3D" id="S_0p5_3p4_1p3"]
-size = Vector3(0.5, 3.4, 1.3)
+[sub_resource type="BoxMesh" id="M_0p04_1p7_1p6"]
+size = Vector3(0.04, 1.7, 1.6)
 
-[sub_resource type="BoxMesh" id="M_0p02_0p9_0p8"]
-size = Vector3(0.02, 0.9, 0.8)
+[sub_resource type="BoxMesh" id="M_0p04_0p9_0p36"]
+size = Vector3(0.04, 0.9, 0.36)
 
-[sub_resource type="BoxMesh" id="M_0p04_0p6_0p86"]
-size = Vector3(0.04, 0.6, 0.86)
+[sub_resource type="BoxMesh" id="M_0p5_3p4_0p04"]
+size = Vector3(0.5, 3.4, 0.04)
 
-[sub_resource type="BoxMesh" id="M_0p06_1p4_0p08"]
-size = Vector3(0.06, 1.4, 0.08)
+[sub_resource type="BoxMesh" id="M_0p46_3p4_0p03"]
+size = Vector3(0.46, 3.4, 0.03)
 
-[sub_resource type="CylinderMesh" id="C_0p012_0p012_3_6"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 3
-radial_segments = 6
-rings = 1
+[sub_resource type="BoxMesh" id="M_0p06_1p06_0p08"]
+size = Vector3(0.06, 1.06, 0.08)
+
+[sub_resource type="BoxShape3D" id="S_0p5_3p4_0p4"]
+size = Vector3(0.5, 3.4, 0.4)
+
+[sub_resource type="BoxMesh" id="M_0p02_3p4_0p86"]
+size = Vector3(0.02, 3.4, 0.86)
+
+[sub_resource type="BoxMesh" id="M_0p06_0p08_1"]
+size = Vector3(0.06, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="M_0p1_0p05_1"]
+size = Vector3(0.1, 0.05, 1)
+
+[sub_resource type="BoxShape3D" id="S_0p5_0p8_0p86"]
+size = Vector3(0.5, 0.8, 0.86)
+
+[sub_resource type="BoxShape3D" id="S_0p5_1p7_0p86"]
+size = Vector3(0.5, 1.7, 0.86)
+
+[sub_resource type="BoxShape3D" id="S_0p1_0p9_0p86"]
+size = Vector3(0.1, 0.9, 0.86)
 
 [sub_resource type="BoxShape3D" id="S_0p7434_0p315_0p3681"]
 size = Vector3(0.7434, 0.315, 0.3681)
@@ -1971,6 +1999,25 @@ height = 0.1
 radial_segments = 8
 rings = 1
 
+[sub_resource type="BoxMesh" id="M_0p42_0p6_0p42"]
+size = Vector3(0.42, 0.6, 0.42)
+
+[sub_resource type="BoxShape3D" id="S_0p42_0p6_0p42"]
+size = Vector3(0.42, 0.6, 0.42)
+
+[sub_resource type="CylinderMesh" id="C_0p016_0p016_0p07_8"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.07
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="S_0p5_0p2_0p3"]
+size = Vector3(0.5, 0.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="S_0p35_1p25_0p3"]
+size = Vector3(0.35, 1.25, 0.3)
+
 [sub_resource type="BoxShape3D" id="S_9p7_4_19p7"]
 size = Vector3(9.7, 4, 19.7)
 
@@ -2026,7 +2073,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch4")
-script = ExtResource("114_world_qualit")
+script = ExtResource("122_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -5089,8 +5136,12 @@ material_override = ExtResource("15_soot")
 mesh = SubResource("M_0p9_0p5_0p9")
 
 [node name="Coal" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.35, -23.1)
-shape = SubResource("S_2_0p7_1p9")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.85, 0.35, -23.1)
+shape = SubResource("S_1_0p7_1p9")
+
+[node name="CoalLow" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0.1, -23.1)
+shape = SubResource("S_1p2_0p2_1p9")
 
 [node name="CoalBoard" type="MeshInstance3D" parent="House/BoilerRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.3, -22.95)
@@ -5512,44 +5563,90 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.98, -31.5)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_3p6_0p06_0p06")
 
-[node name="LiftShaft" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -28.6)
+[node name="LiftBase" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.87, 0.4, -28.6)
 material_override = ExtResource("2_wainscot")
-mesh = SubResource("M_0p5_3p4_1p3")
+mesh = SubResource("M_0p04_0p8_1p6")
 
-[node name="LiftShaft" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -28.6)
-shape = SubResource("S_0p5_3p4_1p3")
+[node name="LiftTop" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.87, 2.55, -28.6)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p04_1p7_1p6")
 
-[node name="LiftHole" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.84, 1.25, -28.6)
+[node name="LiftSide" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.87, 1.25, -29.22)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p04_0p9_0p36")
+
+[node name="LiftSide2" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -29.38)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p5_3p4_0p04")
+
+[node name="LiftSide3" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -29.02)
 material_override = ExtResource("15_soot")
-mesh = SubResource("M_0p02_0p9_0p8")
-
-[node name="LiftHatch" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.82, 1.95, -28.6)
-material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p04_0p6_0p86")
+mesh = SubResource("M_0p46_3p4_0p03")
 
 [node name="LiftFrame" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.82, 1.4, -29.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.83, 1.25, -29.06)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p06_1p4_0p08")
+mesh = SubResource("M_0p06_1p06_0p08")
 
-[node name="LiftRope" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.7, -28.9)
-material_override = ExtResource("12_old_linen")
-mesh = SubResource("C_0p012_0p012_3_6")
+[node name="LiftSide" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -29.21)
+shape = SubResource("S_0p5_3p4_0p4")
+
+[node name="LiftSide4" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.87, 1.25, -27.98)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p04_0p9_0p36")
+
+[node name="LiftSide5" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -27.82)
+material_override = ExtResource("2_wainscot")
+mesh = SubResource("M_0p5_3p4_0p04")
+
+[node name="LiftSide6" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -28.18)
+material_override = ExtResource("15_soot")
+mesh = SubResource("M_0p46_3p4_0p03")
 
 [node name="LiftFrame2" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.82, 1.4, -28.14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.83, 1.25, -28.14)
 material_override = ExtResource("3_dark_oak")
-mesh = SubResource("M_0p06_1p4_0p08")
+mesh = SubResource("M_0p06_1p06_0p08")
 
-[node name="LiftRope2" type="MeshInstance3D" parent="House/ServiceStairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.7, -28.3)
-material_override = ExtResource("12_old_linen")
-mesh = SubResource("C_0p012_0p012_3_6")
+[node name="LiftSide2" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.7, -27.99)
+shape = SubResource("S_0p5_3p4_0p4")
+
+[node name="LiftBack" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29, 1.7, -28.6)
+material_override = ExtResource("15_soot")
+mesh = SubResource("M_0p02_3p4_0p86")
+
+[node name="LiftFrame3" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.83, 1.74, -28.6)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p06_0p08_1")
+
+[node name="LiftSill" type="MeshInstance3D" parent="House/ServiceStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.82, 0.78, -28.6)
+material_override = ExtResource("3_dark_oak")
+mesh = SubResource("M_0p1_0p05_1")
+
+[node name="LiftBase" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0.4, -28.6)
+shape = SubResource("S_0p5_0p8_0p86")
+
+[node name="LiftTop" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 2.55, -28.6)
+shape = SubResource("S_0p5_1p7_0p86")
+
+[node name="LiftBack" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33, 1.25, -28.6)
+shape = SubResource("S_0p1_0p9_0p86")
 
 [node name="wooden_crate_01" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -4.4, 0, -27.7)
@@ -13558,16 +13655,124 @@ max_gap = 90.0
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("94_battery_pick")]
+[node name="NoteCellarBook" parent="Items" instance=ExtResource("94_note")]
+transform = Transform3D(0.96891, 0, 0.2474, 0, 1, 0, -0.2474, 0, 0.96891, -1.25, 0.8, -0.88)
+note_id = "ch4_cellar_book"
+title = "The Cellar Book"
+body = "THE CELLAR BOOK\nThe small casks, by their chalk numbers.\n\n2 and 9:  drunk at the wedding.\n4:  leaked, and emptied in 1911.\n5, 6 and 11:  sold in 1918, after the Captain was lost.\n\nAll the others are full.\nKnock, and a full one answers like a fist on a door. An empty one sings.\n\n17th December, 1924\nI have emptied one of the full ones, and put something of mine in it. She would never think to knock."
+hint_area = "Somebody left a book on the table by the cellar stairs."
+
+[node name="NoteStool" type="MeshInstance3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0.3, -31.35)
+material_override = ExtResource("19_old_wood")
+mesh = SubResource("M_0p42_0p6_0p42")
+
+[node name="NoteStool" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0.3, -31.35)
+shape = SubResource("S_0p42_0p6_0p42")
+
+[node name="CandleDish" type="MeshInstance3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.44, 0.608, -31.46)
+material_override = ExtResource("16_brass_old")
+mesh = SubResource("C_0p05_0p05_0p016_14")
+
+[node name="Candle" type="MeshInstance3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.44, 0.647, -31.46)
+material_override = ExtResource("13_china")
+mesh = SubResource("C_0p016_0p016_0p07_8")
+
+[node name="StoolCandle" type="OmniLight3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.95, -31.2)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.35
+omni_range = 3.2
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="NoteValves" parent="Items" instance=ExtResource("94_note")]
+transform = Transform3D(0.98877, 0, 0.14944, 0, 1, 0, -0.14944, 0, 0.98877, 7.26, 0.608, -31.28)
+note_id = "ch4_valves"
+title = "A Note on the Boiler"
+body = "18th December, 1924\n\nI have let the water into the long hall. While it stands there, nobody can reach that room.\n\nI took the wheels off these three valves, and hid them apart.\nOne is where there should be wine.\nOne is under the coal.\nOne I sent up in the little lift. It has not come back down. Something in the kitchen is holding the rope.\n\nIf you mean to drain the hall: think of what is on the other side."
+hint_area = "Something is written down in the Boiler Room, by the three valves."
+
+[node name="NoteLift" parent="Items" instance=ExtResource("94_note")]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -5.838, 1.32, -27.97)
+note_id = "ch4_lift"
+title = "The Card by the Lift"
+body = "TO ALL STAFF\n\nWhen the kitchen rings, pull the rope as many times as the bell has rung. Then they know that you are there.\n\nOne pull too many, or too few, and they will let go.\n\nDo not play with the lift.\nMaster Edmund, this means you."
+hint_area = "There is a card on the wall next to the little lift."
+
+[node name="Wheel3" parent="Items" instance=ExtResource("95_valve_wheel")]
+spokes = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.03, -6)
+
+[node name="Wheel4" parent="Items" instance=ExtResource("95_valve_wheel")]
+spokes = 4
+transform = Transform3D(0.92106, 0.11508, 0.37203, 0, 0.95534, -0.29552, -0.38942, 0.27219, 0.87992, 9.7, 0.52, -23.25)
+
+[node name="Wheel5" parent="Items" instance=ExtResource("95_valve_wheel")]
+spokes = 5
+transform = Transform3D(0, 0.81342, 0.58168, 0, 0.58168, -0.81342, -1, 0, 0, -6.02, 0.96, -28.6)
+
+[node name="Mallet" type="Area3D" parent="Items"]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, 3.75, 0.895, -22.4)
+script = ExtResource("96_tool_pickup")
+kind = "mallet"
+item_id = "mallet"
+item_name = "Wooden Mallet"
+also_helps = "picked:valve_wheel"
+hint_area = "There are tools on the bench in the Boiler Room."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Mallet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.06, 0)
+shape = SubResource("S_0p5_0p2_0p3")
+
+[node name="Shovel" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 0.99281, -0.11971, 0, 0.11971, 0.99281, -2.3, 0.575, -27.24)
+script = ExtResource("96_tool_pickup")
+kind = "shovel"
+item_id = "shovel"
+item_name = "Coal Shovel"
+also_helps = "picked:valve_wheel"
+hint_area = "A shovel leans against the wall by the Service Stairs."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Shovel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("S_0p35_1p25_0p3")
+
+[node name="CaskPuzzle" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel", "book")]
+script = ExtResource("97_cask_puzzle")
+fronts = PackedVector3Array(-2.22, 0.62, -3.9, -2.22, 0.62, -4.92, -2.22, 0.62, -5.94, -2.22, 0.62, -6.96, -2.22, 0.62, -7.98, -2.22, 0.62, -9, -2.22, 0.62, -13.2, -2.22, 0.62, -14.22, -2.22, 0.62, -15.24, -2.22, 0.62, -16.26, -2.22, 0.62, -17.28, -2.22, 0.62, -18.3)
+wheel = NodePath("../Wheel3")
+book = NodePath("../NoteCellarBook")
+
+[node name="CoalHeap" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel", "shovel")]
+script = ExtResource("98_coal_heap")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -23.3)
+wheel = NodePath("../Wheel4")
+shovel = NodePath("../Shovel")
+
+[node name="Dumbwaiter" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel")]
+script = ExtResource("99_dumbwaiter")
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.86, 0.82, -28.6)
+wheel = NodePath("../Wheel5")
+
+[node name="SpareBattery1" parent="Items" instance=ExtResource("100_battery_pick")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 3.1, 0.92, -22.35)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("94_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("100_battery_pick")]
 transform = Transform3D(0.69671, 0, 0.71736, 0, 1, 0, -0.71736, 0, 0.69671, -24.05, 0.02, -75.05)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="CellarEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.3
 room_size = 0.5
 softness = 0.4
@@ -13577,7 +13782,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 shape = SubResource("S_9p7_4_19p7")
 
 [node name="CorridorEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.35
 room_size = 0.35
 softness = 0.25
@@ -13587,7 +13792,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -27)
 shape = SubResource("S_2p5_3_13p7")
 
 [node name="BoilerEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.25
 room_size = 0.45
 softness = 0.5
@@ -13597,7 +13802,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2, -27)
 shape = SubResource("S_9p7_4_9p7")
 
 [node name="HallEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.45
 room_size = 0.5
 softness = 0.15
@@ -13607,7 +13812,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -45)
 shape = SubResource("S_2p9_4p4_21p7")
 
 [node name="ChapelEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.45
 room_size = 0.8
 softness = 0.3
@@ -13617,7 +13822,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -66)
 shape = SubResource("S_13p7_5_19p7")
 
 [node name="CatacombEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.25
 room_size = 0.35
 softness = 0.6
@@ -13627,7 +13832,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -67)
 shape = SubResource("S_17p7_3_17p7")
 
 [node name="CisternEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("95_echo_room")
+script = ExtResource("101_echo_room")
 echo_amount = 0.6
 room_size = 0.95
 softness = 0.2
@@ -13637,21 +13842,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.75, -68)
 shape = SubResource("S_19p7_6p5_19p7")
 
 [node name="CellarAmbience" type="Node" parent="."]
-script = ExtResource("102_night_ambien")
+script = ExtResource("108_night_ambien")
 wind_volume_db = -34.0
-random_sounds = Array[AudioStream]([ExtResource("96_drip_1"), ExtResource("97_drip_2"), ExtResource("98_drip_3"), ExtResource("99_drip_4"), ExtResource("100_house_creak_"), ExtResource("101_house_creak_")])
+random_sounds = Array[AudioStream]([ExtResource("102_drip_1"), ExtResource("103_drip_2"), ExtResource("104_drip_3"), ExtResource("105_drip_4"), ExtResource("106_house_creak_"), ExtResource("107_house_creak_")])
 min_gap = 3.0
 max_gap = 10.0
 gust_volume_db = -40.0
 
 [node name="Dripping" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("103_dripping_loo")
+stream = ExtResource("109_dripping_loo")
 volume_db = -20.0
 autoplay = true
 bus = &"World"
 
 [node name="ChapelHush" type="Area3D" parent="." node_paths=PackedStringArray("dripping", "ambience")]
-script = ExtResource("104_chapel_hush")
+script = ExtResource("110_chapel_hush")
 dripping = NodePath("../Dripping")
 ambience = NodePath("../CellarAmbience")
 
@@ -13660,8 +13865,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -66.1)
 shape = SubResource("S_13p7_5p4_19p6")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("105_chapter4_nav")
-script = ExtResource("106_nav_region")
+navigation_mesh = ExtResource("111_chapter4_nav")
+script = ExtResource("112_nav_region")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -13740,24 +13945,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -75.6)
 [node name="Point25" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("107_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("113_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.683, 0, -67)
-first_wait = 60.0
+first_wait = 35.0
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
 
+[node name="ObjectiveTracker" type="Node" parent="."]
+script = ExtResource("114_objective_tr")
+chapter = ExtResource("115_chapter4")
+
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("108_tension_musi")
+script = ExtResource("116_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("109_stingers")
+script = ExtResource("117_stingers")
 
-[node name="Player" parent="." instance=ExtResource("110_player")]
+[node name="Player" parent="." instance=ExtResource("118_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.8)
 
-[node name="PauseMenu" parent="." instance=ExtResource("111_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("119_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("112_debug_keys")
+script = ExtResource("120_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("113_hud")]
+[node name="HUD" parent="." instance=ExtResource("121_hud")]

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
+[ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("2_objective")
+text = "Find out why the basement is flooded"
+complete_on = "read:ch4_valves"
+count = 1
+
+[sub_resource type="Resource" id="Objective_2"]
+script = ExtResource("2_objective")
+text = "Find the three valve wheels"
+complete_on = "picked:valve_wheel"
+count = 3
+
+[sub_resource type="Resource" id="Objective_3"]
+script = ExtResource("2_objective")
+text = "Put the wheels back on the boiler (not built yet)"
+complete_on = "hall_drained"
+count = 1
+
+[resource]
+script = ExtResource("1_chapter")
+chapter_title = "Chapter 4: The Flooded Basement"
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3")])

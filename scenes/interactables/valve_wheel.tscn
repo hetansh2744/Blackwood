@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/valve_wheel.gd" id="1_wheel"]
+
+[sub_resource type="SphereShape3D" id="Shape_wheel"]
+radius = 0.2
+
+[node name="ValveWheel" type="Area3D"]
+script = ExtResource("1_wheel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_wheel")
