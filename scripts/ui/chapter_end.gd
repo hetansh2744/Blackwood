@@ -43,9 +43,11 @@ func show_end() -> void:
 	var chapter_number := GameState.current_chapter
 	# Read the stats BEFORE moving on to the next chapter.
 	var seconds := int(GameState.chapter_time())
-	var stats := "Time   %d:%02d\nShe found you   %d %s\nMemory Relics   %d / %d\nNotes found   %d" % [
+	var stats := "Time   %d:%02d\nShe found you   %d %s\nMemory Relics   %s%d / %d\nNotes found   %d" % [
 		floori(seconds / 60.0), seconds % 60,
 		GameState.times_caught, "time" if GameState.times_caught == 1 else "times",
+		# "1 / 2 here,  1 / 12 in all": so you can see that you missed one.
+		GameState.relics_here_text() + " here,   in all " if GameState.relics_here_text() != "" else "",
 		GameState.relics_found.size(), GameState.TOTAL_RELICS, GameState.notes_read.size()]
 
 	# Stop the danger: she goes away, the pocket watch stops.

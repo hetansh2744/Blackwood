@@ -15,7 +15,7 @@
 - **Run out of time and the ghost hunts.** When the timer hits zero, the ghost enters a full hunting state: she knows roughly where the player is, moves faster, and actively searches the current area. The only escape is a hiding spot (wardrobe, locker, under furniture, alcove). Stay hidden and still until she gives up and drifts back to dormant/stalking.
 - **If she catches you, you die and restart the chapter.** Death restarts the current chapter from its beginning (objectives and key items for that chapter reset; completed earlier chapters stay complete). No permadeath, no restarting the whole game.
 - **The timer must always be visible or audible** in some form (a ticking clock, her humming getting louder, a UI timer styled as a pocket watch) so failure never feels unfair. The player should always know time is running out.
-- **Difficulty comes from the timer + her patrols, not from combat.** There is no way to fight or kill the ghost.
+- **Difficulty comes from the timer + her patrols, not from combat.** There is no way to fight the ghost. (Only the fire in Chapter 6 ends her.)
 
 ## 3. Sound Design & Creepy Environment (locked 8 Dec 2026)
 Sound and environment do most of the scaring. Budget real effort for these in every chapter.
@@ -74,7 +74,13 @@ One connected 3D map stacked across vertical layers, with locked shortcuts that 
 - Exposed sloped roof beams, white dust sheets over old furniture, creaking crib and rocking chair in the Nursery, chalk ritual markings on bare floorboards.
 - **Puzzle:** Altar Seal in the Ritual Room (ghost aggressively patrols).
 - **Hiding:** Large Wooden Wardrobe in the Nursery, Draped Furniture Alcove in the Attic Rafters.
-- **Finale:** Completing the ritual (or banishment, if all 12 Memory Relics collected) triggers a sprint back down through the mansion to the Front Gate.
+- **End of the chapter:** the altar seal shuts the door the thing came through. (Until 29 Dec 2026 this was the finale, with a sprint to the Front Gate. Hetansh replaced it with Chapter 6.)
+
+### Chapter 6 — The Last Night (added by Hetansh, 29 Dec 2026)
+- Back down through the changed mansion with lamp oil and dry wood to the **Black Chapel** (the Old Stone Chapel), where Augusta's body lies.
+- **Task:** burn the body and keep the fire going while the ghost attacks.
+- **Hiding:** the spots of the earlier chapters.
+- **Finale:** the ghost is gone, the sun rises, and you walk through a bright, quiet house. With all 12 Memory Relics Augusta and Edmund leave together; without them Edmund is still there.
 
 ## 6. Reference Images
 Visual reference pack: `blackwood-reference-images.pdf` (23 images, grouped zone by zone, including the ghost), gathered 7 Dec 2026. Kept on Hetansh's laptop under `references/`. **Reference only:** these images are not free assets and must never be shipped in the game or committed to a public repo.

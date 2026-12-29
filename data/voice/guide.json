@@ -1,4 +1,5 @@
 [
+	{"id": "ch1_relics", "chapter": 1, "trigger": "chapter_begins", "text": "A boy lived here once. Twelve of his things are still about the place. Find them all. Don't leave without them. If you hear a music box, you're close.", "mood": ["slow", "calm", "firm", "firm", "soft"], "delay": 3.5},
 	{"id": "ch1_gate", "chapter": 1, "trigger": "scare:gate_slam", "text": "That gate will not open again tonight. Best you keep walking.", "mood": ["calm", "firm"], "delay": 2.2},
 	{"id": "ch1_front_door", "chapter": 1, "trigger": "tried_locked:FrontDoor", "text": "No power, no way in. The fuse box is in the shed. The key is in the glasshouse, to the west.", "mood": ["firm", "calm", "calm"], "skip_after": "picked:shed_key", "delay": 1.0},
 	{"id": "ch1_first_sight", "chapter": 0, "trigger": "ghost:seen", "text": "Don't run at her. Don't call out. Just let her pass.", "mood": ["whisper", "whisper", "soft"], "delay": 1.6, "lasts": 6},

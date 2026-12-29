@@ -112,6 +112,12 @@ func objectives_text() -> String:
 			break   # later objectives stay unwritten: no spoilers
 	if current == null:
 		text += "[i]Everything here is done.[/i]"
+	# The goal of the whole game, so nobody walks past the relics. We don't say
+	# why: that's for the player to find out (Hetansh, 29 Dec).
+	text += "\n\n[b]All through the estate[/b]\n\nFind the twelve things that belonged to the boy.   %d / %d" % [
+		GameState.relics_found.size(), GameState.TOTAL_RELICS]
+	if GameState.relics_here_text() != "":
+		text += "\nIn this part:   %s" % GameState.relics_here_text()
 	return text
 
 

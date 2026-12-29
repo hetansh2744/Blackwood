@@ -24,7 +24,7 @@ const CHAPTER_LEVELS := {
 	3: "res://scenes/levels/chapter3_westwing.tscn",
 }
 
-# Which chapter the player is on (1 to 5, from the design doc).
+# Which chapter the player is on (1 to 6, from the design doc).
 var current_chapter: int = 1
 
 # Numbers of the chapters the player has finished.
@@ -33,6 +33,13 @@ var completed_chapters: Array[int] = []
 # IDs of the Memory Relics the player has found (12 in total).
 var relics_found: Array[String] = []
 const TOTAL_RELICS: int = 12
+# Which relics are hidden in which chapter (the ids of memory_relic.gd). The
+# journal and the end screen use it to show if you missed one.
+const RELICS_IN_CHAPTER := {
+	1: ["horse", "spectacles"],
+	2: ["watch", "blocks", "ball"],
+	3: ["boat", "top", "whistle"],
+}
 
 # Items the player is carrying: keys and key items.
 # Each entry is a Dictionary like {"id": "shed_key", "name": "Shed Key"}.
@@ -263,6 +270,15 @@ func restart_chapter() -> void:
 	just_caught = true
 	get_tree().reload_current_scene()
 	chapter_started.emit(current_chapter)
+
+
+# How many relics of this chapter you have, e.g. "1 / 2". Empty if none are hidden here.
+func relics_here_text() -> String:
+	var here: Array = RELICS_IN_CHAPTER.get(current_chapter, [])
+	if here.is_empty():
+		return ""
+	var found: Array = here.filter(func(id): return id in relics_found)
+	return "%d / %d" % [found.size(), here.size()]
 
 
 # The player finished the current chapter: move on to the next one.

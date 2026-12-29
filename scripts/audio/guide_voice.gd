@@ -67,6 +67,9 @@ func _ready() -> void:
 	if GameState.just_caught:
 		GameState.just_caught = false
 		on_event("caught")
+	elif GameState.current_chapter == 1 and not Settings.guide_voice:
+		# With his voice switched off you still need to know about the relics.
+		get_tree().call_group("hud", "show_message", "A boy lived here once. Find the twelve things that belonged to him.", 7.0)
 	on_event("chapter_begins")
 
 
