@@ -1,4 +1,4 @@
-[gd_scene load_steps=660 format=3]
+[gd_scene load_steps=666 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -40,74 +40,80 @@
 [ext_resource type="Script" path="res://scripts/environment/stone_arch.gd" id="38_stone_arch"]
 [ext_resource type="Script" path="res://scripts/environment/wine_cask.gd" id="39_wine_cask"]
 [ext_resource type="Script" path="res://scripts/environment/flicker_light.gd" id="40_flicker_ligh"]
-[ext_resource type="Material" path="res://assets/materials/interior/bottle_glass.tres" id="41_bottle_glass"]
-[ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="42_vintage_oil_"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_lantern_01/wooden_lantern_01.gltf" id="43_wooden_lante"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01/wooden_crate_01.gltf" id="44_wooden_crate"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/tool_locker.tscn" id="45_tool_locker"]
-[ext_resource type="PackedScene" path="res://assets/models/bench_vice_01/bench_vice_01.gltf" id="46_bench_vice_0"]
-[ext_resource type="PackedScene" path="res://assets/models/oil_tin/oil_tin.gltf" id="47_oil_tin"]
-[ext_resource type="PackedScene" path="res://assets/models/can_rusted/can_rusted.gltf" id="48_can_rusted"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="49_wooden_bucke"]
-[ext_resource type="Script" path="res://scripts/environment/water_mirror.gd" id="50_water_mirror"]
-[ext_resource type="Material" path="res://assets/materials/ritual/ritual_circle.tres" id="51_ritual_circl"]
-[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_1.tres" id="52_wall_words_1"]
-[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_2.tres" id="53_wall_words_2"]
-[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_3.tres" id="54_wall_words_3"]
-[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_4.tres" id="55_wall_words_4"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_run.tres" id="56_blood_run"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_pool.tres" id="57_blood_pool"]
-[ext_resource type="Material" path="res://assets/materials/ritual/nail_marks.tres" id="58_nail_marks"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_wet.tres" id="59_blood_wet"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_splash_1.tres" id="60_blood_splash"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_splash_2.tres" id="61_blood_splash"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_drag.tres" id="62_blood_drag"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_steps.tres" id="63_blood_steps"]
-[ext_resource type="Material" path="res://assets/materials/ritual/blood_fresh.tres" id="64_blood_fresh"]
-[ext_resource type="Material" path="res://assets/materials/ritual/red_powder.tres" id="65_red_powder"]
-[ext_resource type="Material" path="res://assets/materials/ritual/powder.tres" id="66_powder"]
-[ext_resource type="Material" path="res://assets/materials/ritual/sacking.tres" id="67_sacking"]
-[ext_resource type="Material" path="res://assets/materials/ritual/black_wax.tres" id="68_black_wax"]
-[ext_resource type="Material" path="res://assets/materials/ritual/feathers.tres" id="69_feathers"]
-[ext_resource type="Material" path="res://assets/materials/ritual/straw.tres" id="70_straw"]
-[ext_resource type="Material" path="res://assets/materials/ritual/hair.tres" id="71_hair"]
-[ext_resource type="Material" path="res://assets/materials/ritual/flame.tres" id="72_flame"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/hair_lock.res" id="73_hair_lock"]
-[ext_resource type="PackedScene" path="res://scenes/ritual/sewn_boy.tscn" id="74_sewn_boy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_body.res" id="75_crow_body"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_feathers.res" id="76_crow_feather"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_legs.res" id="77_crow_legs"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_head.res" id="78_crow_head"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/black_candle.res" id="79_black_candle"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_1.res" id="80_straw_bed_1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_pillow.res" id="81_straw_pillow"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_2.res" id="82_straw_bed_2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_3.res" id="83_straw_bed_3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_4.res" id="84_straw_bed_4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_5.res" id="85_straw_bed_5"]
-[ext_resource type="PackedScene" path="res://scenes/ritual/augustas_body.tscn" id="86_augustas_bod"]
-[ext_resource type="Script" path="res://scripts/ritual/chiselled_face.gd" id="87_chiselled_fa"]
-[ext_resource type="PackedScene" path="res://assets/models/gothic_statue/gothic_statue.gltf" id="88_gothic_statu"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ritual/wax_pool.res" id="89_wax_pool"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/confessional.tscn" id="90_confessional"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="91_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="92_echo_room"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="93_drip_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="94_drip_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="95_drip_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="96_drip_4"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="97_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="98_house_creak_"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="99_night_ambien"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="100_dripping_loo"]
-[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="101_chapel_hush"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="102_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="103_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="104_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="105_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="106_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="107_hud"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="108_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hollow_cask.tscn" id="41_hollow_cask"]
+[ext_resource type="Material" path="res://assets/materials/interior/bottle_glass.tres" id="42_bottle_glass"]
+[ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="43_vintage_oil_"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_lantern_01/wooden_lantern_01.gltf" id="44_wooden_lante"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01/wooden_crate_01.gltf" id="45_wooden_crate"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/tool_locker.tscn" id="46_tool_locker"]
+[ext_resource type="PackedScene" path="res://assets/models/bench_vice_01/bench_vice_01.gltf" id="47_bench_vice_0"]
+[ext_resource type="PackedScene" path="res://assets/models/oil_tin/oil_tin.gltf" id="48_oil_tin"]
+[ext_resource type="PackedScene" path="res://assets/models/can_rusted/can_rusted.gltf" id="49_can_rusted"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="50_wooden_bucke"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="51_low_cupboard"]
+[ext_resource type="Script" path="res://scripts/environment/water_mirror.gd" id="52_water_mirror"]
+[ext_resource type="Material" path="res://assets/materials/ritual/ritual_circle.tres" id="53_ritual_circl"]
+[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_1.tres" id="54_wall_words_1"]
+[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_2.tres" id="55_wall_words_2"]
+[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_3.tres" id="56_wall_words_3"]
+[ext_resource type="Material" path="res://assets/materials/ritual/wall_words_4.tres" id="57_wall_words_4"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_run.tres" id="58_blood_run"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_pool.tres" id="59_blood_pool"]
+[ext_resource type="Material" path="res://assets/materials/ritual/nail_marks.tres" id="60_nail_marks"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_wet.tres" id="61_blood_wet"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_splash_1.tres" id="62_blood_splash"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_splash_2.tres" id="63_blood_splash"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_drag.tres" id="64_blood_drag"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_steps.tres" id="65_blood_steps"]
+[ext_resource type="Material" path="res://assets/materials/ritual/blood_fresh.tres" id="66_blood_fresh"]
+[ext_resource type="Material" path="res://assets/materials/ritual/red_powder.tres" id="67_red_powder"]
+[ext_resource type="Material" path="res://assets/materials/ritual/powder.tres" id="68_powder"]
+[ext_resource type="Material" path="res://assets/materials/ritual/sacking.tres" id="69_sacking"]
+[ext_resource type="Material" path="res://assets/materials/ritual/black_wax.tres" id="70_black_wax"]
+[ext_resource type="Material" path="res://assets/materials/ritual/feathers.tres" id="71_feathers"]
+[ext_resource type="Material" path="res://assets/materials/ritual/straw.tres" id="72_straw"]
+[ext_resource type="Material" path="res://assets/materials/ritual/hair.tres" id="73_hair"]
+[ext_resource type="Material" path="res://assets/materials/ritual/flame.tres" id="74_flame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/hair_lock.res" id="75_hair_lock"]
+[ext_resource type="PackedScene" path="res://scenes/ritual/sewn_boy.tscn" id="76_sewn_boy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_body.res" id="77_crow_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_feathers.res" id="78_crow_feather"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_legs.res" id="79_crow_legs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/crow_head.res" id="80_crow_head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/black_candle.res" id="81_black_candle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_1.res" id="82_straw_bed_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_pillow.res" id="83_straw_pillow"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_2.res" id="84_straw_bed_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_3.res" id="85_straw_bed_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_4.res" id="86_straw_bed_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/straw_bed_5.res" id="87_straw_bed_5"]
+[ext_resource type="PackedScene" path="res://scenes/ritual/augustas_body.tscn" id="88_augustas_bod"]
+[ext_resource type="Script" path="res://scripts/ritual/chiselled_face.gd" id="89_chiselled_fa"]
+[ext_resource type="PackedScene" path="res://assets/models/gothic_statue/gothic_statue.gltf" id="90_gothic_statu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/wax_pool.res" id="91_wax_pool"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/confessional.tscn" id="92_confessional"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/burial_shelf.tscn" id="93_burial_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="94_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="95_echo_room"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="96_drip_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="97_drip_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="98_drip_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="99_drip_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="100_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="101_house_creak_"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="102_night_ambien"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="103_dripping_loo"]
+[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="104_chapel_hush"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter4_navmesh.res" id="105_chapter4_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="106_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="107_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="108_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="109_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="110_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="111_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="112_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="113_hud"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="114_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_10_0p3_20"]
 size = Vector3(10, 0.3, 20)
@@ -2020,7 +2026,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch4")
-script = ExtResource("108_world_qualit")
+script = ExtResource("114_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -2697,15 +2703,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.025, -8.35)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("C_0p13_0p13_0p05_12")
 
-[node name="Cask23" type="Node3D" parent="House/WineCellar"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -11.65)
-script = ExtResource("39_wine_cask")
-radius = 0.82
-length = 1.7
-
-[node name="Cask15" type="CollisionShape3D" parent="House/WineCellar/Solid"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -11.65)
-shape = SubResource("S_1p722_1p804_1p7")
+[node name="HollowCask" parent="House/WineCellar" instance=ExtResource("41_hollow_cask")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.75, 0, -11.65)
 
 [node name="GiantCradle5" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.12, -11.65)
@@ -2727,28 +2726,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.2, -11.03)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p3_0p2_0p16")
 
-[node name="Tap3" type="MeshInstance3D" parent="House/WineCellar"]
-transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 2.8, 0.42, -11.65)
-material_override = ExtResource("16_brass_old")
-mesh = SubResource("C_0p025_0p025_0p16_8")
-
-[node name="TapHandle3" type="MeshInstance3D" parent="House/WineCellar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.74, 0.5, -11.65)
-material_override = ExtResource("16_brass_old")
-mesh = SubResource("M_0p03_0p1_0p03")
-
-[node name="DripDish3" type="MeshInstance3D" parent="House/WineCellar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.025, -11.65)
-material_override = ExtResource("14_black_iron")
-mesh = SubResource("C_0p13_0p13_0p05_12")
-
-[node name="Cask24" type="Node3D" parent="House/WineCellar"]
+[node name="Cask23" type="Node3D" parent="House/WineCellar"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -14.95)
 script = ExtResource("39_wine_cask")
 radius = 0.82
 length = 1.7
 
-[node name="Cask16" type="CollisionShape3D" parent="House/WineCellar/Solid"]
+[node name="Cask15" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -14.95)
 shape = SubResource("S_1p722_1p804_1p7")
 
@@ -2772,28 +2756,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.2, -14.33)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p3_0p2_0p16")
 
-[node name="Tap4" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="Tap3" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 2.8, 0.42, -14.95)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("C_0p025_0p025_0p16_8")
 
-[node name="TapHandle4" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="TapHandle3" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.74, 0.5, -14.95)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p03_0p1_0p03")
 
-[node name="DripDish4" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="DripDish3" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.025, -14.95)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("C_0p13_0p13_0p05_12")
 
-[node name="Cask25" type="Node3D" parent="House/WineCellar"]
+[node name="Cask24" type="Node3D" parent="House/WineCellar"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -18.25)
 script = ExtResource("39_wine_cask")
 radius = 0.82
 length = 1.7
 
-[node name="Cask17" type="CollisionShape3D" parent="House/WineCellar/Solid"]
+[node name="Cask16" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.75, 1, -18.25)
 shape = SubResource("S_1p722_1p804_1p7")
 
@@ -2817,38 +2801,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.2, -17.63)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p3_0p2_0p16")
 
-[node name="Tap5" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="Tap4" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 2.8, 0.42, -18.25)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("C_0p025_0p025_0p16_8")
 
-[node name="TapHandle5" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="TapHandle4" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.74, 0.5, -18.25)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p03_0p1_0p03")
 
-[node name="DripDish5" type="MeshInstance3D" parent="House/WineCellar"]
+[node name="DripDish4" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.025, -18.25)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("C_0p13_0p13_0p05_12")
 
-[node name="Cask26" type="Node3D" parent="House/WineCellar"]
+[node name="Cask25" type="Node3D" parent="House/WineCellar"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 3.9, 0.42, -1.4)
 script = ExtResource("39_wine_cask")
 radius = 0.42
 length = 1.05
 
-[node name="Cask18" type="CollisionShape3D" parent="House/WineCellar/Solid"]
+[node name="Cask17" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 3.9, 0.42, -1.4)
 shape = SubResource("S_0p882_0p924_1p05")
 
-[node name="Cask27" type="Node3D" parent="House/WineCellar"]
+[node name="Cask26" type="Node3D" parent="House/WineCellar"]
 transform = Transform3D(0.36236, 0, 0.93204, 0, 1, 0, -0.93204, 0, 0.36236, 4.2, 0.42, -2.2)
 script = ExtResource("39_wine_cask")
 radius = 0.42
 length = 1.05
 
-[node name="Cask19" type="CollisionShape3D" parent="House/WineCellar/Solid"]
+[node name="Cask18" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0.36236, 0, 0.93204, 0, 1, 0, -0.93204, 0, 0.36236, 4.2, 0.42, -2.2)
 shape = SubResource("S_0p882_0p924_1p05")
 
@@ -2903,242 +2887,242 @@ shape = SubResource("S_1p7_1p5_0p34")
 
 [node name="Bottle" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle2" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -4.722)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck2" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -4.722)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle3" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -4.99)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck3" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -4.99)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle4" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck4" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle5" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -5.258)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck5" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -5.258)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle6" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -5.66)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck6" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -5.66)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle7" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -4.454)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck7" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -4.454)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle8" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck8" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle9" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck9" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle10" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -5.794)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck10" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -5.794)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle11" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck11" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle12" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -4.588)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck12" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -4.588)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle13" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck13" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle14" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck14" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle15" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck15" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle16" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -5.794)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck16" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -5.794)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle17" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck17" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -4.32)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle18" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -4.588)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck18" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -4.588)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle19" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck19" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -4.856)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle20" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -4.99)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck20" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -4.99)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle21" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck21" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -5.124)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle22" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -5.392)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck22" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -5.392)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle23" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck23" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -5.526)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle24" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -5.66)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck24" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -5.66)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="RackPost4" type="MeshInstance3D" parent="House/WineCellar"]
@@ -3192,342 +3176,342 @@ shape = SubResource("S_1p7_1p5_0p34")
 
 [node name="Bottle25" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck25" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle26" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck26" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle27" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck27" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle28" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck28" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle29" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -15.744)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck29" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -15.744)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle30" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck30" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle31" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck31" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle32" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck32" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle33" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck33" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle34" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck34" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle35" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck35" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle36" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck36" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle37" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck37" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle38" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck38" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle39" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -15.476)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck39" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -15.476)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle40" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck40" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle41" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck41" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.27)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle42" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck42" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle43" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck43" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle44" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck44" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle45" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.806)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck45" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.806)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle46" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck46" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle47" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck47" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -15.074)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle48" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck48" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -15.208)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle49" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck49" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -15.342)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle50" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -15.476)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck50" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -15.476)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle51" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck51" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle52" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck52" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -14.404)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle53" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck53" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -14.538)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle54" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck54" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -14.672)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle55" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -14.806)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck55" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -14.806)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle56" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck56" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -14.94)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle57" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck57" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -15.61)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle58" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -15.744)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck58" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -15.744)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="RackPost7" type="MeshInstance3D" parent="House/WineCellar"]
@@ -3581,242 +3565,242 @@ shape = SubResource("S_1p7_1p5_0p34")
 
 [node name="Bottle59" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -10.97)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck59" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -10.97)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle60" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -11.104)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck60" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -11.104)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle61" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -11.372)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck61" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -11.372)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle62" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck62" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle63" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck63" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle64" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.18, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck64" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.18, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle65" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -11.238)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck65" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -11.238)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle66" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -11.372)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck66" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -11.372)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle67" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck67" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle68" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck68" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle69" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.45, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck69" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.45, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle70" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck70" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle71" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -11.774)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck71" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -11.774)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle72" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck72" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle73" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck73" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle74" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck74" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle75" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.72, -12.31)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck75" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.72, -12.31)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle76" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -11.64)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck76" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -11.64)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle77" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -11.774)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck77" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -11.774)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle78" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck78" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -11.908)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle79" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck79" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -12.042)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle80" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 0.99, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck80" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 0.99, -12.176)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle81" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck81" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -11.506)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="Bottle82" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.72, 1.26, -12.31)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p038_0p038_0p24_8")
 
 [node name="BottleNeck82" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -4.56, 1.26, -12.31)
-material_override = ExtResource("41_bottle_glass")
+material_override = ExtResource("42_bottle_glass")
 mesh = SubResource("C_0p016_0p016_0p09_6")
 
 [node name="TastingTable" type="MeshInstance3D" parent="House/WineCellar"]
@@ -3862,7 +3846,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.847, -1.15)
 material_override = ExtResource("13_china")
 mesh = SubResource("C_0p016_0p016_0p09_8")
 
-[node name="vintage_oil_lamp" parent="House/WineCellar" instance=ExtResource("42_vintage_oil_")]
+[node name="vintage_oil_lamp" parent="House/WineCellar" instance=ExtResource("43_vintage_oil_")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -1.75, 0.79, -0.95)
 
 [node name="TableLamp" type="OmniLight3D" parent="House/WineCellar"]
@@ -3911,7 +3895,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.23, 2.06, -6.7)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/WineCellar" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/WineCellar" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.23, 1.6, -6.7)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/WineCellar"]
@@ -3942,7 +3926,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.23, 2.06, -13.3)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_012" parent="House/WineCellar" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_012" parent="House/WineCellar" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.23, 1.6, -13.3)
 
 [node name="LanternLight2" type="OmniLight3D" parent="House/WineCellar"]
@@ -3973,7 +3957,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.23, 2.06, -16.6)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_013" parent="House/WineCellar" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_013" parent="House/WineCellar" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.23, 1.6, -16.6)
 
 [node name="LanternLight3" type="OmniLight3D" parent="House/WineCellar"]
@@ -3989,14 +3973,14 @@ tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
 
-[node name="wooden_crate_01" parent="House/WineCellar" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_01" parent="House/WineCellar" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.76427, 0, 0.23642, 0, 0.8, 0, -0.23642, 0, 0.76427, -4.2, 0, -1.2)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, -4.198, 0.1336, -1.1935)
 shape = SubResource("S_0p6608_0p28_0p3272")
 
-[node name="wooden_crate_012" parent="House/WineCellar" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_012" parent="House/WineCellar" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.37821, 0, 0.58903, 0, 0.7, 0, -0.58903, 0, 0.37821, -4.3, 0, -2.2)
 
 [node name="wooden_crate_012" type="CollisionShape3D" parent="House/WineCellar/Solid"]
@@ -4318,7 +4302,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 1.94, -24)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/BrickCorridor" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/BrickCorridor" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 1.48, -24)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/BrickCorridor"]
@@ -5131,7 +5115,7 @@ transform = Transform3D(1, 0, 0, 0, 0.98384, -0.17903, 0, 0.17903, 0.98384, 10.5
 material_override = ExtResource("19_old_wood")
 mesh = SubResource("M_1_2p6_0p08")
 
-[node name="BoilerLocker" parent="House/BoilerRoom" instance=ExtResource("45_tool_locker")]
+[node name="BoilerLocker" parent="House/BoilerRoom" instance=ExtResource("46_tool_locker")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.9, 0, -29.3)
 hide_prompt = "Hide in the metal locker"
 
@@ -5158,23 +5142,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.42, -22.45)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p1_0p84_0p55")
 
-[node name="bench_vice_01" parent="House/BoilerRoom" instance=ExtResource("46_bench_vice_0")]
+[node name="bench_vice_01" parent="House/BoilerRoom" instance=ExtResource("47_bench_vice_0")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.3, 0.89, -22.5)
 
-[node name="oil_tin" parent="House/BoilerRoom" instance=ExtResource("47_oil_tin")]
+[node name="oil_tin" parent="House/BoilerRoom" instance=ExtResource("48_oil_tin")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 3, 0.89, -22.4)
 
-[node name="can_rusted" parent="House/BoilerRoom" instance=ExtResource("48_can_rusted")]
+[node name="can_rusted" parent="House/BoilerRoom" instance=ExtResource("49_can_rusted")]
 transform = Transform3D(0.5403, 0, 0.84147, 0, 1, 0, -0.84147, 0, 0.5403, 3.3, 0.89, -22.35)
 
-[node name="wooden_bucket_01" parent="House/BoilerRoom" instance=ExtResource("49_wooden_bucke")]
+[node name="wooden_bucket_01" parent="House/BoilerRoom" instance=ExtResource("50_wooden_bucke")]
 transform = Transform3D(0.8598, 0, 0.26597, 0, 0.9, 0, -0.26597, 0, 0.8598, 5.6, 0, -22.6)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 5.5998, 0.2475, -22.599)
 shape = SubResource("S_0p3303_0p495_0p3078")
 
-[node name="wooden_bucket_012" parent="House/BoilerRoom" instance=ExtResource("49_wooden_bucke")]
+[node name="wooden_bucket_012" parent="House/BoilerRoom" instance=ExtResource("50_wooden_bucke")]
 transform = Transform3D(0.214, 0, 0.77085, 0, 0.8, 0, -0.77085, 0, 0.214, 8.6, 0, -24.6)
 
 [node name="wooden_bucket_012" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
@@ -5196,7 +5180,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 2.19, -22.35)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/BoilerRoom" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/BoilerRoom" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 1.73, -22.35)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/BoilerRoom"]
@@ -5567,33 +5551,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.7, -28.3)
 material_override = ExtResource("12_old_linen")
 mesh = SubResource("C_0p012_0p012_3_6")
 
-[node name="wooden_crate_01" parent="House/ServiceStairs" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_01" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -4.4, 0, -27.7)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -4.3985, 0.1503, -27.693)
 shape = SubResource("S_0p7434_0p315_0p3681")
 
-[node name="wooden_crate_012" parent="House/ServiceStairs" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_012" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.43513, 0, 0.54833, 0, 0.7, 0, -0.54833, 0, 0.43513, -3.5, 0, -27.6)
 
 [node name="wooden_crate_012" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.62161, 0, 0.78333, 0, 1, 0, -0.78333, 0, 0.62161, -3.4953, 0.1169, -27.596)
 shape = SubResource("S_0p5782_0p245_0p2863")
 
-[node name="wooden_crate_013" parent="House/ServiceStairs" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_013" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.57043, 0, 0.31163, 0, 0.65, 0, -0.31163, 0, 0.57043, -4.3, 0.62, -27.75)
 
 [node name="wooden_crate_013" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -4.2974, 0.72855, -27.745)
 shape = SubResource("S_0p5369_0p2275_0p26585")
 
-[node name="wooden_bucket_01" parent="House/ServiceStairs" instance=ExtResource("49_wooden_bucke")]
-transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -5.4, 0, -30.3)
+[node name="wooden_bucket_01" parent="House/ServiceStairs" instance=ExtResource("50_wooden_bucke")]
+transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -5, 0, -27.5)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
-transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -5.4003, 0.2475, -30.299)
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -5.0003, 0.2475, -27.499)
 shape = SubResource("S_0p3303_0p495_0p3078")
+
+[node name="StairCupboard" parent="House/ServiceStairs" instance=ExtResource("51_low_cupboard")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.98, 0, -30.5)
 
 [node name="HookPlate" type="MeshInstance3D" parent="House/ServiceStairs"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.2, 2.17, -27.115)
@@ -5610,7 +5597,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.2, 2.19, -27.35)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/ServiceStairs" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/ServiceStairs" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.2, 1.73, -27.35)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/ServiceStairs"]
@@ -5823,7 +5810,7 @@ mesh = SubResource("P_3p1_9p2")
 cast_shadow = 0
 
 [node name="WaterMirror" type="Node" parent="House/FloodedHall" node_paths=PackedStringArray("water", "room")]
-script = ExtResource("50_water_mirror")
+script = ExtResource("52_water_mirror")
 water = NodePath("../Water")
 room = NodePath("..")
 
@@ -6002,7 +5989,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.25, 1.94, -37.2)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/FloodedHall" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/FloodedHall" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.25, 1.48, -37.2)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/FloodedHall"]
@@ -6033,7 +6020,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.25, 1.59, -45)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_012" parent="House/FloodedHall" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_012" parent="House/FloodedHall" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.25, 1.13, -45)
 
 [node name="LanternLight2" type="OmniLight3D" parent="House/FloodedHall"]
@@ -6064,7 +6051,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.25, 1.99, -53.6)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_013" parent="House/FloodedHall" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_013" parent="House/FloodedHall" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.25, 1.53, -53.6)
 
 [node name="LanternLight3" type="OmniLight3D" parent="House/FloodedHall"]
@@ -6090,7 +6077,7 @@ transform = Transform3D(0.69671, 0, -0.71736, 0, 1, 0, 0.71736, 0, 0.69671, -0.8
 material_override = ExtResource("19_old_wood")
 mesh = SubResource("M_0p2_0p035_1p2")
 
-[node name="wooden_crate_01" parent="House/FloodedHall" instance=ExtResource("44_wooden_crate")]
+[node name="wooden_crate_01" parent="House/FloodedHall" instance=ExtResource("45_wooden_crate")]
 transform = Transform3D(0.64474, 0, 0.27259, 0, 0.7, 0, -0.27259, 0, 0.64474, 1, -1.24, -47.9)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/FloodedHall/Solid"]
@@ -6683,19 +6670,19 @@ mesh = SubResource("M_2p6_0p12_1p05")
 
 [node name="AltarBlood" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -73.868)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_2p25_0p62")
 cast_shadow = 0
 
 [node name="AltarPool" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.1, 1.124, -74.22)
-material_override = ExtResource("57_blood_pool")
+material_override = ExtResource("59_blood_pool")
 mesh = SubResource("Q_1p9_0p86")
 cast_shadow = 0
 
 [node name="StepPool" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.9982, -0.059964, 0, 0, 0, 1, -0.059964, -0.9982, 0, 0, 0.087, -73.35)
-material_override = ExtResource("57_blood_pool")
+material_override = ExtResource("59_blood_pool")
 mesh = SubResource("Q_2p2_1")
 cast_shadow = 0
 
@@ -6751,7 +6738,7 @@ mesh = SubResource("C_0p055_0p115_0p07_18")
 
 [node name="BowlBlood" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.2055, -74.1)
-material_override = ExtResource("59_blood_wet")
+material_override = ExtResource("61_blood_wet")
 mesh = SubResource("C_0p104_0p104_0p003_18")
 
 [node name="ToothDish" type="MeshInstance3D" parent="House/Chapel"]
@@ -6806,20 +6793,20 @@ mesh = SubResource("M_0p0085_0p007_0p0065")
 
 [node name="HairLock" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -0.75, 1.124, -74.2)
-material_override = ExtResource("71_hair")
-mesh = ExtResource("73_hair_lock")
+material_override = ExtResource("73_hair")
+mesh = ExtResource("75_hair_lock")
 cast_shadow = 0
 
 [node name="HairLock2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.97096, 0, 0.23925, 0, 1, 0, -0.23925, 0, -0.97096, -0.62, 1.124, -74.18)
-material_override = ExtResource("71_hair")
-mesh = ExtResource("73_hair_lock")
+material_override = ExtResource("73_hair")
+mesh = ExtResource("75_hair_lock")
 cast_shadow = 0
 
 [node name="HairLock3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.36236, 0, 0.93204, 0, 1, 0, -0.93204, 0, 0.36236, 0.45, 1.124, -74.28)
-material_override = ExtResource("71_hair")
-mesh = ExtResource("73_hair_lock")
+material_override = ExtResource("73_hair")
+mesh = ExtResource("75_hair_lock")
 cast_shadow = 0
 
 [node name="ChairLeg" type="MeshInstance3D" parent="House/Chapel"]
@@ -6911,7 +6898,7 @@ mesh = SubResource("M_0p36_0p07_0p018")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -75.42)
 shape = SubResource("S_0p5_1p6_0p45")
 
-[node name="SewnBoy" parent="House/Chapel" instance=ExtResource("74_sewn_boy")]
+[node name="SewnBoy" parent="House/Chapel" instance=ExtResource("76_sewn_boy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.595, -75.44)
 
 [node name="Cross" type="MeshInstance3D" parent="House/Chapel"]
@@ -7311,287 +7298,287 @@ mesh = SubResource("ChainLinkMesh")
 
 [node name="Words" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.6, 1.85, -56.112)
-material_override = ExtResource("52_wall_words_1")
+material_override = ExtResource("54_wall_words_1")
 mesh = SubResource("Q_3p6_2p7")
 cast_shadow = 0
 
 [node name="Words2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.6, 1.85, -56.112)
-material_override = ExtResource("52_wall_words_1")
+material_override = ExtResource("54_wall_words_1")
 mesh = SubResource("Q_3p6_2p7")
 cast_shadow = 0
 
 [node name="Words3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.888, 2, -60.6)
-material_override = ExtResource("53_wall_words_2")
+material_override = ExtResource("55_wall_words_2")
 mesh = SubResource("Q_4p4_3p3")
 cast_shadow = 0
 
 [node name="Words4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.888, 2, -61.2)
-material_override = ExtResource("53_wall_words_2")
+material_override = ExtResource("55_wall_words_2")
 mesh = SubResource("Q_4p4_3p3")
 cast_shadow = 0
 
 [node name="Words5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.888, 1.9, -70.4)
-material_override = ExtResource("54_wall_words_3")
+material_override = ExtResource("56_wall_words_3")
 mesh = SubResource("Q_4p4_3p3")
 cast_shadow = 0
 
 [node name="Words6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.888, 2.6, -65)
-material_override = ExtResource("54_wall_words_3")
+material_override = ExtResource("56_wall_words_3")
 mesh = SubResource("Q_3p6_2p7")
 cast_shadow = 0
 
 [node name="Words7" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.888, 1.9, -70.9)
-material_override = ExtResource("54_wall_words_3")
+material_override = ExtResource("56_wall_words_3")
 mesh = SubResource("Q_3p6_2p9")
 cast_shadow = 0
 
 [node name="Words8" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.75, -72.638)
-material_override = ExtResource("55_wall_words_4")
+material_override = ExtResource("57_wall_words_4")
 mesh = SubResource("Q_3p9_3")
 cast_shadow = 0
 
 [node name="Words9" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.75, -72.638)
-material_override = ExtResource("55_wall_words_4")
+material_override = ExtResource("57_wall_words_4")
 mesh = SubResource("Q_3p9_3")
 cast_shadow = 0
 
 [node name="Words10" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -75.888)
-material_override = ExtResource("53_wall_words_2")
+material_override = ExtResource("55_wall_words_2")
 mesh = SubResource("Q_5_3p75")
 cast_shadow = 0
 
 [node name="RitualCircle" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.006, -65.5)
-material_override = ExtResource("51_ritual_circl")
+material_override = ExtResource("53_ritual_circl")
 mesh = SubResource("Q_6p4_6p4")
 cast_shadow = 0
 
 [node name="CrowBody" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.25, 0, 0, 0, 1.25, 0, 0, 0, -1.25, 0, 0.005, -68.1)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("75_crow_body")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("77_crow_body")
 cast_shadow = 0
 
 [node name="CrowFeathers" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.25, 0, 0, 0, 1.25, 0, 0, 0, -1.25, 0, 0.005, -68.1)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("76_crow_feather")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("78_crow_feather")
 cast_shadow = 0
 
 [node name="CrowLegs" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.25, 0, 0, 0, 1.25, 0, 0, 0, -1.25, 0, 0.005, -68.1)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("77_crow_legs")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("79_crow_legs")
 cast_shadow = 0
 
 [node name="CrowHead" type="MeshInstance3D" parent="House/Chapel" groups=["crow_heads"]]
 transform = Transform3D(-0.77701, -0.11722, -0.97212, 0, 1.241, -0.14964, 0.97916, -0.093018, -0.77142, 0, 0.0425, -68.269)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("78_crow_head")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("80_crow_head")
 cast_shadow = 0
 
 [node name="BlackCandle" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.25, 0, 0, 0, 0.45, 0, 0, 0, 1.25, 0.06359, 0.004, -67.619)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="StrawBed" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.004, -66.95)
-material_override = ExtResource("70_straw")
-mesh = ExtResource("80_straw_bed_1")
+material_override = ExtResource("72_straw")
+mesh = ExtResource("82_straw_bed_1")
 cast_shadow = 0
 
 [node name="StrawPillow" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, 0, 0, -0.9, 0, 0.02, -67.35)
-material_override = ExtResource("67_sacking")
-mesh = ExtResource("81_straw_pillow")
+material_override = ExtResource("69_sacking")
+mesh = ExtResource("83_straw_pillow")
 cast_shadow = 0
 
 [node name="CrowBody2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, 1.1888, 0, 1.25, 0, -1.1888, 0, -0.38627, 2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("75_crow_body")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("77_crow_body")
 cast_shadow = 0
 
 [node name="CrowFeathers2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, 1.1888, 0, 1.25, 0, -1.1888, 0, -0.38627, 2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("76_crow_feather")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("78_crow_feather")
 cast_shadow = 0
 
 [node name="CrowLegs2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, 1.1888, 0, 1.25, 0, -1.1888, 0, -0.38627, 2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("77_crow_legs")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("79_crow_legs")
 cast_shadow = 0
 
 [node name="CrowHead2" type="MeshInstance3D" parent="House/Chapel" groups=["crow_heads"]]
 transform = Transform3D(0.79165, 0.1158, 0.9604, 0, 1.241, -0.14964, -0.96736, 0.094771, 0.78596, 2.6332, 0.0425, -66.356)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("78_crow_head")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("80_crow_head")
 cast_shadow = 0
 
 [node name="BlackCandle2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.67538, 0, 1.0518, 0, 0.45, 0, -1.0518, 0, 0.67538, 2.035, 0.004, -66.094)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="StrawBed2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.3468, 0, 0.93794, 0, 1, 0, -0.93794, 0, -0.3468, 1.379, 0.004, -65.948)
-material_override = ExtResource("70_straw")
-mesh = ExtResource("82_straw_bed_2")
+material_override = ExtResource("72_straw")
+mesh = ExtResource("84_straw_bed_2")
 cast_shadow = 0
 
 [node name="StrawPillow2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.39484, 0, 0.80877, 0, 0.9, 0, -0.80877, 0, -0.39484, 1.7438, 0.02, -66.115)
-material_override = ExtResource("67_sacking")
-mesh = ExtResource("81_straw_pillow")
+material_override = ExtResource("69_sacking")
+mesh = ExtResource("83_straw_pillow")
 cast_shadow = 0
 
 [node name="CrowBody3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, 0.73473, 0, 1.25, 0, -0.73473, 0, 1.0113, 1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("75_crow_body")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("77_crow_body")
 cast_shadow = 0
 
 [node name="CrowFeathers3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, 0.73473, 0, 1.25, 0, -0.73473, 0, 1.0113, 1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("76_crow_feather")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("78_crow_feather")
 cast_shadow = 0
 
 [node name="CrowLegs3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, 0.73473, 0, 1.25, 0, -0.73473, 0, 1.0113, 1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("77_crow_legs")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("79_crow_legs")
 cast_shadow = 0
 
 [node name="CrowHead3" type="MeshInstance3D" parent="House/Chapel" groups=["crow_heads"]]
 transform = Transform3D(0.30014, 0.14526, 1.2047, 0, 1.241, -0.14964, -1.2134, 0.03593, 0.29798, 1.6274, 0.0425, -63.26)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("78_crow_head")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("80_crow_head")
 cast_shadow = 0
 
 [node name="BlackCandle3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.52018, 0, 1.1366, 0, 0.45, 0, -1.1366, 0, -0.52018, 1.1941, 0.004, -63.748)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="StrawBed3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.86366, 0, 0.50408, 0, 1, 0, -0.50408, 0, 0.86366, 0.85229, 0.004, -64.327)
-material_override = ExtResource("70_straw")
-mesh = ExtResource("83_straw_bed_3")
+material_override = ExtResource("72_straw")
+mesh = ExtResource("85_straw_bed_3")
 cast_shadow = 0
 
 [node name="StrawPillow3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.87664, 0, 0.20371, 0, 0.9, 0, -0.20371, 0, 0.87664, 0.98483, 0.02, -63.941)
-material_override = ExtResource("67_sacking")
-mesh = ExtResource("81_straw_pillow")
+material_override = ExtResource("69_sacking")
+mesh = ExtResource("83_straw_pillow")
 cast_shadow = 0
 
 [node name="CrowBody4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, -0.73473, 0, 1.25, 0, 0.73473, 0, 1.0113, -1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("75_crow_body")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("77_crow_body")
 cast_shadow = 0
 
 [node name="CrowFeathers4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, -0.73473, 0, 1.25, 0, 0.73473, 0, 1.0113, -1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("76_crow_feather")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("78_crow_feather")
 cast_shadow = 0
 
 [node name="CrowLegs4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0113, 0, -0.73473, 0, 1.25, 0, 0.73473, 0, 1.0113, -1.5282, 0.005, -63.397)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("77_crow_legs")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("79_crow_legs")
 cast_shadow = 0
 
 [node name="CrowHead4" type="MeshInstance3D" parent="House/Chapel" groups=["crow_heads"]]
 transform = Transform3D(0.41978, -0.14095, -1.1689, 0, 1.241, -0.14964, 1.1774, 0.050252, 0.41676, -1.6274, 0.0425, -63.26)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("78_crow_head")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("80_crow_head")
 cast_shadow = 0
 
 [node name="BlackCandle4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.2375, 0, 0.1764, 0, 0.45, 0, -0.1764, 0, -1.2375, -1.297, 0.004, -63.823)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="StrawBed4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.90967, 0, -0.41534, 0, 1, 0, 0.41534, 0, 0.90967, -0.85229, 0.004, -64.327)
-material_override = ExtResource("70_straw")
-mesh = ExtResource("84_straw_bed_4")
+material_override = ExtResource("72_straw")
+mesh = ExtResource("86_straw_bed_4")
 cast_shadow = 0
 
 [node name="StrawPillow4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.86699, 0, 0.24152, 0, 0.9, 0, -0.24152, 0, 0.86699, -0.90927, 0.02, -63.913)
-material_override = ExtResource("67_sacking")
-mesh = ExtResource("81_straw_pillow")
+material_override = ExtResource("69_sacking")
+mesh = ExtResource("83_straw_pillow")
 cast_shadow = 0
 
 [node name="CrowBody5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, -1.1888, 0, 1.25, 0, 1.1888, 0, -0.38627, -2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("75_crow_body")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("77_crow_body")
 cast_shadow = 0
 
 [node name="CrowFeathers5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, -1.1888, 0, 1.25, 0, 1.1888, 0, -0.38627, -2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("76_crow_feather")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("78_crow_feather")
 cast_shadow = 0
 
 [node name="CrowLegs5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.38627, 0, -1.1888, 0, 1.25, 0, 1.1888, 0, -0.38627, -2.4727, 0.005, -66.303)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("77_crow_legs")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("79_crow_legs")
 cast_shadow = 0
 
 [node name="CrowHead5" type="MeshInstance3D" parent="House/Chapel" groups=["crow_heads"]]
 transform = Transform3D(0.96806, -0.094668, -0.78511, 0, 1.241, -0.14964, 0.7908, 0.11589, 0.9611, -2.6332, 0.0425, -66.356)
-material_override = ExtResource("69_feathers")
-mesh = ExtResource("78_crow_head")
+material_override = ExtResource("71_feathers")
+mesh = ExtResource("80_crow_head")
 cast_shadow = 0
 
 [node name="BlackCandle5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.81705, 0, -0.946, 0, 0.45, 0, 0.946, 0, -0.81705, -1.9957, 0.004, -66.215)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="StrawBed5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.72715, 0, -0.68648, 0, 1, 0, 0.68648, 0, -0.72715, -1.379, 0.004, -65.948)
-material_override = ExtResource("70_straw")
-mesh = ExtResource("85_straw_bed_5")
+material_override = ExtResource("72_straw")
+mesh = ExtResource("87_straw_bed_5")
 cast_shadow = 0
 
 [node name="StrawPillow5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.79623, 0, -0.41955, 0, 0.9, 0, 0.41955, 0, 0.79623, -2.112, 0.02, -66.287)
-material_override = ExtResource("67_sacking")
-mesh = ExtResource("81_straw_pillow")
+material_override = ExtResource("69_sacking")
+mesh = ExtResource("83_straw_pillow")
 cast_shadow = 0
 
 [node name="FreshPool" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.92106, -0.38942, 0, 0, 0, 1, -0.38942, -0.92106, 0, 0.05, 0.009, -65.4)
-material_override = ExtResource("64_blood_fresh")
+material_override = ExtResource("66_blood_fresh")
 mesh = SubResource("Q_1p9_2p1")
 cast_shadow = 0
 
-[node name="AugustasBody" parent="House/Chapel" instance=ExtResource("86_augustas_bod")]
+[node name="AugustasBody" parent="House/Chapel" instance=ExtResource("88_augustas_bod")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, -64.55)
 
 [node name="Body" type="CollisionShape3D" parent="House/Chapel/Solid"]
@@ -7600,43 +7587,43 @@ shape = SubResource("S_0p5_0p34_1p75")
 
 [node name="BlackCandle6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.1272, 0, 0.41148, 0, 1, 0, -0.41148, 0, 1.1272, 0.34976, 0.004, -66.552)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, 0.35076, 0.174, -66.552)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle7" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.0957, 0, -0.48931, 0, 0.7, 0, 0.48931, 0, 1.0957, -0.41592, 0.004, -66.523)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame2" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -0.41492, 0.1266, -66.523)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle8" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.0849, 0, 0.51286, 0, 0.8, 0, -0.51286, 0, -1.0849, 0.43593, 0.004, -64.487)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle9" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.0283, 0, -0.6186, 0, 1.1, 0, 0.6186, 0, -1.0283, -0.52581, 0.004, -64.54)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame3" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -0.52481, 0.1898, -64.54)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
@@ -7655,187 +7642,187 @@ max_gap = 90.0
 
 [node name="Drag" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0.01, -70.15)
-material_override = ExtResource("62_blood_drag")
+material_override = ExtResource("64_blood_drag")
 mesh = SubResource("Q_5p6_1p5")
 cast_shadow = 0
 
 [node name="Drag2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.9968, -0.079915, 0, 0, 0, 1, -0.079915, 0.9968, 0, -4.5, 0.01, -66.1)
-material_override = ExtResource("62_blood_drag")
+material_override = ExtResource("64_blood_drag")
 mesh = SubResource("Q_4p6_1p2")
 cast_shadow = 0
 
 [node name="Footprints" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.9982, -0.059964, 0, 0, 0, 1, -0.059964, -0.9982, 0, 4.35, 0.011, -67.75)
-material_override = ExtResource("63_blood_steps")
+material_override = ExtResource("65_blood_steps")
 mesh = SubResource("Q_4p7_1p17")
 cast_shadow = 0
 
 [node name="Splash" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.95534, -0.29552, 0, 0, 0, 1, -0.29552, -0.95534, 0, 1.3, 0.012, -59.6)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p5_1p5")
 cast_shadow = 0
 
 [node name="Splash2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.36236, -0.93204, 0, 0, 0, 1, -0.93204, -0.36236, 0, -3, 0.012, -62.6)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_1p7_1p7")
 cast_shadow = 0
 
 [node name="Splash3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.41615, -0.9093, 0, 0, 0, 1, -0.9093, 0.41615, 0, 3, 0.012, -61.9)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p3_1p3")
 cast_shadow = 0
 
 [node name="Splash4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.69671, -0.71736, 0, 0, 0, 1, -0.71736, -0.69671, 0, -4.9, 0.012, -69)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_1p6_1p6")
 cast_shadow = 0
 
 [node name="Splash5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.90407, -0.42738, 0, 0, 0, 1, -0.42738, 0.90407, 0, 5.2, 0.012, -71)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p5_1p5")
 cast_shadow = 0
 
 [node name="Splash6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.98007, -0.19867, 0, 0, 0, 1, -0.19867, -0.98007, 0, -1.5, 0.012, -71.9)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_1p9_1p9")
 cast_shadow = 0
 
 [node name="Splash7" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.12884, -0.99166, 0, 0, 0, 1, -0.99166, 0.12884, 0, 1.9, 0.012, -71.2)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p4_1p4")
 cast_shadow = 0
 
 [node name="Splash8" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.5885, -0.8085, 0, 0, 0, 1, -0.8085, 0.5885, 0, -5.2, 0.012, -60.2)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_1p4_1p4")
 cast_shadow = 0
 
 [node name="Splash9" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.87758, -0.47943, 0, 0, 0, 1, -0.47943, -0.87758, 0, 4.9, 0.012, -64.6)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p6_1p6")
 cast_shadow = 0
 
 [node name="WallSplash" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.885, 1.2, -68.1)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_1p7_1p7")
 cast_shadow = 0
 
 [node name="WallSplash2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.885, 1.3, -69.4)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p6_1p6")
 cast_shadow = 0
 
 [node name="WallSplash3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.9, 1.5, -56.114)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p5_1p5")
 cast_shadow = 0
 
 [node name="WallSplash4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.75, -75.88)
-material_override = ExtResource("61_blood_splash")
+material_override = ExtResource("63_blood_splash")
 mesh = SubResource("Q_2_2")
 cast_shadow = 0
 
 [node name="WallSplash5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.7, -75.88)
-material_override = ExtResource("60_blood_splash")
+material_override = ExtResource("62_blood_splash")
 mesh = SubResource("Q_1p6_1p6")
 cast_shadow = 0
 
 [node name="PillarBlood" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.145, 0.12, -65)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_0p9_0p2")
 cast_shadow = 0
 
 [node name="PillarBlood2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.145, 0.12, -65)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_0p9_0p2")
 cast_shadow = 0
 
 [node name="PillarBlood3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.145, 0.12, -70)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_0p9_0p2")
 cast_shadow = 0
 
 [node name="PillarBlood4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.145, 0.12, -70)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_0p9_0p2")
 cast_shadow = 0
 
 [node name="PillarBlood5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.145, 0.12, -60)
-material_override = ExtResource("56_blood_run")
+material_override = ExtResource("58_blood_run")
 mesh = SubResource("Q_0p9_0p2")
 cast_shadow = 0
 
 [node name="Powder" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.92106, -0.38942, 0, 0, 0, 1, -0.38942, -0.92106, 0, -2.75, 0.014, -63.3)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p3_1p3")
 cast_shadow = 0
 
 [node name="Powder2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.32329, -0.9463, 0, 0, 0, 1, -0.9463, 0.32329, 0, 2.7, 0.014, -68.4)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p5_1p5")
 cast_shadow = 0
 
 [node name="Powder3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.94222, -0.33499, 0, 0, 0, 1, -0.33499, 0.94222, 0, -2.6, 0.014, -68.3)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p1_1p1")
 cast_shadow = 0
 
 [node name="Powder4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.62161, -0.78333, 0, 0, 0, 1, -0.78333, -0.62161, 0, 2.9, 0.014, -63)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p2_1p2")
 cast_shadow = 0
 
 [node name="Powder5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.98007, -0.19867, 0, 0, 0, 1, -0.19867, -0.98007, 0, -1.1, 0.014, -72.6)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p5_1p5")
 cast_shadow = 0
 
 [node name="Powder6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.4536, -0.89121, 0, 0, 0, 1, -0.89121, -0.4536, 0, 0.9, 0.014, -59.9)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1_1")
 cast_shadow = 0
 
 [node name="Powder7" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.41615, -0.9093, 0, 0, 0, 1, -0.9093, 0.41615, 0, -4.8, 0.014, -64)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p3_1p3")
 cast_shadow = 0
 
 [node name="Powder8" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.995, -0.099833, 0, 0, 0, 1, -0.099833, -0.995, 0, 5.1, 0.014, -66.3)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_1p2_1p2")
 cast_shadow = 0
 
 [node name="PowderHeap" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.036, -63.3)
-material_override = ExtResource("66_powder")
+material_override = ExtResource("68_powder")
 mesh = SubResource("C_0p17_0p02_0p07_16")
 
 [node name="SpiltBowl" type="MeshInstance3D" parent="House/Chapel"]
@@ -7845,7 +7832,7 @@ mesh = SubResource("C_0p06_0p12_0p08_16")
 
 [node name="PowderHeap2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.036, -68.4)
-material_override = ExtResource("66_powder")
+material_override = ExtResource("68_powder")
 mesh = SubResource("C_0p2_0p02_0p07_16")
 
 [node name="SpiltBowl2" type="MeshInstance3D" parent="House/Chapel"]
@@ -7855,7 +7842,7 @@ mesh = SubResource("C_0p06_0p12_0p08_16")
 
 [node name="PowderHeap3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.036, -72.6)
-material_override = ExtResource("66_powder")
+material_override = ExtResource("68_powder")
 mesh = SubResource("C_0p16_0p02_0p07_16")
 
 [node name="SpiltBowl3" type="MeshInstance3D" parent="House/Chapel"]
@@ -7865,7 +7852,7 @@ mesh = SubResource("C_0p06_0p12_0p08_16")
 
 [node name="AltarPowder" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.76484, -0.64422, 0, 0, 0, 1, -0.64422, -0.76484, 0, -0.72, 1.128, -74.12)
-material_override = ExtResource("65_red_powder")
+material_override = ExtResource("67_red_powder")
 mesh = SubResource("Q_0p6_0p6")
 cast_shadow = 0
 
@@ -7904,13 +7891,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.1229, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.29014, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -7953,13 +7940,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew2"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.29519, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew2"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.53094, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8002,13 +7989,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew3"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.2399, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew3"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.50679, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8051,13 +8038,13 @@ mesh = SubResource("M_1p5_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew4"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, -0.47099, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew4"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.041253, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8100,13 +8087,13 @@ mesh = SubResource("M_2_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew5"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.44336, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew5"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.17877, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8149,13 +8136,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew6"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.4009, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew6"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.46415, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8198,13 +8185,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew7"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, -0.030931, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew7"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.30411, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8247,13 +8234,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew8"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.043761, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew8"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.088729, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8296,13 +8283,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew9"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, -0.48689, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew9"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.33992, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8345,13 +8332,13 @@ mesh = SubResource("M_2p4_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew10"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, -0.22052, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew10"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, 0.49961, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8431,13 +8418,13 @@ mesh = SubResource("M_2_0p36_0p03")
 
 [node name="NailMarks" type="MeshInstance3D" parent="House/Chapel/Pew12"]
 transform = Transform3D(-1, 0, 0, 0, 0.99281, -0.11971, 0, -0.11971, -0.99281, 0.26573, 0.77, 0.228)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p8_0p42")
 cast_shadow = 0
 
 [node name="NailMarks2" type="MeshInstance3D" parent="House/Chapel/Pew12"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, 0.11971, 0, -0.11971, 0.99281, -0.40847, 0.74, 0.292)
-material_override = ExtResource("58_nail_marks")
+material_override = ExtResource("60_nail_marks")
 mesh = SubResource("Q_0p9_0p46")
 cast_shadow = 0
 
@@ -8445,33 +8432,33 @@ cast_shadow = 0
 transform = Transform3D(0.73169, 0.67993, 0.048217, 0, 0.070737, -0.99749, -0.68164, 0.72986, 0.051758, 2.5807, -0.0058203, -58.845)
 shape = SubResource("S_2p1_0p96_0p62")
 
-[node name="FacelessSaint" parent="House/Chapel" instance=ExtResource("88_gothic_statu")]
+[node name="FacelessSaint" parent="House/Chapel" instance=ExtResource("90_gothic_statu")]
 transform = Transform3D(-0.33985, 0, 1.0986, 0, 1.15, 0, -1.0986, 0, -0.33985, -6.1, 0, -57.9)
-script = ExtResource("87_chiselled_fa")
+script = ExtResource("89_chiselled_fa")
 
 [node name="Saint" type="CollisionShape3D" parent="House/Chapel/Solid"]
 transform = Transform3D(-0.29552, 0, 0.95534, 0, 1, 0, -0.95534, 0, -0.29552, -6.1, 0.95, -57.9)
 shape = SubResource("S_0p8_1p9_0p8")
 
-[node name="FacelessSaint2" parent="House/Chapel" instance=ExtResource("88_gothic_statu")]
+[node name="FacelessSaint2" parent="House/Chapel" instance=ExtResource("90_gothic_statu")]
 transform = Transform3D(-0.33985, 0, -1.0986, 0, 1.15, 0, 1.0986, 0, -0.33985, 6.1, 0, -57.9)
-script = ExtResource("87_chiselled_fa")
+script = ExtResource("89_chiselled_fa")
 
 [node name="Saint2" type="CollisionShape3D" parent="House/Chapel/Solid"]
 transform = Transform3D(-0.29552, 0, -0.95534, 0, 1, 0, 0.95534, 0, -0.29552, 6.1, 0.95, -57.9)
 shape = SubResource("S_0p8_1p9_0p8")
 
-[node name="FacelessSaint3" parent="House/Chapel" instance=ExtResource("88_gothic_statu")]
+[node name="FacelessSaint3" parent="House/Chapel" instance=ExtResource("90_gothic_statu")]
 transform = Transform3D(1.1142, 0, 0.28451, 0, 1.15, 0, -0.28451, 0, 1.1142, -5.9, 0, -71.7)
-script = ExtResource("87_chiselled_fa")
+script = ExtResource("89_chiselled_fa")
 
 [node name="Saint3" type="CollisionShape3D" parent="House/Chapel/Solid"]
 transform = Transform3D(0.96891, 0, 0.2474, 0, 1, 0, -0.2474, 0, 0.96891, -5.9, 0.95, -71.7)
 shape = SubResource("S_0p8_1p9_0p8")
 
-[node name="FacelessSaint4" parent="House/Chapel" instance=ExtResource("88_gothic_statu")]
+[node name="FacelessSaint4" parent="House/Chapel" instance=ExtResource("90_gothic_statu")]
 transform = Transform3D(1.1142, 0, -0.28451, 0, 1.15, 0, 0.28451, 0, 1.1142, 5.9, 0, -71.9)
-script = ExtResource("87_chiselled_fa")
+script = ExtResource("89_chiselled_fa")
 
 [node name="Saint4" type="CollisionShape3D" parent="House/Chapel/Solid"]
 transform = Transform3D(0.96891, 0, -0.2474, 0, 1, 0, 0.2474, 0, 0.96891, 5.9, 0.95, -71.9)
@@ -8494,13 +8481,13 @@ mesh = SubResource("C_0p07_0p07_0p02_12")
 
 [node name="BlackCandle10" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.0292, 0, -0.99957, 0, 1.3, 0, 0.99957, 0, -0.0292, -1.6, 1.375, -73.3)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame4" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -1.599, 1.5924, -73.3)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
@@ -8521,329 +8508,329 @@ mesh = SubResource("C_0p07_0p07_0p02_12")
 
 [node name="BlackCandle11" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.0292, 0, 0.99957, 0, 1.3, 0, -0.99957, 0, -0.0292, 1.6, 1.375, -73.3)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame5" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, 1.601, 1.5924, -73.3)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="WaxPool" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.049719, 0, -0.70413, 0, 0.70588, 0, 0.70413, 0, 0.049719, -1.12, 1.118, -74.2)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle12" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.49972, 0, -1.0324, 0, 0.59571, 0, 1.0324, 0, 0.49972, -1.1137, 1.12, -74.213)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame6" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -1.1127, 1.2261, -74.213)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle13" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.25825, 0, 0.86289, 0, 0.58303, 0, -0.86289, 0, 0.25825, -1.1021, 1.12, -74.14)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame7" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -1.1011, 1.2241, -74.14)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle14" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.8446, 0, -0.50445, 0, 1.365, 0, 0.50445, 0, -0.8446, -1.1906, 1.12, -74.242)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle15" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.2664, 0, -0.26091, 0, 0.67626, 0, 0.26091, 0, 1.2664, -1.0245, 1.12, -74.22)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool2" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.352, 0, -0.61186, 0, 0.70588, 0, 0.61186, 0, 0.352, 1.12, 1.118, -74.25)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle16" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.55967, 0, 1.1563, 0, 0.90452, 0, -1.1563, 0, 0.55967, 1.1263, 1.12, -74.237)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame8" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, 1.1273, 1.2749, -74.237)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle17" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.0883, 0, -0.43266, 0, 1.2194, 0, 0.43266, 0, -1.0883, 1.062, 1.12, -74.273)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle18" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.1931, 0, -0.45344, 0, 0.79802, 0, 0.45344, 0, 1.1931, 1.1969, 1.12, -74.279)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle19" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.57812, 0, 1.1494, 0, 1.4102, 0, -1.1494, 0, -0.57812, 1.0762, 1.12, -74.163)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool3" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.92565, 0, -1.2175, 0, 1.5294, 0, 1.2175, 0, 0.92565, -2.1, 0.078, -74.4)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle20" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.5273, 0, -0.9016, 0, 1.0692, 0, 0.9016, 0, -0.5273, -2.1158, 0.08, -74.427)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame9" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -2.1148, 0.26094, -74.427)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle21" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.91548, 0, 0.28319, 0, 0.87396, 0, -0.28319, 0, 0.91548, -1.9891, 0.08, -74.366)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame10" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, -1.9881, 0.23008, -74.366)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle22" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.92265, 0, 0.43616, 0, 0.72576, 0, -0.43616, 0, -0.92265, -2.2368, 0.08, -74.335)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle23" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.34069, 0, -0.83449, 0, 1.5166, 0, 0.83449, 0, 0.34069, -2.0326, 0.08, -74.565)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle24" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.35882, 0, 0.97098, 0, 1.6266, 0, -0.97098, 0, 0.35882, -2.0303, 0.08, -74.211)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle25" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.0914, 0, -0.56158, 0, 1.0856, 0, 0.56158, 0, -1.0914, -2.2966, 0.08, -74.501)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool4" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.4791, 0, 0.38893, 0, 1.5294, 0, -0.38893, 0, -1.4791, 2.05, 0.078, -74.7)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle26" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.50372, 0, 0.96943, 0, 1.0942, 0, -0.96943, 0, -0.50372, 2.0356, 0.08, -74.672)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="Flame11" type="MeshInstance3D" parent="House/Chapel" groups=["chapel_flames"]]
 transform = Transform3D(1, 0, 0, 0, 2.6, 0, 0, 0, 1, 2.0366, 0.26489, -74.672)
-material_override = ExtResource("72_flame")
+material_override = ExtResource("74_flame")
 mesh = SubResource("FlameMesh")
 cast_shadow = 0
 
 [node name="BlackCandle27" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.23936, 0, -0.89122, 0, 1.6659, 0, 0.89122, 0, -0.23936, 2.0199, 0.08, -74.812)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle28" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.76697, 0, 0.48816, 0, 2.0634, 0, -0.48816, 0, 0.76697, 2.1776, 0.08, -74.619)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle29" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.2191, 0, 0.21527, 0, 1.7322, 0, -0.21527, 0, -1.2191, 1.8744, 0.08, -74.669)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle30" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.73963, 0, -0.96405, 0, 0.65656, 0, 0.96405, 0, 0.73963, 2.1724, 0.08, -74.859)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle31" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.098496, 0, 1.1271, 0, 1.1683, 0, -1.1271, 0, 0.098496, 2.0692, 0.08, -74.48)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool5" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.2922, 0, 0.070456, 0, 1.2941, 0, -0.070456, 0, 1.2922, -2.75, -0.002, -72.2)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle32" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.89876, 0, -0.37111, 0, 0.49906, 0, 0.37111, 0, -0.89876, -2.7744, 0, -72.21)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle33" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.91928, 0, -0.33556, 0, 1.4529, 0, 0.33556, 0, 0.91928, -2.6513, 0, -72.236)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle34" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.58642, 0, 1.1286, 0, 1.2435, 0, -1.1286, 0, -0.58642, -2.8135, 0, -72.078)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle35" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.26918, 0, -1.0022, 0, 1.4391, 0, 1.0022, 0, -0.26918, -2.7922, 0, -72.357)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle36" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.93631, 0, 0.59595, 0, 0.82253, 0, -0.59595, 0, 0.93631, -2.5949, 0, -72.101)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.069102, 0, -1.1744, 0, 1.1765, 0, 1.1744, 0, -0.069102, 2.8, -0.002, -72.1)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle37" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-1.1301, 0, 0.40177, 0, 0.56346, 0, -0.40177, 0, -1.1301, 2.7774, 0, -72.092)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle38" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.58278, 0, -1.0989, 0, 1.2871, 0, 1.0989, 0, 0.58278, 2.8487, 0, -72.192)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle39" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.32119, 0, 1.2373, 0, 0.48846, 0, -1.2373, 0, 0.32119, 2.8345, 0, -71.967)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle40" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.86953, 0, -0.56377, 0, 0.54574, 0, 0.56377, 0, -0.86953, 2.6636, 0, -72.188)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool7" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.61139, 0, -0.3528, 0, 0.70588, 0, 0.3528, 0, -0.61139, -3.55, 0.238, -69.45)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle41" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.95078, 0, 0.41144, 0, 1.414, 0, -0.41144, 0, -0.95078, -3.5632, 0.24, -69.444)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle42" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.45671, 0, -1.0205, 0, 1.4204, 0, 1.0205, 0, 0.45671, -3.5215, 0.24, -69.514)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle43" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.32375, 0, 0.97434, 0, 0.77807, 0, -0.97434, 0, 0.32375, -3.5207, 0.24, -69.362)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool8" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.3991, 0, 0.72036, 0, 0.82353, 0, -0.72036, 0, 0.3991, 3.1, -0.002, -64.4)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle44" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.95872, 0, 0.039899, 0, 0.53211, 0, -0.039899, 0, -0.95872, 3.0832, 0, -64.399)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle45" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.92034, 0, -0.91628, 0, 1.1736, 0, 0.91628, 0, 0.92034, 3.1577, 0, -64.457)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle46" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(-0.042295, 0, 0.91845, 0, 0.61961, 0, -0.91845, 0, -0.042295, 3.095, 0, -64.292)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="WaxPool9" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.54991, 0, -0.20887, 0, 0.58824, 0, 0.20887, 0, 0.54991, -1.2, -0.002, -61.6)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("89_wax_pool")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("91_wax_pool")
 cast_shadow = 0
 
 [node name="BlackCandle47" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.38495, 0, -0.99016, 0, 1.0102, 0, 0.99016, 0, 0.38495, -1.1957, 0, -61.611)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
 [node name="BlackCandle48" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(0.41221, 0, 1.0603, 0, 0.6992, 0, -1.0603, 0, 0.41221, -1.1752, 0, -61.536)
-material_override = ExtResource("68_black_wax")
-mesh = ExtResource("79_black_candle")
+material_override = ExtResource("70_black_wax")
+mesh = ExtResource("81_black_candle")
 cast_shadow = 0
 
-[node name="Confessional" parent="House/Chapel" instance=ExtResource("90_confessional")]
+[node name="Confessional" parent="House/Chapel" instance=ExtResource("92_confessional")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.42, 0, -69.6)
 
 [node name="Puddle" type="MeshInstance3D" parent="House/Chapel" groups=["water"]]
@@ -8900,7 +8887,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.65, 2.39, -66.9)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/Chapel" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/Chapel" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.65, 1.93, -66.9)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/Chapel"]
@@ -10058,15 +10045,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.467, 2.035, -73.028)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone28" type="MeshInstance3D" parent="House/Catacombs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.197, 1.295, -71.025)
-material_override = ExtResource("18_castle_stone")
-mesh = SubResource("M_0p05_0p52_1p6833")
-
-[node name="NamePlate28" type="MeshInstance3D" parent="House/Catacombs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.167, 1.335, -71.025)
-material_override = ExtResource("16_brass_old")
-mesh = SubResource("M_0p012_0p16_0p42")
+[node name="BurialShelf" parent="House/Catacombs" instance=ExtResource("93_burial_shelf")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.167, 0, -71.025)
 
 [node name="Coffin37" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.467, 1.855, -71.025)
@@ -10088,22 +10068,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.467, 0.67, -69.022)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone29" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone28" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.197, 1.295, -69.022)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate29" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate28" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.167, 1.335, -69.022)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
 
-[node name="NameStone30" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone29" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.197, 1.935, -69.022)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate30" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate29" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.167, 1.975, -69.022)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -10152,12 +10132,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.337, 1.3, -65.84)
 material_override = ExtResource("26_cellar_stone")
 mesh = SubResource("M_0p34_2_0p62")
 
-[node name="NameStone31" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone30" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 0.62, -66.12)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p62_0p05")
 
-[node name="NamePlate31" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate30" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 0.66, -66.15)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10172,12 +10152,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.395, -65.85)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone32" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone31" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.935, -66.12)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate32" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate31" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.975, -66.15)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10227,22 +10207,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 0.67, -60.1)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone33" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone32" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.295, -59.83)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate33" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate32" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.335, -59.8)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
 
-[node name="NameStone34" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone33" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.935, -59.83)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate34" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate33" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.832, 1.975, -59.8)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10272,12 +10252,12 @@ transform = Transform3D(0.31429, 0, 0.94933, 0, 1, 0, -0.94933, 0, 0.31429, -14.
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p12622_0p1_0p12233")
 
-[node name="NameStone35" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone34" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.168, 1.935, -59.83)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate35" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate34" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.168, 1.975, -59.8)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10331,6 +10311,9 @@ mesh = SubResource("M_0p42_0p32_1p55")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.533, 0.67, -62.975)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
+
+[node name="BurialShelf2" parent="House/Catacombs" instance=ExtResource("93_burial_shelf")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.833, 0, -62.975)
 
 [node name="Coffin47" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.533, 1.855, -62.975)
@@ -10392,12 +10375,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.477, 1.3, -59.97)
 material_override = ExtResource("26_cellar_stone")
 mesh = SubResource("M_0p62_2_0p34")
 
-[node name="NameStone36" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone35" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.197, 1.935, -64.978)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate36" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate35" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.167, 1.975, -64.978)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -10531,12 +10514,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.395, -73.9)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone37" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone36" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.935, -74.17)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate37" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate36" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.975, -74.2)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10576,22 +10559,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 0.67, -68.15)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone38" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone37" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.295, -67.88)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate38" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate37" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.335, -67.85)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
 
-[node name="NameStone39" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone38" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.935, -67.88)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate39" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate38" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8017, 1.975, -67.85)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10701,32 +10684,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0.67, -73.028)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone40" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone39" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 1.295, -73.028)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate40" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate39" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.335, -73.028)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
 
-[node name="NameStone41" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone40" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 1.935, -73.028)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate41" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate40" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.975, -73.028)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
 
-[node name="NameStone42" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone41" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 0.62, -71.025)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p62_1p6833")
 
-[node name="NamePlate42" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate41" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.66, -71.025)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -10751,22 +10734,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 2.035, -71.025)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone43" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone42" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 0.62, -69.022)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p62_1p6833")
 
-[node name="NamePlate43" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate42" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.66, -69.022)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
 
-[node name="NameStone44" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone43" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 1.295, -69.022)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate44" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate43" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.335, -69.022)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -10840,12 +10823,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 0.67, -65.85)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone45" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone44" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 1.935, -66.12)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate45" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate44" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 1.975, -66.15)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -10925,12 +10908,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 1.395, -60.1)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p2833_0p045_0p48")
 
-[node name="NameStone46" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone45" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 1.935, -59.83)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_1p3433_0p52_0p05")
 
-[node name="NamePlate46" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate45" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.465, 1.975, -59.8)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p42_0p16_0p012")
@@ -11035,12 +11018,12 @@ transform = Transform3D(-0.083749, 0, 0.99649, 0, 1, 0, -0.99649, 0, -0.083749, 
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p12276_0p1_0p10148")
 
-[node name="NameStone47" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone46" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.437, 1.295, -62.975)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate47" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate46" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.467, 1.335, -62.975)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -11055,12 +11038,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.167, 0.67, -60.972)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone48" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone47" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.437, 1.295, -60.972)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p52_1p6833")
 
-[node name="NamePlate48" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate47" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.467, 1.335, -60.972)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -11095,12 +11078,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.11, 1.3, -59.97)
 material_override = ExtResource("26_cellar_stone")
 mesh = SubResource("M_0p62_2_0p34")
 
-[node name="NameStone49" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone48" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 0.62, -64.978)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p62_1p6833")
 
-[node name="NamePlate49" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate48" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.66, -64.978)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -11125,12 +11108,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 2.035, -64.978)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone50" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone49" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 0.62, -62.975)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p62_1p6833")
 
-[node name="NamePlate50" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate49" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.66, -62.975)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -11145,12 +11128,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 2.035, -62.975)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="NameStone51" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NameStone50" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.83, 0.62, -60.972)
 material_override = ExtResource("18_castle_stone")
 mesh = SubResource("M_0p05_0p62_1p6833")
 
-[node name="NamePlate51" type="MeshInstance3D" parent="House/Catacombs"]
+[node name="NamePlate50" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.66, -60.972)
 material_override = ExtResource("16_brass_old")
 mesh = SubResource("M_0p012_0p16_0p42")
@@ -11615,7 +11598,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.45, 1.79, -58.75)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/Catacombs" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/Catacombs" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.45, 1.33, -58.75)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/Catacombs"]
@@ -11646,7 +11629,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.683, 1.79, -75.6)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_012" parent="House/Catacombs" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_012" parent="House/Catacombs" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.683, 1.33, -75.6)
 
 [node name="LanternLight2" type="OmniLight3D" parent="House/Catacombs"]
@@ -11677,7 +11660,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -24.55, 1.79, -67)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_013" parent="House/Catacombs" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_013" parent="House/Catacombs" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -24.55, 1.33, -67)
 
 [node name="LanternLight3" type="OmniLight3D" parent="House/Catacombs"]
@@ -11708,7 +11691,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.317, 1.79, -58.4)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_014" parent="House/Catacombs" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_014" parent="House/Catacombs" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13.317, 1.33, -58.4)
 
 [node name="LanternLight4" type="OmniLight3D" parent="House/Catacombs"]
@@ -13247,7 +13230,7 @@ mesh = SubResource("P_19p8_19p8")
 cast_shadow = 0
 
 [node name="WaterMirror" type="Node" parent="House/Cistern" node_paths=PackedStringArray("water", "room")]
-script = ExtResource("50_water_mirror")
+script = ExtResource("52_water_mirror")
 water = NodePath("../Water")
 room = NodePath("..")
 
@@ -13512,6 +13495,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 1.032, -77.2)
 material_override = ExtResource("13_china")
 mesh = SubResource("C_0p016_0p016_0p1_8")
 
+[node name="KeepersLocker" parent="House/Cistern" instance=ExtResource("46_tool_locker")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 26.55, 0, -69.25)
+hide_prompt = "Hide in the keeper's locker"
+
 [node name="HookPlate" type="MeshInstance3D" parent="House/Cistern"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.675, 1.37, -62)
 material_override = ExtResource("14_black_iron")
@@ -13527,7 +13514,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.44, 1.39, -62)
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p02_0p08_0p02")
 
-[node name="wooden_lantern_01" parent="House/Cistern" instance=ExtResource("43_wooden_lante")]
+[node name="wooden_lantern_01" parent="House/Cistern" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.44, 0.93, -62)
 
 [node name="LanternLight" type="OmniLight3D" parent="House/Cistern"]
@@ -13571,16 +13558,16 @@ max_gap = 90.0
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("91_battery_pick")]
+[node name="SpareBattery1" parent="Items" instance=ExtResource("94_battery_pick")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 3.1, 0.92, -22.35)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("91_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("94_battery_pick")]
 transform = Transform3D(0.69671, 0, 0.71736, 0, 1, 0, -0.71736, 0, 0.69671, -24.05, 0.02, -75.05)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="CellarEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.3
 room_size = 0.5
 softness = 0.4
@@ -13590,7 +13577,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 shape = SubResource("S_9p7_4_19p7")
 
 [node name="CorridorEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.35
 room_size = 0.35
 softness = 0.25
@@ -13600,7 +13587,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -27)
 shape = SubResource("S_2p5_3_13p7")
 
 [node name="BoilerEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.25
 room_size = 0.45
 softness = 0.5
@@ -13610,7 +13597,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2, -27)
 shape = SubResource("S_9p7_4_9p7")
 
 [node name="HallEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.45
 room_size = 0.5
 softness = 0.15
@@ -13620,7 +13607,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -45)
 shape = SubResource("S_2p9_4p4_21p7")
 
 [node name="ChapelEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.45
 room_size = 0.8
 softness = 0.3
@@ -13630,7 +13617,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -66)
 shape = SubResource("S_13p7_5_19p7")
 
 [node name="CatacombEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.25
 room_size = 0.35
 softness = 0.6
@@ -13640,7 +13627,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -67)
 shape = SubResource("S_17p7_3_17p7")
 
 [node name="CisternEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("92_echo_room")
+script = ExtResource("95_echo_room")
 echo_amount = 0.6
 room_size = 0.95
 softness = 0.2
@@ -13650,21 +13637,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.75, -68)
 shape = SubResource("S_19p7_6p5_19p7")
 
 [node name="CellarAmbience" type="Node" parent="."]
-script = ExtResource("99_night_ambien")
+script = ExtResource("102_night_ambien")
 wind_volume_db = -34.0
-random_sounds = Array[AudioStream]([ExtResource("93_drip_1"), ExtResource("94_drip_2"), ExtResource("95_drip_3"), ExtResource("96_drip_4"), ExtResource("97_house_creak_"), ExtResource("98_house_creak_")])
+random_sounds = Array[AudioStream]([ExtResource("96_drip_1"), ExtResource("97_drip_2"), ExtResource("98_drip_3"), ExtResource("99_drip_4"), ExtResource("100_house_creak_"), ExtResource("101_house_creak_")])
 min_gap = 3.0
 max_gap = 10.0
 gust_volume_db = -40.0
 
 [node name="Dripping" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("100_dripping_loo")
+stream = ExtResource("103_dripping_loo")
 volume_db = -20.0
 autoplay = true
 bus = &"World"
 
 [node name="ChapelHush" type="Area3D" parent="." node_paths=PackedStringArray("dripping", "ambience")]
-script = ExtResource("101_chapel_hush")
+script = ExtResource("104_chapel_hush")
 dripping = NodePath("../Dripping")
 ambience = NodePath("../CellarAmbience")
 
@@ -13672,18 +13659,105 @@ ambience = NodePath("../CellarAmbience")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -66.1)
 shape = SubResource("S_13p7_5p4_19p6")
 
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("105_chapter4_nav")
+script = ExtResource("106_nav_region")
+
+[node name="GhostPatrol" type="Node3D" parent="."]
+
+[node name="Point1" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+
+[node name="Point2" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0, -7)
+
+[node name="Point3" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0, -16)
+
+[node name="Point4" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -15)
+
+[node name="Point5" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24.5)
+
+[node name="Point6" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31.5)
+
+[node name="Point7" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -25)
+
+[node name="Point8" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -26.8)
+
+[node name="Point9" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, -30.3)
+
+[node name="Point10" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -29.6)
+
+[node name="Point11" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, -45)
+
+[node name="Point12" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55)
+
+[node name="Point13" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -62.2)
+
+[node name="Point14" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -61.8)
+
+[node name="Point15" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -70.6)
+
+[node name="Point16" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.08, -73.35)
+
+[node name="Point17" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.95, 0, -66)
+
+[node name="Point18" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.317, 0, -74.9)
+
+[node name="Point19" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.683, 0, -67)
+
+[node name="Point20" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.05, 0, -60.5)
+
+[node name="Point21" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -70)
+
+[node name="Point22" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -68)
+
+[node name="Point23" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, -67)
+
+[node name="Point24" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -75.6)
+
+[node name="Point25" type="Marker3D" parent="GhostPatrol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
+
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("107_ghost_ai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.683, 0, -67)
+first_wait = 60.0
+patrol_points = NodePath("../GhostPatrol")
+indoors = true
+
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("102_tension_musi")
+script = ExtResource("108_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("103_stingers")
+script = ExtResource("109_stingers")
 
-[node name="Player" parent="." instance=ExtResource("104_player")]
+[node name="Player" parent="." instance=ExtResource("110_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.8)
 
-[node name="PauseMenu" parent="." instance=ExtResource("105_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("111_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("106_debug_keys")
+script = ExtResource("112_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("107_hud")]
+[node name="HUD" parent="." instance=ExtResource("113_hud")]

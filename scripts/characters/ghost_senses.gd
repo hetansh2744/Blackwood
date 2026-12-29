@@ -9,6 +9,7 @@
 #            harder to spot. Very close, she senses you even from behind.
 #   HEARING: sprinting is loud, walking is quiet, crouching is almost
 #            silent. Doors make noise too (door.gd calls hear_noise()).
+#            Water makes every step louder, so walk round the puddles.
 #   GLASS:   she can see you through glass and between fence bars.
 #   HIDING:  inside a hiding spot you are invisible to her, unless she
 #            was looking at you when you got in.
@@ -17,6 +18,8 @@
 # invisible line from her eyes to the player's eyes, what does it hit
 # first?". If the first thing it hits is the player, nothing blocks her view.
 extends Node3D
+
+const Footsteps := preload("res://scripts/player/footsteps.gd")
 
 ## She can see this far (metres) when your flashlight is off.
 ## (These are the Normal values; ghost_ai.gd changes them for other difficulties.
@@ -38,6 +41,8 @@ extends Node3D
 @export var sprint_noise: float = 15.0
 @export var walk_noise: float = 5.0
 @export var crouch_noise: float = 1.2
+## In water (puddles too) every step splashes: this many times as far.
+@export var splash_factor: float = 2.2
 
 ## Emitted while she can see the player (about 10 times per second).
 signal player_seen(player_position: Vector3)
@@ -129,6 +134,8 @@ func listen_to_footsteps() -> void:
 		loudness = sprint_noise
 	elif player.is_crouching:
 		loudness = crouch_noise
+	if Footsteps.surface_under(player) == "water":
+		loudness *= splash_factor
 	if hear_noise(player.global_position, loudness):
 		hear_cooldown = 0.5   # one footstep "report" every half second is enough
 

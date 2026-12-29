@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/old_linen.tres" id="linen"]
+[ext_resource type="Material" path="res://assets/materials/world/stone_blocks.tres" id="stone"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.66, 0.56, 0.68)
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.09, 0.46, 0.012)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(0.09, 0.51, 0.012)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.09, 0.56, 0.012)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.09, 0.46, 0.012)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.09, 0.51, 0.012)
+
+[sub_resource type="BoxMesh" id="M5"]
+size = Vector3(0.09, 0.56, 0.012)
+
+[sub_resource type="BoxMesh" id="M6"]
+size = Vector3(0.09, 0.46, 0.012)
+
+[sub_resource type="BoxMesh" id="M7"]
+size = Vector3(0.09, 0.51, 0.012)
+
+[sub_resource type="BoxMesh" id="M8"]
+size = Vector3(0.09, 0.56, 0.012)
+
+[sub_resource type="BoxMesh" id="M9"]
+size = Vector3(1.5, 0.015, 0.5)
+
+[sub_resource type="BoxMesh" id="M10"]
+size = Vector3(0.2, 0.08, 0.3)
+
+[node name="BurialShelf" type="StaticBody3D"]
+script = ExtResource("hide")
+prompt_text = "Lie down among the dead"
+hide_prompt = "Lie down among the dead"
+look_yaw_limit = 40
+look_pitch_limit = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, -0.28)
+shape = SubResource("Shape")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("merge")
+
+[node name="Shroud00" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.78, 1.35, -0.03)
+material_override = ExtResource("linen")
+mesh = SubResource("M0")
+
+[node name="Shroud11" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.695, 1.37, -0.008)
+material_override = ExtResource("linen")
+mesh = SubResource("M1")
+
+[node name="Shroud22" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.61, 1.35, -0.03)
+material_override = ExtResource("linen")
+mesh = SubResource("M2")
+
+[node name="Shroud33" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.525, 1.37, -0.008)
+material_override = ExtResource("linen")
+mesh = SubResource("M3")
+
+[node name="Shroud44" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.44, 1.35, -0.03)
+material_override = ExtResource("linen")
+mesh = SubResource("M4")
+
+[node name="Shroud55" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.355, 1.37, -0.008)
+material_override = ExtResource("linen")
+mesh = SubResource("M5")
+
+[node name="Shroud66" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.27, 1.35, -0.03)
+material_override = ExtResource("linen")
+mesh = SubResource("M6")
+
+[node name="Shroud77" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.185, 1.37, -0.008)
+material_override = ExtResource("linen")
+mesh = SubResource("M7")
+
+[node name="Shroud88" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.1, 1.35, -0.03)
+material_override = ExtResource("linen")
+mesh = SubResource("M8")
+
+[node name="ShroudFlat9" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0.1, 1.125, -0.3)
+material_override = ExtResource("linen")
+mesh = SubResource("M9")
+
+[node name="HeadStone10" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0.62, 1.16, -0.32)
+material_override = ExtResource("stone")
+mesh = SubResource("M10")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.32, 1.4, -0.1)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.85)
