@@ -193,6 +193,7 @@ The images in `references/` are for visual reference only. They are not used in 
 | Dripping water | `assets/audio/ambience/cellar/` | https://freesound.org/s/177958/ | Sclolex (Freesound) | CC0 | Chapter 4 ambience |
 | Breathing in the chapel | `assets/audio/ambience/cellar/breathing_loop.ogg` | https://freesound.org/s/361486/ | FunWithSound (Freesound) | CC0 | Chapter 4, Old Chapel |
 | Sewn figure, dead crows, straw beds, black candles, hair | `assets/models/ritual/` | made for this game | ours | ours | Chapter 4, Old Chapel |
+| Augusta's body | `assets/models/ritual/augusta_body.res` | the ghost model, posed lying down | PurplePoint (Sketchfab) | CC BY 4.0 (same credit as the ghost) | Chapter 4, Old Chapel |
 | Ritual circle, wall writing, blood, sacking | `assets/textures/ritual/` | made for this game | ours | ours | Chapter 4, Old Chapel |
 | Glass cracking | `assets/audio/sfx/scares/mirror_crack.ogg` | https://freesound.org/s/806423/ | Sanderboah (Freesound) | CC0 | Mirror scare, Chapter 3 |
 | Book hitting the floor | `assets/audio/sfx/scares/book_slam.ogg` | https://freesound.org/s/484906/ | SpaceJoe (Freesound) | CC0 | Flying book scare, Chapter 3 |

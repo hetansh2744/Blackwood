@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ritual/augustas_body.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ritual/augusta_body.res" id="2"]
+
+[node name="AugustasBody" type="MeshInstance3D"]
+mesh = ExtResource("2")
+script = ExtResource("1")
