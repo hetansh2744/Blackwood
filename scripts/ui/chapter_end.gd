@@ -31,6 +31,8 @@ func _ready() -> void:
 
 
 func _on_objective_changed(_text: String) -> void:
+	if not is_inside_tree():
+		return                            # this level is just being closed
 	var tracker := get_tree().get_first_node_in_group("objectives")
 	if tracker != null and tracker.all_done() and not shown:
 		show_end()

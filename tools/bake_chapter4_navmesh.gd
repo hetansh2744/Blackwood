@@ -18,6 +18,7 @@ func _init() -> void:
 	root.add_child(level)
 	for i in 5: await physics_frame
 	level.get_node("Player").free()
+	level.get_node("Flood/TooDeep").free()      # the deep water only stops the player
 	for door in level.get_node("Doors").get_children():
 		if not door.locked:
 			door.free()

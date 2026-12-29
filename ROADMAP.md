@@ -316,6 +316,13 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **Five spokes, the little lift** (changed from "in the metal locker", which was too easy): pull the rope and a bell rings. Pull back exactly as many times. 2 rounds on Explore and Easy, 3 on Normal, 4 on Hard. Wrong: the lift crashes and she hears it. The lift comes down with small wet handprints in it.
 - Scripts: `cask_puzzle.gd`, `coal_heap.gd`, `dumbwaiter.gd`, `valve_wheel.gd`, `tool_pickup.gd`. Six new guide lines, 12 own sounds. **Fixed (found by Hetansh):** the casks were see-through from the side.
 
+**Step 4 DONE 29 Dec, waiting for Hetansh's test (debug key 8: you already have the three wheels): the boiler and the draining hall.**
+- The Flooded Hall now starts full of water. You can wade in up to your waist, no further. The chapel door behind it is locked, so she starts in the hall and visits the front rooms; the 13 places behind the door join her route when you unlock it.
+- **Wheels:** the brass plate under each valve has as many notches as the right wheel has spokes.
+- **Boiler (timed: 150 s Normal, 210 Easy, 105 Hard):** every valve has five positions and moves two needles (left: left + middle, middle: middle + right, right: right + left). All three in the green: the water drains. Too late: steam, the valves fall shut, and she hunts. The green places change every try, and there is always exactly one solution.
+- **In the empty hall:** the guide's coat (it looks like a person from far away), his lantern, his notebook and the chapel key. In the notebook he says who he is, and that Augusta was already dead on 14 December, one day before he saw her by the fountain.
+- Scripts: `boiler_valves.gd`, `hall_flood.gd`, `hanging_coat.gd`. Six new guide lines, 4 own sounds.
+
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds (done), (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)

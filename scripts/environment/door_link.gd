@@ -28,6 +28,8 @@ func _ready() -> void:
 
 # Any event may have unlocked it, so just look at the door again.
 func _on_event_reported(_event: String) -> void:
+	if not is_inside_tree():
+		return                            # this level is just being closed
 	await get_tree().process_frame
 	if enabled or door.locked:
 		return

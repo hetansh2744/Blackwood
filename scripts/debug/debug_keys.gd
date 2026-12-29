@@ -7,7 +7,8 @@
 #   4 = Chapter 3 with the Library already solved (you hold the Bedroom key)
 #   5 = the same, with the Bedroom and Study solved too (read the paper in the
 #       desk drawer, then turn the portraits)
-#   7 = Chapter 4 (being built: rooms only, no ghost, no puzzles yet)
+#   7 = Chapter 4 (being built)
+#   8 = the same, but you already have the three valve wheels
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -114,6 +115,17 @@ func skip_lullaby_and_study() -> void:
 	GameState.remember_chapter_start()
 
 
+# Chapter 4 with the three valve wheels in your pocket.
+func jump_past_wheels() -> void:
+	jump_to_chapter(4)
+	GameState.report("read:ch4_valves")
+	for spokes in [3, 4, 5]:
+		GameState.mark_done("/root/Chapter4/Items/Wheel%d" % spokes)
+		GameState.add_item("valve_wheel_%d" % spokes, "Valve Wheel, %d Spokes" % spokes)
+		GameState.report("picked:valve_wheel")
+	GameState.remember_chapter_start()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -139,6 +151,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			skip_bedroom()
 		KEY_7:
 			jump_to_chapter(4)
+		KEY_8:
+			jump_past_wheels()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

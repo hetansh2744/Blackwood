@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
@@ -17,11 +17,35 @@ count = 3
 
 [sub_resource type="Resource" id="Objective_3"]
 script = ExtResource("2_objective")
-text = "Put the wheels back on the boiler (not built yet)"
+text = "Put the wheels back on the boiler"
+complete_on = "wheel_placed"
+count = 3
+
+[sub_resource type="Resource" id="Objective_4"]
+script = ExtResource("2_objective")
+text = "Get all three needles into the green"
 complete_on = "hall_drained"
+count = 1
+
+[sub_resource type="Resource" id="Objective_5"]
+script = ExtResource("2_objective")
+text = "Cross the long hall. See what the water left behind"
+complete_on = "picked:chapel_key"
+count = 1
+
+[sub_resource type="Resource" id="Objective_6"]
+script = ExtResource("2_objective")
+text = "Unlock the chapel"
+complete_on = "unlocked:ChapelDoor"
+count = 1
+
+[sub_resource type="Resource" id="Objective_7"]
+script = ExtResource("2_objective")
+text = "Search the chapel (not built yet)"
+complete_on = "altar_open"
 count = 1
 
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 4: The Flooded Basement"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7")])
