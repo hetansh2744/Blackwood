@@ -297,6 +297,10 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Scares:** a cask rolls out of the dark by itself; rings spread on the still water with nobody there; her reflection in the water, but not her; the pews creak one after the other as if people sit down; the furnace door slams open and it's lit. Rats and skeletons only with his reference images.
 
+**The two extra rooms, told to Hetansh 29 Dec:** the chapel altar needs five candles, spread over the cistern and the catacombs. Cistern: sluice wheels change the water level, and each level uncovers another walkway. Catacombs: names and dates on the burial shelves; clues from the notes say which ones to open, a wrong one makes a noise. **What makes the chapter harder:** walking in water is loud, fewer hiding spots, narrow corridors, and puzzles that need things from other rooms.
+
+**Step 1 DONE 29 Dec, waiting for Hetansh's walk-through (debug key 7): all eight rooms.** Wine Cellar, Brick Corridor, Boiler Room, Service Stairs, Flooded Hall, Old Chapel, Catacombs, Cistern. Built after his reference pictures. No ghost, puzzles, objectives or locks yet. The water is already low, so every room can be reached; later it starts high. Our test walked to 27 places without getting stuck. The level is `chapter4_basement.tscn`. New scripts: `stone_arch.gd` (arches and vaults), `wine_cask.gd`, `water_mirror.gd` (the water mirrors the room). Steps splash in water and puddles. Speed on his laptop is not known yet: key **B** now also tests the water mirror.
+
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds, (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)

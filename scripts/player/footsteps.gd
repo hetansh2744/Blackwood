@@ -1,7 +1,8 @@
 # footsteps.gd
 # Plays a footstep sound every time the player's foot lands (the player
 # script fires its "footstep" signal once per head-bob wave).
-# The sound depends on what you're standing on: gravel, grass, stone or wood.
+# The sound depends on what you're standing on: gravel, grass,
+# stone, wood or water.
 # Crouching is quiet, sprinting is loud.
 extends Node
 
@@ -12,6 +13,7 @@ const SOUNDS := {
 	"gravel": ["gravel_1", "gravel_2", "gravel_3", "gravel_4"],
 	"stone": ["stone_1", "stone_2", "stone_3", "stone_4", "stone_5", "stone_6"],
 	"wood": ["wood_1", "wood_2", "wood_3", "wood_4", "wood_5", "wood_6"],
+	"water": ["water_1", "water_2", "water_3", "water_4", "water_5", "water_6"],
 }
 const FOLDER := "res://assets/audio/sfx/footsteps/"
 
@@ -19,7 +21,7 @@ const FOLDER := "res://assets/audio/sfx/footsteps/"
 @export var sprint_volume_db: float = -8.0
 @export var crouch_volume_db: float = -26.0
 # Some recordings are louder than others, so each surface gets a nudge.
-@export var surface_volume_db := {"grass": 0.0, "gravel": 1.0, "stone": -2.0, "wood": -1.0}
+@export var surface_volume_db := {"grass": 0.0, "gravel": 1.0, "stone": -2.0, "wood": -1.0, "water": 3.0}
 
 var player: CharacterBody3D
 var audio: AudioStreamPlayer
@@ -75,6 +77,15 @@ static func surface_under(walker: CollisionObject3D) -> String:
 	var hit := walker.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return "grass"
+
+	# 0) Standing in water? Every water surface and puddle is in the group
+	#    "water". If the floor here is lower than the water, you splash.
+	for water: MeshInstance3D in walker.get_tree().get_nodes_in_group("water"):
+		var spot := water.to_local(hit.position)
+		var box := water.get_aabb()
+		if hit.position.y < water.global_position.y - 0.003 and hit.position.y > water.global_position.y - 2.0 \
+				and spot.x > box.position.x and spot.x < box.end.x and spot.z > box.position.z and spot.z < box.end.z:
+			return "water"
 
 	# 1) A floor can say what it's made of: a "surface" value in its
 	#    Metadata (bottom of the Inspector), e.g. the porch says "wood".

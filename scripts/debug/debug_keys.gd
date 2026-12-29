@@ -7,6 +7,7 @@
 #   4 = Chapter 3 with the Library already solved (you hold the Bedroom key)
 #   5 = the same, with the Bedroom and Study solved too (read the paper in the
 #       desk drawer, then turn the portraits)
+#   7 = Chapter 4 (being built: rooms only, no ghost, no puzzles yet)
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -24,6 +25,8 @@
 # (Godot: Project > Open User Data Folder). Send it to Claude after a run.
 extends Node
 
+# Not in GameState.CHAPTER_LEVELS yet, so Chapter 3 still ends with "To be continued".
+const UNFINISHED := "res://scenes/levels/chapter4_basement.tscn"
 const LOG_PATH := "user://playtest_log.txt"
 
 
@@ -62,7 +65,7 @@ func jump_to_chapter(chapter: int) -> void:
 	GameState.difficulty = difficulty
 	GameState.current_chapter = chapter
 	GameState.remember_chapter_start()
-	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS[chapter])
+	get_tree().change_scene_to_file(GameState.CHAPTER_LEVELS.get(chapter, UNFINISHED))
 
 
 # Chapter 3, but with everything up to the Bedroom key done already.
@@ -127,6 +130,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_6:
 			jump_past_library()
 			skip_bedroom()
+		KEY_7:
+			jump_to_chapter(4)
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

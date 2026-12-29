@@ -180,9 +180,16 @@ The images in `references/` are for visual reference only. They are not used in 
 | Portrait "bonnet" | `assets/textures/paintings/portrait_bonnet.jpg` | https://www.metmuseum.org/art/collection/search/437503 | The Met Open Access (public Google Cloud copy) | CC0 | Family portraits, Chapter 3 (darkened) |
 | Bookcases and books, four-poster bed frame, library ladder, Augusta's diaries, alcove bench, stone flowers, letter drawer | `bookcase.gd`, `four_poster_bed.tscn`, `diary_book.gd`, `alcove_bench.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |
 | standing_chalkboard_01 (model) | `assets/models/standing_chalkboard_01/` | https://polyhaven.com/a/standing_chalkboard_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
+| castle_brick_02_red (texture) | `assets/textures/castle_brick_02_red/` | https://polyhaven.com/a/castle_brick_02_red | Poly Haven | CC0 | Brick walls and vaults, Chapter 4 |
+| old_stone_wall (texture) | `assets/textures/old_stone_wall/` | https://polyhaven.com/a/old_stone_wall | Poly Haven | CC0 | Cellar and catacomb walls, Chapter 4 |
+| whitewashed_brick (texture) | `assets/textures/whitewashed_brick/` | https://polyhaven.com/a/whitewashed_brick | Poly Haven | CC0 | Flooded Hall walls, Chapter 4 |
+| monastery_stone_floor (texture) | `assets/textures/monastery_stone_floor/` | https://polyhaven.com/a/monastery_stone_floor | Poly Haven | CC0 | Stone floors, Chapter 4 |
+| rustic_stone_wall (texture) | `assets/textures/rustic_stone_wall/` | https://polyhaven.com/a/rustic_stone_wall | Poly Haven | CC0 | Pillars and stone blocks, Chapter 4 |
 | Grand piano, writing desk, school desks, suitcases, music stands | `grand_piano.gd`, `writing_desk.tscn`, `chapter3_westwing.tscn` | Made for this project (built in code) | Project | Own work | Chapter 3 |
 | Paper boat, spinning top, tin whistle, cracks in the mirror, iron gate, music pages | `relic_model.gd`, `mirror_crack_scare.gd`, `iron_gate.gd`, `music_page.gd` | Made for this project (built in code) | Project | Own work | Chapter 3 |
 | Lullaby on the piano, piano bang, single note | `assets/audio/sfx/scares/piano_lullaby.ogg`, `piano_slam.ogg`, `assets/audio/sfx/puzzles/piano_note.ogg` | One note of https://freesound.org/s/868544/, played at other pitches; the tune is our own | Sadiquecat (Freesound) | CC0 | Music Room scare and lullaby puzzle, Chapter 3 |
 | Chalk on a blackboard | `assets/audio/sfx/scares/chalk_write.ogg` | https://freesound.org/s/232420/ and https://freesound.org/s/447925/ | lezaarth, Breviceps (Freesound) | CC0 | Blackboard scare, Chapter 3 |
+| Footsteps in water | `assets/audio/sfx/footsteps/water_1..6.ogg` | https://freesound.org/s/553863/ | bruno.auzet (Freesound) | CC0 | Walking through water and puddles |
+| Dripping water | `assets/audio/ambience/cellar/` | https://freesound.org/s/177958/ | Sclolex (Freesound) | CC0 | Chapter 4 ambience |
 | Glass cracking | `assets/audio/sfx/scares/mirror_crack.ogg` | https://freesound.org/s/806423/ | Sanderboah (Freesound) | CC0 | Mirror scare, Chapter 3 |
 | Book hitting the floor | `assets/audio/sfx/scares/book_slam.ogg` | https://freesound.org/s/484906/ | SpaceJoe (Freesound) | CC0 | Flying book scare, Chapter 3 |

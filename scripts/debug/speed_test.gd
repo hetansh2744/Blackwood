@@ -84,6 +84,15 @@ func run() -> void:
 		light.visible = true
 		light.shadow_enabled = true
 
+	# Chapter 4: the water draws the whole room a second time (water_mirror.gd).
+	var mirrors := get_tree().get_nodes_in_group("water_mirror").filter(func(m): return m.room.is_visible_in_tree())
+	if not mirrors.is_empty():
+		for mirror in mirrors:
+			mirror.switch_off()
+		lines.append(await measure("No water mirror"))
+		for mirror in mirrors:
+			mirror.set_process(true)
+
 	var scale_now := screen.scaling_3d_scale
 	screen.scaling_3d_scale = 0.5
 	lines.append(await measure("Half size picture"))
