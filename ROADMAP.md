@@ -268,11 +268,36 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Lullaby puzzle DONE 28 Dec (Hetansh chose "Yes, Edmund's lullaby"), waiting for his test.** The east side is shut by an iron gate at first. The fireplace in the Master Bedroom now gives the Iron Gate Key instead of the Study key. Each of the three east rooms has a torn page with three letters and a candle drawn on it; the candle burns down, which gives the order (tall, half, stub): A C E, D C B, C A E. Seven piano keys have paper letters. A wrong note after three right ones growls, and you start again. She hears every note within 9 m. After the last note the piano plays on by itself, a drawer under the keys opens (Study key), and she comes from wherever she is: about 25 s in our test, and the curtain in the Music Room is safe. Augusta starts behind the gate and slips out to your side after 50 to 65 s. She now only jumps to places she can really walk from. New order: Library, Bedroom, gate, lullaby, Study, portraits. Scripts: `iron_gate.gd`, `music_page.gd`, `lullaby_piano.gd`. Test key 6 starts with the gate key in your bag. Found while testing: she could get wedged on a door frame or a railing for many seconds (all chapters). Fixed: she steers to the middle of a doorway and steps away from corners. The 4 guide lines for it make 59 in total.
 
-**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 12 min for the lullaby (caught once), 7 min for the portraits. Together about 52 min on Easy. A run without being caught is shorter; not measured yet.
+**Length so far:** Hetansh's test: 19 min for the Library (three tries added up, he was caught twice) and 14 min for the Bedroom and Study (caught once), 12 min for the lullaby (caught once), 7 min for the portraits. Together about 52 min on Easy. His full run on Explore, knowing the answers: 14 min.
 
 **Decided by Hetansh, 28 Dec: being caught restarts the WHOLE chapter, on every difficulty, no checkpoints.** Keeping progress would take away the reason to hide, and a second try is much faster anyway because you know the answers. Saving can't be used to get round it: the save goes back to the start of the chapter too.
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes and the hiding spots, (3) the Library, (4) Bedroom and Study, (5) Portrait Alignment and the end, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
+
+**Hetansh's full run, 28 Dec: Explore, no ghost, 14 minutes.** He already knew every answer, so this is close to the shortest the chapter can be. His first tries on Easy added up to 52 minutes. A new player should land somewhere in between or near the 52; only a first-time player can tell us.
+
+### Chapter 4 plan: the Flooded Basement (PROPOSED 28 Dec, waiting for Hetansh's OK; nothing is built)
+Goal: ~45 min for a first-time player. All minutes below are guesses. Rooms from the design doc: Wine Cellar, brick corridor, Boiler Room, Flooded Hall, Old Stone Chapel, service stair up to the Chapter 2 Kitchen.
+
+**The way through**
+1. **Wine Cellar (~10 min): the hollow cask.** You come down the stairs behind the bookcase. The boiler needs three valve wheels, and the first is hidden in one of the big casks. The cellar book says which casks should be full. Knock on them and listen: one that should be full sounds hollow. She hears the knocking too.
+2. **Corridor and Boiler Room (~8 min): two more wheels.** One is buried in the coal (find the shovel first), one is in the metal locker. Each wheel only fits one pipe.
+3. **★ Boiler Pressure Valves (timed, ~2.5 min).** Three gauges, three valves, and every valve moves two needles. Get all three needles into the green before the watch runs out. Right: the water drains out of the Flooded Hall. Too late: steam bursts out and she hunts.
+4. **Flooded Hall (~7 min).** Before: too deep to cross at the far end, and something disturbs the water. After: shallow puddles. Every step splashes, so she hears you, and you hear her. The water leaves behind what it was hiding: the guide's coat, his lantern, his notebook and the chapel key.
+5. **Old Chapel (~10 min): the five candles.** His notebook tells what Augusta did here before the attic. Light the candles in the order of her ritual, and the altar opens. Inside is the seal you need in Chapter 5.
+6. **The way out.** Taking the seal wakes her. Run back through the hall to the service stair, unlock it, and you're in the Kitchen. End of the chapter.
+
+**Optional (question to Hetansh): the cistern and catacombs from his reference pictures**, two rooms behind the chapel, ~8-10 min more. They are not in the design doc.
+
+**Story: who the guide is.** He was the caretaker. In December 1924 he went down to shut what Augusta had opened, the hall flooded, and he never came back up. He has been talking to you from there. After you find his coat he says so himself, once. We only show his things, not a body. If Hetansh wants to see him, that's a character: reference images first.
+
+**Hiding (design doc):** metal locker in the Boiler Room, barrel alcove in the Wine Cellar. Plus a confessional or a gap behind the altar in the Chapel, and one in the corridor.
+
+**Relics 9 and 10 of 12.** Then the last 2 in Chapter 5.
+
+**Scares:** a cask rolls out of the dark by itself; rings spread on the still water with nobody there; her reflection in the water, but not her; the pews creak one after the other as if people sit down; the furnace door slams open and it's lit. Rats and skeletons only with his reference images.
+
+**Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds, (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
