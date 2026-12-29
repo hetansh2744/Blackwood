@@ -276,8 +276,8 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Hetansh's full run, 28 Dec: Explore, no ghost, 14 minutes.** He already knew every answer, so this is close to the shortest the chapter can be. His first tries on Easy added up to 52 minutes. A new player should land somewhere in between or near the 52; only a first-time player can tell us.
 
-### Chapter 4 plan: the Flooded Basement (PROPOSED 28 Dec, waiting for Hetansh's OK; nothing is built)
-Goal: ~45 min for a first-time player. All minutes below are guesses. Rooms from the design doc: Wine Cellar, brick corridor, Boiler Room, Flooded Hall, Old Stone Chapel, service stair up to the Chapter 2 Kitchen.
+### Chapter 4 plan: the Flooded Basement (approved by Hetansh 28 Dec; building starts 29 Dec, nothing is built yet)
+**Hetansh's rule, 28 Dec: every chapter should be longer and harder than the one before it.** Chapter 3 took him about 52 min on Easy, so Chapter 4 aims for ~60 min and Chapter 5 for more than that. All minutes below are guesses and add up to about 45-50 so far, so the puzzles need more steps than listed here. Rooms from the design doc: Wine Cellar, brick corridor, Boiler Room, Flooded Hall, Old Stone Chapel, service stair up to the Chapter 2 Kitchen.
 
 **The way through**
 1. **Wine Cellar (~10 min): the hollow cask.** You come down the stairs behind the bookcase. The boiler needs three valve wheels, and the first is hidden in one of the big casks. The cellar book says which casks should be full. Knock on them and listen: one that should be full sounds hollow. She hears the knocking too.
@@ -287,7 +287,7 @@ Goal: ~45 min for a first-time player. All minutes below are guesses. Rooms from
 5. **Old Chapel (~10 min): the five candles.** His notebook tells what Augusta did here before the attic. Light the candles in the order of her ritual, and the altar opens. Inside is the seal you need in Chapter 5.
 6. **The way out.** Taking the seal wakes her. Run back through the hall to the service stair, unlock it, and you're in the Kitchen. End of the chapter.
 
-**Optional (question to Hetansh): the cistern and catacombs from his reference pictures**, two rooms behind the chapel, ~8-10 min more. They are not in the design doc.
+**Two extra rooms (Hetansh said yes, 28 Dec): the cistern and the catacombs from his reference pictures**, behind the chapel, ~8-10 min more. They are not in the design doc. They need their own puzzle: still to be worked out.
 
 **Story: who the guide is.** He was the caretaker. In December 1924 he went down to shut what Augusta had opened, the hall flooded, and he never came back up. He has been talking to you from there. After you find his coat he says so himself, once. We only show his things, not a body. If Hetansh wants to see him, that's a character: reference images first.
 
