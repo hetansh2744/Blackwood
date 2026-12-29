@@ -276,7 +276,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Hetansh's full run, 28 Dec: Explore, no ghost, 14 minutes.** He already knew every answer, so this is close to the shortest the chapter can be. His first tries on Easy added up to 52 minutes. A new player should land somewhere in between or near the 52; only a first-time player can tell us.
 
-### Chapter 4 plan: the Flooded Basement (approved by Hetansh 28 Dec; building starts 29 Dec, nothing is built yet)
+### Chapter 4 plan: the Flooded Basement (approved by Hetansh 28 Dec; steps 1 and 2 built 29 Dec)
 **Hetansh's rule, 28 Dec: every chapter should be longer and harder than the one before it.** Chapter 3 took him about 52 min on Easy, so Chapter 4 aims for ~60 min and Chapter 5 for more than that. All minutes below are guesses and add up to about 45-50 so far, so the puzzles need more steps than listed here. Rooms from the design doc: Wine Cellar, brick corridor, Boiler Room, Flooded Hall, Old Stone Chapel, service stair up to the Chapter 2 Kitchen.
 
 **The way through**
@@ -307,7 +307,9 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **Idea for the candles:** at the fourth or fifth candle her body is gone from the circle too.
 - **Still to build (step 5):** the five candles, lit in the order of her five nights (clues in her notes); a wrong one blows them all out and calls her. 1: the breathing starts again behind you. 2: all crows look at you. 3: the figure's head has moved. 4: its seat is empty, small wet footprints lead to you. 5: dark, a child whispers "Mother?", one candle relights, the figure stands in front of you and its stitches tear, then she hunts. The altar opens: the seal for Chapter 5. Also: sometimes something breathes on the other side of the confessional screen.
 
-**Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds, (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
+**Step 2 DONE 29 Dec, waiting for Hetansh's test (debug key 7): the ghost in the basement.** She starts far away in the catacombs, waits a minute, then visits 25 places in all eight rooms, including the feet of her own body. Every step in water (hall, puddles, cistern) can be heard about twice as far as on stone, so walk around it or crouch; this counts for puddles in the other chapters too. Hiding: an empty giant cask in the Wine Cellar (`hollow_cask.tscn`), a cupboard by the Service Stairs, the locker in the Boiler Room, the confessional, two empty burial shelves in the Catacombs where you lie among the dead (`burial_shelf.tscn`) and the keeper's locker in the Cistern. **None in the Flooded Hall.** Our tests: she reached all 25 places, and gave up after a hunt at all seven hiding spots. Her map: `tools/bake_chapter4_navmesh.gd`.
+
+**Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds (done), (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
@@ -320,6 +322,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
   - Chapter 3: who Augusta was (portraits, her bedroom). Chapter 4: what the ritual really was (the old chapel). Chapter 5: the nursery and the attic, where the door is still open.
   - **Normal ending:** you seal the door and run for the gate. Augusta and Edmund stay trapped; the nursery light comes on as you look back.
   - **Banishment ending (all 12 relics):** you give Edmund's things back, so nothing holds him. He leaves, Augusta goes with him, and the thing is shut out for good.
+- **PROPOSED new ending (Hetansh's idea, 29 Dec; waiting for his yes, nothing is built): Chapter 6, The Last Night.** Chapter 5 stays in the attic and ends with shutting the door. Then you go down to the chapel with lamp oil and dry wood, burn Augusta's body and keep the fire going while she attacks. Sunrise, and a walk through a bright, quiet house. Without all 12 relics a music box still plays upstairs (Edmund is still there); with all 12, Augusta and Edmund fade away together on the lawn. It would replace the run to the gate. It also changes one thing above: she called from the chapel, and the door opened in the attic.
 - **The guide voice, approved by Hetansh 27 Dec:** a calm, deep voice. He is the caretaker, who died in December 1924 (revealed in Chapter 4). He talks rarely: after chapters and puzzles, a memory of Edmund for each relic, and hints when you are stuck. "She's gone back up" only on Explore and Easy; on Hard only story lines. Subtitles and an off switch for everyone. Late in the game the thing copies his voice once. **DONE 27 Dec for Chapters 1 and 2, waiting for Hetansh's test:** British voice (his pick), 38 lines in `data/voice/guide.json`, `scripts/audio/guide_voice.gd`, new sounds with `tools/voice/make_guide_lines.py`. Every new chapter gets its own lines. **He stays a mystery until Chapter 4 (Hetansh, 27 Dec):** no name and no "caretaker" anywhere the player can see it before then; the game only calls him the guide.
 
 ### Milestone 6 plan: audio (proposed 22 Dec)
