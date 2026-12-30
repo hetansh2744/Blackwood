@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/dirty_sacking.tres" id="sack"]
+[ext_resource type="Material" path="res://assets/materials/interior/black_iron.tres" id="iron"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.1, 2.1, 0.62)
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.125, 1.98, 0.012)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(0.125, 1.93, 0.012)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.125, 1.88, 0.012)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.125, 1.98, 0.012)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.13, 1.28, 0.012)
+
+[sub_resource type="BoxMesh" id="M5"]
+size = Vector3(0.13, 0.42, 0.012)
+
+[sub_resource type="BoxMesh" id="M6"]
+size = Vector3(0.125, 1.88, 0.012)
+
+[sub_resource type="BoxMesh" id="M7"]
+size = Vector3(0.125, 1.98, 0.012)
+
+[sub_resource type="BoxMesh" id="M8"]
+size = Vector3(0.125, 1.93, 0.012)
+
+[sub_resource type="BoxMesh" id="M9"]
+size = Vector3(0.125, 1.88, 0.012)
+
+[sub_resource type="CylinderMesh" id="M10"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 1.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="M11"]
+size = Vector3(0.03, 0.03, 0.14)
+
+[sub_resource type="BoxMesh" id="M12"]
+size = Vector3(0.03, 0.03, 0.14)
+
+[node name="SackingAlcove" type="StaticBody3D"]
+script = ExtResource("hide")
+prompt_text = "Hide behind the sacking"
+hide_prompt = "Hide behind the sacking"
+look_yaw_limit = 30
+look_pitch_limit = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.17)
+shape = SubResource("Shape")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("merge")
+
+[node name="Sack0" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, 0.012, 0, -0.012, 0.99993, -0, -0, 0, 1, -0.44, 1.05, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M0")
+
+[node name="Sack1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.33, 1.08, 0.13)
+material_override = ExtResource("sack")
+mesh = SubResource("M1")
+
+[node name="Sack2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, -0.012, 0, 0.012, 0.99993, -0, 0, 0, 1, -0.22, 1.08, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M2")
+
+[node name="Sack3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, 0.012, 0, -0.012, 0.99993, -0, -0, 0, 1, -0.11, 1.05, 0.13)
+material_override = ExtResource("sack")
+mesh = SubResource("M3")
+
+[node name="SackLow4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0, 0.66, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M4")
+
+[node name="SackTop5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0, 1.87, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M5")
+
+[node name="Sack6" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, -0.012, 0, 0.012, 0.99993, -0, 0, 0, 1, 0.11, 1.08, 0.13)
+material_override = ExtResource("sack")
+mesh = SubResource("M6")
+
+[node name="Sack7" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, 0.012, 0, -0.012, 0.99993, -0, -0, 0, 1, 0.22, 1.05, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M7")
+
+[node name="Sack8" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0.33, 1.08, 0.13)
+material_override = ExtResource("sack")
+mesh = SubResource("M8")
+
+[node name="Sack9" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.99993, -0.012, 0, 0.012, 0.99993, -0, 0, 0, 1, 0.44, 1.08, 0.1)
+material_override = ExtResource("sack")
+mesh = SubResource("M9")
+
+[node name="Rod10" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 2.09, 0.115)
+material_override = ExtResource("iron")
+mesh = SubResource("M10")
+
+[node name="Hook11" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, -0.56, 2.09, 0.06)
+material_override = ExtResource("iron")
+mesh = SubResource("M11")
+
+[node name="Hook12" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, -0, 0, 0, 1, -0, 0, 0, 1, 0.56, 2.09, 0.06)
+material_override = ExtResource("iron")
+mesh = SubResource("M12")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.52, 0.015)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.95)

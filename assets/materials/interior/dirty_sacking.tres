@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ritual/sacking_weave.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ritual/sacking_weave_normal.png" id="2"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.2, 0.145, 0.085, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.95
+metallic_specular = 0.2
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(9, 9, 9)
+uv1_triplanar = true

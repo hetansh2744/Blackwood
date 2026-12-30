@@ -316,6 +316,8 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **Five spokes, the little lift** (changed from "in the metal locker", which was too easy): pull the rope and a bell rings. Pull back exactly as many times. 2 rounds on Explore and Easy, 3 on Normal, 4 on Hard. Wrong: the lift crashes and she hears it. The lift comes down with small wet handprints in it.
 - Scripts: `cask_puzzle.gd`, `coal_heap.gd`, `dumbwaiter.gd`, `valve_wheel.gd`, `tool_pickup.gd`. Six new guide lines, 12 own sounds. **Fixed (found by Hetansh):** the casks were see-through from the side.
 
+**Added 29 Dec (Hetansh found that the brick corridor had nowhere to hide):** an alcove in the west wall behind old sacking (`sacking_alcove.tscn`). The Flooded Hall still has none, on purpose.
+
 **Step 4 DONE 29 Dec, waiting for Hetansh's test (debug key 8: you already have the three wheels): the boiler and the draining hall.**
 - The Flooded Hall now starts full of water. You can wade in up to your waist, no further. The chapel door behind it is locked, so she starts in the hall and visits the front rooms; the 13 places behind the door join her route when you unlock it.
 - **Wheels:** the brass plate under each valve has as many notches as the right wheel has spokes.
