@@ -1,16 +1,20 @@
 # boiler_valves.gd
 # THE BOILER PRESSURE VALVES, the big timed puzzle of Chapter 4. First each of
-# the three wheels goes back on its own valve. Then: three valves, three
-# gauges, and every valve moves TWO needles. Get all three needles into the
-# green at the same time, and the water drains out of the Flooded Hall.
+# the three wheels goes back on its own valve. Then: three valves, three gauges.
+# Get all three needles into the green, and the water drains out of the
+# Flooded Hall.
 #
-#   left valve   moves the left and the middle needle
-#   middle valve moves the middle and the right needle
-#   right valve  moves the right and the left needle
+#   left valve   moves the left needle, and pushes the middle one along
+#   middle valve moves the middle needle, and pushes the right one along
+#   right valve  moves only the right needle
+#
+# So you work from LEFT to RIGHT: get a needle green, then leave its valve
+# alone. (On Hard the right valve pushes the left needle too, so the three go
+# round in a circle and you really have to think.)
 #
 # A valve has five positions (0 to 4). Every turn goes one further, and after
 # the last one it falls shut again. The first turn starts the pocket watch.
-# Too late: steam bursts out, all valves fall shut, and she hunts you.
+# Too late: steam bursts out and she hunts you. On Hard all valves fall shut too.
 #
 # Where the green is, is chosen by chance every time the chapter starts.
 extends Node3D
@@ -30,7 +34,10 @@ const GAUGE_SIZE := 0.23                  # radius in metres
 @export var places: PackedVector3Array = []
 ## Which wheel fits on which valve: how many spokes it has.
 @export var fits: Array[int] = [4, 5, 3]
-@export var time_limit: float = 150.0
+## Seconds. (The pocket watch gives more on Explore and Easy, less on Hard.)
+@export var time_limit: float = 180.0
+## The note next to the valves: we write the instructions into it.
+@export var note: Node3D
 @export var turn_noise: float = 8.0
 
 var valve := [0, 0, 0]                    # how far each valve is open
@@ -42,10 +49,19 @@ var parts: Array[PuzzlePart] = []
 var wheels: Array[Node3D] = []            # turn with the valve
 var needles: Array[Node3D] = []
 var steam: Array[CPUParticles3D] = []
+var lamps: Array[StandardMaterial3D] = [] # a little lamp on each gauge
+var in_a_circle := false                  # only on Hard
+const NAMES := ["left", "middle", "right"]
 
 
 func _ready() -> void:
 	solved = GameState.is_done(save_id())
+	in_a_circle = GameState.by_difficulty(false, false, false, true)
+	note.body += "\n\nWhen the wheels are back: all three needles must stand in the green.\n"
+	if in_a_circle:
+		note.body += "Each valve moves its own needle AND the next one. The right one goes round to the left again."
+	else:
+		note.body += "Each valve moves its own needle, and pushes the next one along. So begin on the LEFT. When a needle is green, leave that valve alone and go one to the right."
 	choose_the_green()
 	for i in 3:
 		has_wheel[i] = solved or GameState.is_done("%s:wheel%d" % [save_id(), i])
@@ -55,7 +71,8 @@ func _ready() -> void:
 		valve = answer.duplicate()
 	for i in 3:
 		needles[i].rotation.z = needle_angle(pressure(i))
-	GameState.event_reported.connect(func(_event): update_parts())
+	show_lamps()
+	GameState.event_reported.connect(_on_event_reported)
 	update_parts()
 	var watch := get_tree().get_first_node_in_group("task_timer")
 	if watch == null:                     # the HUD comes a moment later
@@ -63,6 +80,11 @@ func _ready() -> void:
 		watch = get_tree().get_first_node_in_group("task_timer")
 	if watch != null:
 		watch.time_ran_out.connect(_on_time_ran_out)
+
+
+func _on_event_reported(_event: String) -> void:
+	if is_inside_tree():
+		update_parts()
 
 
 func save_id() -> String:
@@ -76,6 +98,12 @@ func choose_the_green() -> void:
 	while true:
 		for i in 3:
 			answer[i] = randi_range(0, POSITIONS - 1)
+		if not in_a_circle:
+			# Every valve needs at least one turn.
+			green = [answer[0], answer[1] + answer[0], answer[2] + answer[1]]
+			if answer.min() >= 1 and answer[0] + answer[1] + answer[2] >= 6:
+				return
+			continue
 		green = [answer[0] + answer[2], answer[1] + answer[0], answer[2] + answer[1]]
 		# Not too easy: at least 6 turns, and three different places.
 		if answer[0] + answer[1] + answer[2] >= 6 and green.min() >= 1 and green.max() <= 7 \
@@ -83,8 +111,11 @@ func choose_the_green() -> void:
 			return
 
 
-# Needle 0 is moved by valves 0 and 2, needle 1 by 1 and 0, needle 2 by 2 and 1.
+# The needle's own valve, plus the one before it.
+# Needle 0 is moved by valves 0 and (only on Hard) 2, needle 1 by 1 and 0, needle 2 by 2 and 1.
 func pressure(gauge: int) -> int:
+	if gauge == 0 and not in_a_circle:
+		return valve[0]
 	return valve[gauge] + valve[(gauge + 2) % 3]
 
 
@@ -102,9 +133,26 @@ func update_parts() -> void:
 			parts[i].prompt_text = "Put the wheel with %d spokes on" % fits[i] if GameState.has_item(wheel_id(i)) else "Look at the bare spindle"
 			parts[i].hints.append("wheel_placed")
 		else:
-			parts[i].prompt_text = "Turn the valve"
-			if all_wheels_on():
+			parts[i].prompt_text = "Turn the %s valve (%d of 4 open)" % [NAMES[i], valve[i]]
+			# The arrow (Explore and Easy) goes to the first needle that is wrong.
+			if all_wheels_on() and (in_a_circle or i == first_wrong()):
 				parts[i].hints.append("hall_drained")
+
+
+# The first needle from the left that isn't in the green yet (3 = all are).
+func first_wrong() -> int:
+	for i in 3:
+		if pressure(i) != green[i]:
+			return i
+	return 3
+
+
+func show_lamps() -> void:
+	for i in lamps.size():
+		var right: bool = all_wheels_on() and pressure(i) == green[i]
+		lamps[i].albedo_color = Color(0.1, 0.8, 0.2) if right else Color(0.25, 0.03, 0.02)
+		lamps[i].emission = Color(0.1, 0.9, 0.2) if right else Color(0.3, 0.02, 0.01)
+		lamps[i].emission_energy_multiplier = 1.6 if right else 0.3
 
 
 func wheel_id(i: int) -> String:
@@ -142,7 +190,9 @@ func turn(i: int) -> void:
 	var watch := get_tree().get_first_node_in_group("task_timer")
 	if watch != null and not watch.is_running():
 		watch.start_task("Set the boiler", time_limit)
-		get_tree().call_group("hud", "show_message", "The boiler wakes up. All three needles into the green, before it bursts.", 4.5)
+		get_tree().call_group("hud", "show_message", "The boiler wakes up. All three needles into the green, before it bursts." if in_a_circle \
+				else "The boiler wakes up. Start on the left: turn until its needle is in the green.", 5.0)
+	var before := first_wrong()
 	valve[i] = (valve[i] + 1) % POSITIONS
 	WorldSound.play(parts[i], SQUEAK, 0.0, 0.85 + valve[i] * 0.07)
 	get_tree().call_group("ghost", "hear_noise", parts[i].global_position, turn_noise)
@@ -152,8 +202,22 @@ func turn(i: int) -> void:
 		tween.tween_property(needles[gauge], "rotation:z", needle_angle(pressure(gauge)), 0.5)
 	await tween.finished
 	busy = false
+	update_parts()
+	show_lamps()
+	say_what_next(before)
 	if not solved and range(3).all(func(gauge): return pressure(gauge) == green[gauge]):
 		solve()
+
+
+# Not on Hard: say so when a needle is right, or when you undo one.
+func say_what_next(before: int) -> void:
+	var now := first_wrong()
+	if in_a_circle or now == before or now == 3:
+		return
+	var text := "Now the %s needle is wrong again. Put that one right first." % NAMES[now]
+	if now > before:
+		text = "The %s needle is green. Leave that valve now. Next: the %s one." % [NAMES[now - 1], NAMES[now]]
+	get_tree().call_group("hud", "show_message", text, 4.0)
 
 
 func solve() -> void:
@@ -170,11 +234,17 @@ func solve() -> void:
 func _on_time_ran_out(_task_name: String) -> void:
 	if solved or not all_wheels_on() or valve == [0, 0, 0]:
 		return
-	valve = [0, 0, 0]
 	WorldSound.play(self, STEAM, 3.0)
+	for puff in steam:
+		puff.restart()
+	if not in_a_circle:
+		get_tree().call_group("hud", "show_message", "Steam! The valves stay as they are. Hide, and come back.", 4.0)
+		return
+	valve = [0, 0, 0]
+	update_parts()
+	show_lamps()
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	for i in 3:
-		steam[i].restart()
 		tween.tween_property(needles[i], "rotation:z", needle_angle(0), 0.8)
 		tween.tween_property(wheels[i], "rotation:z", 0.0, 0.8)
 
@@ -268,6 +338,20 @@ func build_gauge(i: int) -> void:
 	DiaryBook.box(needle, Vector3(0.011, 0.17, 0.004), Vector3(0, 0.07, 0), BLACK)
 	disc(needle, 0.02, 0.008, 0.002, BRASS)
 	needles.append(needle)
+	var lamp := StandardMaterial3D.new()
+	lamp.emission_enabled = true
+	lamps.append(lamp)
+	var bulb := SphereMesh.new()
+	bulb.radius = 0.035
+	bulb.height = 0.07
+	DiaryBook.add(gauge, bulb, Vector3(0, GAUGE_SIZE + 0.07, 0), lamp)
+	# A brass pipe to the next gauge: this valve pushes that needle too.
+	if i < 2:
+		var pipe := CylinderMesh.new()
+		pipe.top_radius = 0.022
+		pipe.bottom_radius = 0.022
+		pipe.height = places[i + 1].x - places[i].x - 2.0 * GAUGE_SIZE
+		DiaryBook.add(gauge, pipe, Vector3((places[i + 1].x - places[i].x) / 2.0, 0, -0.03), BRASS).rotation.z = PI / 2
 
 
 func disc(parent: Node3D, radius: float, thick: float, z: float, material: Material) -> void:

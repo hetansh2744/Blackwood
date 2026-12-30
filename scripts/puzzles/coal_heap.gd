@@ -60,7 +60,7 @@ func dig() -> void:
 	if busy:
 		return
 	if not GameState.has_item(tool_id):
-		get_tree().call_group("hud", "show_message", "A big heap of coal. Not with bare hands: you need a shovel.", 3.5)
+		get_tree().call_group("hud", "show_message", "A big heap of coal. Not with bare hands: you need a shovel. Maybe there is one by the service stairs.", 4.5)
 		return
 	busy = true
 	digs += 1
