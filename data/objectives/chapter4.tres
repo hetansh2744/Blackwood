@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="ChapterObjectives" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/objectives/chapter_objectives.gd" id="1_chapter"]
 [ext_resource type="Script" path="res://scripts/objectives/objective.gd" id="2_objective"]
@@ -41,11 +41,23 @@ count = 1
 
 [sub_resource type="Resource" id="Objective_7"]
 script = ExtResource("2_objective")
-text = "Search the chapel (not built yet)"
+text = "See what lies on the altar"
+complete_on = "read:ch4_candles"
+count = 1
+
+[sub_resource type="Resource" id="Objective_8"]
+script = ExtResource("2_objective")
+text = "Find the five black candles"
+complete_on = "picked:ritual_candle"
+count = 5
+
+[sub_resource type="Resource" id="Objective_9"]
+script = ExtResource("2_objective")
+text = "Light the candles (not built yet)"
 complete_on = "altar_open"
 count = 1
 
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 4: The Flooded Basement"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7"), SubResource("Objective_8"), SubResource("Objective_9")])

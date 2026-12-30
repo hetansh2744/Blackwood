@@ -19,6 +19,8 @@ func _init() -> void:
 	for i in 5: await physics_frame
 	level.get_node("Player").free()
 	level.get_node("Flood/TooDeep").free()      # the deep water only stops the player
+	# The same in the cistern, and the raft moves (RaftLink leads over it).
+	level.get_node("CisternWater").free()
 	for door in level.get_node("Doors").get_children():
 		if not door.locked:
 			door.free()

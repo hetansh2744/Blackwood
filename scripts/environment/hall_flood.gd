@@ -45,7 +45,7 @@ func _on_edge_entered(body: Node3D) -> void:
 
 
 func _on_event_reported(event: String) -> void:
-	if event != "hall_drained" or drained:
+	if event != "hall_drained" or drained or not is_inside_tree():
 		return
 	drained = true
 	GameState.mark_done(str(get_path()))

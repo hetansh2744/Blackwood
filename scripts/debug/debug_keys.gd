@@ -9,6 +9,7 @@
 #       desk drawer, then turn the portraits)
 #   7 = Chapter 4 (being built)
 #   8 = the same, but you already have the three valve wheels
+#   9 = the same, but the long hall is drained and you have the chapel key
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -126,6 +127,20 @@ func jump_past_wheels() -> void:
 	GameState.remember_chapter_start()
 
 
+# Chapter 4 with the long hall drained and the chapel key in your pocket.
+func jump_to_chapel() -> void:
+	jump_past_wheels()
+	for spokes in [3, 4, 5]:
+		GameState.remove_item("valve_wheel_%d" % spokes)
+		GameState.report("wheel_placed")
+	for thing in ["Items/BoilerValves", "Flood", "Items/ChapelKey"]:
+		GameState.mark_done("/root/Chapter4/" + thing)
+	GameState.add_item("chapel_key", "Chapel Key")
+	GameState.report("hall_drained")
+	GameState.report("picked:chapel_key")
+	GameState.remember_chapter_start()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -153,6 +168,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_to_chapter(4)
 		KEY_8:
 			jump_past_wheels()
+		KEY_9:
+			jump_to_chapel()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)
