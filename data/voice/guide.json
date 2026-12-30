@@ -61,6 +61,7 @@
 	{"id": "ch4_hall", "chapter": 4, "trigger": "hall_drained", "text": "There it goes. I'd hoped nobody would ever have to see the bottom of that hall again.", "mood": ["soft", "slow"], "delay": 4.0},
 	{"id": "ch4_notebook", "chapter": 4, "trigger": "read:ch4_notebook", "text": "So. Now you know who I am. I kept this house for thirty-one years. I suppose I still do.", "mood": ["slow", "soft", "slow", "slow"], "delay": 1.5},
 	{"id": "ch4_chapel", "chapter": 4, "trigger": "unlocked:ChapelDoor", "text": "This is as far as I got. Whatever you see in there, don't close your eyes.", "mood": ["slow", "whisper"], "delay": 1.0},
+	{"id": "ch4_hollow", "chapter": 4, "trigger": "hollow_found", "text": "There. That one is supposed to be full. Knock the peg out of it. The mallet is on the bench, in the Boiler Room.", "mood": ["firm", "calm", "firm", "calm"], "delay": 1.0, "help": true, "skip_after": "cask_open"},
 	{"id": "ch4_list", "chapter": 4, "trigger": "read:ch4_candles", "text": "The first five burned down to nothing. I never knew that there were five more.", "mood": ["soft", "slow"], "delay": 1.2},
 	{"id": "ch4_wrong_grave", "chapter": 4, "trigger": "wrong_grave", "text": "That was the wrong one. Get away from there, quickly.", "mood": ["firm", "whisper"], "delay": 2.0},
 	{"id": "ch4_five", "chapter": 4, "trigger": "picked:ritual_candle", "text": "That's all of them. I would give a great deal to see you turn around now.", "mood": ["calm", "slow"], "delay": 1.5, "count": 5},

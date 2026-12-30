@@ -36,6 +36,7 @@ var faces: Array[PuzzlePart] = []         # knock here
 var pegs: Array[PuzzlePart] = []          # and knock this out
 var knocked: Array[int] = []
 var solved := false
+var told := false                         # the guide only has to say it once
 
 
 func _ready() -> void:
@@ -53,8 +54,13 @@ func _ready() -> void:
 		return
 	hollow = should_be_full().pick_random()
 	HiddenItem.set_reachable(wheel, false)
-	GameState.event_reported.connect(func(_event): update_hints())
+	GameState.event_reported.connect(_on_event_reported)
 	update_hints()
+
+
+func _on_event_reported(_event: String) -> void:
+	if is_inside_tree():
+		update_hints()
 
 
 func save_id(number: int) -> String:
@@ -78,6 +84,7 @@ func update_hints() -> void:
 				and number in should_be_full() and not number in knocked
 		faces[i].hints = help if worth_a_try else none
 		pegs[i].hints = help if not solved and number == hollow and hollow in knocked and GameState.has_item(tool_id) else none
+	check_found_it()
 
 
 func sounds_hollow(number: int) -> bool:
@@ -90,10 +97,39 @@ func knock(number: int) -> void:
 	get_tree().call_group("ghost", "hear_noise", part.global_position, knock_noise)
 	if not number in knocked:
 		knocked.append(number)
-	# On Explore and Easy we also say it in words. On Normal and Hard: listen.
-	if GameState.by_difficulty(true, true, false, false):
-		get_tree().call_group("hud", "show_message", "Cask %d sounds %s." % [number, "hollow" if sounds_hollow(number) else "full"], 2.5)
+	say_what_it_means(number)
 	update_hints()
+
+
+# Hearing the difference is one thing, knowing what to do with it is another.
+# So the text says what each sound MEANS. On Hard there is no text at all, and
+# on Normal only for the hollow ones: is this the odd one, or a known empty one?
+func say_what_it_means(number: int) -> void:
+	if solved or GameState.by_difficulty(false, false, false, true):
+		return
+	var words := GameState.by_difficulty(true, true, false, false) as bool
+	var text := ""
+	if not GameState.has_read(book.note_id):
+		text = "Which ones should be full? The book on the table by the stairs might say."
+		if words:
+			text = "Cask %d sounds %s. %s" % [number, "hollow" if sounds_hollow(number) else "full", text]
+	elif number == hollow:
+		text = "Cask %d is hollow, but the book says it's full. Something else is in there! " % number
+		text += "Knock out the peg." if GameState.has_item(tool_id) else "You need a mallet to knock out the peg."
+	elif number in empty_in_the_book:
+		text = "Cask %d is hollow, but the book says it was emptied long ago. Not this one." % number
+	elif words:
+		text = "Cask %d is full, just like the book says." % number
+	if text != "":
+		get_tree().call_group("hud", "show_message", text, 4.5)
+
+
+# You have read the book AND heard the odd one: then the guide says what next.
+func check_found_it() -> void:
+	if solved or told or not hollow in knocked or not GameState.has_read(book.note_id):
+		return
+	told = true
+	GameState.report("hollow_found")
 
 
 func knock_peg_out(number: int) -> void:
@@ -101,7 +137,8 @@ func knock_peg_out(number: int) -> void:
 		return
 	var peg := pegs[number - 1]
 	if not GameState.has_item(tool_id):
-		get_tree().call_group("hud", "show_message", "A wooden peg, hammered in tight. You need something heavy to knock it out.", 4.0)
+		var where := " Is there a workbench down here?"
+		get_tree().call_group("hud", "show_message", "The peg is hammered in tight. You need something heavy, like a mallet." + GameState.by_difficulty(where, where, where, ""), 4.5)
 		return
 	peg.set_usable(false)
 	peg.get_node("Peg").visible = false
@@ -110,7 +147,7 @@ func knock_peg_out(number: int) -> void:
 		open_the_hollow_one(number)
 	elif number in empty_in_the_book:
 		get_tree().call_group("ghost", "hear_noise", peg.global_position, 12.0)
-		get_tree().call_group("hud", "show_message", "Nothing but dust. The book did say this one was empty.", 3.5)
+		get_tree().call_group("hud", "show_message", "Nothing but dust. The book says this one was emptied long ago. Find one that should be FULL, but sounds hollow.", 5.5)
 	else:
 		pour(peg)
 		get_tree().call_group("ghost", "hear_noise", peg.global_position, pour_noise)

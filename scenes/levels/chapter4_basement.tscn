@@ -13428,7 +13428,7 @@ max_gap = 90.0
 transform = Transform3D(0.96891, 0, 0.2474, 0, 1, 0, -0.2474, 0, 0.96891, -1.25, 0.8, -0.88)
 note_id = "ch4_cellar_book"
 title = "The Cellar Book"
-body = "THE CELLAR BOOK\nThe small casks, by their chalk numbers.\n\n2 and 9:  drunk at the wedding.\n4:  leaked, and emptied in 1911.\n5, 6 and 11:  sold in 1918, after the Captain was lost.\n\nAll the others are full.\nKnock, and a full one answers like a fist on a door. An empty one sings.\n\n17th December, 1924\nI have emptied one of the full ones, and put something of mine in it. She would never think to knock."
+body = "THE CELLAR BOOK\nThe small casks, by their chalk numbers.\n\n2 and 9:  drunk at the wedding.\n4:  leaked, and emptied in 1911.\n5, 6 and 11:  sold in 1918, after the Captain was lost.\n\nAll the others are full.\nKnock, and a full one answers like a fist on a door. An empty one sings.\n\n17th December, 1924\nI have emptied one of the full ones, and hidden something iron in it. So one cask on my list is lying now. Knock on those that should be full, and find the one that sings.\n\nIts peg is hammered in. The mallet is back on the bench in the Boiler Room."
 hint_area = "Somebody left a book on the table by the cellar stairs."
 
 [node name="NoteStool" type="MeshInstance3D" parent="House/BoilerRoom"]
