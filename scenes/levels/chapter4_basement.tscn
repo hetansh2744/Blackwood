@@ -10380,6 +10380,19 @@ mesh = SubResource("M_0p48_0p045_1p62")
 [node name="BurialShelf" parent="House/Catacombs" instance=ExtResource("95_burial_shelf")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.167, 0, -71.025)
 
+[node name="ShelfGlow" type="OmniLight3D" parent="House/Catacombs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.617, 1.75, -71.025)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.45
+omni_range = 2.6
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
 [node name="Coffin34" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.467, 1.855, -71.025)
 material_override = ExtResource("19_old_wood")
@@ -10646,6 +10659,19 @@ mesh = SubResource("M_0p48_0p045_1p62")
 
 [node name="BurialShelf2" parent="House/Catacombs" instance=ExtResource("95_burial_shelf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.833, 0, -62.975)
+
+[node name="ShelfGlow2" type="OmniLight3D" parent="House/Catacombs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.383, 1.75, -62.975)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.45
+omni_range = 2.6
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
 
 [node name="Coffin44" type="MeshInstance3D" parent="House/Catacombs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.533, 1.855, -62.975)

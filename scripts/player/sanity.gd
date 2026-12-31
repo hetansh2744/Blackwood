@@ -37,6 +37,10 @@ signal sanity_changed(value: float, max_value: float)
 @export var hidden_drain_factor: float = 0.4
 ## Seconds after a "fear" hunt before your fear can call her again.
 @export var fear_cooldown: float = 60.0
+## Seconds of peace after ANY hunt, before your fear can call her back.
+## Hiding costs a lot of sanity, so without this she came back the moment you
+## stepped out, even though you had just escaped her.
+@export var fear_rest_after_hunt: float = 30.0
 
 const HEARTBEAT := preload("res://assets/audio/sfx/heartbeat.ogg")
 const EFFECT_SHADER := preload("res://assets/shaders/sanity_effect.gdshader")
@@ -84,6 +88,8 @@ func _physics_process(delta: float) -> void:
 	if player.is_caught:
 		return
 	fear_cooldown_left -= delta
+	if is_hunted():
+		fear_cooldown_left = maxf(fear_cooldown_left, fear_rest_after_hunt)
 	var drain := get_drain()
 	if player.is_hidden:
 		drain *= hidden_drain_factor
@@ -104,6 +110,11 @@ func _physics_process(delta: float) -> void:
 		sanity = after_fear_sanity
 		fear_cooldown_left = fear_cooldown
 	sanity_changed.emit(sanity, max_sanity)
+
+
+func is_hunted() -> bool:
+	var ghost := get_tree().get_first_node_in_group("ghost") as GhostAI
+	return ghost != null and not ghost.is_switched_off() and ghost.get_mood() == GhostAI.Mood.HUNTING
 
 
 # Add up everything scaring you right now (per second).

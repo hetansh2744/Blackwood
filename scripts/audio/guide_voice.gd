@@ -15,6 +15,7 @@
 #   lasts         drop the line if it couldn't be said within this many seconds
 #   near          (stuck) only when the nearest thing you need is one of these
 #   skip_after    too late if this event already happened
+#   skip_with     not needed when you already carry this item
 #   help          true = a help line: never on Hard
 #   easy_only     true = only on Explore and Easy
 #   repeat        true = may be said again and again
@@ -96,6 +97,8 @@ func may_say(line: Dictionary, event: String, nearest: Node) -> bool:
 	if line.get("easy_only", false) and GameState.by_difficulty(false, false, true, true):
 		return false
 	if line.has("count") and GameState.event_count(event) != int(line["count"]):
+		return false
+	if line.has("skip_with") and GameState.has_item(line["skip_with"]):
 		return false
 	if line.has("skip_after") and GameState.event_count(line["skip_after"]) > 0:
 		return false

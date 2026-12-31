@@ -128,7 +128,7 @@ func nearest_hiding_place() -> Node3D:
 	if player.is_hidden or player.is_caught or ghost.get_mood() != GhostAI.Mood.HUNTING:
 		return null
 	var best: Node3D = null
-	var best_metres := 40.0              # farther than this is no use
+	var best_metres := 65.0              # farther than this is no use
 	for thing in get_tree().get_nodes_in_group("interactable"):
 		# Every hiding place has a HidePoint: that's where your eyes go.
 		if not thing.enabled or not thing.has_node("HidePoint") or not is_shown(thing):
@@ -137,10 +137,30 @@ func nearest_hiding_place() -> Node3D:
 		if route.size() == 2 and not same_room(route[0], route[1]):
 			continue                     # behind a locked door
 		var metres := length_of(route)
+		# Past HER? Only if there is nowhere else to go.
+		if is_near_route(ghost.global_position, route):
+			metres += 25.0
+		# Keep pointing at the same place, unless another is clearly better:
+		# an arrow that changes its mind is no help when you're running.
+		if thing == hide_here:
+			metres -= 4.0
 		if metres < best_metres:
 			best = thing
 			best_metres = metres
 	return best
+
+
+# Does this route pass close to her? (Seen from above, 2.5 metres.) If she is
+# already that close, only a route that brings you even closer counts.
+func is_near_route(her: Vector3, route: PackedVector3Array) -> bool:
+	var she := Vector2(her.x, her.z)
+	var too_close := minf(2.5, Vector2(route[0].x, route[0].z).distance_to(she) - 0.4)
+	for i in range(1, route.size()):
+		var a := Vector2(route[i - 1].x, route[i - 1].z)
+		var b := Vector2(route[i].x, route[i].z)
+		if Geometry2D.get_closest_point_to_segment(she, a, b).distance_to(she) < too_close:
+			return true
+	return false
 
 
 func same_room(a: Vector3, b: Vector3) -> bool:
@@ -192,6 +212,10 @@ func update_arrow() -> void:
 	if target == null or camera == null:
 		return
 	var goal: Vector3 = target.exit_point.global_position + Vector3.UP if hiding else target.global_position
+	# Standing in front of it: now point at the hiding place itself, so you
+	# know what to look at when you press E.
+	if hiding and Vector2(goal.x - camera.global_position.x, goal.z - camera.global_position.z).length() < 0.9:
+		goal = target.hide_point.global_position
 	var points := find_route(camera.global_position, goal)
 	if points.size() == 2:                # in this same room
 		points = around_corners(points, target)
@@ -199,7 +223,10 @@ func update_arrow() -> void:
 	var next := 1
 	if points.size() > 2 and Vector2(points[1].x - points[0].x, points[1].z - points[0].z).length() < 0.8:
 		next = 2
-	var to_target := points[next] - camera.global_position
+	var walk_to := points[next]
+	if next == 2:      # still half in the doorway: don't point into its frame
+		walk_to = around_corners(PackedVector3Array([points[0], points[2]]), target)[1]
+	var to_target := walk_to - camera.global_position
 	var forward := -camera.global_transform.basis.z
 	# Flatten both onto the ground, then measure the turn from one to the other.
 	var flat_to := Vector2(to_target.x, to_target.z)
@@ -215,13 +242,19 @@ func update_arrow() -> void:
 # arrow would point straight at the bare wall.
 func around_corners(points: PackedVector3Array, target: Node3D) -> PackedVector3Array:
 	var world := get_viewport().get_camera_3d().get_world_3d()
-	var query := PhysicsRayQueryParameters3D.create(points[0], points[1], 1)
 	var player := get_tree().get_first_node_in_group("player")
-	if player != null:
-		query.exclude = [player.get_rid()]
-	var hit := world.direct_space_state.intersect_ray(query)
-	# Nothing in the way, or only the thing itself (or its own edge)?
-	if hit.is_empty() or hit.collider == target or hit.position.distance_to(points[1]) < 0.6:
+	# Look along the line twice: at eye height for walls, and at knee height for
+	# the low things you can look over but not walk through, like a pew.
+	var blocked := false
+	for lower in [Vector3.ZERO, Vector3(0, 1.1, 0)]:
+		var query := PhysicsRayQueryParameters3D.create(points[0] - lower, points[1] - lower, 1)
+		if player != null:
+			query.exclude = [player.get_rid()]
+		var hit := world.direct_space_state.intersect_ray(query)
+		# Nothing in the way, or only the thing itself (or its own edge)?
+		if not hit.is_empty() and hit.collider != target and hit.position.distance_to(points[1] - lower) >= 0.6:
+			blocked = true
+	if not blocked:
 		return points
 	var path := NavigationServer3D.map_get_path(world.navigation_map, points[0] - Vector3(0, 1.5, 0), points[1], true)
 	if path.size() < 2 or Vector2(path[-1].x - points[1].x, path[-1].z - points[1].z).length() > 1.8:
