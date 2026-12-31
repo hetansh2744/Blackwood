@@ -348,8 +348,20 @@ func mother() -> void:
 		flame.visible = true
 	lights(true)
 	if ghost_was_on:
-		ghost.set_switched_off(false, false)
+		bring_her_back(ghost)
 	open_the_altar()
+
+
+# She comes back in another room, calm. (31 Dec: she came back where she had
+# stood, often in this very room. She watched Hetansh hide, and when the hunt
+# began a moment later she went straight to the hiding place.)
+func bring_her_back(ghost: GhostAI) -> void:
+	var here := player().global_position
+	var far: Array = ghost.patrol_points.get_children().filter(func(point): return point.global_position.distance_to(here) > 14.0 and ghost.can_walk(point.global_position, here))
+	if not far.is_empty():
+		ghost.global_position = far.pick_random().global_position
+	ghost.set_switched_off(false, false)
+	ghost.calm_down()
 
 
 func open_the_altar() -> void:

@@ -161,7 +161,11 @@ func _on_player_hiding_changed(is_hidden: bool) -> void:
 	var lurking: bool = ghost.state == ghost.State.LURK
 	# Hiding during your head start (while she screams) always works: it's your chance.
 	var screaming: bool = ghost.state == ghost.State.SCREAM
-	saw_player_hide = is_hidden and can_see_player and close and not lurking and not screaming and is_watching_spot()
+	# On Easy and Normal it only counts while she's already chasing you. If she was
+	# just looking at you, not hunting yet, your hiding place is safe. (31 Dec:
+	# Hetansh hid at the altar before the hunt began, and she still knew where.)
+	var chasing: bool = ghost.state == ghost.State.CHASE or GameState.by_difficulty(false, false, false, true)
+	saw_player_hide = is_hidden and can_see_player and close and chasing and not lurking and not screaming and is_watching_spot()
 	if is_hidden and not saw_player_hide:
 		can_see_player = false   # out of sight from this moment on
 

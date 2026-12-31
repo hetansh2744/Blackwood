@@ -550,6 +550,16 @@ func start_hunt(why: String = "event") -> void:
 	hunt_started.emit()
 
 
+## Forget everything: no tension, no hiding place she remembers. For puzzles
+## that bring her back after a scripted scene.
+func calm_down() -> void:
+	senses.forget_hiding()
+	senses.can_see_player = false
+	tension = 0.0
+	cooldown_left = 0.0
+	stand_still()
+
+
 func start_search() -> void:
 	change_state(State.SEARCH)
 	search_left = randf_range(search_time_min, search_time_max)
