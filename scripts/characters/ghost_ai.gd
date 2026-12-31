@@ -199,6 +199,8 @@ const CaughtOverlay := preload("res://scripts/ui/caught_overlay.gd")
 var state: State = State.IDLE
 var tension: float = 0.0
 var cooldown_left: float = 0.0
+var progress_from := Vector3.ZERO     # where she last made real progress...
+var progress_time: float = 0.0        # ...and for how long she has not
 var pause_left: float = 2.0
 var last_point: Node3D = null
 var step_away := Vector3.ZERO      # off a corner she's caught on
@@ -448,6 +450,15 @@ func _physics_process(delta: float) -> void:
 			unstick()
 	else:
 		stuck_time = 0.0
+	# The same for shuffling on the spot: less than half a metre in 5 seconds.
+	if not moving or global_position.distance_to(progress_from) > 0.5:
+		progress_from = global_position
+		progress_time = 0.0
+	else:
+		progress_time += delta
+		if progress_time > 5.0:
+			progress_time = 0.0
+			unstick()
 
 
 # --- Tension ---
@@ -756,7 +767,11 @@ func _on_noise_heard(noise_position: Vector3) -> void:
 
 
 # Walk over to a spot to see what's there.
+# A sound can come from inside a wall (the bell of the little lift), so she goes
+# to the nearest spot she can actually stand on. (Bug fix 31 Dec: she kept
+# walking against that wall for minutes, and you couldn't leave the cupboard.)
 func investigate(where: Vector3) -> void:
+	where = NavigationServer3D.map_get_closest_point(agent.get_navigation_map(), where)
 	agent.target_position = where
 	if state != State.INVESTIGATE:
 		change_state(State.INVESTIGATE)
