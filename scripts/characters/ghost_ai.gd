@@ -240,8 +240,12 @@ func _ready() -> void:
 	voice.bus = "World"
 	add_child(voice)
 	if tougher:
-		first_wait *= GameState.by_difficulty(1.0, 1.0, 0.7, 0.4)
+		# (Normal was 0.7 until 31 Dec: a visit every half minute from the very
+		# start left no time to read a note. Now the first one is after a minute.)
+		first_wait *= GameState.by_difficulty(1.0, 1.0, 1.7, 0.4)
 	pause_left = first_wait
+	if tougher and GameState.difficulty == GameState.Difficulty.NORMAL:
+		pause_left += 15.0 * mini(GameState.times_caught, 3)
 	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
 		pause_left = first_wait_easy
 		# Every time she caught you in this chapter, you get a minute more
@@ -256,6 +260,8 @@ func _ready() -> void:
 		# No visit before her waiting time is over. With "tougher" on, that is
 		# also the moment she comes: the first visit is no longer a matter of luck.
 		lonely_seconds = lonely_time - pause_left if tougher else -pause_left
+	elif tougher and GameState.difficulty == GameState.Difficulty.NORMAL:
+		lonely_seconds = lonely_time - pause_left
 	if indoors:
 		move_indoors()
 	if GameState.difficulty == GameState.Difficulty.EASY:
@@ -303,7 +309,7 @@ func make_tougher() -> void:
 	search_time_min = GameState.by_difficulty(search_time_min, 13.0, 16.0, 18.0)
 	search_time_max = GameState.by_difficulty(search_time_max, 23.0, 32.0, 42.0)
 	hunt_cooldown = GameState.by_difficulty(hunt_cooldown, 35.0, 18.0, 10.0)
-	lonely_time = GameState.by_difficulty(lonely_time, lonely_time, 30.0, 16.0)
+	lonely_time = GameState.by_difficulty(lonely_time, lonely_time, 45.0, 16.0)
 	# How far she sees in here, flashlight on / off. Normal is shorter since
 	# 31 Dec (it was 9 and 5): from the start of the corridor she could see
 	# Hetansh at cask 7, halfway down the Wine Cellar.

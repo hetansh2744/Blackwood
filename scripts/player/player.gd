@@ -245,11 +245,29 @@ func update_look_target() -> void:
 	var hit = interact_ray.get_collider()
 	if hit is Interactable and hit.enabled:
 		look_target = hit
+	else:
+		look_target = low_hiding_place()
 
 	var prompt: String = look_target.get_prompt() if look_target else ""
 	if prompt != last_prompt:
 		last_prompt = prompt
 		interaction_prompt_changed.emit(prompt)
+
+
+# Low cupboards, beds and desks are below your eyes. In a panic nobody looks
+# down first, so we also feel straight ahead and lower, for hiding places only.
+# (31 Dec: the playtesters kept missing the prompt during hunts.)
+func low_hiding_place() -> Interactable:
+	var forward := -global_basis.z
+	for down: float in [0.36, 0.7]:           # about 20 and 35 degrees down
+		var direction := (forward + Vector3.DOWN * down).normalized()
+		var query := PhysicsRayQueryParameters3D.create(camera.global_position,
+			camera.global_position + direction * interact_ray.target_position.length(), interact_ray.collision_mask)
+		query.exclude = [get_rid()]
+		var found := get_world_3d().direct_space_state.intersect_ray(query)
+		if not found.is_empty() and found.collider is Interactable and found.collider.enabled and found.collider.has_node("HidePoint"):
+			return found.collider
+	return null
 
 
 # The right stick turns the view. The sensitivity setting scales it too
