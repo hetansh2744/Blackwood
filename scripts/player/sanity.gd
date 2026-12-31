@@ -19,6 +19,10 @@ signal sanity_changed(value: float, max_value: float)
 @export var max_sanity: float = 100.0
 ## Within this distance (metres) of her, sanity drains.
 @export var near_range: float = 15.0
+## Inside the mansion, when she's in another room, only this close counts. (31 Dec:
+## in the basement she is nearly always within 15 m, two rooms away, so your
+## sanity never came back.)
+@export var near_range_walls: float = 5.0
 ## Drain per second right next to her (fades to almost nothing at near_range).
 @export var near_drain: float = 5.0
 ## Drain per second while she's visible on your screen (and within see_range).
@@ -101,7 +105,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		calm_time += delta
 		if calm_time > calm_delay:
-			sanity += recover_rate * delta
+			# Explore, Easy, Normal, Hard: 100 points in 20, 20, 29 or 40 seconds.
+			sanity += recover_rate * GameState.by_difficulty(2.0, 2.0, 1.4, 1.0) * delta
 	sanity = clampf(sanity, 0.0, max_sanity)
 	if sanity <= 0.0 and not player.is_hidden and fear_cooldown_left <= 0.0:
 		# She feels your fear... and comes for you. (Never while you're
@@ -124,7 +129,8 @@ func get_drain() -> float:
 	var ghost := get_tree().get_first_node_in_group("ghost") as GhostAI
 	if ghost != null and ghost.body.is_visible_in_tree():   # (not while she's switched off)
 		var distance := player.global_position.distance_to(ghost.global_position)
-		if distance < near_range:
+		var walls_help: bool = ghost.indoors and distance > near_range_walls and not same_room(ghost) and not nothing_between(ghost)
+		if distance < near_range and not walls_help:
 			drain += near_drain * (1.0 - distance / near_range)
 		if distance < see_range and can_see(ghost):
 			drain += see_drain
@@ -139,8 +145,19 @@ func get_drain() -> float:
 func can_see(ghost: Node3D) -> bool:
 	var camera: Camera3D = player.camera
 	var her_chest := ghost.global_position + Vector3(0, 1.3, 0)
-	if not camera.is_position_in_frustum(her_chest):
-		return false
+	return camera.is_position_in_frustum(her_chest) and nothing_between(ghost)
+
+
+func same_room(ghost: Node3D) -> bool:
+	var house := get_tree().get_first_node_in_group("route_finder")
+	var up := Vector3(0, 1.0, 0)
+	return house != null and house.room_at(player.global_position + up) == house.room_at(ghost.global_position + up)
+
+
+# Is there open air between your eyes and her?
+func nothing_between(ghost: Node3D) -> bool:
+	var camera: Camera3D = player.camera
+	var her_chest := ghost.global_position + Vector3(0, 1.3, 0)
 	var query := PhysicsRayQueryParameters3D.create(camera.global_position, her_chest)
 	query.collision_mask = 1          # walls and trees (she's on layer 4, so not hit)
 	query.exclude = [player.get_rid()]
