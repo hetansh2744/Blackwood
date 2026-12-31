@@ -42,4 +42,4 @@ func interact(player: Node) -> void:
 		picked_up.emit()
 		queue_free()  # remove the battery from the world
 	else:
-		get_tree().call_group("hud", "show_message", "Your flashlight is still nearly full. Come back for this later.")
+		get_tree().call_group("hud", "show_message", "Your flashlight is still nearly full, and you can't carry a spare. Remember where this is.")

@@ -23,8 +23,11 @@ const ROPE := preload("res://assets/materials/interior/old_linen.tres")
 const WET := preload("res://assets/materials/interior/soot.tres")
 
 @export var wheel: Node3D
-## How long you may wait between two pulls (seconds). After that it counts.
-@export var answer_pause: float = 1.9
+## Too few pulls so far: how long it waits for the next one (seconds).
+@export var answer_pause: float = 4.0
+## The right number of pulls: how long until it answers. (One more pull in
+## this time, and it was too many.)
+@export var right_pause: float = 1.3
 @export var pull_noise: float = 7.0
 @export var crash_noise: float = 24.0
 ## Where the lift hides, metres above the opening.
@@ -72,7 +75,7 @@ func pull() -> void:
 	if state == State.WAITING:
 		state = State.RINGING
 		GameState.report("lift_rope")
-		get_tree().call_group("hud", "show_message", "Something up there is holding the rope.", 3.0)
+		get_tree().call_group("hud", "show_message", "Something up there is holding the rope. Listen.", 2.6)
 		await get_tree().create_timer(2.6).timeout
 		ring_the_bell(randi_range(2, 3))
 	else:
@@ -96,8 +99,9 @@ func ring_the_bell(times: int) -> void:
 	pulls = 0
 	quiet_time = 0.0
 	state = State.LISTENING
-	if round_number == 0:
-		get_tree().call_group("hud", "show_message", "The bell stops. It's waiting for an answer.", 3.0)
+	get_tree().call_group("hud", "show_message", GameState.by_difficulty(
+			"It rang %d times. Pull the rope just as often." % rings, "The bell stops. Pull the rope as many times as it rang.",
+			"The bell stops. It's waiting for an answer.", "The bell stops. It's waiting for an answer."), 3.5)
 
 
 func _process(delta: float) -> void:
@@ -106,11 +110,10 @@ func _process(delta: float) -> void:
 	quiet_time += delta
 	if pulls > rings:
 		wrong()
-	elif pulls > 0 and quiet_time > answer_pause:
-		if pulls == rings:
-			right()
-		else:
-			wrong()
+	elif pulls == rings and quiet_time > right_pause:
+		right()
+	elif pulls > 0 and pulls < rings and quiet_time > answer_pause:
+		wrong()
 	elif pulls == 0 and quiet_time > 14.0:
 		# No answer. If you walked away it gives up; if you're here it asks again.
 		var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -131,6 +134,8 @@ func right() -> void:
 	var next := rings
 	while next == rings:
 		next = randi_range(2, mini(3 + round_number, 5))
+	get_tree().call_group("hud", "show_message", "That was right. The rope gives a little. It rings again.", 2.2)
+	await get_tree().create_timer(1.6).timeout
 	ring_the_bell(next)
 
 

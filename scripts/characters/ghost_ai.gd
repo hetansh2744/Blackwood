@@ -68,6 +68,7 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var min_pause: float = 3.0           # seconds she stands still at a point
 @export var max_pause: float = 8.0
 @export var first_wait: float = 2.0          # seconds before she starts wandering at all
+@export var first_wait_easy: float = 0.0     # the same on Easy (0 = no difference)
 @export var investigate_speed: float = 1.7    # a bit faster when she's curious
 @export var stare_time: float = 0.6           # seconds she stares before coming for you
 @export var look_around_time: float = 6.0     # seconds she searches where the sound was
@@ -222,6 +223,8 @@ func _ready() -> void:
 	voice.bus = "World"
 	add_child(voice)
 	pause_left = first_wait
+	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
+		pause_left = first_wait_easy
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
 	if indoors:

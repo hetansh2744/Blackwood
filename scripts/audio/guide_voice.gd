@@ -232,8 +232,8 @@ func make_subtitle() -> void:
 	subtitle.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	subtitle.offset_left = -380.0
 	subtitle.offset_right = 380.0
-	subtitle.offset_top = -210.0      # just above the HUD's own messages
-	subtitle.offset_bottom = -155.0
+	subtitle.offset_top = -185.0      # just above the HUD's own messages
+	subtitle.offset_bottom = -130.0
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
