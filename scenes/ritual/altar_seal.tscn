@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ritual/altar_seal.gd" id="1_seal"]
+
+[sub_resource type="BoxShape3D" id="Shape_seal"]
+size = Vector3(0.36, 0.16, 0.36)
+
+[node name="AltarSeal" type="Area3D"]
+script = ExtResource("1_seal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_seal")

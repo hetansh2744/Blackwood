@@ -10,6 +10,7 @@
 #   7 = Chapter 4 (being built)
 #   8 = the same, but you already have the three valve wheels
 #   9 = the same, but the long hall is drained and you have the chapel key
+#   0 = the same, but you stand in the chapel with all five candles
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -141,6 +142,23 @@ func jump_to_chapel() -> void:
 	GameState.remember_chapter_start()
 
 
+# Chapter 4, standing in the chapel with all five candles in your pocket.
+func jump_to_ritual() -> void:
+	var tree := get_tree()
+	jump_to_chapel()
+	for thing in ["Doors/ChapelDoor", "Items/CandleTooth", "Items/CandleHair", "Items/CandleFeather", "Items/CandleThread", "Items/CandleBlood"]:
+		GameState.mark_done("/root/Chapter4/" + thing)
+	GameState.remove_item("chapel_key")
+	GameState.report("unlocked:ChapelDoor")
+	GameState.report("read:ch4_candles")
+	for mark in ["tooth", "hair", "feather", "thread", "blood"]:
+		GameState.add_item("candle_" + mark, RitualCandle.NAMES[mark])
+		GameState.report("picked:ritual_candle")
+	GameState.remember_chapter_start()
+	await tree.create_timer(0.4).timeout
+	tree.get_first_node_in_group("player").global_position = Vector3(0.6, 0.05, -58.5)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -170,6 +188,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_past_wheels()
 		KEY_9:
 			jump_to_chapel()
+		KEY_0:
+			jump_to_ritual()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

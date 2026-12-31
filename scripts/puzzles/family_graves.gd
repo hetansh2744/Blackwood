@@ -9,6 +9,7 @@ extends Node3D
 
 const PUSH := preload("res://assets/audio/sfx/puzzles/stone_push.ogg")
 const WHISPERS := preload("res://assets/audio/sfx/scares/whispers.ogg")
+const KNOCKS := preload("res://assets/audio/sfx/scares/three_knocks.ogg")
 const STONE := preload("res://assets/materials/world/castle_stone.tres")
 const BRASS := preload("res://assets/materials/interior/brass_old.tres")
 const LINEN := preload("res://assets/materials/interior/old_linen.tres")
@@ -47,6 +48,7 @@ var graves: Array[PuzzlePart] = []
 var slabs: Array[Node3D] = []
 var chosen: Array[int] = []               # two numbers from RIDDLES
 var busy := false
+var answered := false
 
 
 func _ready() -> void:
@@ -85,9 +87,34 @@ func _on_list_read() -> void:
 		GameState.mark_done("%s:riddle%d" % [get_path(), i])
 
 
-func _on_event_reported(_event: String) -> void:
-	if is_inside_tree():
-		update_hints()
+func _on_event_reported(event: String) -> void:
+	if not is_inside_tree():
+		return
+	update_hints()
+	if event == "picked:ritual_candle" and not answered and GameState.has_item("candle_tooth") and GameState.has_item("candle_hair"):
+		answered = true
+		someone_knocks()
+
+
+# You have both candles and want to leave. Then somebody knocks, from inside
+# one of the graves you did NOT open.
+func someone_knocks() -> void:
+	await get_tree().create_timer(3.5).timeout
+	var you := get_tree().get_first_node_in_group("player") as Node3D
+	var nearest := -1
+	for i in graves.size():
+		if not GameState.is_done(save_id(i)) and (nearest < 0 or graves[i].global_position.distance_to(you.global_position) \
+				< graves[nearest].global_position.distance_to(you.global_position)):
+			nearest = i
+	# Only while you're still down here with them.
+	if nearest < 0 or you.global_position.x > -7.0 or graves[nearest].global_position.distance_to(you.global_position) > 14.0:
+		return
+	WorldSound.play_at(get_tree(), KNOCKS, graves[nearest].global_position, 4.0, 0.75, 7.0)
+	await get_tree().create_timer(2.6).timeout
+	WorldSound.play_at(get_tree(), PUSH, graves[nearest].global_position, 0.0, 0.7, 6.0)
+	var slab := slabs[nearest]
+	create_tween().tween_property(slab, "transform", slab.transform.translated_local(Vector3(0.16, 0, 0.05)).rotated_local(Vector3.UP, -0.07), 1.2)
+	get_tree().call_group("hud", "show_message", "%s is awake." % first_name(nearest), 3.5)
 
 
 # Explore: the arrow goes to the right graves. Easy: only to the nearest

@@ -19,6 +19,7 @@ enum Level { HIGH, MIDDLE, LOW }
 const HEIGHTS := [-0.1, -0.55, -0.95]
 const SQUEAK := preload("res://assets/audio/sfx/puzzles/valve_squeak.ogg")
 const FLOW := preload("res://assets/audio/sfx/puzzles/hall_drain.ogg")
+const BUMP := preload("res://assets/audio/sfx/scares/raft_bump.ogg")
 const RUST := preload("res://assets/materials/world/rusty_iron.tres")
 const WOOD := preload("res://assets/materials/world/old_wood.tres")
 
@@ -35,6 +36,7 @@ const WOOD := preload("res://assets/materials/world/old_wood.tres")
 var level: int = Level.MIDDLE
 var lower_open := false
 var moving := false
+var bumped := false                       # the scare on the raft: only once
 var upper: PuzzlePart
 var lower: PuzzlePart
 var wheels: Array[Node3D] = []
@@ -75,6 +77,22 @@ func _ready() -> void:
 
 func save_id() -> String:
 	return str(get_path())
+
+
+# On your way back over the raft, something under the water swims into it.
+func _physics_process(_delta: float) -> void:
+	if bumped or not lower_open or level != Level.HIGH or moving:
+		return
+	var you := get_tree().get_first_node_in_group("player") as Node3D
+	if you == null or absf(you.global_position.x - raft.global_position.x) > 0.8 or absf(you.global_position.z - raft.global_position.z) > 0.7:
+		return
+	bumped = true
+	WorldSound.play_at(get_tree(), BUMP, raft.global_position + Vector3(0, -0.5, 0), 4.0, 0.9, 8.0)
+	you.shake(0.035, 0.7)
+	var tween := create_tween().set_trans(Tween.TRANS_SINE)
+	for tilt: float in [2.6, -1.8, 1.0, -0.4, 0.0]:
+		tween.tween_property(raft, "rotation:z", deg_to_rad(tilt), 0.32)
+	get_tree().call_group("hud", "show_message", "Something swims away under the boards.", 3.5)
 
 
 func _on_event_reported(_event: String) -> void:

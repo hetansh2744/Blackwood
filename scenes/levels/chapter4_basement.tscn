@@ -1,4 +1,4 @@
-[gd_scene load_steps=710 format=3]
+[gd_scene load_steps=712 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -122,15 +122,17 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/ritual_candle.tscn" id="120_ritual_candl"]
 [ext_resource type="Script" path="res://scripts/puzzles/cistern_water.gd" id="121_cistern_wate"]
 [ext_resource type="Script" path="res://scripts/puzzles/family_graves.gd" id="122_family_grave"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="123_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="124_chapter4"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="125_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="126_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="127_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="128_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="129_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="130_hud"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="131_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/ritual/altar_seal.tscn" id="123_altar_seal"]
+[ext_resource type="Script" path="res://scripts/ritual/chapel_ritual.gd" id="124_chapel_ritua"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="125_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="126_chapter4"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="127_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="128_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="129_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="130_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="131_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="132_hud"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="133_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_10_0p3_20"]
 size = Vector3(10, 0.3, 20)
@@ -2133,7 +2135,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch4")
-script = ExtResource("131_world_qualit")
+script = ExtResource("133_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -13894,22 +13896,44 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.833, 0, -69.022)
 [node name="GravePlace10" type="Marker3D" parent="FamilyGraves"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.467, 0, -71.025)
 
+[node name="NoteNights" parent="Items" instance=ExtResource("95_note")]
+transform = Transform3D(0.99281, 0, 0.11971, 0, 1, 0, -0.11971, 0, 0.99281, -1.6, 0.962, -60.47)
+note_id = "ch4_nights"
+title = "Augusta's Prayer Book"
+body = "Five nights."
+hint_area = "There is a book on the one bench in the chapel that still stands."
+
+[node name="AltarSeal" parent="Items" instance=ExtResource("123_altar_seal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -74.1)
+item_id = "altar_seal"
+item_name = "The Altar Seal"
+hint_area = "The altar stands open."
+
+[node name="Ritual" type="Node3D" parent="." node_paths=PackedStringArray("chapel", "boy", "body", "book", "seal")]
+script = ExtResource("124_chapel_ritua")
+chapel = NodePath("../House/Chapel")
+boy = NodePath("../House/Chapel/SewnBoy")
+body = NodePath("../House/Chapel/AugustasBody")
+book = NodePath("../Items/NoteNights")
+seal = NodePath("../Items/AltarSeal")
+stands = PackedVector3Array(-0.95, 1.2, -74.6, -0.475, 1.2, -74.6, 0, 1.2, -74.6, 0.475, 1.2, -74.6, 0.95, 1.2, -74.6)
+
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("123_objective_tr")
-chapter = ExtResource("124_chapter4")
+script = ExtResource("125_objective_tr")
+chapter = ExtResource("126_chapter4")
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("125_tension_musi")
+script = ExtResource("127_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("126_stingers")
+script = ExtResource("128_stingers")
 
-[node name="Player" parent="." instance=ExtResource("127_player")]
+[node name="Player" parent="." instance=ExtResource("129_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.8)
 
-[node name="PauseMenu" parent="." instance=ExtResource("128_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("130_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("129_debug_keys")
+script = ExtResource("131_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("130_hud")]
+[node name="HUD" parent="." instance=ExtResource("132_hud")]

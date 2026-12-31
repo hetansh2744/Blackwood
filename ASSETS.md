@@ -158,7 +158,7 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ball bounce, ball roll, sheet drop | `assets/audio/sfx/scares/` (ball_bounce, ball_roll, sheet_drop) | Made for this project (synthesized by script) | Project | Own work | Chapter 2 scares |
 | Cask knocks, peg, wine, coal, lift, rope, falling iron | `assets/audio/sfx/puzzles/` (cask_*, peg_out, wine_pour, coal_dig_*, lift_*, rope_pull, iron_drop, valve_squeak, wheel_on, steam_burst, hall_drain) | Made for this project (synthesized by script) | Project | Own work | Chapter 4 valve wheels |
 | Letter blocks, sheet figure | `letter_blocks.gd`, `sheet_scare.gd` | Made for this project (built in code) | Project | Own work | Chapter 2 |
-| Guide's voice, 79 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |
+| Guide's voice, 82 lines | `assets/audio/voice/` | Made for this project with Kokoro-82M text-to-speech (https://github.com/thewh1teagle/kokoro-onnx), voice "bm_lewis" with a little "bm_george", then deepened | Project | Own work (the Kokoro model is Apache 2.0) | `tools/voice/make_guide_lines.py`, Chapters 1 and 2 |
 | GothicBed_01 (model) | `assets/models/GothicBed_01/` | https://polyhaven.com/a/GothicBed_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
 | ornate_mirror_01 (model) | `assets/models/ornate_mirror_01/` | https://polyhaven.com/a/ornate_mirror_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
 | marble_bust_01 (model) | `assets/models/marble_bust_01/` | https://polyhaven.com/a/marble_bust_01 | Poly Haven | CC0 | Furniture, Chapter 3 |
@@ -198,3 +198,6 @@ The images in `references/` are for visual reference only. They are not used in 
 | Ritual circle, wall writing, blood, sacking | `assets/textures/ritual/` | made for this game | ours | ours | Chapter 4, Old Chapel |
 | Glass cracking | `assets/audio/sfx/scares/mirror_crack.ogg` | https://freesound.org/s/806423/ | Sanderboah (Freesound) | CC0 | Mirror scare, Chapter 3 |
 | Book hitting the floor | `assets/audio/sfx/scares/book_slam.ogg` | https://freesound.org/s/484906/ | SpaceJoe (Freesound) | CC0 | Flying book scare, Chapter 3 |
+| Candle lighting, candles blown out, stitches tearing | `assets/audio/sfx/ritual/` (candle_light, candles_out, stitches_rip) | Made for this project (synthesized by script) | Project | Own work | The ritual, Chapter 4 |
+| The figure's whisper ("Mother?") | `assets/audio/sfx/ritual/mother.ogg` | Made for this project with Kokoro-82M text-to-speech, voice "af_nicole", slowed and pitched up | Project (model: Apache 2.0) | Own work | The ritual, Chapter 4 |
+| Something bumping into the raft | `assets/audio/sfx/scares/raft_bump.ogg` | Made for this project (synthesized by script) | Project | Own work | Cistern, Chapter 4 |
