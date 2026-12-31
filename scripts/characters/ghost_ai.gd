@@ -111,6 +111,10 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var search_time_max: float = 28.0
 ## After a hunt she can't start another one from tension for this long.
 @export var hunt_cooldown: float = 25.0
+## Later chapters are harder (Hetansh, 31 Dec): with this on she comes sooner and
+## more often, runs faster and searches longer. A little on Easy, clearly more on
+## Normal, a lot on Hard. See make_tougher().
+@export var tougher: bool = false
 
 @export_group("Catch & blink")
 ## During a hunt, if she can see you this close, she vanishes and
@@ -228,6 +232,8 @@ func _ready() -> void:
 	voice.max_db = 6.0
 	voice.bus = "World"
 	add_child(voice)
+	if tougher:
+		first_wait *= GameState.by_difficulty(1.0, 1.0, 0.7, 0.4)
 	pause_left = first_wait
 	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
 		pause_left = first_wait_easy
@@ -237,6 +243,8 @@ func _ready() -> void:
 		lonely_seconds = -pause_left   # so she doesn't come to visit before that
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
+	if tougher:
+		make_tougher()
 	if indoors:
 		move_indoors()
 	if GameState.difficulty == GameState.Difficulty.EASY:
@@ -273,6 +281,18 @@ func apply_difficulty() -> void:
 		if lonely_time_easy > 0.0:
 			lonely_time = lonely_time_easy
 	first_blink_delay = GameState.by_difficulty(first_blink_delay, first_blink_delay, first_blink_delay, 3.0)
+
+
+# On top of the difficulty. The four numbers are Explore, Easy, Normal, Hard.
+# (Explore has no ghost, so its number does nothing.)
+# Your sprint is 4.5 m/s: even on Hard you can just outrun her, while your
+# stamina lasts.
+func make_tougher() -> void:
+	hunt_speed = GameState.by_difficulty(hunt_speed, 3.1, 4.0, 4.4)
+	search_time_min = GameState.by_difficulty(search_time_min, 13.0, 16.0, 18.0)
+	search_time_max = GameState.by_difficulty(search_time_max, 23.0, 32.0, 42.0)
+	hunt_cooldown = GameState.by_difficulty(hunt_cooldown, 35.0, 18.0, 10.0)
+	lonely_time = GameState.by_difficulty(lonely_time, lonely_time, 30.0, 16.0)
 
 
 func move_indoors() -> void:

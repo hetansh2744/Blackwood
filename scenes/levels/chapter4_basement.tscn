@@ -13986,8 +13986,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
 [node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("119_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55.2)
 first_wait = 35.0
-first_wait_easy = 120.0
-lonely_time_easy = 120.0
+first_wait_easy = 90.0
+lonely_time_easy = 95.0
+tougher = true
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
 
