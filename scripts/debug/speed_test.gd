@@ -93,6 +93,25 @@ func run() -> void:
 		for mirror in mirrors:
 			mirror.set_process(true)
 
+		# And without the water itself: its shader looks at the picture behind it.
+		for mirror in mirrors:
+			mirror.water.visible = false
+		lines.append(await measure("No water at all"))
+		for mirror in mirrors:
+			mirror.water.visible = true
+
+	# The same objects without any light on them: what does lighting cost?
+	screen.debug_draw = Viewport.DEBUG_DRAW_UNSHADED
+	lines.append(await measure("Flat colours, no lighting"))
+	screen.debug_draw = Viewport.DEBUG_DRAW_DISABLED
+
+	# Only what is within 3 m of you: what do all the objects cost?
+	var camera := screen.get_camera_3d()
+	var far := camera.far
+	camera.far = 3.0
+	lines.append(await measure("Only things close by"))
+	camera.far = far
+
 	var scale_now := screen.scaling_3d_scale
 	screen.scaling_3d_scale = 0.5
 	lines.append(await measure("Half size picture"))

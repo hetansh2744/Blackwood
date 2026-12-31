@@ -78,6 +78,12 @@ func _apply_quality() -> void:
 			viewport.scaling_3d_scale = 1.0
 			viewport.msaa_3d = Viewport.MSAA_2X
 			viewport.positional_shadow_atlas_size = 4096
+	# Two small savings below High that you can hardly see: the glow around
+	# lamps is blown up in a simpler way, and shadow edges take fewer samples.
+	# (31 Dec: 40 FPS on Medium in the cistern on Hetansh's laptop.)
+	RenderingServer.environment_glow_set_use_bicubic_upscale(quality >= 2)
+	RenderingServer.positional_soft_shadow_filter_set_quality(
+		RenderingServer.SHADOW_QUALITY_SOFT_LOW if quality >= 2 else RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)
 	print("Graphics quality set to ", ["Low", "Medium", "High"][quality])
 
 

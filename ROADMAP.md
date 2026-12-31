@@ -344,6 +344,8 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **5 scares, once each:** a cask rolls by itself (Wine Cellar, after the note on the boiler), rings on the water (Flooded Hall, before it drains), her reflection in the water beside the first path but nobody above it (Cistern), pews creaking closer (Chapel, after the candle list), breathing on the other side of the screen (hide in the confessional for 4 s while she isn't hunting).
 - Scripts: `rolling_cask_scare.gd`, `water_rings_scare.gd`, `reflection_scare.gd`, `creaking_pews_scare.gd`, `confession_scare.gd`; new kinds in `relic_model.gd`; `only_after` in `scare_zone.gd`. Five new guide lines (90 in all). Left out for now: the furnace door slamming open.
 
+**Speed in Chapter 4, 31 Dec:** 40 FPS on Medium by the water (Hetansh's speed test; the picture has 11 lamps with shadows and a water mirror). No single effect is to blame: mirror, glow and lamp shadows cost about 3-4 FPS each, and even a half-size picture only gives 52. Changed on Low and Medium: simpler glow scaling and fewer shadow samples (small savings). The speed test (key **B**) has three new lines (no water, no lighting, only things close by) to find the rest. Target is still 60.
+
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds (done), (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
