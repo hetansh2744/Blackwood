@@ -117,8 +117,9 @@ func someone_knocks() -> void:
 	get_tree().call_group("hud", "show_message", "%s is awake." % first_name(nearest), 3.5)
 
 
-# Explore: the arrow goes to the right graves. Easy: only to the nearest
-# grave you haven't opened, so you still have to solve the riddle.
+# Explore: the arrow goes to the right graves. Easy: the same, but only after
+# two wrong graves, so you first get to solve the riddle yourself. (An arrow to
+# a wrong grave would be a trick, not a hint.) Normal: every closed grave glints.
 func update_hints() -> void:
 	var has_read := GameState.has_read(list.note_id)
 	for i in graves.size():
@@ -126,7 +127,8 @@ func update_hints() -> void:
 		if not has_read or GameState.is_done(save_id(i)):
 			continue
 		var right := i == right_grave(0) or i == right_grave(1)
-		if right or GameState.by_difficulty(false, true, true, true):
+		var stuck := GameState.event_count("wrong_grave") >= 2
+		if (right and GameState.by_difficulty(true, stuck, true, true)) or GameState.by_difficulty(false, false, true, true):
 			graves[i].hints.append("picked:ritual_candle")
 
 
@@ -151,7 +153,7 @@ func open_grave(i: int) -> void:
 		get_tree().call_group("hud", "show_message", "A black candle, tucked into the shroud.", 3.5)
 	else:
 		WorldSound.play(graves[i], WHISPERS, 0.0)
-		get_tree().call_group("hud", "show_message", "Only %s. And now somebody knows you're here." % first_name(i), 4.0)
+		get_tree().call_group("hud", "show_message", "Only %s. The dates don't fit the list, and now somebody knows you're here." % first_name(i), 5.0)
 		GameState.report("wrong_grave")
 	update_hints()
 
@@ -168,7 +170,9 @@ func open_slab(i: int) -> Transform3D:
 
 
 func build_grave(i: int) -> void:
-	var part := PuzzlePart.make("Open the grave of " + first_name(i), Vector3(widths[i], 0.52, 0.12))
+	var part := PuzzlePart.make("Open the grave of %s\n%s to %s" % [first_name(i), PEOPLE[i][1], PEOPLE[i][2]], Vector3(widths[i], 0.52, 0.12))
+	# The dates stand under the "E" text too: up close your flashlight circle is
+	# too small to light the whole plate.
 	part.name = "Grave%d" % (i + 1)
 	part.hint_area = "The Blackwoods lie in the catacombs. Compare the dates on the brass plates with Augusta's list."
 	add_child(part)

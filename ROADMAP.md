@@ -1,15 +1,17 @@
 # ROADMAP — Blackwood Estate
 
-> **Status: Milestone 2 complete (10 Dec 2026). Working on Milestone 3: interaction system.**
+> **Status, 31 Dec 2026: Chapters 1-4 can be played to the end. Next: the plan for Chapter 5 (the attic), then building it.**
 > Engine: **Godot 4.7.2 stable** (the version on Hetansh's laptop). Language: GDScript.
 
 ## Playtime built so far
-**About 90 min of the 180 min target** (28 Dec, honest guess for a first-time player on Easy):
+**About 150 min of the 180 min target** (31 Dec, honest guess for a first-time player on Easy):
 - Chapter 1: 15-20 min (not measured with a new player since it grew)
 - Chapter 2: 22-26 min (Hetansh's estimate)
 - Chapter 3: about 52 min (Hetansh's own tests on Easy added up: 19 + 14 + 12 + 7, including the times he was caught or hunted). The 12 is the lullaby puzzle: about 7 min for the puzzle, the rest from being caught on the way to the Study
 
-Chapters 4 and 5 are not built yet.
+- Chapter 4: about 60 min (a guess). Hetansh, who knows every puzzle: 26 min on Easy (caught once), about 41 min on Normal (31 Dec, caught twice, not counting the bug at the altar). Decision: long enough, don't stretch it
+
+Chapters 5 and 6 are not built yet. No new player has tried Chapters 2-4, so these numbers still need a first-time tester.
 
 ---
 
@@ -325,6 +327,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 - **31 Dec, agent run 8 on Normal, first findings.** She came every 30 s from the very start: caught 3 times in 3 minutes. Now on Normal the first visit is after a minute (15 s more after every catch), then about every 45 s. The four low cupboards only gave their prompt if you looked down: now every hiding place in the game also gives it when you look straight ahead.
 - **31 Dec, agent run 8 on Normal, result: not finished.** First half from the start: 45 min of play, 8 catches, best try had all three wheels at 7:13. Second half, started with the three wheels in hand: 19 min, 5 catches; it solved the boiler, searched the hall, opened the chapel and read the altar list, but found no candle. Most catches: she sees you at 3 m and 1.5-2.5 s is too short for the agent, which reacts slower than a person. Changed because of it: when she's calm she walks away from you (Easy and Normal, Chapter 4), and the boiler gauges are no longer blinding white. Still open: brass plates in the catacombs are hard to read up close with the flashlight.
 - **31 Dec, caught while hidden at the open altar (Hetansh).** After the last candle she came back where she had stood, often in the chapel itself. She watched the player hide before the hunt had begun, and then went straight to the hiding place. Now she comes back in another room, and on Easy and Normal (all chapters) she only remembers your hiding place if she was already chasing you when you got in. Test: al.gd.
+- **31 Dec, graves easier to read.** Hetansh opened 5-8 wrong graves in most runs. Up close the flashlight circle misses half of the brass plate, so the dates now also stand under the "E" text. On Easy the arrow used to point at wrong graves too; now it stays away until two wrong graves, then shows the right ones.
 - **The plan for step 5b was:** the five candles, lit in the order of her five nights (clues in her notes); a wrong one blows them all out and calls her. 1: the breathing starts again behind you. 2: all crows look at you. 3: the figure's head has moved. 4: its seat is empty, small wet footprints lead to you. 5: dark, a child whispers "Mother?", one candle relights, the figure stands in front of you and its stitches tear, then she hunts. The altar opens: the seal for Chapter 5. Also: sometimes something breathes on the other side of the confessional screen.
 
 **Step 2 DONE 29 Dec, waiting for Hetansh's test (debug key 7): the ghost in the basement.** She starts far away in the catacombs, waits a minute, then visits 25 places in all eight rooms, including the feet of her own body. Every step in water (hall, puddles, cistern) can be heard about twice as far as on stone, so walk around it or crouch; this counts for puddles in the other chapters too. Hiding: an empty giant cask in the Wine Cellar (`hollow_cask.tscn`), a cupboard by the Service Stairs, the locker in the Boiler Room, the confessional, two empty burial shelves in the Catacombs where you lie among the dead (`burial_shelf.tscn`) and the keeper's locker in the Cistern. **None in the Flooded Hall.** Our tests: she reached all 25 places, and gave up after a hunt at all seven hiding spots. Her map: `tools/bake_chapter4_navmesh.gd`.
@@ -372,6 +375,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
   - **Chapter 6, The Last Night (~30-40 min, a guess):** back down through rooms you know, now changed. Bring lamp oil and dry wood to the chapel, burn Augusta's body, and keep the fire going while she attacks and calls in Edmund's voice. No weapons. Then sunrise, and a walk through a bright, quiet house you can live in.
   - **All 12 relics:** Augusta and Edmund fade away together on the lawn. **Not all 12:** a music box still plays upstairs, because Edmund is still there.
   - **Missed relics must be findable in Chapter 6** when you walk back through the house (the grounds too), or one missed relic in Chapter 1 would spoil the good ending without a fair chance.
+  - **A hint for them (Hetansh, 31 Dec; planned, not built):** in Chapter 6, before you burn the body, the game says how many relics are missing, and the journal names the room each one is in ("Something of Edmund's is still in the Boiler Room"). The exact spot you find yourself.
 - **The relic goal is told right at the start (Hetansh asked 29 Dec; Claude chose how). DONE 29 Dec:** the guide says it in his first line ("Twelve of his things are still about the place. Find them all."), but not why. The journal shows the goal and the count for this chapter, the end screen shows if you missed one, and with his voice switched off the words appear on screen.
 - **The guide voice, approved by Hetansh 27 Dec:** a calm, deep voice. He is the caretaker, who died in December 1924 (revealed in Chapter 4). He talks rarely: after chapters and puzzles, a memory of Edmund for each relic, and hints when you are stuck. "She's gone back up" only on Explore and Easy; on Hard only story lines. Subtitles and an off switch for everyone. Late in the game the thing copies his voice once. **DONE 27 Dec for Chapters 1 and 2, waiting for Hetansh's test:** British voice (his pick), 38 lines in `data/voice/guide.json`, `scripts/audio/guide_voice.gd`, new sounds with `tools/voice/make_guide_lines.py`. Every new chapter gets its own lines. **He stays a mystery until Chapter 4 (Hetansh, 27 Dec):** no name and no "caretaker" anywhere the player can see it before then; the game only calls him the guide.
 
