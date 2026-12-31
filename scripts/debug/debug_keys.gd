@@ -7,10 +7,11 @@
 #   4 = Chapter 3 with the Library already solved (you hold the Bedroom key)
 #   5 = the same, with the Bedroom and Study solved too (read the paper in the
 #       desk drawer, then turn the portraits)
-#   7 = Chapter 4 (being built)
+#   7 = Chapter 4
 #   8 = the same, but you already have the three valve wheels
 #   9 = the same, but the long hall is drained and you have the chapel key
 #   0 = the same, but you stand in the chapel with all five candles
+#   - = the same, but the altar is open: take the seal and run (key next to 0)
 #   R = pretend we found a Memory Relic
 #   K = save the game
 #   L = load the game (and reload the level, so picked-up things vanish)
@@ -28,7 +29,7 @@
 # (Godot: Project > Open User Data Folder). Send it to Claude after a run.
 extends Node
 
-# Not in GameState.CHAPTER_LEVELS yet, so Chapter 3 still ends with "To be continued".
+# If a chapter has no level yet, the jump keys go here.
 const UNFINISHED := "res://scenes/levels/chapter4_basement.tscn"
 const LOG_PATH := "user://playtest_log.txt"
 
@@ -159,6 +160,18 @@ func jump_to_ritual() -> void:
 	tree.get_first_node_in_group("player").global_position = Vector3(0.6, 0.05, -58.5)
 
 
+# Chapter 4, the altar is open: take the seal and run.
+func jump_to_escape() -> void:
+	jump_to_ritual()
+	for mark in ["tooth", "hair", "feather", "thread", "blood"]:
+		GameState.remove_item("candle_" + mark)
+	GameState.mark_done("/root/Chapter4/Ritual:placed")
+	GameState.mark_done("/root/Chapter4/Ritual")
+	GameState.report("candles_placed")
+	GameState.report("altar_open")
+	GameState.remember_chapter_start()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
@@ -190,6 +203,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_to_chapel()
 		KEY_0:
 			jump_to_ritual()
+		KEY_MINUS:                        # the key next to 0
+			jump_to_escape()
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

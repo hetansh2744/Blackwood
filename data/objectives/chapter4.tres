@@ -71,11 +71,17 @@ count = 1
 
 [sub_resource type="Resource" id="Objective_12"]
 script = ExtResource("2_objective")
-text = "Get out of here (not built yet)"
+text = "Run to the service stairs and open the gate"
+complete_on = "unlocked:StairGate"
+count = 1
+
+[sub_resource type="Resource" id="Objective_13"]
+script = ExtResource("2_objective")
+text = "Up the stairs, to the kitchen"
 complete_on = "reached:Kitchen"
 count = 1
 
 [resource]
 script = ExtResource("1_chapter")
 chapter_title = "Chapter 4: The Flooded Basement"
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7"), SubResource("Objective_8"), SubResource("Objective_9"), SubResource("Objective_10"), SubResource("Objective_11"), SubResource("Objective_12")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3"), SubResource("Objective_4"), SubResource("Objective_5"), SubResource("Objective_6"), SubResource("Objective_7"), SubResource("Objective_8"), SubResource("Objective_9"), SubResource("Objective_10"), SubResource("Objective_11"), SubResource("Objective_12"), SubResource("Objective_13")])
