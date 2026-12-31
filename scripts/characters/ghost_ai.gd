@@ -1020,6 +1020,13 @@ func go_to_next_point() -> void:
 		choices.sort_custom(func(a, b):
 			return a.global_position.distance_to(player.global_position) < b.global_position.distance_to(player.global_position))
 		choices = choices.slice(0, 3)
+	elif tougher and player != null and GameState.by_difficulty(true, true, true, false):
+		# A breather: when she's calm she wanders away from you. She comes back
+		# with her next visit, or when she hears you. (31 Dec: with the chapel
+		# still locked she only has a few rooms, and never left the playtester alone.)
+		choices.sort_custom(func(a, b):
+			return a.global_position.distance_to(player.global_position) > b.global_position.distance_to(player.global_position))
+		choices = choices.slice(0, maxi(3, choices.size() / 2))
 	var target: Node3D = choices.pick_random()
 	last_point = target
 	agent.target_position = target.global_position

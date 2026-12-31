@@ -338,7 +338,11 @@ func build_gauge(i: int) -> void:
 	add_child(gauge)
 	gauge.position = places[i] + Vector3(0, 0.66, -0.1)
 	disc(gauge, GAUGE_SIZE + 0.025, 0.09, -0.03, BRASS)
-	disc(gauge, GAUGE_SIZE, 0.01, 0.018, FACE)
+	# Yellowed with age: a white one was blinding with the flashlight on it.
+	var face := FACE.duplicate() as StandardMaterial3D
+	face.albedo_color = Color(0.36, 0.31, 0.22)
+	face.metallic_specular = 0.2
+	disc(gauge, GAUGE_SIZE, 0.01, 0.018, face)
 	var mark := StandardMaterial3D.new()  # these glow a tiny bit, to be found in the dark
 	mark.albedo_color = Color(0.05, 0.38, 0.1)
 	mark.emission_enabled = true
