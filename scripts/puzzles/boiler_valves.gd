@@ -166,7 +166,7 @@ func use(i: int) -> void:
 		put_wheel_on(i)
 		return
 	if not all_wheels_on():
-		get_tree().call_group("hud", "show_message", "It turns, but nothing happens. All three have to be open to the boiler.", 3.5)
+		get_tree().call_group("hud", "show_message", "It turns, but nothing happens. Put a wheel on all three valves first.", 3.5)
 		WorldSound.play(parts[i], SQUEAK, -6.0)
 		return
 	turn(i)

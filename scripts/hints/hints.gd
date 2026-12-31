@@ -3,6 +3,8 @@
 # difficulty chosen on New Game (see game_state.gd):
 #   Explore / Easy - an arrow at the top of the screen points the way, and
 #                    the items glint
+#                    During a hunt on Easy the arrow turns red and leads you to
+#                    the nearest hiding place instead.
 #   Normal         - the items glint, so they're easier to spot in the dark, and
 #                    after 3 minutes without progress you get a hint about WHERE
 #   Hard           - no help, unless you're stuck: after 5 minutes without
@@ -36,6 +38,7 @@ var refresh_timer: float = 0.0
 var stuck_time: float = 0.0          # Hard: seconds since the last progress
 var arrow_angle: float = 0.0         # where the arrow points (0 = straight ahead)
 var arrow_distance: float = -1.0     # metres to the nearest target, -1 = none
+var hide_here: Node3D = null         # the nearest hiding place, during a hunt on Easy
 
 
 func _ready() -> void:
@@ -62,6 +65,7 @@ func _process(delta: float) -> void:
 	if refresh_timer <= 0.0:
 		refresh_timer = 0.5     # twice a second is plenty
 		find_targets()
+		hide_here = nearest_hiding_place()
 	update_arrow()
 	if not targets.is_empty():
 		stuck_time += delta
@@ -115,6 +119,35 @@ func set_glint(thing: Node3D, on: bool) -> void:
 		glint.visible = on
 
 
+# Easy only: while she hunts you, where can you hide?
+func nearest_hiding_place() -> Node3D:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	var ghost := get_tree().get_first_node_in_group("ghost") as GhostAI
+	if player == null or ghost == null or GameState.difficulty != GameState.Difficulty.EASY:
+		return null
+	if player.is_hidden or player.is_caught or ghost.get_mood() != GhostAI.Mood.HUNTING:
+		return null
+	var best: Node3D = null
+	var best_metres := 40.0              # farther than this is no use
+	for thing in get_tree().get_nodes_in_group("interactable"):
+		# Every hiding place has a HidePoint: that's where your eyes go.
+		if not thing.enabled or not thing.has_node("HidePoint") or not is_shown(thing):
+			continue
+		var route := find_route(player.global_position, thing.exit_point.global_position)
+		if route.size() == 2 and not same_room(route[0], route[1]):
+			continue                     # behind a locked door
+		var metres := length_of(route)
+		if metres < best_metres:
+			best = thing
+			best_metres = metres
+	return best
+
+
+func same_room(a: Vector3, b: Vector3) -> bool:
+	var house := get_tree().get_first_node_in_group("route_finder")
+	return house == null or house.room_at(a + Vector3.UP) == house.room_at(b + Vector3.UP)
+
+
 func nearest_target(only_with_area: bool = false) -> Node3D:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player == null:
@@ -153,11 +186,13 @@ func update_arrow() -> void:
 	arrow_distance = -1.0
 	if not use_arrow():
 		return
-	var target := nearest_target()
+	var hiding := hide_here != null and is_instance_valid(hide_here)
+	var target := hide_here if hiding else nearest_target()
 	var camera := get_viewport().get_camera_3d()
 	if target == null or camera == null:
 		return
-	var points := find_route(camera.global_position, target.global_position)
+	var goal: Vector3 = target.exit_point.global_position + Vector3.UP if hiding else target.global_position
+	var points := find_route(camera.global_position, goal)
 	if points.size() == 2:                # in this same room
 		points = around_corners(points, target)
 	# Already standing in the next doorway? Then look past it to the one after.
@@ -201,17 +236,18 @@ func around_corners(points: PackedVector3Array, target: Node3D) -> PackedVector3
 
 # _draw() is where a Control draws simple shapes itself.
 func _draw() -> void:
-	if arrow_distance < arrow_hide_distance:
+	var hiding := hide_here != null
+	if arrow_distance < (0.0 if hiding else arrow_hide_distance):
 		return
 	var centre := Vector2(size.x / 2.0, 70.0)
-	var colour := Color(0.92, 0.88, 0.78, 0.55)
+	var colour := Color(1.0, 0.3, 0.22, 0.95) if hiding else Color(0.92, 0.88, 0.78, 0.55)
 	# A chevron pointing up, turned by arrow_angle (up = straight ahead).
 	var points := PackedVector2Array([Vector2(0, -14), Vector2(11, 9), Vector2(0, 3), Vector2(-11, 9)])
 	for i in points.size():
 		points[i] = centre + points[i].rotated(arrow_angle)
 	draw_colored_polygon(points, colour)
 	var font := get_theme_default_font()
-	var text := "%d m" % roundi(arrow_distance)
+	var text := ("HIDE   %d m" if hiding else "%d m") % roundi(arrow_distance)
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, 14).x
 	draw_string(font, centre + Vector2(-width / 2.0, 34), text, HORIZONTAL_ALIGNMENT_CENTER, -1, 14, colour)
 

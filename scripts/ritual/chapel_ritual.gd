@@ -131,6 +131,7 @@ func update_hints() -> void:
 	var place: Array[String] = ["candles_placed"]
 	var light: Array[String] = ["altar_open"]
 	whole_altar.hints = place if candles_in_pocket() == 5 else none
+	whole_altar.prompt_text = "Put the black candles on the altar" if candles_in_pocket() > 0 else "Look at the five empty places"
 	# First read the book. After that the arrow shows the right candle on
 	# Explore, and just the altar on Easy.
 	var has_read := GameState.has_read(book.note_id)

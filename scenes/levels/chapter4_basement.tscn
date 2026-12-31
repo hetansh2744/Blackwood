@@ -2566,7 +2566,7 @@ mesh = SubResource("M_1p6_0p1_2p8")
 
 [node name="StairEnd" type="MeshInstance3D" parent="House/WineCellar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 2.75)
-material_override = ExtResource("15_soot")
+material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_1p5_3p4_0p1")
 
 [node name="CaskBeam" type="MeshInstance3D" parent="House/WineCellar"]
@@ -4680,6 +4680,7 @@ mesh = SubResource("M_0p34_0p26_1p54")
 
 [node name="BoilerDoor" parent="Doors" instance=ExtResource("21_house_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.005, -26.49)
+open_angle = 150.0
 
 [node name="Furnace" type="MeshInstance3D" parent="House/BoilerRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 1.05, -27)
@@ -5309,6 +5310,19 @@ mesh = SubResource("M_1_2p6_0p08")
 [node name="BoilerLocker" parent="House/BoilerRoom" instance=ExtResource("47_tool_locker")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.9, 0, -29.3)
 hide_prompt = "Hide in the metal locker"
+
+[node name="LockerGlow" type="OmniLight3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2, -29.3)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.4
+omni_range = 3
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
 
 [node name="Workbench" type="MeshInstance3D" parent="House/BoilerRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.85, -22.45)
@@ -13447,6 +13461,23 @@ mesh = SubResource("C_0p016_0p016_0p1_8")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 26.55, 0, -69.25)
 hide_prompt = "Hide in the keeper's locker"
 
+[node name="CisternLocker" parent="House/Cistern" instance=ExtResource("47_tool_locker")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.55, 0, -65.3)
+hide_prompt = "Hide in the metal locker"
+
+[node name="LockerGlow" type="OmniLight3D" parent="House/Cistern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 1.9, -65.3)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.35
+omni_range = 3
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
 [node name="HookPlate" type="MeshInstance3D" parent="House/Cistern"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.675, 1.37, -62)
 material_override = ExtResource("14_black_iron")
@@ -13854,6 +13885,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55.2)
 first_wait = 35.0
 first_wait_easy = 120.0
+lonely_time_easy = 120.0
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
 

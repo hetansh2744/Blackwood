@@ -68,7 +68,9 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var min_pause: float = 3.0           # seconds she stands still at a point
 @export var max_pause: float = 8.0
 @export var first_wait: float = 2.0          # seconds before she starts wandering at all
-@export var first_wait_easy: float = 0.0     # the same on Easy (0 = no difference)
+## The same on Easy (0 = no difference). Until it's over she doesn't drift over
+## to you either. She can still hear a loud noise.
+@export var first_wait_easy: float = 0.0
 @export var investigate_speed: float = 1.7    # a bit faster when she's curious
 @export var stare_time: float = 0.6           # seconds she stares before coming for you
 @export var look_around_time: float = 6.0     # seconds she searches where the sound was
@@ -146,6 +148,8 @@ enum Mood { DORMANT, STALKING, HUNTING }
 # doesn't know exactly where you are: she still has to see or hear you.
 ## Seconds without her near you before she drifts over (Normal).
 @export var lonely_time: float = 50.0
+## The same on Easy, in seconds (0 = 1.3 times the normal one).
+@export var lonely_time_easy: float = 0.0
 ## "Near you" means closer than this (metres).
 @export var near_distance: float = 18.0
 ## She heads for a spot about this far from you.
@@ -225,6 +229,7 @@ func _ready() -> void:
 	pause_left = first_wait
 	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
 		pause_left = first_wait_easy
+		lonely_seconds = -first_wait_easy   # so she doesn't come to visit before that
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
 	if indoors:
@@ -253,6 +258,10 @@ func apply_difficulty() -> void:
 	search_time_max = GameState.by_difficulty(search_time_max, 20.0, search_time_max, 35.0)
 	blink_chance *= GameState.by_difficulty(1.0, 0.5, 1.0, 1.5)
 	lonely_time *= GameState.by_difficulty(1.0, 1.3, 1.0, 0.7)
+	if GameState.difficulty == GameState.Difficulty.EASY:
+		hunt_cooldown *= 1.8                  # more rest after a hunt
+		if lonely_time_easy > 0.0:
+			lonely_time = lonely_time_easy
 	first_blink_delay = GameState.by_difficulty(first_blink_delay, first_blink_delay, first_blink_delay, 3.0)
 
 
@@ -863,7 +872,7 @@ func update_loneliness(delta: float) -> void:
 	if player == null:
 		return
 	if state == State.LURK or global_position.distance_to(player.global_position) < near_distance:
-		lonely_seconds = 0.0
+		lonely_seconds = minf(lonely_seconds, 0.0)
 		return
 	lonely_seconds += delta
 	var wandering := state == State.IDLE or state == State.WALK

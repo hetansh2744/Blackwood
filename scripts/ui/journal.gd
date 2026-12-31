@@ -37,6 +37,22 @@ func _ready() -> void:
 	note_list.item_selected.connect(_on_note_selected)
 
 
+# Left / Right turn the pages. This is in _input() and not below, because the
+# tabs are buttons: they would take the arrow keys first, only to move the
+# little frame from one tab to the next.
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		return
+	var step := 0
+	if event.is_action_pressed("ui_right"):
+		step = 1
+	elif event.is_action_pressed("ui_left"):
+		step = -1
+	if step != 0:
+		show_page((page + step + tabs.size()) % tabs.size())
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("journal"):
 		if is_open:
@@ -46,12 +62,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif is_open and event.is_action_pressed("pause"):
 		close()   # Esc closes the journal instead of opening the pause menu
-		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_right"):
-		show_page((page + 1) % tabs.size())
-		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_left"):
-		show_page((page + tabs.size() - 1) % tabs.size())
 		get_viewport().set_input_as_handled()
 
 
