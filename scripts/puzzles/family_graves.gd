@@ -12,6 +12,7 @@ const WHISPERS := preload("res://assets/audio/sfx/scares/whispers.ogg")
 const STONE := preload("res://assets/materials/world/castle_stone.tres")
 const BRASS := preload("res://assets/materials/interior/brass_old.tres")
 const LINEN := preload("res://assets/materials/interior/old_linen.tres")
+const CORD := preload("res://assets/materials/interior/leather.tres")
 
 # Name, born, died. Careful when you change a date: every riddle must fit
 # exactly ONE of them.
@@ -148,16 +149,28 @@ func build_grave(i: int) -> void:
 	part.used.connect(open_grave.bind(i))
 	graves.append(part)
 	# What lies behind it: somebody wrapped in linen, a long time ago.
-	# (Long round shapes that overlap: head, shoulders, belly, legs, feet.)
-	for piece: Array in [[-0.62, 0.2, 0.24], [-0.38, 0.34, 0.4], [-0.1, 0.5, 0.36], [0.22, 0.52, 0.3], [0.55, 0.3, 0.22]]:
-		var ball := SphereMesh.new()
-		ball.radius = 0.5
-		ball.height = 1.0
-		ball.radial_segments = 16
-		ball.rings = 8
-		if absf(piece[0]) < widths[i] / 2.0 - 0.04:
-			var lump := DiaryBook.add(part, ball, Vector3(piece[0], -0.255 + piece[2] * 0.36, -0.36), LINEN)
-			lump.scale = Vector3(piece[1], piece[2] * 0.75, piece[2])
+	# One long body, a head at the left end, and cords around it.
+	var long := widths[i] - 0.16
+	var shroud := CapsuleMesh.new()           # a capsule = a tube with round ends
+	shroud.radius = 0.15
+	shroud.height = long - 0.2
+	shroud.radial_segments = 18
+	var trunk := DiaryBook.add(part, shroud, Vector3(0.1, -0.15, -0.36), LINEN)
+	trunk.rotation.z = PI / 2
+	trunk.scale = Vector3(0.75, 1, 1.15)
+	var skull := SphereMesh.new()
+	skull.radius = 0.105
+	skull.height = 0.23
+	DiaryBook.add(part, skull, Vector3(-long / 2.0 + 0.1, -0.15, -0.36), LINEN).rotation.z = PI / 2
+	for k in 4:
+		var cord := TorusMesh.new()
+		cord.inner_radius = 0.145
+		cord.outer_radius = 0.16
+		cord.rings = 20
+		cord.ring_segments = 5
+		var tie := DiaryBook.add(part, cord, Vector3(-long * 0.2 + long * 0.19 * k, -0.15, -0.36), CORD)
+		tie.rotation.z = PI / 2
+		tie.scale = Vector3(0.75, 1, 1.15)
 	var slab := Node3D.new()
 	add_child(slab)
 	slab.global_transform = places[i].global_transform * (open_slab(i) if GameState.is_done(save_id(i)) else Transform3D(Basis(), Vector3(0, 1.3, 0.03)))

@@ -190,8 +190,8 @@ func turn(i: int) -> void:
 	var watch := get_tree().get_first_node_in_group("task_timer")
 	if watch != null and not watch.is_running():
 		watch.start_task("Set the boiler", time_limit)
-		get_tree().call_group("hud", "show_message", "The boiler wakes up. All three needles into the green, before it bursts." if in_a_circle \
-				else "The boiler wakes up. Start on the left: turn until its needle is in the green.", 5.0)
+		get_tree().call_group("hud", "show_message", "The boiler wakes up. All three needles into the green! When the watch runs out, steam bursts out and she comes." if in_a_circle \
+				else "The boiler wakes up. When the watch runs out, steam bursts out and she comes. Start on the left: turn until the needle is in the green.", 6.5)
 	var before := first_wrong()
 	valve[i] = (valve[i] + 1) % POSITIONS
 	WorldSound.play(parts[i], SQUEAK, 0.0, 0.85 + valve[i] * 0.07)

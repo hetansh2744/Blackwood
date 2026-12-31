@@ -158,6 +158,8 @@ func update_arrow() -> void:
 	if target == null or camera == null:
 		return
 	var points := find_route(camera.global_position, target.global_position)
+	if points.size() == 2:                # in this same room
+		points = around_corners(points, target)
 	# Already standing in the next doorway? Then look past it to the one after.
 	var next := 1
 	if points.size() > 2 and Vector2(points[1].x - points[0].x, points[1].z - points[0].z).length() < 0.8:
@@ -171,6 +173,30 @@ func update_arrow() -> void:
 		return
 	arrow_angle = flat_forward.angle_to(flat_to)
 	arrow_distance = length_of(points)
+
+
+# In the same room, but with a wall in between (the alleys of the catacombs)?
+# Then use the ghost's walkable map to find the way around it. Without this the
+# arrow would point straight at the bare wall.
+func around_corners(points: PackedVector3Array, target: Node3D) -> PackedVector3Array:
+	var world := get_viewport().get_camera_3d().get_world_3d()
+	var query := PhysicsRayQueryParameters3D.create(points[0], points[1], 1)
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null:
+		query.exclude = [player.get_rid()]
+	var hit := world.direct_space_state.intersect_ray(query)
+	# Nothing in the way, or only the thing itself (or its own edge)?
+	if hit.is_empty() or hit.collider == target or hit.position.distance_to(points[1]) < 0.6:
+		return points
+	var path := NavigationServer3D.map_get_path(world.navigation_map, points[0] - Vector3(0, 1.5, 0), points[1], true)
+	if path.size() < 2 or Vector2(path[-1].x - points[1].x, path[-1].z - points[1].z).length() > 1.8:
+		return points                     # she can't get there either: point straight at it
+	path[0] = points[0]
+	path.append(points[1])
+	# Corners you are already standing on don't count.
+	while path.size() > 2 and Vector2(path[1].x - path[0].x, path[1].z - path[0].z).length() < 0.7:
+		path.remove_at(1)
+	return path
 
 
 # _draw() is where a Control draws simple shapes itself.
