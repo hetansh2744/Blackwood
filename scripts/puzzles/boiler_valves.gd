@@ -174,7 +174,7 @@ func use(i: int) -> void:
 
 func put_wheel_on(i: int) -> void:
 	if not GameState.has_item(wheel_id(i)):
-		get_tree().call_group("hud", "show_message", "The wheel is gone. The plate on this pipe has %d notches." % fits[i], 4.0)
+		get_tree().call_group("hud", "show_message", what_is_missing(i), 5.5)
 		return
 	has_wheel[i] = true
 	GameState.remove_item(wheel_id(i))
@@ -183,6 +183,23 @@ func put_wheel_on(i: int) -> void:
 	get_tree().call_group("ghost", "hear_noise", parts[i].global_position, turn_noise)
 	GameState.report("wheel_placed")
 	update_parts()
+
+
+# Each wheel fits only one pipe. (31 Dec: the old text, "The wheel is gone",
+# sounded as if the wheel you were carrying had disappeared.)
+func what_is_missing(i: int) -> String:
+	var others: Array[int] = []         # pipes that do fit a wheel you carry
+	for k in 3:
+		if not has_wheel[k] and GameState.has_item(wheel_id(k)):
+			others.append(k)
+	if others.is_empty():
+		return "This pipe needs a wheel with %d spokes. You don't have it yet." % fits[i]
+	var text := "Your wheel has %d spokes. This pipe needs one with %d." % [fits[others[0]], fits[i]]
+	if others.size() > 1:
+		text = "None of your wheels fits here. This pipe needs one with %d spokes." % fits[i]
+	if not in_a_circle:                 # not on Hard
+		text += " Try the %s pipe." % NAMES[others[0]]
+	return text
 
 
 func turn(i: int) -> void:

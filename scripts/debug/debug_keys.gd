@@ -45,7 +45,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var ghost := get_tree().get_first_node_in_group("ghost")
 	if ghost != null:
-		ghost.hunt_started.connect(log_line.bind("HUNT started"))
+		ghost.hunt_started.connect(func(): log_line("HUNT started: %s" % ghost.hunt_reason))
 		ghost.lurk_started.connect(log_line.bind("ghost appeared behind you"))
 		ghost.visit_started.connect(log_line.bind("ghost drifts over to you"))
 

@@ -106,7 +106,8 @@ func _physics_process(delta: float) -> void:
 	if sanity <= 0.0 and not player.is_hidden and fear_cooldown_left <= 0.0:
 		# She feels your fear... and comes for you. (Never while you're
 		# hidden: hiding is how you escape a hunt, as the design doc says.)
-		get_tree().call_group("ghost", "start_hunt")
+		# (On Easy and Normal she only comes to look: see feel_fear().)
+		get_tree().call_group("ghost", "feel_fear")
 		sanity = after_fear_sanity
 		fear_cooldown_left = fear_cooldown
 	sanity_changed.emit(sanity, max_sanity)

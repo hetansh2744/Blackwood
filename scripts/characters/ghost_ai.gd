@@ -222,6 +222,7 @@ var blink_to_kill: bool = false   # true = this blink ends in your face
 var lurk_wait_left: float = 60.0  # countdown to her next "behind you"
 var lurk_return_position: Vector3 = Vector3.ZERO
 var lurk_seen_time: float = 0.0
+var hunt_reason: String = ""      # why the last hunt began (for the test log)
 var lonely_seconds: float = 0.0   # how long since she was last near you
 var opened_doors: Array[Node3D] = []   # doors she opened and still has to close
 
@@ -308,6 +309,10 @@ func make_tougher() -> void:
 	# Hetansh at cask 7, halfway down the Wine Cellar.
 	indoor_max_sight = GameState.by_difficulty(7.0, 7.0, 7.0, 11.0)
 	indoor_max_sight_dark = GameState.by_difficulty(4.0, 4.0, 4.0, 6.5)
+	# She grabs you from this close at the end of a hunt (it was 5.4 m on
+	# Normal and felt like being caught from across the room).
+	# Divided by indoor_scale, because move_indoors() multiplies by it.
+	kill_range = GameState.by_difficulty(3.0, 3.0, 3.2, 5.0) / indoor_scale
 
 
 func move_indoors() -> void:
@@ -491,7 +496,22 @@ func update_tension(delta: float) -> void:
 	tension = clampf(tension, 0.0, 100.0)
 	# Full tension: the hunt is on (unless one just ended).
 	if tension >= 100.0 and sight_starts_hunt and cooldown_left <= 0.0 and get_mood() != Mood.HUNTING:
-		start_hunt()
+		start_hunt("she saw you" if senses.time_since_seen < 1.0 else "noise")
+
+
+## Your sanity ran out. On Hard that starts a hunt at once. On Easy and Normal
+## she only comes over to where you are: she still has to SEE you. (31 Dec:
+## Hetansh was hunted by the casks while she was rooms away.)
+func feel_fear() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null or is_switched_off() or get_mood() == Mood.HUNTING or state == State.LURK:
+		return
+	if GameState.by_difficulty(false, false, false, true):
+		start_hunt("your fear")
+		return
+	tension = maxf(tension, 85.0)
+	target_position = player.global_position
+	investigate(target_position)
 
 
 # --- Hunting ---
@@ -499,12 +519,14 @@ func update_tension(delta: float) -> void:
 ## Start a hunt: she screams, then runs at where she thinks you are.
 ## Called when tension maxes out, by the debug key H, and (Milestone 5) when
 ## a timed task runs out of time.
-func start_hunt() -> void:
+## "why" is only for the test log (user://playtest_log.txt).
+func start_hunt(why: String = "event") -> void:
 	if is_switched_off() or get_mood() == Mood.HUNTING:
 		return
 	tension = 100.0
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player != null:
+		hunt_reason = "%s, from %.1f m away" % [why, global_position.distance_to(player.global_position)]
 		# She always knows ROUGHLY where you are when a hunt starts. If you're
 		# hidden (and she didn't see you get in), only roughly: she heads for
 		# a spot a few metres off and has to search.
