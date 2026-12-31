@@ -44,14 +44,14 @@
 [ext_resource type="Material" path="res://assets/materials/interior/bottle_glass.tres" id="42_bottle_glass"]
 [ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="43_vintage_oil_"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_lantern_01/wooden_lantern_01.gltf" id="44_wooden_lante"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01/wooden_crate_01.gltf" id="45_wooden_crate"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/sacking_alcove.tscn" id="46_sacking_alco"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/tool_locker.tscn" id="47_tool_locker"]
-[ext_resource type="PackedScene" path="res://assets/models/bench_vice_01/bench_vice_01.gltf" id="48_bench_vice_0"]
-[ext_resource type="PackedScene" path="res://assets/models/oil_tin/oil_tin.gltf" id="49_oil_tin"]
-[ext_resource type="PackedScene" path="res://assets/models/can_rusted/can_rusted.gltf" id="50_can_rusted"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="51_wooden_bucke"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="52_low_cupboard"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/low_cupboard.tscn" id="45_low_cupboard"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01/wooden_crate_01.gltf" id="46_wooden_crate"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/sacking_alcove.tscn" id="47_sacking_alco"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/tool_locker.tscn" id="48_tool_locker"]
+[ext_resource type="PackedScene" path="res://assets/models/bench_vice_01/bench_vice_01.gltf" id="49_bench_vice_0"]
+[ext_resource type="PackedScene" path="res://assets/models/oil_tin/oil_tin.gltf" id="50_oil_tin"]
+[ext_resource type="PackedScene" path="res://assets/models/can_rusted/can_rusted.gltf" id="51_can_rusted"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="52_wooden_bucke"]
 [ext_resource type="Script" path="res://scripts/environment/water_mirror.gd" id="53_water_mirror"]
 [ext_resource type="Material" path="res://assets/materials/ritual/ritual_circle.tres" id="54_ritual_circl"]
 [ext_resource type="Material" path="res://assets/materials/ritual/wall_words_1.tres" id="55_wall_words_1"]
@@ -93,47 +93,48 @@
 [ext_resource type="PackedScene" path="res://assets/models/gothic_statue/gothic_statue.gltf" id="91_gothic_statu"]
 [ext_resource type="ArrayMesh" path="res://assets/models/ritual/wax_pool.res" id="92_wax_pool"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/confessional.tscn" id="93_confessional"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/burial_shelf.tscn" id="94_burial_shelf"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="95_note"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/valve_wheel.tscn" id="96_valve_wheel"]
-[ext_resource type="Script" path="res://scripts/interactables/tool_pickup.gd" id="97_tool_pickup"]
-[ext_resource type="Script" path="res://scripts/puzzles/cask_puzzle.gd" id="98_cask_puzzle"]
-[ext_resource type="Script" path="res://scripts/puzzles/coal_heap.gd" id="99_coal_heap"]
-[ext_resource type="Script" path="res://scripts/puzzles/dumbwaiter.gd" id="100_dumbwaiter"]
-[ext_resource type="Script" path="res://scripts/puzzles/boiler_valves.gd" id="101_boiler_valve"]
-[ext_resource type="Script" path="res://scripts/environment/hanging_coat.gd" id="102_hanging_coat"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="103_item_pickup"]
-[ext_resource type="Script" path="res://scripts/environment/hall_flood.gd" id="104_hall_flood"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="105_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="106_echo_room"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="107_drip_1"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="108_drip_2"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="109_drip_3"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="110_drip_4"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="111_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="112_house_creak_"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="113_night_ambien"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="114_dripping_loo"]
-[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="115_chapel_hush"]
-[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter4_navmesh.res" id="116_chapter4_nav"]
-[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="117_nav_region"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="118_ghost_ai"]
-[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="119_door_link"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/ritual_candle.tscn" id="120_ritual_candl"]
-[ext_resource type="Script" path="res://scripts/puzzles/cistern_water.gd" id="121_cistern_wate"]
-[ext_resource type="Script" path="res://scripts/puzzles/family_graves.gd" id="122_family_grave"]
-[ext_resource type="PackedScene" path="res://scenes/ritual/altar_seal.tscn" id="123_altar_seal"]
-[ext_resource type="Script" path="res://scripts/ritual/chapel_ritual.gd" id="124_chapel_ritua"]
-[ext_resource type="Script" path="res://scripts/puzzles/way_out.gd" id="125_way_out"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="126_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="127_chapter4"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="128_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="129_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="130_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="131_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="132_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="133_hud"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="134_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hiding_curtain.tscn" id="94_hiding_curta"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/burial_shelf.tscn" id="95_burial_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note.tscn" id="96_note"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/valve_wheel.tscn" id="97_valve_wheel"]
+[ext_resource type="Script" path="res://scripts/interactables/tool_pickup.gd" id="98_tool_pickup"]
+[ext_resource type="Script" path="res://scripts/puzzles/cask_puzzle.gd" id="99_cask_puzzle"]
+[ext_resource type="Script" path="res://scripts/puzzles/coal_heap.gd" id="100_coal_heap"]
+[ext_resource type="Script" path="res://scripts/puzzles/dumbwaiter.gd" id="101_dumbwaiter"]
+[ext_resource type="Script" path="res://scripts/puzzles/boiler_valves.gd" id="102_boiler_valve"]
+[ext_resource type="Script" path="res://scripts/environment/hanging_coat.gd" id="103_hanging_coat"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="104_item_pickup"]
+[ext_resource type="Script" path="res://scripts/environment/hall_flood.gd" id="105_hall_flood"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="106_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="107_echo_room"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_1.ogg" id="108_drip_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_2.ogg" id="109_drip_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_3.ogg" id="110_drip_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/drip_4.ogg" id="111_drip_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="112_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="113_house_creak_"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="114_night_ambien"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/cellar/dripping_loop.ogg" id="115_dripping_loo"]
+[ext_resource type="Script" path="res://scripts/ritual/chapel_hush.gd" id="116_chapel_hush"]
+[ext_resource type="NavigationMesh" path="res://assets/navigation/chapter4_navmesh.res" id="117_chapter4_nav"]
+[ext_resource type="Script" path="res://scripts/environment/nav_region.gd" id="118_nav_region"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghost_ai.tscn" id="119_ghost_ai"]
+[ext_resource type="Script" path="res://scripts/environment/door_link.gd" id="120_door_link"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/ritual_candle.tscn" id="121_ritual_candl"]
+[ext_resource type="Script" path="res://scripts/puzzles/cistern_water.gd" id="122_cistern_wate"]
+[ext_resource type="Script" path="res://scripts/puzzles/family_graves.gd" id="123_family_grave"]
+[ext_resource type="PackedScene" path="res://scenes/ritual/altar_seal.tscn" id="124_altar_seal"]
+[ext_resource type="Script" path="res://scripts/ritual/chapel_ritual.gd" id="125_chapel_ritua"]
+[ext_resource type="Script" path="res://scripts/puzzles/way_out.gd" id="126_way_out"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="127_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="128_chapter4"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="129_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="130_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="131_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="132_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="133_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="134_hud"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="135_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_10_0p3_20"]
 size = Vector3(10, 0.3, 20)
@@ -1408,9 +1409,6 @@ size = Vector2(6.4, 6.4)
 [sub_resource type="QuadMesh" id="Q_1p9_2p1"]
 size = Vector2(1.9, 2.1)
 
-[sub_resource type="BoxShape3D" id="S_0p5_0p34_1p75"]
-size = Vector3(0.5, 0.34, 1.75)
-
 [sub_resource type="SphereMesh" id="FlameMesh"]
 radius = 0.0085
 height = 0.017
@@ -2178,7 +2176,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch4")
-script = ExtResource("134_world_qualit")
+script = ExtResource("135_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -4125,14 +4123,35 @@ tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
 
-[node name="wooden_crate_01" parent="House/WineCellar" instance=ExtResource("45_wooden_crate")]
+[node name="WineCupboard" parent="House/WineCellar" instance=ExtResource("45_low_cupboard")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.9, 0, -0.46)
+hide_prompt = "Hide in the wine cupboard"
+
+[node name="WineCupboard2" parent="House/WineCellar" instance=ExtResource("45_low_cupboard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -19.54)
+hide_prompt = "Hide in the wine cupboard"
+
+[node name="CupboardGlow" type="OmniLight3D" parent="House/WineCellar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.6, -18.6)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.3
+omni_range = 2.6
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="wooden_crate_01" parent="House/WineCellar" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.76427, 0, 0.23642, 0, 0.8, 0, -0.23642, 0, 0.76427, -4.2, 0, -1.2)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/WineCellar/Solid"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, -4.198, 0.1336, -1.1935)
 shape = SubResource("S_0p6608_0p28_0p3272")
 
-[node name="wooden_crate_012" parent="House/WineCellar" instance=ExtResource("45_wooden_crate")]
+[node name="wooden_crate_012" parent="House/WineCellar" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.37821, 0, 0.58903, 0, 0.7, 0, -0.58903, 0, 0.37821, -4.3, 0, -2.2)
 
 [node name="wooden_crate_012" type="CollisionShape3D" parent="House/WineCellar/Solid"]
@@ -4578,7 +4597,7 @@ mesh = SubResource("C_0p05075_0p05075_0p056_10")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.05, -25.3)
 shape = SubResource("S_0p06_2p1_1p12")
 
-[node name="SackingAlcove" parent="House/BrickCorridor" instance=ExtResource("46_sacking_alco")]
+[node name="SackingAlcove" parent="House/BrickCorridor" instance=ExtResource("47_sacking_alco")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.4, 0, -25.3)
 
 [node name="BoilerRoom" type="Node3D" parent="House"]
@@ -5307,7 +5326,7 @@ transform = Transform3D(1, 0, 0, 0, 0.98384, -0.17903, 0, 0.17903, 0.98384, 10.5
 material_override = ExtResource("19_old_wood")
 mesh = SubResource("M_1_2p6_0p08")
 
-[node name="BoilerLocker" parent="House/BoilerRoom" instance=ExtResource("47_tool_locker")]
+[node name="BoilerLocker" parent="House/BoilerRoom" instance=ExtResource("48_tool_locker")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.9, 0, -29.3)
 hide_prompt = "Hide in the metal locker"
 
@@ -5316,6 +5335,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2, -29.3)
 light_color = Color(1, 0.55, 0.25, 1)
 light_energy = 0.4
 omni_range = 3
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="BoilerCupboard" parent="House/BoilerRoom" instance=ExtResource("45_low_cupboard")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.85, 0, -29)
+
+[node name="CupboardGlow" type="OmniLight3D" parent="House/BoilerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.7, -29)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.35
+omni_range = 2.8
 shadow_enabled = false
 distance_fade_enabled = true
 distance_fade_begin = 22.0
@@ -5347,23 +5382,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.42, -22.45)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p1_0p84_0p55")
 
-[node name="bench_vice_01" parent="House/BoilerRoom" instance=ExtResource("48_bench_vice_0")]
+[node name="bench_vice_01" parent="House/BoilerRoom" instance=ExtResource("49_bench_vice_0")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.3, 0.89, -22.5)
 
-[node name="oil_tin" parent="House/BoilerRoom" instance=ExtResource("49_oil_tin")]
+[node name="oil_tin" parent="House/BoilerRoom" instance=ExtResource("50_oil_tin")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 3, 0.89, -22.4)
 
-[node name="can_rusted" parent="House/BoilerRoom" instance=ExtResource("50_can_rusted")]
+[node name="can_rusted" parent="House/BoilerRoom" instance=ExtResource("51_can_rusted")]
 transform = Transform3D(0.5403, 0, 0.84147, 0, 1, 0, -0.84147, 0, 0.5403, 3.3, 0.89, -22.35)
 
-[node name="wooden_bucket_01" parent="House/BoilerRoom" instance=ExtResource("51_wooden_bucke")]
+[node name="wooden_bucket_01" parent="House/BoilerRoom" instance=ExtResource("52_wooden_bucke")]
 transform = Transform3D(0.8598, 0, 0.26597, 0, 0.9, 0, -0.26597, 0, 0.8598, 5.6, 0, -22.6)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 5.5998, 0.2475, -22.599)
 shape = SubResource("S_0p3303_0p495_0p3078")
 
-[node name="wooden_bucket_012" parent="House/BoilerRoom" instance=ExtResource("51_wooden_bucke")]
+[node name="wooden_bucket_012" parent="House/BoilerRoom" instance=ExtResource("52_wooden_bucke")]
 transform = Transform3D(0.214, 0, 0.77085, 0, 0.8, 0, -0.77085, 0, 0.214, 11.4, 0, -26)
 
 [node name="wooden_bucket_012" type="CollisionShape3D" parent="House/BoilerRoom/Solid"]
@@ -5839,35 +5874,35 @@ shape = SubResource("S_0p5_1p7_0p86")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33, 1.25, -28.6)
 shape = SubResource("S_0p1_0p9_0p86")
 
-[node name="wooden_crate_01" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
+[node name="wooden_crate_01" parent="House/ServiceStairs" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -4.4, 0, -27.7)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -4.3985, 0.1503, -27.693)
 shape = SubResource("S_0p7434_0p315_0p3681")
 
-[node name="wooden_crate_012" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
+[node name="wooden_crate_012" parent="House/ServiceStairs" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.43513, 0, 0.54833, 0, 0.7, 0, -0.54833, 0, 0.43513, -3.5, 0, -27.6)
 
 [node name="wooden_crate_012" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.62161, 0, 0.78333, 0, 1, 0, -0.78333, 0, 0.62161, -3.4953, 0.1169, -27.596)
 shape = SubResource("S_0p5782_0p245_0p2863")
 
-[node name="wooden_crate_013" parent="House/ServiceStairs" instance=ExtResource("45_wooden_crate")]
+[node name="wooden_crate_013" parent="House/ServiceStairs" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.57043, 0, 0.31163, 0, 0.65, 0, -0.31163, 0, 0.57043, -4.3, 0.62, -27.75)
 
 [node name="wooden_crate_013" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -4.2974, 0.72855, -27.745)
 shape = SubResource("S_0p5369_0p2275_0p26585")
 
-[node name="wooden_bucket_01" parent="House/ServiceStairs" instance=ExtResource("51_wooden_bucke")]
+[node name="wooden_bucket_01" parent="House/ServiceStairs" instance=ExtResource("52_wooden_bucke")]
 transform = Transform3D(0.88206, 0, 0.1788, 0, 0.9, 0, -0.1788, 0, 0.88206, -5, 0, -27.5)
 
 [node name="wooden_bucket_01" type="CollisionShape3D" parent="House/ServiceStairs/Solid"]
 transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, -5.0003, 0.2475, -27.499)
 shape = SubResource("S_0p3303_0p495_0p3078")
 
-[node name="StairCupboard" parent="House/ServiceStairs" instance=ExtResource("52_low_cupboard")]
+[node name="StairCupboard" parent="House/ServiceStairs" instance=ExtResource("45_low_cupboard")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.98, 0, -30.5)
 
 [node name="HookPlate" type="MeshInstance3D" parent="House/ServiceStairs"]
@@ -6369,7 +6404,7 @@ material_override = ExtResource("19_old_wood")
 mesh = SubResource("M_0p2_0p035_1p2")
 layers = 512
 
-[node name="wooden_crate_01" parent="House/FloodedHall" instance=ExtResource("45_wooden_crate")]
+[node name="wooden_crate_01" parent="House/FloodedHall" instance=ExtResource("46_wooden_crate")]
 transform = Transform3D(0.64474, 0, 0.27259, 0, 0.7, 0, -0.27259, 0, 0.64474, 1, -1.24, -47.9)
 
 [node name="wooden_crate_01" type="CollisionShape3D" parent="House/FloodedHall/Solid"]
@@ -7877,10 +7912,6 @@ cast_shadow = 0
 [node name="AugustasBody" parent="House/Chapel" instance=ExtResource("89_augustas_bod")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, -64.55)
 
-[node name="Body" type="CollisionShape3D" parent="House/Chapel/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -65.5)
-shape = SubResource("S_0p5_0p34_1p75")
-
 [node name="BlackCandle6" type="MeshInstance3D" parent="House/Chapel"]
 transform = Transform3D(1.1272, 0, 0.41148, 0, 1, 0, -0.41148, 0, 1.1272, 0.34976, 0.004, -66.552)
 material_override = ExtResource("71_black_wax")
@@ -9129,6 +9160,51 @@ cast_shadow = 0
 [node name="Confessional" parent="House/Chapel" instance=ExtResource("93_confessional")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.42, 0, -69.6)
 
+[node name="ConfessionalGlow" type="OmniLight3D" parent="House/Chapel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.1, -69.6)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.9
+omni_range = 3.2
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="CurtainSouth" parent="House/Chapel" instance=ExtResource("94_hiding_curta")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.4, 0, -56.38)
+
+[node name="CurtainGlow" type="OmniLight3D" parent="House/Chapel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.2, -57.6)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.65
+omni_range = 2.8
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
+[node name="CurtainEast" parent="House/Chapel" instance=ExtResource("94_hiding_curta")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.62, 0, -70.35)
+
+[node name="CurtainGlow2" type="OmniLight3D" parent="House/Chapel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, -70.35)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.65
+omni_range = 2.8
+shadow_enabled = false
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+script = ExtResource("40_flicker_ligh")
+tremble = 0.5
+min_gap = 30.0
+max_gap = 90.0
+
 [node name="Puddle" type="MeshInstance3D" parent="House/Chapel" groups=["water"]]
 transform = Transform3D(1.4925, 0, 0.15973, 0, 1, 0, -0.14975, 0, 1.592, 0.3, 0.007, -58.2)
 material_override = ExtResource("33_puddle")
@@ -10301,7 +10377,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.467, 2.035, -73.028)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="BurialShelf" parent="House/Catacombs" instance=ExtResource("94_burial_shelf")]
+[node name="BurialShelf" parent="House/Catacombs" instance=ExtResource("95_burial_shelf")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.167, 0, -71.025)
 
 [node name="Coffin34" type="MeshInstance3D" parent="House/Catacombs"]
@@ -10568,7 +10644,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.533, 0.67, -62.975)
 material_override = ExtResource("3_dark_oak")
 mesh = SubResource("M_0p48_0p045_1p62")
 
-[node name="BurialShelf2" parent="House/Catacombs" instance=ExtResource("94_burial_shelf")]
+[node name="BurialShelf2" parent="House/Catacombs" instance=ExtResource("95_burial_shelf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.833, 0, -62.975)
 
 [node name="Coffin44" type="MeshInstance3D" parent="House/Catacombs"]
@@ -13457,11 +13533,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 1.032, -77.2)
 material_override = ExtResource("13_china")
 mesh = SubResource("C_0p016_0p016_0p1_8")
 
-[node name="KeepersLocker" parent="House/Cistern" instance=ExtResource("47_tool_locker")]
+[node name="KeepersLocker" parent="House/Cistern" instance=ExtResource("48_tool_locker")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 26.55, 0, -69.25)
 hide_prompt = "Hide in the keeper's locker"
 
-[node name="CisternLocker" parent="House/Cistern" instance=ExtResource("47_tool_locker")]
+[node name="CisternLocker" parent="House/Cistern" instance=ExtResource("48_tool_locker")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.55, 0, -65.3)
 hide_prompt = "Hide in the metal locker"
 
@@ -13537,7 +13613,7 @@ max_gap = 90.0
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="NoteCellarBook" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteCellarBook" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(0.96891, 0, 0.2474, 0, 1, 0, -0.2474, 0, 0.96891, -1.25, 0.8, -0.88)
 note_id = "ch4_cellar_book"
 title = "The Cellar Book"
@@ -13576,35 +13652,35 @@ tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
 
-[node name="NoteValves" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteValves" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(0.98877, 0, 0.14944, 0, 1, 0, -0.14944, 0, 0.98877, 7.26, 0.608, -31.28)
 note_id = "ch4_valves"
 title = "A Note on the Boiler"
 body = "18th December, 1924\n\nI have let the water into the long hall. While it stands there, nobody can reach that room.\n\nI took the wheels off these three valves, and hid them apart.\nOne is where there should be wine.\nOne is under the coal.\nOne I sent up in the little lift. It has not come back down. Something in the kitchen is holding the rope.\n\nIf you mean to drain the hall: think of what is on the other side."
 hint_area = "Something is written down in the Boiler Room, by the three valves."
 
-[node name="NoteLift" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteLift" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -5.838, 1.32, -27.97)
 note_id = "ch4_lift"
 title = "The Card by the Lift"
 body = "TO ALL STAFF\n\nWhen the kitchen rings, pull the rope as many times as the bell has rung. Then they know that you are there.\n\nOne pull too many, or too few, and they will let go.\n\nIf you hear Madam on these stairs: the cupboard in the corner is empty. Get in, and be quiet.\n\nDo not play with the lift.\nMaster Edmund, this means you."
 hint_area = "There is a card on the wall next to the little lift."
 
-[node name="Wheel3" parent="Items" instance=ExtResource("96_valve_wheel")]
+[node name="Wheel3" parent="Items" instance=ExtResource("97_valve_wheel")]
 spokes = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.03, -6)
 
-[node name="Wheel4" parent="Items" instance=ExtResource("96_valve_wheel")]
+[node name="Wheel4" parent="Items" instance=ExtResource("97_valve_wheel")]
 spokes = 4
 transform = Transform3D(0.92106, 0.11508, 0.37203, 0, 0.95534, -0.29552, -0.38942, 0.27219, 0.87992, 9.7, 0.52, -23.25)
 
-[node name="Wheel5" parent="Items" instance=ExtResource("96_valve_wheel")]
+[node name="Wheel5" parent="Items" instance=ExtResource("97_valve_wheel")]
 spokes = 5
 transform = Transform3D(0, 0.81342, 0.58168, 0, 0.58168, -0.81342, -1, 0, 0, -6.02, 0.96, -28.6)
 
 [node name="Mallet" type="Area3D" parent="Items"]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, 3.75, 0.895, -22.4)
-script = ExtResource("97_tool_pickup")
+script = ExtResource("98_tool_pickup")
 kind = "mallet"
 item_id = "mallet"
 item_name = "Wooden Mallet"
@@ -13617,7 +13693,7 @@ shape = SubResource("S_0p5_0p2_0p3")
 
 [node name="Shovel" type="Area3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 0.99281, -0.11971, 0, 0.11971, 0.99281, -2.3, 0.575, -27.24)
-script = ExtResource("97_tool_pickup")
+script = ExtResource("98_tool_pickup")
 kind = "shovel"
 item_id = "shovel"
 item_name = "Coal Shovel"
@@ -13629,29 +13705,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("S_0p35_1p25_0p3")
 
 [node name="CaskPuzzle" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel", "book")]
-script = ExtResource("98_cask_puzzle")
+script = ExtResource("99_cask_puzzle")
 fronts = PackedVector3Array(-2.22, 0.62, -3.9, -2.22, 0.62, -4.92, -2.22, 0.62, -5.94, -2.22, 0.62, -6.96, -2.22, 0.62, -7.98, -2.22, 0.62, -9, -2.22, 0.62, -13.2, -2.22, 0.62, -14.22, -2.22, 0.62, -15.24, -2.22, 0.62, -16.26, -2.22, 0.62, -17.28, -2.22, 0.62, -18.3)
 wheel = NodePath("../Wheel3")
 book = NodePath("../NoteCellarBook")
 
 [node name="CoalHeap" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel", "shovel")]
-script = ExtResource("99_coal_heap")
+script = ExtResource("100_coal_heap")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -23.3)
 wheel = NodePath("../Wheel4")
 shovel = NodePath("../Shovel")
 
 [node name="Dumbwaiter" type="Node3D" parent="Items" node_paths=PackedStringArray("wheel")]
-script = ExtResource("100_dumbwaiter")
+script = ExtResource("101_dumbwaiter")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.86, 0.82, -28.6)
 wheel = NodePath("../Wheel5")
 
 [node name="BoilerValves" type="Node3D" parent="Items" node_paths=PackedStringArray("note")]
-script = ExtResource("101_boiler_valve")
+script = ExtResource("102_boiler_valve")
 note = NodePath("../NoteValves")
 places = PackedVector3Array(3.4, 1.15, -31.27, 6, 1.15, -31.27, 8.6, 1.15, -31.27)
 
 [node name="Coat" type="Node3D" parent="House/FloodedHall"]
-script = ExtResource("102_hanging_coat")
+script = ExtResource("103_hanging_coat")
 cloth = SubResource("Mat_coat")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.36, 1.28, -51.6)
 
@@ -13668,14 +13744,14 @@ mesh = SubResource("M_0p025_0p06_0p03")
 [node name="wooden_lantern_014" parent="House/FloodedHall" instance=ExtResource("44_wooden_lante")]
 transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, -1.05, -0.67, -51.05)
 
-[node name="NoteGuide" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteGuide" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(-0.19867, 0, 0.98007, 0, 1, 0, -0.98007, 0, -0.19867, -0.95, -0.53, -51.7)
 note_id = "ch4_notebook"
 title = "A Notebook in Oilcloth"
 body = "I have kept this house for thirty-one years.\n\n14 Dec. When the lights blew I ran down to the chapel. Five candles, and her in the circle. She was cold already. I closed her eyes myself.\n\n15 Dec. In the morning she stood by the fountain. So what did I see there?\n\n18 Dec. I have let in the water. At night it knocks on the chapel door, from inside.\n\n19 Dec. Now it calls me, in the boy's voice. I am going in to shut what she opened. I have hung up my coat. I shall want it afterwards.\n\nIf I am not back: the five candles must burn again, in the order of her nights. Only then does the altar give up what is in it.\n\nThe key is under my lantern."
 hint_area = "Somebody hung up a coat in the long hall, near the chapel door."
 
-[node name="ChapelKey" parent="Items" instance=ExtResource("103_item_pickup")]
+[node name="ChapelKey" parent="Items" instance=ExtResource("104_item_pickup")]
 transform = Transform3D(0.76484, 0, 0.64422, 0, 1, 0, -0.64422, 0, 0.76484, -1, -0.62, -51.3)
 item_id = "chapel_key"
 item_name = "Chapel Key"
@@ -13683,7 +13759,7 @@ also_helps = "unlocked:ChapelDoor"
 hint_area = "The key lies by the lantern, under the coat in the long hall."
 
 [node name="Flood" type="Node3D" parent="." node_paths=PackedStringArray("water", "under_water")]
-script = ExtResource("104_hall_flood")
+script = ExtResource("105_hall_flood")
 water = NodePath("../House/FloodedHall/Water")
 under_water = [NodePath("../Items/NoteGuide"), NodePath("../Items/ChapelKey")]
 
@@ -13699,16 +13775,16 @@ shape = SubResource("S_3p2_4_0p3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -37.7)
 shape = SubResource("S_3p2_3_1")
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("105_battery_pick")]
+[node name="SpareBattery1" parent="Items" instance=ExtResource("106_battery_pick")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 3.1, 0.92, -22.35)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("105_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("106_battery_pick")]
 transform = Transform3D(0.69671, 0, 0.71736, 0, 1, 0, -0.71736, 0, 0.69671, -24.05, 0.02, -75.05)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="CellarEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.3
 room_size = 0.5
 softness = 0.4
@@ -13718,7 +13794,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
 shape = SubResource("S_9p7_4_19p7")
 
 [node name="CorridorEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.35
 room_size = 0.35
 softness = 0.25
@@ -13728,7 +13804,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -27)
 shape = SubResource("S_2p5_3_13p7")
 
 [node name="BoilerEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.25
 room_size = 0.45
 softness = 0.5
@@ -13738,7 +13814,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2, -27)
 shape = SubResource("S_9p7_4_9p7")
 
 [node name="HallEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.45
 room_size = 0.5
 softness = 0.15
@@ -13748,7 +13824,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -45)
 shape = SubResource("S_2p9_4p4_21p7")
 
 [node name="ChapelEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.45
 room_size = 0.8
 softness = 0.3
@@ -13758,7 +13834,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -66)
 shape = SubResource("S_13p7_5_19p7")
 
 [node name="CatacombEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.25
 room_size = 0.35
 softness = 0.6
@@ -13768,7 +13844,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -67)
 shape = SubResource("S_17p7_3_17p7")
 
 [node name="CisternEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("106_echo_room")
+script = ExtResource("107_echo_room")
 echo_amount = 0.6
 room_size = 0.95
 softness = 0.2
@@ -13778,21 +13854,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.75, -68)
 shape = SubResource("S_19p7_6p5_19p7")
 
 [node name="CellarAmbience" type="Node" parent="."]
-script = ExtResource("113_night_ambien")
+script = ExtResource("114_night_ambien")
 wind_volume_db = -34.0
-random_sounds = Array[AudioStream]([ExtResource("107_drip_1"), ExtResource("108_drip_2"), ExtResource("109_drip_3"), ExtResource("110_drip_4"), ExtResource("111_house_creak_"), ExtResource("112_house_creak_")])
+random_sounds = Array[AudioStream]([ExtResource("108_drip_1"), ExtResource("109_drip_2"), ExtResource("110_drip_3"), ExtResource("111_drip_4"), ExtResource("112_house_creak_"), ExtResource("113_house_creak_")])
 min_gap = 3.0
 max_gap = 10.0
 gust_volume_db = -40.0
 
 [node name="Dripping" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("114_dripping_loo")
+stream = ExtResource("115_dripping_loo")
 volume_db = -20.0
 autoplay = true
 bus = &"World"
 
 [node name="ChapelHush" type="Area3D" parent="." node_paths=PackedStringArray("dripping", "ambience")]
-script = ExtResource("115_chapel_hush")
+script = ExtResource("116_chapel_hush")
 dripping = NodePath("../Dripping")
 ambience = NodePath("../CellarAmbience")
 
@@ -13801,8 +13877,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -66.1)
 shape = SubResource("S_13p7_5p4_19p6")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("116_chapter4_nav")
-script = ExtResource("117_nav_region")
+navigation_mesh = ExtResource("117_chapter4_nav")
+script = ExtResource("118_nav_region")
 
 [node name="GhostPatrol" type="Node3D" parent="."]
 
@@ -13881,7 +13957,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -75.6)
 [node name="Point25" type="Marker3D" parent="GhostPatrol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
 
-[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("118_ghost_ai")]
+[node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("119_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55.2)
 first_wait = 35.0
 first_wait_easy = 120.0
@@ -13892,13 +13968,13 @@ indoors = true
 [node name="DoorLinks" type="Node3D" parent="."]
 
 [node name="ChapelDoorLink" type="NavigationLink3D" parent="DoorLinks" node_paths=PackedStringArray("door", "patrol_points")]
-script = ExtResource("119_door_link")
+script = ExtResource("120_door_link")
 start_position = Vector3(0, 0, -55.3)
 end_position = Vector3(0, 0, -56.7)
 door = NodePath("../../Doors/ChapelDoor")
 patrol_points = [NodePath("../../GhostPatrol/Point13"), NodePath("../../GhostPatrol/Point14"), NodePath("../../GhostPatrol/Point15"), NodePath("../../GhostPatrol/Point16"), NodePath("../../GhostPatrol/Point17"), NodePath("../../GhostPatrol/Point18"), NodePath("../../GhostPatrol/Point19"), NodePath("../../GhostPatrol/Point20"), NodePath("../../GhostPatrol/Point21"), NodePath("../../GhostPatrol/Point22"), NodePath("../../GhostPatrol/Point23"), NodePath("../../GhostPatrol/Point24"), NodePath("../../GhostPatrol/Point25")]
 
-[node name="NoteCandles" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteCandles" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(0.99281, 0, 0.11971, 0, 1, 0, -0.11971, 0, 0.99281, -0.46, 1.135, -74)
 note_id = "ch4_candles"
 title = "Augusta's List"
@@ -13936,27 +14012,27 @@ tremble = 0.5
 min_gap = 30.0
 max_gap = 90.0
 
-[node name="CandleFeather" parent="Items" instance=ExtResource("120_ritual_candl")]
+[node name="CandleFeather" parent="Items" instance=ExtResource("121_ritual_candl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.75, 0.6, -59)
 mark = "feather"
 hint_area = "Black candles stand on the islands in the cistern."
 
-[node name="CandleThread" parent="Items" instance=ExtResource("120_ritual_candl")]
+[node name="CandleThread" parent="Items" instance=ExtResource("121_ritual_candl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 0.97, -77.15)
 mark = "thread"
 hint_area = "Black candles stand on the islands in the cistern."
 
-[node name="CandleBlood" parent="Items" instance=ExtResource("120_ritual_candl")]
+[node name="CandleBlood" parent="Items" instance=ExtResource("121_ritual_candl")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 26.1, 0.6, -68)
 mark = "blood"
 hint_area = "Black candles stand on the islands in the cistern."
 
-[node name="CandleTooth" parent="Items" instance=ExtResource("120_ritual_candl")]
+[node name="CandleTooth" parent="Items" instance=ExtResource("121_ritual_candl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -66)
 mark = "tooth"
 hint_area = "The Blackwoods lie in the catacombs."
 
-[node name="CandleHair" parent="Items" instance=ExtResource("120_ritual_candl")]
+[node name="CandleHair" parent="Items" instance=ExtResource("121_ritual_candl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -66)
 mark = "hair"
 hint_area = "The Blackwoods lie in the catacombs."
@@ -13966,14 +14042,14 @@ start_position = Vector3(17, 0, -66.7)
 end_position = Vector3(17, 0, -61.3)
 
 [node name="CisternWater" type="Node3D" parent="." node_paths=PackedStringArray("water", "raft_candle", "south_candle", "east_candle")]
-script = ExtResource("121_cistern_wate")
+script = ExtResource("122_cistern_wate")
 water = NodePath("../House/Cistern/Water")
 raft_candle = NodePath("../Items/CandleFeather")
 south_candle = NodePath("../Items/CandleThread")
 east_candle = NodePath("../Items/CandleBlood")
 
 [node name="FamilyGraves" type="Node3D" parent="." node_paths=PackedStringArray("places", "candles", "list")]
-script = ExtResource("122_family_grave")
+script = ExtResource("123_family_grave")
 places = [NodePath("GravePlace1"), NodePath("GravePlace2"), NodePath("GravePlace3"), NodePath("GravePlace4"), NodePath("GravePlace5"), NodePath("GravePlace6"), NodePath("GravePlace7"), NodePath("GravePlace8"), NodePath("GravePlace9"), NodePath("GravePlace10")]
 widths = PackedFloat32Array(1.66333, 1.66333, 1.66333, 1.66333, 1.66333, 1.32333, 1.32333, 1.66333, 1.66333, 1.66333)
 candles = [NodePath("../Items/CandleTooth"), NodePath("../Items/CandleHair")]
@@ -14009,21 +14085,21 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.833, 0, -69.022)
 [node name="GravePlace10" type="Marker3D" parent="FamilyGraves"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.467, 0, -71.025)
 
-[node name="NoteNights" parent="Items" instance=ExtResource("95_note")]
+[node name="NoteNights" parent="Items" instance=ExtResource("96_note")]
 transform = Transform3D(0.99281, 0, 0.11971, 0, 1, 0, -0.11971, 0, 0.99281, -1.6, 0.962, -60.47)
 note_id = "ch4_nights"
 title = "Augusta's Prayer Book"
 body = "Five nights."
 hint_area = "There is a book on the one bench in the chapel that still stands."
 
-[node name="AltarSeal" parent="Items" instance=ExtResource("123_altar_seal")]
+[node name="AltarSeal" parent="Items" instance=ExtResource("124_altar_seal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -74.1)
 item_id = "altar_seal"
 item_name = "The Altar Seal"
 hint_area = "The altar stands open."
 
 [node name="Ritual" type="Node3D" parent="." node_paths=PackedStringArray("chapel", "boy", "body", "book", "seal")]
-script = ExtResource("124_chapel_ritua")
+script = ExtResource("125_chapel_ritua")
 chapel = NodePath("../House/Chapel")
 boy = NodePath("../House/Chapel/SewnBoy")
 body = NodePath("../House/Chapel/AugustasBody")
@@ -14032,27 +14108,27 @@ seal = NodePath("../Items/AltarSeal")
 stands = PackedVector3Array(-0.95, 1.2, -74.6, -0.475, 1.2, -74.6, 0, 1.2, -74.6, 0.475, 1.2, -74.6, 0.95, 1.2, -74.6)
 
 [node name="WayOut" type="Node3D" parent="." node_paths=PackedStringArray("hall", "hall_water", "boy")]
-script = ExtResource("125_way_out")
+script = ExtResource("126_way_out")
 hall = NodePath("../House/FloodedHall")
 hall_water = NodePath("../House/FloodedHall/Water")
 boy = NodePath("../House/Chapel/SewnBoy")
 
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("126_objective_tr")
-chapter = ExtResource("127_chapter4")
+script = ExtResource("127_objective_tr")
+chapter = ExtResource("128_chapter4")
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("128_tension_musi")
+script = ExtResource("129_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("129_stingers")
+script = ExtResource("130_stingers")
 
-[node name="Player" parent="." instance=ExtResource("130_player")]
+[node name="Player" parent="." instance=ExtResource("131_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.8)
 
-[node name="PauseMenu" parent="." instance=ExtResource("131_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("132_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("132_debug_keys")
+script = ExtResource("133_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("133_hud")]
+[node name="HUD" parent="." instance=ExtResource("134_hud")]
