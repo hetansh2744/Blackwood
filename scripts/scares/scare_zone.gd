@@ -16,6 +16,9 @@ extends Area3D
 signal triggered
 
 @export var play_once: bool = true
+## Only after this has happened (an event, e.g. "read:ch4_candles"). Empty =
+## from the start. Handy when a scare should wait until you come back.
+@export var only_after: String = ""
 
 
 func _ready() -> void:
@@ -32,6 +35,8 @@ func save_id() -> String:
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
+		return
+	if only_after != "" and GameState.event_count(only_after) == 0:
 		return
 	if play_once:
 		GameState.mark_done(save_id())

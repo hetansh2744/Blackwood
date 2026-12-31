@@ -1,4 +1,4 @@
-[gd_scene load_steps=727 format=3]
+[gd_scene load_steps=739 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -126,15 +126,22 @@
 [ext_resource type="PackedScene" path="res://scenes/ritual/altar_seal.tscn" id="124_altar_seal"]
 [ext_resource type="Script" path="res://scripts/ritual/chapel_ritual.gd" id="125_chapel_ritua"]
 [ext_resource type="Script" path="res://scripts/puzzles/way_out.gd" id="126_way_out"]
-[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="127_objective_tr"]
-[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="128_chapter4"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="129_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="130_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="131_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="132_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="133_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="134_hud"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="135_world_qualit"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relic_soldier.tscn" id="127_relic_soldie"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/relic_marbles.tscn" id="128_relic_marble"]
+[ext_resource type="Script" path="res://scripts/scares/rolling_cask_scare.gd" id="129_rolling_cask"]
+[ext_resource type="Script" path="res://scripts/scares/water_rings_scare.gd" id="130_water_rings_"]
+[ext_resource type="Script" path="res://scripts/scares/reflection_scare.gd" id="131_reflection_s"]
+[ext_resource type="Script" path="res://scripts/scares/creaking_pews_scare.gd" id="132_creaking_pew"]
+[ext_resource type="Script" path="res://scripts/scares/confession_scare.gd" id="133_confession_s"]
+[ext_resource type="Script" path="res://scripts/objectives/objective_tracker.gd" id="134_objective_tr"]
+[ext_resource type="Resource" path="res://data/objectives/chapter4.tres" id="135_chapter4"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="136_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="137_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="138_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="139_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="140_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="141_hud"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="142_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_10_0p3_20"]
 size = Vector3(10, 0.3, 20)
@@ -2145,6 +2152,21 @@ rings = 1
 [sub_resource type="BoxShape3D" id="S_0p38_0p6_0p38"]
 size = Vector3(0.38, 0.6, 0.38)
 
+[sub_resource type="BoxShape3D" id="S_9p6_2_1p6"]
+size = Vector3(9.6, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="S_0p86_0p86_1p05"]
+size = Vector3(0.86, 0.86, 1.05)
+
+[sub_resource type="BoxShape3D" id="S_3_2_1p6"]
+size = Vector3(3, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="S_2p6_2_3"]
+size = Vector3(2.6, 2, 3)
+
+[sub_resource type="BoxShape3D" id="S_8_2_2"]
+size = Vector3(8, 2, 2)
+
 [sub_resource type="Environment" id="Environment_ch4"]
 background_mode = 1
 background_color = Color(0.002, 0.002, 0.003, 1)
@@ -2176,7 +2198,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch4")
-script = ExtResource("135_world_qualit")
+script = ExtResource("142_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -13986,8 +14008,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -60)
 [node name="Ghost" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("119_ghost_ai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55.2)
 first_wait = 35.0
-first_wait_easy = 90.0
-lonely_time_easy = 95.0
+first_wait_easy = 75.0
+lonely_time_easy = 50.0
 tougher = true
 patrol_points = NodePath("../GhostPatrol")
 indoors = true
@@ -14140,22 +14162,135 @@ hall = NodePath("../House/FloodedHall")
 hall_water = NodePath("../House/FloodedHall/Water")
 boy = NodePath("../House/Chapel/SewnBoy")
 
+[node name="NoteMerchant" parent="Items" instance=ExtResource("96_note")]
+transform = Transform3D(-0.47943, 0, 0.87758, 0, 1, 0, -0.87758, 0, -0.47943, -4.15, 0.2816, -1.25)
+note_id = "ch4_merchant"
+title = "The Wine Merchant's Answer"
+body = "21st November, 1924\n\nMadam,\n\nWe thank you for your order, and I am sorry to say that we cannot send you all of it.\n\nThe ten black candles have been made. The maker asks me to tell you that he will not do it a second time.\n\nThe altar wine I may not sell to a private house.\n\nYou also ask me what is better on a threshold, salt or iron. I sell wine, madam. I beg you to talk to your doctor.\n\nWe were all so sorry to hear about the boy.\n\nUnder it, in another hand:\n\nNeither. It has to be asked in."
+hint_area = "There is a letter on a crate in the Wine Cellar, by the table."
+
+[node name="NoteMason" parent="Items" instance=ExtResource("96_note")]
+transform = Transform3D(0.36236, 0, -0.93204, 0, 1, 0, 0.93204, 0, 0.36236, -7.53, 0.012, -58.8)
+note_id = "ch4_mason"
+title = "The Stonemason's Letter"
+body = "13th November, 1924\n\nMadam,\n\nThe place in the family vault was cut and ready, with his name on the brass, as you had ordered it.\n\nNow you write that he is not to lie down there. There is no window, you say, and he would be afraid of the dark.\n\nSo I have set his stone in the garden, in the far corner, where the morning comes first.\n\nI have closed up the empty place in the wall again. While the mortar was still wet, my apprentice heard three knocks from behind it. I told him it was the damp.\n\nI will not be sending you a bill."
+hint_area = "A letter lies on the floor where the catacombs begin, under a lantern."
+
+[node name="wooden_crate_01" parent="House/Cistern" instance=ExtResource("46_wooden_crate")]
+transform = Transform3D(0.65756, 0, 0.24003, 0, 0.7, 0, -0.24003, 0, 0.65756, 9.7, 0, -71.4)
+
+[node name="wooden_crate_01" type="CollisionShape3D" parent="House/Cistern/Solid"]
+transform = Transform3D(0.93937, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.93937, 9.702, 0.1169, -71.394)
+shape = SubResource("S_0p5782_0p245_0p2863")
+
+[node name="NotePages" parent="Items" instance=ExtResource("96_note")]
+transform = Transform3D(0.69671, 0, 0.71736, 0, 1, 0, -0.71736, 0, 0.69671, 9.7, 0.2474, -71.4)
+note_id = "ch4_pages"
+title = "Loose Pages, Damp"
+body = "16 Dec. I went down again to be sure. She still lies in the circle with her eyes closed, the way I left her.\n\nWhile I stood over her I could hear her upstairs. Humming.\n\n17 Dec. The footprints begin beside her hand and go to the water. Bare feet. At first the steps are short and crooked, as if it had to learn how. At the door it already walks the way she walked.\n\nIt has her face and her dress. It goes from room to room and calls for the boy, because that is the last thing she wanted.\n\nSo Mrs Blackwood is dead, and this is only wearing her.\n\nThen I need not be sorry when I shut the door on it."
+hint_area = "Somebody left some pages on a crate in the cistern, near the way in."
+
+[node name="RelicSoldier" parent="Items" instance=ExtResource("127_relic_soldie")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.752, 0.2, -26.15)
+relic_id = "soldier"
+item_name = "Tin Soldier"
+description = "His paint is worn away where a thumb used to rest. Somebody stood him here with his back to the warm bricks, to keep watch."
+
+[node name="RelicMarbles" parent="Items" instance=ExtResource("128_relic_marble")]
+transform = Transform3D(0.98877, 0, 0.14944, 0, 1, 0, -0.14944, 0, 0.98877, -24.3, 0, -58.75)
+relic_id = "marbles"
+item_name = "Glass Marbles"
+description = "Seven of them, in a very neat row, and a gap for one more. There is no dust on them at all."
+
+[node name="Scares" type="Node3D" parent="."]
+
+[node name="CaskRolls" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -15.6)
+script = ExtResource("129_rolling_cask")
+collision_layer = 0
+only_after = "read:ch4_valves"
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/CaskRolls"]
+shape = SubResource("S_9p6_2_1p6")
+
+[node name="Cask" type="Node3D" parent="Scares/CaskRolls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, -0.51, 4.4)
+script = ExtResource("39_wine_cask")
+radius = 0.42
+length = 1.05
+
+[node name="Body" type="StaticBody3D" parent="Scares/CaskRolls/Cask"]
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/CaskRolls/Cask/Body"]
+shape = SubResource("S_0p86_0p86_1p05")
+
+[node name="WaterRings" type="Area3D" parent="Scares" node_paths=PackedStringArray("water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -35.6)
+script = ExtResource("130_water_rings_")
+collision_layer = 0
+water = NodePath("../../House/FloodedHall/Water")
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/WaterRings"]
+shape = SubResource("S_3_2_1p6")
+
+[node name="Reflection" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 1, -68)
+script = ExtResource("131_reflection_s")
+collision_layer = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/Reflection"]
+shape = SubResource("S_2p6_2_3")
+
+[node name="PewsCreak" type="Area3D" parent="Scares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -70.2)
+script = ExtResource("132_creaking_pew")
+collision_layer = 0
+only_after = "read:ch4_candles"
+
+[node name="Shape" type="CollisionShape3D" parent="Scares/PewsCreak"]
+shape = SubResource("S_8_2_2")
+
+[node name="Bench1" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, -0.3, 10.4)
+
+[node name="Bench2" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, -0.3, 9.2)
+
+[node name="Bench3" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, -0.3, 8.7)
+
+[node name="Bench4" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, -0.3, 6.5)
+
+[node name="Bench5" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, -0.3, 5.9)
+
+[node name="Bench6" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, -0.3, 4.4)
+
+[node name="Bench7" type="Marker3D" parent="Scares/PewsCreak"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, -0.3, 9.4)
+
+[node name="Confession" type="Node" parent="Scares" node_paths=PackedStringArray("confessional")]
+script = ExtResource("133_confession_s")
+confessional = NodePath("../../House/Chapel/Confessional")
+
 [node name="ObjectiveTracker" type="Node" parent="."]
-script = ExtResource("127_objective_tr")
-chapter = ExtResource("128_chapter4")
+script = ExtResource("134_objective_tr")
+chapter = ExtResource("135_chapter4")
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("129_tension_musi")
+script = ExtResource("136_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("130_stingers")
+script = ExtResource("137_stingers")
 
-[node name="Player" parent="." instance=ExtResource("131_player")]
+[node name="Player" parent="." instance=ExtResource("138_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.8)
 
-[node name="PauseMenu" parent="." instance=ExtResource("132_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("139_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("133_debug_keys")
+script = ExtResource("140_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("134_hud")]
+[node name="HUD" parent="." instance=ExtResource("141_hud")]

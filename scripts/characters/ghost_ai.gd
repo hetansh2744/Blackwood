@@ -158,6 +158,10 @@ enum Mood { DORMANT, STALKING, HUNTING }
 @export var lonely_time_easy: float = 0.0
 ## "Near you" means closer than this (metres).
 @export var near_distance: float = 18.0
+## With "tougher" on she only counts as near you when she's THIS close. (31 Dec:
+## Hetansh did the whole boiler puzzle on Easy without seeing her. She was
+## 10 m away behind two walls, and that counted as a visit.)
+@export var near_distance_tougher: float = 6.5
 ## She heads for a spot about this far from you.
 @export var visit_distance: float = 9.0
 
@@ -241,12 +245,16 @@ func _ready() -> void:
 		pause_left = first_wait_easy
 		# Every time she caught you in this chapter, you get a minute more
 		# before she comes, up to three. You're only playing it again, after all.
-		pause_left += 60.0 * mini(GameState.times_caught, 3)
-		lonely_seconds = -pause_left   # so she doesn't come to visit before that
+		# (With "tougher" on it's only 15 seconds more each time.)
+		pause_left += (15.0 if tougher else 60.0) * mini(GameState.times_caught, 3)
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
 	if tougher:
 		make_tougher()
+	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
+		# No visit before her waiting time is over. With "tougher" on, that is
+		# also the moment she comes: the first visit is no longer a matter of luck.
+		lonely_seconds = lonely_time - pause_left if tougher else -pause_left
 	if indoors:
 		move_indoors()
 	if GameState.difficulty == GameState.Difficulty.EASY:
@@ -295,6 +303,11 @@ func make_tougher() -> void:
 	search_time_max = GameState.by_difficulty(search_time_max, 23.0, 32.0, 42.0)
 	hunt_cooldown = GameState.by_difficulty(hunt_cooldown, 35.0, 18.0, 10.0)
 	lonely_time = GameState.by_difficulty(lonely_time, lonely_time, 30.0, 16.0)
+	# How far she sees in here, flashlight on / off. Normal is shorter since
+	# 31 Dec (it was 9 and 5): from the start of the corridor she could see
+	# Hetansh at cask 7, halfway down the Wine Cellar.
+	indoor_max_sight = GameState.by_difficulty(7.0, 7.0, 7.0, 11.0)
+	indoor_max_sight_dark = GameState.by_difficulty(4.0, 4.0, 4.0, 6.5)
 
 
 func move_indoors() -> void:
@@ -754,7 +767,11 @@ func _on_player_seen(player_position: Vector3) -> void:
 func _on_noise_heard(noise_position: Vector3) -> void:
 	if state == State.LURK:
 		return
-	tension = minf(tension + tension_per_noise, 100.0)
+	# Noise makes her come and look, but on Easy and Normal it can't start a hunt
+	# by itself: she has to SEE you for that. (Before 31 Dec, nine seconds of
+	# running was enough, even two rooms away.)
+	var most: float = GameState.by_difficulty(85.0, 85.0, 85.0, 100.0)
+	tension = maxf(tension, minf(tension + tension_per_noise, most))
 	match state:
 		State.WATCH, State.SCREAM, State.CHASE, State.BLINK, State.CATCH:
 			return   # she's already focused on you
@@ -919,7 +936,7 @@ func update_loneliness(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player == null:
 		return
-	if state == State.LURK or global_position.distance_to(player.global_position) < near_distance:
+	if state == State.LURK or global_position.distance_to(player.global_position) < (near_distance_tougher if tougher else near_distance):
 		lonely_seconds = minf(lonely_seconds, 0.0)
 		return
 	lonely_seconds += delta

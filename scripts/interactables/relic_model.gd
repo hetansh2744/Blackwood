@@ -1,10 +1,10 @@
 # relic_model.gd
-# Builds the three small toys of Chapter 3 in code: a paper boat, a spinning
-# top and a tin whistle. Put it on the "Model" node of a relic scene; the
+# Builds small toys in code: a paper boat, a spinning top and a tin whistle
+# (Chapter 3), a tin soldier and a row of marbles (Chapter 4). Put it on the "Model" node of a relic scene; the
 # front faces +Z, so it looks right when you hold it.
 extends Node3D
 
-@export_enum("boat", "top", "whistle") var kind: String = "boat"
+@export_enum("boat", "top", "whistle", "soldier", "marbles") var kind: String = "boat"
 
 
 func _ready() -> void:
@@ -17,6 +17,10 @@ func _ready() -> void:
 			build_top()
 		"whistle":
 			build_whistle()
+		"soldier":
+			build_soldier()
+		"marbles":
+			build_marbles()
 
 
 func paint(colour: Color, roughness: float = 0.8, metallic: float = 0.0) -> StandardMaterial3D:
@@ -110,3 +114,61 @@ func build_whistle() -> void:
 		loop.inner_radius = 0.008
 		loop.outer_radius = 0.0105
 		DiaryBook.add(self, loop, Vector3(-0.066 + i * 0.0025, 0.01, 0), thread).rotation.z = PI / 2
+
+
+# One rounded piece of the soldier or the marbles.
+func ball(where: Vector3, radius: float, material: Material, tall: float = 1.0) -> void:
+	var sphere := SphereMesh.new()
+	sphere.radius = radius
+	sphere.height = radius * 2.0 * tall
+	sphere.radial_segments = 20
+	sphere.rings = 10
+	DiaryBook.add(self, sphere, where, material)
+
+
+func post(where: Vector3, height: float, low: float, high: float, material: Material, tilt: float = 0.0) -> void:
+	var tube := CylinderMesh.new()
+	tube.height = height
+	tube.bottom_radius = low
+	tube.top_radius = high
+	tube.radial_segments = 14
+	DiaryBook.add(self, tube, where, material).rotation.z = tilt
+
+
+# A tin soldier standing guard, 12 cm tall. Most of his paint is gone.
+func build_soldier() -> void:
+	var red := paint(Color(0.38, 0.05, 0.035), 0.5, 0.25)
+	var blue := paint(Color(0.04, 0.055, 0.12), 0.5, 0.25)
+	var tin := paint(Color(0.42, 0.4, 0.36), 0.4, 0.75)
+	var skin := paint(Color(0.55, 0.38, 0.27), 0.6)
+	var black := paint(Color(0.015, 0.015, 0.015), 0.5)
+	DiaryBook.box(self, Vector3(0.046, 0.005, 0.034), Vector3(0, 0.0025, 0), tin)
+	for side: float in [-1.0, 1.0]:
+		post(Vector3(side * 0.007, 0.026, 0), 0.042, 0.0062, 0.0068, blue)           # legs
+		DiaryBook.box(self, Vector3(0.011, 0.007, 0.019), Vector3(side * 0.007, 0.008, 0.003), black)
+		post(Vector3(side * 0.0165, 0.06, 0), 0.032, 0.0042, 0.0052, red, side * 0.12)  # arms
+		ball(Vector3(side * 0.0186, 0.042, 0), 0.0045, skin)
+		ball(Vector3(side * 0.0145, 0.0765, 0), 0.0056, tin, 0.6)                     # shoulders
+	post(Vector3(0, 0.061, 0), 0.034, 0.011, 0.0135, red)
+	DiaryBook.box(self, Vector3(0.024, 0.004, 0.02), Vector3(0, 0.0475, 0), black)      # belt
+	for i in 3:
+		ball(Vector3(0, 0.055 + i * 0.008, 0.0128), 0.0016, tin)                        # buttons
+	ball(Vector3(0, 0.0865, 0), 0.0088, skin, 1.1)
+	post(Vector3(0, 0.103, 0), 0.026, 0.0094, 0.0104, black)                            # tall hat
+	for side: float in [-1.0, 1.0]:
+		ball(Vector3(side * 0.0033, 0.087, 0.0079), 0.0011, black)                      # eyes
+	post(Vector3(0.0225, 0.066, 0.002), 0.088, 0.0019, 0.0013, tin)                     # his rifle
+
+
+# Seven glass marbles in a neat row, and a gap where the eighth should be.
+func build_marbles() -> void:
+	var colours := [Color(0.05, 0.2, 0.34), Color(0.4, 0.05, 0.04), Color(0.1, 0.3, 0.14), Color(0.5, 0.34, 0.07),
+		Color(0.28, 0.32, 0.34), Color(0.2, 0.06, 0.26), Color(0.06, 0.3, 0.32)]
+	for i in 7:
+		var place := i if i < 5 else i + 1      # the gap
+		var glass := paint(colours[i], 0.06)
+		glass.metallic_specular = 0.9
+		glass.emission_enabled = true            # a little light seems to stay inside
+		glass.emission = colours[i] * 0.12
+		var radius := 0.0105 if i != 2 else 0.014
+		ball(Vector3(-0.091 + place * 0.026, radius, 0), radius, glass)

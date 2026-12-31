@@ -40,6 +40,7 @@ const RELICS_IN_CHAPTER := {
 	1: ["horse", "spectacles"],
 	2: ["watch", "blocks", "ball"],
 	3: ["boat", "top", "whistle"],
+	4: ["soldier", "marbles"],
 }
 
 # Items the player is carrying: keys and key items.
