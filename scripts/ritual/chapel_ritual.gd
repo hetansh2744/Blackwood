@@ -361,7 +361,8 @@ func open_the_altar() -> void:
 	tween.tween_property(drawer, "position:z", drawer.position.z + 0.42, 2.0).set_trans(Tween.TRANS_SINE)
 	get_tree().call_group("hud", "show_message", "The altar opens.", 3.0)
 	GameState.report("altar_open")
-	await get_tree().create_timer(hunt_delay).timeout
+	# Easy: time enough to take the seal AND hide, as the voice tells you to.
+	await get_tree().create_timer(GameState.by_difficulty(hunt_delay, 10.0, hunt_delay, hunt_delay)).timeout
 	get_tree().call_group("ghost", "start_hunt")
 
 
