@@ -96,6 +96,8 @@ enum Mood { DORMANT, STALKING, HUNTING }
 ## 1.5 seconds isn't enough to reach the door. So up close (4 m or less) you
 ## get this long instead. From 9 m away it's the normal head start again.
 @export var head_start_close: float = 2.5
+## On Easy you get this much more, inside (Hetansh, 30 Dec: 3 seconds on Easy).
+@export var head_start_easy_extra: float = 1.5
 ## If true, reaching 100 tension starts a hunt. (Off = only timers and
 ## scripted events can start one, e.g. for a calmer first chapter.)
 @export var sight_starts_hunt: bool = true
@@ -229,11 +231,19 @@ func _ready() -> void:
 	pause_left = first_wait
 	if first_wait_easy > 0.0 and GameState.by_difficulty(true, true, false, false):
 		pause_left = first_wait_easy
-		lonely_seconds = -first_wait_easy   # so she doesn't come to visit before that
+		# Every time she caught you in this chapter, you get a minute more
+		# before she comes, up to three. You're only playing it again, after all.
+		pause_left += 60.0 * mini(GameState.times_caught, 3)
+		lonely_seconds = -pause_left   # so she doesn't come to visit before that
 	lurk_wait_left = randf_range(lurk_min_wait, lurk_max_wait)
 	apply_difficulty()
 	if indoors:
 		move_indoors()
+	if GameState.difficulty == GameState.Difficulty.EASY:
+		# Reach a hiding place on Easy and you're safe, even if she saw you get
+		# in, unless she's right on your heels. (In the 30 Dec playtest she
+		# pulled the player out again and again.)
+		senses.saw_hide_range = 2.5
 
 
 # Tune her for the difficulty chosen on New Game (see game_state.gd).
@@ -267,6 +277,9 @@ func apply_difficulty() -> void:
 
 func move_indoors() -> void:
 	head_start = head_start_indoors
+	if GameState.difficulty == GameState.Difficulty.EASY:
+		head_start += head_start_easy_extra
+		head_start_close += head_start_easy_extra
 	kill_range *= indoor_scale
 	instant_hunt_range *= indoor_scale
 	near_distance *= indoor_scale

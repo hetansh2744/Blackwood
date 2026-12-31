@@ -20,6 +20,7 @@ var lumps := Node3D.new()                 # the loose coal on top
 
 
 func _ready() -> void:
+	digs_needed = GameState.by_difficulty(3, 3, digs_needed, digs_needed)
 	part = PuzzlePart.make("Dig in the coal", Vector3(1.3, 0.8, 1.3))
 	part.name = "Heap"
 	part.hint_area = "There is a lot of coal in the Boiler Room for a fire nobody lights."
