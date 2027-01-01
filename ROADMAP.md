@@ -369,6 +369,13 @@ Target 65-75 min for a new player (a guess), longer and harder than Chapter 4. F
 7. Notes, relics 11 (Teddy Bear, Nursery) and 12 (Paper Kite, Rafters), scares.
 8. Playtest and tuning.
 
+**Step 1, second pass, 31 Dec (after Hetansh's walk-through), waiting for a test:**
+- Ritual Room: the lone door is chained and boarded up, with blood on both sides and claw marks in the floor. Dolls hang upside down over the twelve stands. Something knocks on the door (`lost_door.gd`). Seven dust sheets stand around the walls and turn to face you when you look away (`sheet_watchers.gd`).
+- Nurse's Room: a wardrobe, a linen cupboard, and the nurse's uniform on the wall.
+- 22 hiding spots, 2 to 4 in every room. New ones: big trunk, packing crate, table under a dust sheet.
+- Roof: drifting mist over the grounds, thicker fog in the distance, lightning bolts you can see (`roof_storm.gd`).
+- On hold: making her see less far in the attic. Decide when she's in (step 2).
+
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
 - She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.

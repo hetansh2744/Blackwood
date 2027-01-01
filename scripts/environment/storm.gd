@@ -7,6 +7,9 @@
 # "lightning_lights". They are off except during a flash.
 extends Node
 
+## Sent at the start of every flash. closeness: 1 = right above the house.
+signal struck(closeness: float)
+
 const RAIN := preload("res://assets/audio/ambience/house/rain_window_loop.ogg")
 const THUNDER: Array[AudioStream] = [
 	preload("res://assets/audio/ambience/house/thunder_1.ogg"),
@@ -54,6 +57,7 @@ func storm_loop() -> void:
 # One lightning strike: two quick flashes, a pause, then the thunder.
 func strike() -> void:
 	var closeness := randf()               # 1 = right above the house
+	struck.emit(closeness)
 	var tween := create_tween()
 	tween.tween_method(set_flash, 1.0, 0.1, 0.12)
 	tween.tween_method(set_flash, 0.8, 0.0, 0.35)

@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="hide"]
+[ext_resource type="Script" path="res://scripts/environment/merge_meshes.gd" id="merge"]
+[ext_resource type="Material" path="res://assets/materials/interior/dust_sheet.tres" id="dust_sheet"]
+[ext_resource type="Material" path="res://assets/materials/interior/soot.tres" id="soot"]
+[ext_resource type="Script" path="res://scripts/environment/dust_sheet.gd" id="cloth"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_1"]
+size = Vector3(0.34, 0.72, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.14, 0.74, 0.025)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.7, 0.95, 1)
+
+[node name="SheetedTable" type="StaticBody3D"]
+script = ExtResource("hide")
+prompt_text = "Hide under the dust sheet"
+hide_prompt = "Hide under the dust sheet"
+look_yaw_limit = 45
+look_pitch_limit = 10
+
+[node name="Cloth" type="Node3D" parent="."]
+script = ExtResource("cloth")
+size = Vector3(1.6, 0.95, 0.9)
+fold_seed = 7
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("merge")
+
+[node name="Dark" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.62)
+material_override = ExtResource("soot")
+mesh = SubResource("PrismMesh_1")
+
+[node name="Flap" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.92065, 0.18662, -0.3429, -0.19867, 0.98007, 0, 0.33606, 0.068123, 0.93937, -0.16, 0.36, 0.64)
+material_override = ExtResource("dust_sheet")
+mesh = SubResource("BoxMesh_2")
+
+[node name="Flap2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.92065, -0.18662, 0.3429, 0.19867, 0.98007, 0, -0.33606, 0.068123, 0.93937, 0.16, 0.36, 0.64)
+material_override = ExtResource("dust_sheet")
+mesh = SubResource("BoxMesh_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="HidePoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.55, 0.68)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1.25)

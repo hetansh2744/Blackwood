@@ -10,7 +10,7 @@
 # The front of the furniture looks along +Z.
 extends Node3D
 
-enum Kind { TABLE, CHAIR, SOFA, MIRROR, LAMP, HARP }
+enum Kind { TABLE, CHAIR, SOFA, MIRROR, LAMP, HARP, FIGURE }
 
 const CLOTH := preload("res://assets/materials/interior/dust_sheet.tres")
 
@@ -82,4 +82,9 @@ func height_at(spot: Vector2) -> float:
 			return h - 0.45 * h * smoothstep(0.25, 1.0, spot.length())
 		Kind.HARP:        # tall on one side, sloping down to the other
 			return lerpf(h, h * 0.55, smoothstep(-0.9, 0.9, spot.x)) + 0.06 * sin(spot.x * 4.0)
+		Kind.FIGURE:      # as if somebody were standing under it
+			var r := spot.length()
+			var head := h - 0.09 * pow(minf(r / 0.42, 1.0), 2.5)
+			var shoulders := h * 0.84 - 0.16 * pow(minf(r, 1.0), 3.0)
+			return lerpf(head, shoulders, smoothstep(0.36, 0.54, r))
 	return h + sag

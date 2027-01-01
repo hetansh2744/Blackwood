@@ -209,4 +209,6 @@ The images in `references/` are for visual reference only. They are not used in 
 | Spinning Wheel 01 (3D model) | `assets/models/spinning_wheel_01/` | https://polyhaven.com/a/spinning_wheel_01 | Poly Haven | CC0 | Chapter 5 attic |
 | Wooden Crate 02 (3D model) | `assets/models/wooden_crate_02/` | https://polyhaven.com/a/wooden_crate_02 | Poly Haven | CC0 | Chapter 5 attic |
 | Chalk circle (attic) | `assets/textures/ritual/chalk_circle.png` | Made for this project (drawn by script) | Project | Own work | Chapter 5 Ritual Room |
+| Scratched words, door blood and claw marks (attic) | `assets/textures/ritual/attic_words_1.png`, `attic_words_2.png`, `attic_door_blood.png`, `attic_claws.png` | Made for this project (drawn by script) | Project | Own work | Chapter 5 Ritual Room |
+| Ground mist and lightning bolts | `assets/shaders/ground_mist.gdshader`, `scripts/environment/roof_storm.gd` | Made for this project (code) | Project | Own work | Chapter 5 Roof Walk |
 | Grounds seen from above (picture + model) | `assets/textures/generated/grounds_from_above.jpg`, `assets/models/grounds_view/` | Made by script from Chapter 1's own ground textures and models (Poly Haven, listed above) | Project | CC0 sources | View from the attic roof |
