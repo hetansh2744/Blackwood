@@ -202,3 +202,10 @@ The images in `references/` are for visual reference only. They are not used in 
 | The figure's whisper ("Mother?") | `assets/audio/sfx/ritual/mother.ogg` | Made for this project with Kokoro-82M text-to-speech, voice "af_nicole", slowed and pitched up | Project (model: Apache 2.0) | Own work | The ritual, Chapter 4 |
 | Something bumping into the raft | `assets/audio/sfx/scares/raft_bump.ogg` | Made for this project (synthesized by script) | Project | Own work | Cistern, Chapter 4 |
 | Cask rolling over stone | `assets/audio/sfx/scares/cask_roll.ogg` | Made for this project (synthesized by script) | Project | Own work | Wine Cellar scare, Chapter 4 |
+| Dark Wooden Planks (texture) | `assets/textures/dark_wooden_planks/` | https://polyhaven.com/a/dark_wooden_planks | Poly Haven | CC0 | Chapter 5 attic |
+| Weathered Planks (texture) | `assets/textures/weathered_planks/` | https://polyhaven.com/a/weathered_planks | Poly Haven | CC0 | Chapter 5 attic |
+| Old Planks 02 (texture) | `assets/textures/old_planks_02/` | https://polyhaven.com/a/old_planks_02 | Poly Haven | CC0 | Chapter 5 attic |
+| Vintage Suitcase (3D model) | `assets/models/vintage_suitcase/` | https://polyhaven.com/a/vintage_suitcase | Poly Haven | CC0 | Chapter 5 attic |
+| Spinning Wheel 01 (3D model) | `assets/models/spinning_wheel_01/` | https://polyhaven.com/a/spinning_wheel_01 | Poly Haven | CC0 | Chapter 5 attic |
+| Wooden Crate 02 (3D model) | `assets/models/wooden_crate_02/` | https://polyhaven.com/a/wooden_crate_02 | Poly Haven | CC0 | Chapter 5 attic |
+| Chalk circle (attic) | `assets/textures/ritual/chalk_circle.png` | Made for this project (drawn by script) | Project | Own work | Chapter 5 Ritual Room |

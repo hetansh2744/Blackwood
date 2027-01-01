@@ -30,7 +30,7 @@
 extends Node
 
 # If a chapter has no level yet, the jump keys go here.
-const UNFINISHED := "res://scenes/levels/chapter4_basement.tscn"
+const UNFINISHED := "res://scenes/levels/chapter5_attic.tscn"
 const LOG_PATH := "user://playtest_log.txt"
 
 
@@ -205,6 +205,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			jump_to_ritual()
 		KEY_MINUS:                        # the key next to 0
 			jump_to_escape()
+		KEY_EQUAL:                        # the key next to -
+			jump_to_chapter(5)
 		KEY_R:
 			GameState.relics_found.append("test_relic_%d" % (GameState.relics_found.size() + 1))
 			print("Debug: relics found ", GameState.relics_found.size(), "/", GameState.TOTAL_RELICS)

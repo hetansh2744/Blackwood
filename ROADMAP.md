@@ -357,6 +357,17 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 
 **Building steps:** (1) the rooms and their look, (2) the ghost, her routes, the hiding spots and the water sounds (done), (3) the Wine Cellar and the wheels, (4) the boiler and the draining hall, (5) the Chapel and the way out, (6) notes, relics, scares and the guide's lines, (7) playtest and tuning.
 
+### Milestone 11 plan: Chapter 5, the attic (approved by Hetansh 31 Dec, all seven rooms)
+Target 65-75 min for a new player (a guess), longer and harder than Chapter 4. Full plan: https://claude.ai/artifact/QDcTP9FSGj5CdnmdD347Pr
+1. **The rooms and their look. DONE 31 Dec, waiting for Hetansh's test.** Attic Landing, the Rafters, Nursery, Nurse's Room, Trunk Room, Roof Walk, Ritual Room, in two loops around the Rafters. Test key **=** (next to -). All doors are open for now; no ghost, no puzzles. Scripts: `dust_sheet.gd` (furniture under sheets), `rain_fall.gd`.
+2. The ghost, her routes, creaking floorboards (a little lighter than the others), hiding spots in every room.
+3. The mirrors: turn three so the moonlight finds the Nursery key.
+4. The doll's house: four dolls in the right rooms at 3:45 = first piece. After that a dark doll shows which room she is in.
+5. Hide and seek by sound (second piece); the one warm chimney on the roof (third piece).
+6. The voice that lies ("Augusta" instead of "Mrs Blackwood"), then 20 seconds of work to shut the door, in parts, while she attacks.
+7. Notes, relics 11 (Teddy Bear, Nursery) and 12 (Paper Kite, Rafters), scares.
+8. Playtest and tuning.
+
 ### The story (idea approved by Hetansh 24 Dec; he let Claude choose the names)
 - **Augusta Blackwood**, lady of the house, is the ghost. Her little son **Edmund** died in 1924.
 - She sent the staff away, kept the nursery ready for him, and held a ritual in the attic to call him back. Something else came through with him, and she never left.
