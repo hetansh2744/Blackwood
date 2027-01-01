@@ -13,7 +13,7 @@ func _ready() -> void:
 	amount = drops
 	lifetime = 0.62                         # long enough to reach the floor
 	preprocess = 1.0                        # already raining when you open the door
-	visibility_aabb = AABB(Vector3(-10, -12, -10), Vector3(20, 16, 20))
+	visibility_aabb = AABB(Vector3(-12, -12, -10), Vector3(24, 16, 20))
 	var how := ParticleProcessMaterial.new()
 	how.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	how.emission_box_extents = box

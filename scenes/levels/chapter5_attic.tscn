@@ -1,4 +1,4 @@
-[gd_scene load_steps=671 format=3]
+[gd_scene load_steps=679 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/interior/marble_checker.tres" id="1_marble_check"]
 [ext_resource type="Material" path="res://assets/materials/interior/wainscot.tres" id="2_wainscot"]
@@ -69,26 +69,30 @@
 [ext_resource type="PackedScene" path="res://assets/models/spinning_wheel_01/spinning_wheel_01.gltf" id="67_spinning_whe"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_cabinet/painted_wooden_cabinet.gltf" id="68_painted_wood"]
 [ext_resource type="PackedScene" path="res://assets/models/vintage_suitcase/vintage_suitcase.gltf" id="69_vintage_suit"]
-[ext_resource type="Script" path="res://scripts/environment/pine_tree.gd" id="70_pine_tree"]
-[ext_resource type="Script" path="res://scripts/environment/rain_fall.gd" id="71_rain_fall"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/rain_window_loop.ogg" id="72_rain_window_"]
-[ext_resource type="Script" path="res://scripts/environment/looping_sound.gd" id="73_looping_soun"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="74_battery_pick"]
-[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="75_echo_room"]
-[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="76_storm"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="77_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="78_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="79_house_creak_"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="80_creak"]
-[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="81_night_ambien"]
-[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="82_tension_musi"]
-[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="83_stingers"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="84_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="85_pause_menu"]
-[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="86_debug_keys"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="87_hud"]
-[ext_resource type="Texture2D" path="res://assets/sky/kloppenheim_07_puresky_2k.hdr" id="88_kloppenheim_"]
-[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="89_world_qualit"]
+[ext_resource type="PackedScene" path="res://assets/models/grounds_view/grounds_view.scn" id="70_grounds_view"]
+[ext_resource type="Material" path="res://assets/materials/world/grounds_from_above.tres" id="71_grounds_from"]
+[ext_resource type="Material" path="res://assets/materials/world/far_ground.tres" id="72_far_ground"]
+[ext_resource type="Material" path="res://assets/materials/world/lamp_window.tres" id="73_lamp_window"]
+[ext_resource type="Script" path="res://scripts/environment/far_woods.gd" id="74_far_woods"]
+[ext_resource type="Script" path="res://scripts/environment/rain_fall.gd" id="75_rain_fall"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/rain_window_loop.ogg" id="76_rain_window_"]
+[ext_resource type="Script" path="res://scripts/environment/looping_sound.gd" id="77_looping_soun"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/battery_pickup.tscn" id="78_battery_pick"]
+[ext_resource type="Script" path="res://scripts/audio/echo_room.gd" id="79_echo_room"]
+[ext_resource type="Script" path="res://scripts/environment/storm.gd" id="80_storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_1.ogg" id="81_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_2.ogg" id="82_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/house/house_creak_3.ogg" id="83_house_creak_"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/scares/creak.ogg" id="84_creak"]
+[ext_resource type="Script" path="res://scripts/environment/night_ambience.gd" id="85_night_ambien"]
+[ext_resource type="Script" path="res://scripts/audio/tension_music.gd" id="86_tension_musi"]
+[ext_resource type="Script" path="res://scripts/audio/stingers.gd" id="87_stingers"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="88_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="89_pause_menu"]
+[ext_resource type="Script" path="res://scripts/debug/debug_keys.gd" id="90_debug_keys"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="91_hud"]
+[ext_resource type="Texture2D" path="res://assets/sky/kloppenheim_07_puresky_2k.hdr" id="92_kloppenheim_"]
+[ext_resource type="Script" path="res://scripts/environment/world_quality.gd" id="93_world_qualit"]
 
 [sub_resource type="BoxMesh" id="M_6_0p3_7"]
 size = Vector3(6, 0.3, 7)
@@ -1810,8 +1814,20 @@ size = Vector3(0.9, 0.05, 0.02)
 [sub_resource type="BoxMesh" id="M_0p24_0p22_0p02"]
 size = Vector3(0.24, 0.22, 0.02)
 
-[sub_resource type="BoxMesh" id="M_90_0p2_90"]
-size = Vector3(90, 0.2, 90)
+[sub_resource type="PlaneMesh" id="P_yard"]
+size = Vector2(160, 190)
+
+[sub_resource type="PlaneMesh" id="P_far"]
+size = Vector2(700, 900)
+
+[sub_resource type="QuadMesh" id="QW_0p3_0p36"]
+size = Vector2(0.3, 0.36)
+
+[sub_resource type="QuadMesh" id="QW_0p5_0p36"]
+size = Vector2(0.5, 0.36)
+
+[sub_resource type="QuadMesh" id="QW_0p35_0p5"]
+size = Vector2(0.35, 0.5)
 
 [sub_resource type="BoxMesh" id="M_14_0p3_12"]
 size = Vector3(14, 0.3, 12)
@@ -1977,7 +1993,7 @@ size = Vector3(13.7, 4, 17.7)
 size = Vector3(13.7, 4, 11.7)
 
 [sub_resource type="PanoramaSkyMaterial" id="Sky_mat5"]
-panorama = ExtResource("88_kloppenheim_")
+panorama = ExtResource("92_kloppenheim_")
 energy_multiplier = 0.05
 
 [sub_resource type="Sky" id="Sky5"]
@@ -2017,7 +2033,7 @@ glow_hdr_threshold = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ch5")
-script = ExtResource("89_world_qualit")
+script = ExtResource("93_world_qualit")
 
 [node name="House" type="Node3D" parent="." node_paths=PackedStringArray("doors")]
 script = ExtResource("23_house_rooms")
@@ -12453,87 +12469,144 @@ transform = Transform3D(0.76484, 0, 0.64422, 0, 1, 0, -0.64422, 0, 0.76484, -18.
 material_override = ExtResource("14_black_iron")
 mesh = SubResource("M_0p24_0p22_0p02")
 
-[node name="Below" type="MeshInstance3D" parent="House/RoofWalk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -9.2, -30)
-material_override = ExtResource("15_soot")
-mesh = SubResource("M_90_0p2_90")
+[node name="GroundsView" parent="House/RoofWalk" instance=ExtResource("70_grounds_view")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -60.5, -9.2, -27)
 
-[node name="Pine" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, -9.1, -18)
-script = ExtResource("70_pine_tree")
-tree_seed = 3
-height = 15
-trunk_radius = 0.3
+[node name="YardGround" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -60.5, -9.2, -27)
+material_override = ExtResource("71_grounds_from")
+mesh = SubResource("P_yard")
+layers = 524288
+cast_shadow = 0
 
-[node name="Pine2" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(0.2675, 0, 0.96356, 0, 1, 0, -0.96356, 0, 0.2675, -30, -9.1, -25)
-script = ExtResource("70_pine_tree")
-tree_seed = 4
-height = 17
-trunk_radius = 0.3
+[node name="FarGround" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, -9.5, -27)
+material_override = ExtResource("72_far_ground")
+mesh = SubResource("P_far")
+layers = 524288
+cast_shadow = 0
 
-[node name="Pine3" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(-0.85689, 0, 0.5155, 0, 1, 0, -0.5155, 0, -0.85689, -26, -9.1, -31)
-script = ExtResource("70_pine_tree")
-tree_seed = 5
-height = 14.5
-trunk_radius = 0.3
+[node name="Woods" type="MultiMeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -60.5, -9.2, -27)
+script = ExtResource("74_far_woods")
+layers = 524288
+cast_shadow = 0
 
-[node name="Pine4" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(-0.72593, 0, -0.68777, 0, 1, 0, 0.68777, 0, -0.72593, -29, -9.1, -37)
-script = ExtResource("70_pine_tree")
-tree_seed = 6
-height = 17
-trunk_radius = 0.3
+[node name="YardMoon" type="DirectionalLight3D" parent="House/RoofWalk"]
+transform = Transform3D(0.87758, 0.3268, -0.35079, 0, 0.73169, 0.68164, 0.47943, -0.59819, 0.64212, 0, 0, 0)
+light_color = Color(0.55, 0.66, 0.95, 1)
+light_energy = 0.95
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
+sky_mode = 1
 
-[node name="Pine5" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(0.46852, 0, -0.88345, 0, 1, 0, 0.88345, 0, 0.46852, -22, -9.1, -43)
-script = ExtResource("70_pine_tree")
-tree_seed = 7
-height = 15
-trunk_radius = 0.3
+[node name="PorchSpill" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, -6.6, -27.7)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 2.2
+omni_range = 15
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
 
-[node name="Pine6" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(0.97659, 0, 0.21512, 0, 1, 0, -0.21512, 0, 0.97659, -15, -9.1, -46)
-script = ExtResource("70_pine_tree")
-tree_seed = 8
-height = 17
-trunk_radius = 0.3
+[node name="ShedLamp" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.5, -6.8, -2.7)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 2.6
+omni_range = 12
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
 
-[node name="Pine7" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(0.053955, 0, 0.99854, 0, 1, 0, -0.99854, 0, 0.053955, -8, -9.1, -44)
-script = ExtResource("70_pine_tree")
-tree_seed = 9
-height = 15
-trunk_radius = 0.3
+[node name="ShedLampNorth" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.9, -6.6, 1)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 1.6
+omni_range = 10
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
 
-[node name="Pine8" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(-0.94772, 0, 0.3191, 0, 1, 0, -0.3191, 0, -0.94772, -34, -9.1, -30)
-script = ExtResource("70_pine_tree")
-tree_seed = 10
-height = 18
-trunk_radius = 0.3
+[node name="LitWindow" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.5, -7.1, -2.1)
+material_override = ExtResource("73_lamp_window")
+mesh = SubResource("QW_0p3_0p36")
+layers = 524288
+cast_shadow = 0
 
-[node name="Pine9" type="MeshInstance3D" parent="House/RoofWalk" groups=["far_trees"]]
-transform = Transform3D(-0.56098, 0, -0.82783, 0, 1, 0, 0.82783, 0, -0.56098, -24, -9.1, -49)
-script = ExtResource("70_pine_tree")
-tree_seed = 11
-height = 18
-trunk_radius = 0.3
+[node name="LitWindow2" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -68.8, -7.2, 1)
+material_override = ExtResource("73_lamp_window")
+mesh = SubResource("QW_0p5_0p36")
+layers = 524288
+cast_shadow = 0
+
+[node name="GateLamp" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.5, -6.2, -30.6)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 2.4
+omni_range = 13
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
+
+[node name="LitWindow3" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -114.5, -6.3, -30.4)
+material_override = ExtResource("73_lamp_window")
+mesh = SubResource("QW_0p35_0p5")
+layers = 524288
+cast_shadow = 0
+
+[node name="GateLamp2" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.5, -6.2, -23.4)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 2.4
+omni_range = 13
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
+
+[node name="LitWindow4" type="MeshInstance3D" parent="House/RoofWalk" groups=["view"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -114.5, -6.3, -23.6)
+material_override = ExtResource("73_lamp_window")
+mesh = SubResource("QW_0p35_0p5")
+layers = 524288
+cast_shadow = 0
+
+[node name="ConservatoryGlow" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.5, -7, -56)
+light_color = Color(0.6, 0.85, 0.75, 1)
+light_energy = 1.6
+omni_range = 14
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
+
+[node name="FountainGlow" type="OmniLight3D" parent="House/RoofWalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, -4.2, -27)
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 1.1
+omni_range = 15
+light_cull_mask = 524288
+shadow_enabled = false
+light_volumetric_fog_energy = 0.0
 
 [node name="Rain" type="GPUParticles3D" parent="House/RoofWalk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7, -27)
-script = ExtResource("71_rain_fall")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 7, -27)
+script = ExtResource("75_rain_fall")
+drops = 1500
+box = Vector3(9.5, 0.3, 7.6)
 
 [node name="RainSound" type="AudioStreamPlayer3D" parent="House/RoofWalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, -27)
-stream = ExtResource("72_rain_window_")
+stream = ExtResource("76_rain_window_")
 volume_db = -4.0
 unit_size = 5.0
 max_distance = 24.0
 autoplay = true
 bus = &"World"
-script = ExtResource("73_looping_soun")
+script = ExtResource("77_looping_soun")
 
 [node name="NightGlow" type="OmniLight3D" parent="House/RoofWalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 5.2, -24.5)
@@ -12573,7 +12646,7 @@ visible = false
 light_color = Color(0.65, 0.75, 1, 1)
 light_energy = 0.0
 shadow_enabled = true
-omni_range = 40.0
+omni_range = 120.0
 omni_attenuation = 0.4
 
 [node name="RitualRoom" type="Node3D" parent="House"]
@@ -13519,16 +13592,16 @@ max_gap = 90.0
 
 [node name="Items" type="Node3D" parent="."]
 
-[node name="SpareBattery1" parent="Items" instance=ExtResource("74_battery_pick")]
+[node name="SpareBattery1" parent="Items" instance=ExtResource("78_battery_pick")]
 transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 8, 0.82, -24.55)
 
-[node name="SpareBattery2" parent="Items" instance=ExtResource("74_battery_pick")]
+[node name="SpareBattery2" parent="Items" instance=ExtResource("78_battery_pick")]
 transform = Transform3D(0.69671, 0, 0.71736, 0, 1, 0, -0.71736, 0, 0.69671, -7.6, 0.47413, -16.6)
 
 [node name="EchoRooms" type="Node3D" parent="."]
 
 [node name="RaftersEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("75_echo_room")
+script = ExtResource("79_echo_room")
 echo_amount = 0.2
 room_size = 0.5
 softness = 0.6
@@ -13538,7 +13611,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -16)
 shape = SubResource("S_13p7_4_17p7")
 
 [node name="RitualEcho" type="Area3D" parent="EchoRooms"]
-script = ExtResource("75_echo_room")
+script = ExtResource("79_echo_room")
 echo_amount = 0.35
 room_size = 0.6
 softness = 0.4
@@ -13548,32 +13621,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -31)
 shape = SubResource("S_13p7_4_11p7")
 
 [node name="Storm" type="Node" parent="."]
-script = ExtResource("76_storm")
+script = ExtResource("80_storm")
 window_material = ExtResource("11_window_night")
 rain_volume_db = -17.0
 min_gap = 18.0
 max_gap = 45.0
 
 [node name="HouseAmbience" type="Node" parent="."]
-script = ExtResource("81_night_ambien")
+script = ExtResource("85_night_ambien")
 wind_volume_db = -19.0
-random_sounds = Array[AudioStream]([ExtResource("77_house_creak_"), ExtResource("78_house_creak_"), ExtResource("79_house_creak_"), ExtResource("80_creak")])
+random_sounds = Array[AudioStream]([ExtResource("81_house_creak_"), ExtResource("82_house_creak_"), ExtResource("83_house_creak_"), ExtResource("84_creak")])
 min_gap = 8.0
 max_gap = 24.0
 gust_volume_db = -13.0
 
 [node name="TensionMusic" type="Node" parent="."]
-script = ExtResource("82_tension_musi")
+script = ExtResource("86_tension_musi")
 
 [node name="Stingers" type="Node" parent="."]
-script = ExtResource("83_stingers")
+script = ExtResource("87_stingers")
 
-[node name="Player" parent="." instance=ExtResource("84_player")]
+[node name="Player" parent="." instance=ExtResource("88_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2.6)
 
-[node name="PauseMenu" parent="." instance=ExtResource("85_pause_menu")]
+[node name="PauseMenu" parent="." instance=ExtResource("89_pause_menu")]
 
 [node name="DebugKeys" type="Node" parent="."]
-script = ExtResource("86_debug_keys")
+script = ExtResource("90_debug_keys")
 
-[node name="HUD" parent="." instance=ExtResource("87_hud")]
+[node name="HUD" parent="." instance=ExtResource("91_hud")]

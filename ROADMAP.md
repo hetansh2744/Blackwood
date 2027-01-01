@@ -360,6 +360,7 @@ Goal: ~45 min for a first-time player. The five rooms of the design doc (Upper B
 ### Milestone 11 plan: Chapter 5, the attic (approved by Hetansh 31 Dec, all seven rooms)
 Target 65-75 min for a new player (a guess), longer and harder than Chapter 4. Full plan: https://claude.ai/artifact/QDcTP9FSGj5CdnmdD347Pr
 1. **The rooms and their look. DONE 31 Dec, waiting for Hetansh's test.** Attic Landing, the Rafters, Nursery, Nurse's Room, Trunk Room, Roof Walk, Ritual Room, in two loops around the Rafters. Test key **=** (next to -). All doors are open for now; no ghost, no puzzles. Scripts: `dust_sheet.gd` (furniture under sheets), `rain_fall.gd`.
+   - **The view from the roof (Hetansh, 31 Dec: "way too empty"). DONE.** You look down on the real Chapter 1 grounds: fountain, driveway, gate, shed with its lamp on, conservatory, woods all around. `tools/bake_grounds_view.gd` copies them from the Chapter 1 level into one light model; run it again after big changes there.
 2. The ghost, her routes, creaking floorboards (a little lighter than the others), hiding spots in every room.
 3. The mirrors: turn three so the moonlight finds the Nursery key.
 4. The doll's house: four dolls in the right rooms at 3:45 = first piece. After that a dark doll shows which room she is in.
